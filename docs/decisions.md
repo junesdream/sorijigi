@@ -60,3 +60,9 @@
 - **Alternative:** All seven nodes at once – one bug would be copied seven times.
 - **Learned:** First run 19/20 (95 %). The miss (Udio license) showed that verdict meanings must be defined relative to the intended use.
 
+## Step 11: Verdict definitions
+- **What:** The prompt judges the track as described (input facts are fixed); "allowed_with_conditions" means ongoing obligations, "not_allowed" means the described use violates the rules.
+- **Why:** A vague definition fixed one case but broke four others; the eval showed it immediately.
+- **Alternative:** A Udio-specific rule – rejected, it would hide the real problem and not scale.
+- **Learned:** Prompt changes need a full eval run, not just the failing case.
+
