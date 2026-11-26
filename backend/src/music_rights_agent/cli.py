@@ -1,7 +1,9 @@
 """Run the graph on one case file: python -m music_rights_agent.cli <case.json>
+Continue an interrupted run (crash, Ctrl+C):  python -m music_rights_agent.cli --resume <thread_id>
 
 The graph pauses at human review: the draft report is shown, you approve or reject it in the
-terminal, and the run is resumed with that decision.
+terminal, and the run is resumed with that decision. The thread_id is printed at the start; every
+step is checkpointed, so a resumed run continues at the step that was interrupted.
 """
 
 import argparse
@@ -11,7 +13,7 @@ from pathlib import Path
 
 from langgraph.types import Command
 
-from music_rights_agent.graph.builder import build_graph, run_config
+from music_rights_agent.graph.builder import DURABILITY, build_graph, run_config
 from music_rights_agent.rag.ingest import build_index
 from music_rights_agent.schemas.eval import EvalCase
 from music_rights_agent.schemas.report import Report
@@ -76,11 +78,25 @@ def ask_decision() -> dict:
     return ReviewDecision(action=ANSWERS[answer], comment=comment).model_dump(mode="json")
 
 
-async def run(case: EvalCase) -> None:
-    thread_id = f"{case.id}-{datetime.now(UTC):%Y%m%dT%H%M%S}"
+async def run(thread_id: str, case: EvalCase | None) -> None:
+    """Start a new run (case given) or continue the thread from its last checkpoint (None)."""
     config = run_config(thread_id)
+    print(f"thread_id: {thread_id}   (resume with: --resume {thread_id})")
     async with build_graph() as graph:
-        state = await graph.ainvoke({"track": case.input}, config=config)
+        if case is not None:
+            state = await graph.ainvoke(
+                {"track": case.input}, config=config, durability=DURABILITY
+            )
+        else:
+            snapshot = await graph.aget_state(config)
+            if not snapshot.values:
+                raise SystemExit(f"No checkpoint for thread {thread_id!r}: nothing to resume.")
+            if not snapshot.next:
+                print("This run is already finished.")
+                print_report(snapshot.values["report"])
+                return
+            print(f"Resuming at: {', '.join(snapshot.next)}")
+            state = await graph.ainvoke(None, config=config, durability=DURABILITY)
         while interrupts := state.get("__interrupt__"):
             payload = interrupts[0].value
             if payload.get("error"):
@@ -91,18 +107,31 @@ async def run(case: EvalCase) -> None:
             except (EOFError, KeyboardInterrupt):
                 print(f"\nNo decision given; the run stays paused. thread_id: {thread_id}")
                 return
-            state = await graph.ainvoke(Command(resume=decision), config=config)
+            state = await graph.ainvoke(
+                Command(resume=decision), config=config, durability=DURABILITY
+            )
     print_report(state["report"])
     print(f"\nthread_id: {thread_id}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", type=Path, help="path to an evals/cases/*.json file")
+    parser.add_argument("case", type=Path, nargs="?", help="path to an evals/cases/*.json file")
+    parser.add_argument("--resume", metavar="THREAD_ID", help="continue this interrupted run")
     args = parser.parse_args()
-    case = EvalCase.model_validate_json(args.case.read_text(encoding="utf-8"))
+    if (args.case is None) == (args.resume is None):
+        parser.error("give either a case file or --resume THREAD_ID")
+    case = None
+    if args.case is not None:
+        case = EvalCase.model_validate_json(args.case.read_text(encoding="utf-8"))
+        thread_id = f"{case.id}-{datetime.now(UTC):%Y%m%dT%H%M%S}"
+    else:
+        thread_id = args.resume
     build_index()  # no-op when the policies are unchanged
-    asyncio.run(run(case))
+    try:
+        asyncio.run(run(thread_id, case))
+    except KeyboardInterrupt:
+        print(f"\nInterrupted. Continue with: --resume {thread_id}")
 
 
 if __name__ == "__main__":

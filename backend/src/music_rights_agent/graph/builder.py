@@ -6,9 +6,11 @@ START -> license_check -> (each selected platform, in PLATFORM_ORDER)
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
+from langgraph.types import Durability
 
 from music_rights_agent.config import get_settings
 from music_rights_agent.graph.nodes.finalize import finalize
@@ -27,6 +29,12 @@ from music_rights_agent.graph.state import GraphState
 from music_rights_agent.storage.checkpoints import open_checkpointer
 
 REVIEW_NODE = "human_review"
+
+# Pass to every ainvoke/astream on a persistent graph. LangGraph's default ("async") saves a
+# step's checkpoint while the next step already runs, so a crash or cancel can lose several
+# finished nodes and repeat them on resume. "sync" commits each step before the next starts:
+# only the node that was running when the interruption hit runs again.
+DURABILITY: Durability = "sync"
 
 
 def run_config(thread_id: str) -> dict:
@@ -58,10 +66,10 @@ def build_workflow() -> StateGraph:
 
 
 @asynccontextmanager
-async def build_graph() -> AsyncIterator[CompiledStateGraph]:
+async def build_graph(db_path: Path | None = None) -> AsyncIterator[CompiledStateGraph]:
     """Compiled graph with a SQLite checkpointer; the connection closes on exit.
 
     The graph pauses at human_review; resume it with Command(resume=<ReviewDecision as dict>).
     """
-    async with open_checkpointer() as checkpointer:
+    async with open_checkpointer(db_path) as checkpointer:
         yield build_workflow().compile(checkpointer=checkpointer)

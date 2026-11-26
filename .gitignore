@@ -12,6 +12,8 @@ __pycache__/
 # Data
 backend/data/chroma/
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 
 # Node / Next.js

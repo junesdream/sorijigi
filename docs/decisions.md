@@ -126,3 +126,13 @@
 
 **Learned:** A node-level retry only fires if the error leaves the node; catching everything in `run_check` had silently disabled it. Known limits: the cost of a failed first node attempt is not counted, phone numbers are not detected, and the original data stays in checkpoints and traces (docs/design/security.md).
 
+
+## Step 18: Resume after interruption with sync checkpoints
+
+**What:** Every run on the persistent graph uses `durability="sync"`, so each step's checkpoint is written before the next step starts. `cli.py` prints the thread_id and supports `--resume <thread_id>`. `tests/test_resume.py` (no API) and `evals/resume_eval.py` (live) cancel a run in the 3rd check and resume in a new process-like graph instance.
+
+**Why:** Case 5 requires resuming without repeating completed actions. With async durability, a cancel right after a node could lose its checkpoint and repeat paid calls.
+
+**Alternative:** Keep async durability (slightly faster) and accept rare repeats, or build our own step log. Both conflict with "no repeated work" or "library first".
+
+**Learned:** Test the crash window, not only the happy path: the bug only showed up when cancelling right after a node update. Result: 7/7 resumed, only the interrupted node ran twice.

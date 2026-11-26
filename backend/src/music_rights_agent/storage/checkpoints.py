@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import aiosqlite
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
@@ -37,8 +38,9 @@ def make_serde() -> JsonPlusSerializer:
 
 
 @asynccontextmanager
-async def open_checkpointer() -> AsyncIterator[AsyncSqliteSaver]:
-    db_path = get_settings().checkpoint_db
+async def open_checkpointer(db_path: Path | None = None) -> AsyncIterator[AsyncSqliteSaver]:
+    """SQLite checkpointer; one connection per call (a new call = a new connection)."""
+    db_path = db_path or get_settings().checkpoint_db
     db_path.parent.mkdir(parents=True, exist_ok=True)
     async with aiosqlite.connect(str(db_path)) as conn:
         # Wait instead of failing if another process (e.g. the CLI) holds a write lock.
