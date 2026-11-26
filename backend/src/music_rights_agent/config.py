@@ -16,6 +16,12 @@ class Settings(BaseSettings):
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"
+    # Execution limits (per check node unless noted)
+    max_cost_usd: float = 0.25  # per run: no further platform is checked once this is reached
+    model_call_limit: int = 8
+    tool_call_limit: int = 6  # search_policy calls
+    node_timeout_s: float = 90
+    recursion_limit: int = 40  # LangGraph steps per graph run
 
     @property
     def chroma_dir(self) -> Path:

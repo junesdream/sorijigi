@@ -19,6 +19,7 @@ from music_rights_agent.schemas.report import (
 )
 from music_rights_agent.schemas.review import ReviewAction, ReviewDecision, VerdictOverride
 from music_rights_agent.schemas.track import AiTool, Part, Plan, Platform, TrackInput
+from music_rights_agent.schemas.usage import NodeUsage
 
 # Our own state types, allowed explicitly so checkpoint loading needs no permissive mode.
 STATE_TYPES = [
@@ -26,6 +27,7 @@ STATE_TYPES = [
     Finding, Citation, Verdict,
     Report, CheckResult, Evidence, ReportStatus,
     ReviewDecision, ReviewAction, VerdictOverride,
+    NodeUsage,
 ]
 
 

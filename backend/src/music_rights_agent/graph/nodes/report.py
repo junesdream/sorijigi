@@ -4,6 +4,8 @@ No LLM call and no new judgement: verdicts, obligations and reasoning are copied
 findings; evidence details (source, file, url, as_of) come from the indexed chunk metadata.
 """
 
+from music_rights_agent.config import get_settings
+from music_rights_agent.graph.routing import PLATFORM_ORDER
 from music_rights_agent.graph.state import GraphState
 from music_rights_agent.rag.store import get_chunk_metadata
 from music_rights_agent.schemas.report import (
@@ -12,8 +14,11 @@ from music_rights_agent.schemas.report import (
     Evidence,
     Finding,
     Report,
+    Verdict,
 )
 from music_rights_agent.schemas.track import TrackInput
+
+NOT_CHECKED_NOTE = "not checked: budget limit"
 
 
 def _evidence(citation: Citation, metadata: dict) -> Evidence:
@@ -40,16 +45,48 @@ def _check_result(finding: Finding, track: TrackInput, metadata: dict[str, dict]
     )
 
 
+def _not_checked(platform: str, track: TrackInput) -> CheckResult:
+    return CheckResult(
+        check=platform,
+        verdict=Verdict.UNCLEAR,
+        monetization="unclear",
+        monetization_note=NOT_CHECKED_NOTE,
+        intended_monetization=track.monetize,
+        reasoning=NOT_CHECKED_NOTE,
+    )
+
+
 def build_report(state: GraphState) -> dict:
     track = state["track"]
     findings = state.get("findings", [])
+    errors = list(state.get("errors", []))
     metadata = get_chunk_metadata([c.chunk_id for f in findings for c in f.citations])
     checks = [_check_result(f, track, metadata) for f in findings]
+
+    # A selected platform without a finding was skipped by the budget limit in the router.
+    checked = {str(f.check) for f in findings}
+    skipped = [p.value for p in PLATFORM_ORDER if p in track.target_platforms]
+    skipped = [name for name in skipped if name not in checked]
+    new_errors = []
+    if skipped:
+        cost, limit = state.get("total_cost_usd", 0.0), get_settings().max_cost_usd
+        new_errors.append(
+            f"budget limit reached (${cost:.4f} >= ${limit:.2f}); not checked: {', '.join(skipped)}"
+        )
+        checks += [_not_checked(name, track) for name in skipped]
+
+    usage = state.get("usage", [])
+    priced = [u for u in usage if u.cost_usd is not None]
     policy_as_of = {e.file: e.as_of for r in checks for e in r.evidence if e.as_of}
     report = Report(
         track=track,
         checks=checks,
         policy_as_of=dict(sorted(policy_as_of.items())),
-        errors=list(state.get("errors", [])),
+        errors=errors + new_errors,
+        usage=list(usage),
+        total_tokens_in=sum(u.tokens_in for u in usage),
+        total_tokens_out=sum(u.tokens_out for u in usage),
+        total_cost_usd=sum(u.cost_usd for u in priced) if priced or not usage else None,
+        cost_complete=len(priced) == len(usage),
     )
-    return {"report": report}
+    return {"report": report, "errors": new_errors}

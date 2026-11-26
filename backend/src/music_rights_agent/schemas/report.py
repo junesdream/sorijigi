@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from music_rights_agent.schemas.track import Platform, TrackInput
+from music_rights_agent.schemas.usage import NodeUsage
 
 # "license" = the AI tool's terms; every other check is one target platform.
 Check = Literal["license"] | Platform
@@ -103,6 +104,13 @@ class Report(BaseModel):
     # policy file -> as_of date of the snapshot that was cited
     policy_as_of: dict[str, str] = Field(default_factory=dict)
     errors: list[str] = Field(default_factory=list)
+    # Usage as reported by OpenRouter. total_cost_usd is None when no node reported a cost;
+    # cost_complete is False when at least one node reported none (total is then a lower bound).
+    usage: list[NodeUsage] = Field(default_factory=list)
+    total_tokens_in: int = 0
+    total_tokens_out: int = 0
+    total_cost_usd: float | None = None
+    cost_complete: bool = True
     disclaimer: Literal["Not legal advice."] = DISCLAIMER
     status: ReportStatus = ReportStatus.DRAFT
     reviewer_comment: str | None = None

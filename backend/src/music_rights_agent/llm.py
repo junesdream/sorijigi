@@ -27,4 +27,6 @@ def get_llm() -> ChatOpenAI:
         base_url=settings.openrouter_base_url,
         api_key=settings.openrouter_api_key,
         temperature=0,
+        # Ask OpenRouter to include token counts and the cost in USD in every response.
+        extra_body={"usage": {"include": True}},
     )

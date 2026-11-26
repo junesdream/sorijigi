@@ -105,3 +105,14 @@
 **Alternative:** Keep tuning on single runs, or switch model now. Both cost time; model ablation is planned in P8.
 
 **Learned:** Measure variance before judging a change. Monetization (72 %) is a known limit: policies rarely talk about money directly.
+
+## Step N: Execution limits and cost tracking
+
+**What:** Every check agent has ModelCallLimitMiddleware and ToolCallLimitMiddleware (exit_behavior "error", caught → `unclear` finding) and a node timeout (`asyncio.wait_for`). The graph runs with `recursion_limit`. A callback records tokens and OpenRouter's cost per node in the state; the router skips the remaining platforms once `total_cost_usd >= MAX_COST_USD`, and the report marks them "not checked: budget limit". All limits live in `config.py` / `.env`.
+
+**Why:** Case 5 asks for maximum steps, time and cost. A public demo with a paid API needs a hard budget. Cost is never estimated: if OpenRouter sends none, it stays `None` and the report says the total is incomplete.
+
+**Alternative:** Our own call counters and our own cost estimate from a token price table. That is more code and goes stale when prices change.
+
+**Learned:** langchain-openai keeps OpenRouter's cost only in the raw `response_metadata`; usage accounting has to be requested. A real case costs about $0.02.
+

@@ -5,6 +5,7 @@ Unselected platforms are never entered, so they produce no node execution and no
 
 from collections.abc import Callable
 
+from music_rights_agent.config import get_settings
 from music_rights_agent.graph.state import GraphState
 from music_rights_agent.schemas.track import Platform
 
@@ -27,7 +28,11 @@ def _remaining(after: Platform | None) -> tuple[Platform, ...]:
 
 
 def next_step(state: GraphState, after: Platform | None) -> str:
-    """Node name of the next selected platform after `after` (None = before the first)."""
+    """Node name of the next selected platform after `after` (None = before the first).
+
+    Once the cost budget is reached, no further platform is entered (build_report marks them)."""
+    if state.get("total_cost_usd", 0.0) >= get_settings().max_cost_usd:
+        return AFTER_PLATFORMS
     selected = set(state["track"].target_platforms)
     for platform in _remaining(after):
         if platform in selected:

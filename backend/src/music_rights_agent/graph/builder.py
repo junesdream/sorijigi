@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
+from music_rights_agent.config import get_settings
 from music_rights_agent.graph.nodes.finalize import finalize
 from music_rights_agent.graph.nodes.license import license_check
 from music_rights_agent.graph.nodes.platform import make_platform_node
@@ -25,6 +26,14 @@ from music_rights_agent.graph.state import GraphState
 from music_rights_agent.storage.checkpoints import open_checkpointer
 
 REVIEW_NODE = "human_review"
+
+
+def run_config(thread_id: str) -> dict:
+    """Config for every graph run: the thread plus the recursion limit from the settings."""
+    return {
+        "configurable": {"thread_id": thread_id},
+        "recursion_limit": get_settings().recursion_limit,
+    }
 
 
 def build_workflow() -> StateGraph:

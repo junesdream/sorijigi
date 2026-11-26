@@ -11,7 +11,7 @@ from pathlib import Path
 
 from langgraph.types import Command
 
-from music_rights_agent.graph.builder import build_graph
+from music_rights_agent.graph.builder import build_graph, run_config
 from music_rights_agent.rag.ingest import build_index
 from music_rights_agent.schemas.eval import EvalCase
 from music_rights_agent.schemas.report import Report
@@ -42,11 +42,27 @@ def print_report(report: Report) -> None:
             print(f"  {file}: {as_of}")
     for error in report.errors:
         print(f"\nerror: {error}")
+    print_usage(report)
     if report.reviewed_at:
         print(f"\nreviewed_at: {report.reviewed_at:%Y-%m-%d %H:%M:%S} UTC")
     if report.reviewer_comment:
         print(f"reviewer comment: {report.reviewer_comment}")
     print(f"\n{report.disclaimer}")
+
+
+def format_cost(cost: float | None) -> str:
+    return f"${cost:.4f}" if cost is not None else "n/a (not reported by OpenRouter)"
+
+
+def print_usage(report: Report) -> None:
+    if not report.usage:
+        return
+    print(f"\nusage: {report.total_tokens_in} tokens in, {report.total_tokens_out} out, "
+          f"cost {format_cost(report.total_cost_usd)}"
+          + ("" if report.cost_complete else " (incomplete: some nodes reported no cost)"))
+    for u in report.usage:
+        print(f"  {u.node}: {u.tokens_in} in, {u.tokens_out} out, "
+              f"{format_cost(u.cost_usd)}, {u.duration_s:.1f}s")
 
 
 def ask_decision() -> dict:
@@ -62,7 +78,7 @@ def ask_decision() -> dict:
 
 async def run(case: EvalCase) -> None:
     thread_id = f"{case.id}-{datetime.now(UTC):%Y%m%dT%H%M%S}"
-    config = {"configurable": {"thread_id": thread_id}}
+    config = run_config(thread_id)
     async with build_graph() as graph:
         state = await graph.ainvoke({"track": case.input}, config=config)
         while interrupts := state.get("__interrupt__"):
