@@ -76,3 +76,13 @@
 
 **Learned:** Routing belongs in the graph's edges, not inside the nodes. Tests with a fake `run_check` check the order without API cost.
 
+## Step N: Draft report, human review, finalize
+
+**What:** `build_report` aggregates findings into a draft (no LLM). `human_review` pauses with `interrupt()` and validates the resume value as `ReviewDecision` (approve / edit / reject). `finalize` sets the status and keeps `original_verdict` for every human override. An invalid review answer pauses again with an error message. Evals use `InMemorySaver`.
+
+**Why:** A human approves before anything is final (HITL). The original LLM verdict stays visible as an audit trail. If the node raised an exception instead, the invalid resume value would be stored in the thread and replayed on every later resume, so the run could never finish.
+
+**Alternative:** Raise a validation error on invalid input. That is simpler, but it blocks the thread for good (found while testing).
+
+**Learned:** On resume, the interrupted node runs again from the start, so nothing with side effects may come before `interrupt()`.
+

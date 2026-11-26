@@ -33,3 +33,13 @@ def get_chunk_texts(chunk_ids: list[str]) -> dict[str, str]:
     unique_ids = list(dict.fromkeys(chunk_ids))
     result = get_client().get_collection(COLLECTION).get(ids=unique_ids, include=["documents"])
     return dict(zip(result["ids"], result["documents"] or [], strict=True))
+
+
+def get_chunk_metadata(chunk_ids: list[str]) -> dict[str, dict]:
+    """Chunk metadata (source, file, url, as_of, ...) by chunk_id. Unknown ids are missing."""
+    if not chunk_ids:
+        return {}
+    unique_ids = list(dict.fromkeys(chunk_ids))
+    result = get_client().get_collection(COLLECTION).get(ids=unique_ids, include=["metadatas"])
+    metadatas = result["metadatas"] or []
+    return {i: dict(m or {}) for i, m in zip(result["ids"], metadatas, strict=True)}

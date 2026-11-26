@@ -82,8 +82,11 @@ def test_finding_rejects_unknown_check():
 
 
 def test_report_default_disclaimer():
-    report = Report(track=TrackInput.model_validate(VALID), findings=[])
+    report = Report(track=TrackInput.model_validate(VALID))
     assert report.disclaimer == "Not legal advice."
+    assert report.status == "draft"
+    with pytest.raises(ValidationError):
+        Report(track=TrackInput.model_validate(VALID), disclaimer="Legal advice.")
 
 
 def test_there_are_15_cases():

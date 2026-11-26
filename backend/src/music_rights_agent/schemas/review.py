@@ -1,0 +1,41 @@
+"""Human review input: the value a reviewer sends to resume the paused graph."""
+
+from enum import StrEnum
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from music_rights_agent.schemas.report import Verdict
+from music_rights_agent.schemas.track import Platform
+
+
+class ReviewAction(StrEnum):
+    APPROVE = "approve"
+    EDIT = "edit"
+    REJECT = "reject"
+
+
+class VerdictOverride(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    platform: Platform
+    verdict: Verdict
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class ReviewDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action: ReviewAction
+    overrides: list[VerdictOverride] = Field(default_factory=list)
+    comment: str | None = Field(default=None, max_length=2000)
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "ReviewDecision":
+        if self.action is ReviewAction.EDIT and not self.overrides:
+            raise ValueError("action 'edit' needs at least one override")
+        if self.action is not ReviewAction.EDIT and self.overrides:
+            raise ValueError("overrides are only allowed with action 'edit'")
+        platforms = [o.platform for o in self.overrides]
+        if len(platforms) != len(set(platforms)):
+            raise ValueError("each platform can be overridden only once")
+        return self

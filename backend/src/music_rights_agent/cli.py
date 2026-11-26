@@ -1,35 +1,80 @@
-"""Run the graph on one case file: python -m music_rights_agent.cli <case.json>"""
+"""Run the graph on one case file: python -m music_rights_agent.cli <case.json>
+
+The graph pauses at human review: the draft report is shown, you approve or reject it in the
+terminal, and the run is resumed with that decision.
+"""
 
 import argparse
 import asyncio
 from datetime import UTC, datetime
 from pathlib import Path
 
+from langgraph.types import Command
+
 from music_rights_agent.graph.builder import build_graph
 from music_rights_agent.rag.ingest import build_index
 from music_rights_agent.schemas.eval import EvalCase
-from music_rights_agent.schemas.report import Finding
+from music_rights_agent.schemas.report import Report
+from music_rights_agent.schemas.review import ReviewAction, ReviewDecision
+
+ANSWERS = {"a": ReviewAction.APPROVE, "approve": ReviewAction.APPROVE,
+           "r": ReviewAction.REJECT, "reject": ReviewAction.REJECT}
 
 
-def print_finding(finding: Finding) -> None:
-    print(f"\n[{finding.check}] {finding.verdict.value}")
-    for action in finding.required_actions:
-        print(f"  action: {action}")
-    print(f"  reasoning: {finding.reasoning}")
-    for c in finding.citations:
-        print(f"  cite: {c.chunk_id} ({c.url})\n        \"{c.quote}\"")
+def print_report(report: Report) -> None:
+    print(f"\n=== Report ({report.status.value}) ===")
+    for result in report.checks:
+        verdict = result.verdict.value
+        if result.overridden_by_human:
+            verdict += f" (overridden; LLM said {result.original_verdict.value})"
+        print(f"\n[{result.check}] {verdict}   monetization requested: {result.monetization}")
+        for obligation in result.obligations:
+            print(f"  obligation: {obligation}")
+        print(f"  reasoning: {result.reasoning}")
+        for e in result.evidence:
+            print(f"  evidence: {e.source} | {e.file} | as_of {e.as_of} | {e.url}")
+            print(f"            \"{e.quote}\"")
+    if report.policy_as_of:
+        print("\npolicy snapshots used (as_of):")
+        for file, as_of in report.policy_as_of.items():
+            print(f"  {file}: {as_of}")
+    for error in report.errors:
+        print(f"\nerror: {error}")
+    if report.reviewed_at:
+        print(f"\nreviewed_at: {report.reviewed_at:%Y-%m-%d %H:%M:%S} UTC")
+    if report.reviewer_comment:
+        print(f"reviewer comment: {report.reviewer_comment}")
+    print(f"\n{report.disclaimer}")
+
+
+def ask_decision() -> dict:
+    """Ask approve/reject until the answer is valid (no default)."""
+    while True:
+        answer = input("\nApprove or reject this report? [a/r]: ").strip().lower()
+        if answer in ANSWERS:
+            break
+        print("Please type 'a' (approve) or 'r' (reject).")
+    comment = input("Comment (optional, Enter to skip): ").strip() or None
+    return ReviewDecision(action=ANSWERS[answer], comment=comment).model_dump(mode="json")
 
 
 async def run(case: EvalCase) -> None:
     thread_id = f"{case.id}-{datetime.now(UTC):%Y%m%dT%H%M%S}"
+    config = {"configurable": {"thread_id": thread_id}}
     async with build_graph() as graph:
-        state = await graph.ainvoke(
-            {"track": case.input}, config={"configurable": {"thread_id": thread_id}}
-        )
-    for finding in state.get("findings", []):
-        print_finding(finding)
-    for error in state.get("errors", []):
-        print(f"\nerror: {error}")
+        state = await graph.ainvoke({"track": case.input}, config=config)
+        while interrupts := state.get("__interrupt__"):
+            payload = interrupts[0].value
+            if payload.get("error"):
+                print(f"\nreview error: {payload['error']}")
+            print_report(Report.model_validate(payload["report"]))
+            try:
+                decision = await asyncio.to_thread(ask_decision)
+            except (EOFError, KeyboardInterrupt):
+                print(f"\nNo decision given; the run stays paused. thread_id: {thread_id}")
+                return
+            state = await graph.ainvoke(Command(resume=decision), config=config)
+    print_report(state["report"])
     print(f"\nthread_id: {thread_id}")
 
 

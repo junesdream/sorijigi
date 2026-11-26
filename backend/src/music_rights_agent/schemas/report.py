@@ -1,5 +1,6 @@
-"""Output schema: the sourced assessment per check (license + each target platform)."""
+"""Output schemas: per-check findings from the LLM and the aggregated, reviewable report."""
 
+from datetime import datetime
 from enum import StrEnum
 from typing import Literal
 
@@ -43,9 +44,54 @@ class Finding(BaseModel):
         return self
 
 
+DISCLAIMER = "Not legal advice."
+
+
+class ReportStatus(StrEnum):
+    DRAFT = "draft"
+    APPROVED = "approved"
+    EDITED = "edited"
+    REJECTED = "rejected"
+
+
+class Evidence(BaseModel):
+    """One verified quote, with the snapshot it comes from (taken from the index metadata)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source: str | None
+    file: str
+    url: str
+    quote: str
+    as_of: str | None
+
+
+class CheckResult(BaseModel):
+    """One check in the report: the LLM finding as is, plus the human review fields."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    check: Check
+    verdict: Verdict
+    obligations: list[str] = Field(default_factory=list)
+    # The intended use the verdict refers to: was monetization requested? (input fact, not judged)
+    monetization: bool
+    reasoning: str
+    evidence: list[Evidence] = Field(default_factory=list)
+    original_verdict: Verdict | None = None
+    overridden_by_human: bool = False
+    reviewer_note: str | None = None
+
+
 class Report(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     track: TrackInput
-    findings: list[Finding]
-    disclaimer: str = "Not legal advice."
+    checks: list[CheckResult] = Field(default_factory=list)
+    # policy file -> as_of date of the snapshot that was cited
+    policy_as_of: dict[str, str] = Field(default_factory=dict)
+    errors: list[str] = Field(default_factory=list)
+    disclaimer: Literal["Not legal advice."] = DISCLAIMER
+    status: ReportStatus = ReportStatus.DRAFT
+    reviewer_comment: str | None = None
+    reviewed_at: datetime | None = None

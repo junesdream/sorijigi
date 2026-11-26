@@ -5,8 +5,6 @@ Unselected platforms are never entered, so they produce no node execution and no
 
 from collections.abc import Callable
 
-from langgraph.graph import END
-
 from music_rights_agent.graph.state import GraphState
 from music_rights_agent.schemas.track import Platform
 
@@ -19,8 +17,8 @@ PLATFORM_ORDER: tuple[Platform, ...] = (
     Platform.SOUNDCLOUD,
 )
 
-# Where the graph goes once no selected platform is left (becomes "build_report" in P4.2).
-AFTER_PLATFORMS = END
+# Where the graph goes once no selected platform is left.
+AFTER_PLATFORMS = "build_report"
 
 
 def _remaining(after: Platform | None) -> tuple[Platform, ...]:

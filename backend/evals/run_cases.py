@@ -1,6 +1,8 @@
 """Run labeled cases through the graph and compare verdicts.
 
 Only checks the graph produced are compared (license + each selected platform).
+Each run stops at the human-review interrupt; findings are scored from that paused state and
+the run is not resumed.
 Run from backend/:  uv run python evals/run_cases.py [--case <id>]
 """
 
@@ -11,12 +13,14 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 
-from music_rights_agent.graph.builder import build_graph
+from music_rights_agent.graph.builder import REVIEW_NODE, build_workflow
 from music_rights_agent.rag.ingest import build_index
 from music_rights_agent.schemas.eval import EvalCase
 from music_rights_agent.schemas.report import Finding
+from music_rights_agent.storage.checkpoints import make_serde
 
 CASES_DIR = Path(__file__).parent / "cases"
 CONCURRENCY = 3
@@ -46,12 +50,15 @@ async def run_case(
         start = time.perf_counter()
         config = {"configurable": {"thread_id": f"eval-{case.id}-{run_id}"}}
         try:
-            state = await asyncio.wait_for(
+            await asyncio.wait_for(
                 graph.ainvoke({"track": case.input}, config=config), CASE_TIMEOUT_S
             )
+            paused = await graph.aget_state(config)
+            errors = list(paused.values.get("errors", []))
+            if paused.next != (REVIEW_NODE,):
+                errors.append(f"expected a pause at {REVIEW_NODE}, graph is at {paused.next}")
             result = CaseResult(
-                case, time.perf_counter() - start, state.get("findings", []),
-                state.get("errors", []),
+                case, time.perf_counter() - start, paused.values.get("findings", []), errors
             )
         except TimeoutError:
             result = CaseResult(
@@ -103,10 +110,10 @@ async def main(case_id: str | None) -> None:
     run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%S}"
     limit = asyncio.Semaphore(CONCURRENCY)
     start = time.perf_counter()
-    # One compiled graph and one checkpointer for all cases: AsyncSqliteSaver serializes every
-    # read/write on its single connection with an asyncio.Lock, so concurrent runs never lock.
-    async with build_graph() as graph:
-        results = await asyncio.gather(*(run_case(graph, c, run_id, limit) for c in cases))
+    # In-memory checkpointer: paused eval runs are never resumed, so they must not pile up in
+    # data/app.db. One shared graph; each case has its own thread_id.
+    graph = build_workflow().compile(checkpointer=InMemorySaver(serde=make_serde()))
+    results = await asyncio.gather(*(run_case(graph, c, run_id, limit) for c in cases))
     print_summary(results, time.perf_counter() - start)
 
 
