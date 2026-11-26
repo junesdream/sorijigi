@@ -30,3 +30,9 @@
 - **Alternative:** Two repos – the school requires one repo.
 - **Learned:** Generated code (uv, create-next-app) also needs review: removed unused uv sample code.
 
+## Step 6: Policy snapshots
+- **What:** 14 official policy pages saved as Markdown in backend/data/policies/ with frontmatter (source, source_type, authority, url, revised, as_of). Text fetched with markitdown and copied verbatim; a self-check confirmed every paragraph exists in the raw page.
+- **Why:** The agent must quote real rules. Verbatim text lets code verify quotes later; snapshots make evals reproducible.
+- **Alternative:** Live web search per run – results change and untrusted web text adds injection risk.
+- **Learned:** Agent tools can silently summarize (WebFetch); for legal text, fetch raw and verify.
+
