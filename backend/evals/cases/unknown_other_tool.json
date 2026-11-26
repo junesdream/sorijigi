@@ -1,0 +1,39 @@
+{
+  "id": "unknown_other_tool",
+  "description": "Fully AI track from a tool not covered by the corpus",
+  "input": {
+    "title": "Mystery Song",
+    "artist": "Test Artist",
+    "ai_tool": "other",
+    "ai_tool_other_name": "BeatForge AI",
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "is_remix": false,
+    "ai_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "human_parts": [],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "spotify"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "unclear",
+      "key_action": "Check the tool's own terms for commercial rights (not in corpus)",
+      "evidence_file": null
+    },
+    "spotify": {
+      "verdict": "allowed",
+      "key_action": "Optional: add AI credits via the distributor",
+      "evidence_file": "spotify_ai_credits_help.md"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "no_monetize_youtube_only",
+  "description": "Suno free trial download on YouTube, not monetized",
+  "input": {
+    "title": "Just Sharing",
+    "artist": "Test Artist",
+    "ai_tool": "suno",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "free",
+    "official_download": true,
+    "is_remix": false,
+    "ai_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "human_parts": [],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "youtube_channel"
+    ],
+    "monetize": false,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Keep it personal and non-commercial (no monetization)",
+      "evidence_file": "suno_terms.md"
+    },
+    "youtube_channel": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Set 'AI use' to Yes in YouTube Studio",
+      "evidence_file": "youtube_altered_content.md"
+    }
+  }
+}

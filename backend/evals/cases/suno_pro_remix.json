@@ -1,0 +1,39 @@
+{
+  "id": "suno_pro_remix",
+  "description": "Suno Pro remix of another user's output, monetized on YouTube",
+  "input": {
+    "title": "Pro Remix",
+    "artist": "Test Artist",
+    "ai_tool": "suno",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "pro",
+    "official_download": true,
+    "is_remix": true,
+    "ai_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "human_parts": [],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "youtube_channel"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "not_allowed",
+      "key_action": "Remixes are personal and non-commercial only, on every tier",
+      "evidence_file": "suno_terms.md"
+    },
+    "youtube_channel": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Set 'AI use' to Yes in YouTube Studio",
+      "evidence_file": "youtube_altered_content.md"
+    }
+  }
+}

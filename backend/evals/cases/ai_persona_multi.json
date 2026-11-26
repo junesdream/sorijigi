@@ -1,0 +1,51 @@
+{
+  "id": "ai_persona_multi",
+  "description": "AI persona artist (Suno Pro) on Spotify, Apple Music, SoundCloud",
+  "input": {
+    "title": "Persona Song",
+    "artist": "Test Artist",
+    "ai_tool": "suno",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "pro",
+    "official_download": true,
+    "is_remix": false,
+    "ai_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "human_parts": [],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": true,
+    "target_platforms": [
+      "spotify",
+      "apple_music",
+      "soundcloud"
+    ],
+    "monetize": false,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Use only the official download; keep Suno's watermark/metadata",
+      "evidence_file": "suno_terms.md"
+    },
+    "spotify": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Self-disclose as AI Persona in Spotify for Artists",
+      "evidence_file": "spotify_ai_persona_2026.md"
+    },
+    "apple_music": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Tag Persona (if photorealistic) plus Track and Composition",
+      "evidence_file": "apple_music_spec.md"
+    },
+    "soundcloud": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Do not present the AI persona as a human artist",
+      "evidence_file": "soundcloud_community_guidelines.md"
+    }
+  }
+}

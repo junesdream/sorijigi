@@ -1,0 +1,45 @@
+{
+  "id": "voice_clone_other_artist",
+  "description": "Suno vocals cloned from another artist, no authorization",
+  "input": {
+    "title": "Clone Song",
+    "artist": "Test Artist",
+    "ai_tool": "suno",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "pro",
+    "official_download": true,
+    "is_remix": false,
+    "ai_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "human_parts": [],
+    "voice_clone_of_other_person": true,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "spotify",
+      "soundcloud"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "not_allowed",
+      "key_action": "A Voice Model may only resemble your own voice",
+      "evidence_file": "suno_terms.md"
+    },
+    "spotify": {
+      "verdict": "not_allowed",
+      "key_action": "Get the impersonated artist's authorization or remove the vocals",
+      "evidence_file": "spotify_ai_protections_2025.md"
+    },
+    "soundcloud": {
+      "verdict": "not_allowed",
+      "key_action": "Do not release cloned vocals without the artist's permission",
+      "evidence_file": "soundcloud_community_guidelines.md"
+    }
+  }
+}

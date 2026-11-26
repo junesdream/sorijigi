@@ -1,0 +1,39 @@
+{
+  "id": "fully_ai_deezer",
+  "description": "Fully AI Suno Premier track delivered to Deezer",
+  "input": {
+    "title": "Deezer Song",
+    "artist": "Test Artist",
+    "ai_tool": "suno",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "premier",
+    "official_download": true,
+    "is_remix": false,
+    "ai_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "human_parts": [],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "deezer"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Use only the official download; keep Suno's watermark/metadata",
+      "evidence_file": "suno_terms.md"
+    },
+    "deezer": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Expect AI tag and no recommendations; avoid fraudulent streams",
+      "evidence_file": "deezer_ai_labelling.md"
+    }
+  }
+}

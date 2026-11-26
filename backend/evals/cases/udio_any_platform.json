@@ -1,0 +1,51 @@
+{
+  "id": "udio_any_platform",
+  "description": "Udio output uploaded to YouTube, Spotify and SoundCloud",
+  "input": {
+    "title": "Udio Song",
+    "artist": "Test Artist",
+    "ai_tool": "udio",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "is_remix": false,
+    "ai_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "human_parts": [],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "youtube_channel",
+      "spotify",
+      "soundcloud"
+    ],
+    "monetize": false,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "not_allowed",
+      "key_action": "Do not download or distribute Udio output on any platform",
+      "evidence_file": "udio_terms.md"
+    },
+    "youtube_channel": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Set 'AI use' to Yes in YouTube Studio",
+      "evidence_file": "youtube_altered_content.md"
+    },
+    "spotify": {
+      "verdict": "allowed",
+      "key_action": "Optional: add AI credits via the distributor",
+      "evidence_file": "spotify_ai_credits_help.md"
+    },
+    "soundcloud": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Do not present the track as human-made",
+      "evidence_file": "soundcloud_community_guidelines.md"
+    }
+  }
+}

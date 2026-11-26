@@ -48,3 +48,9 @@
 - **Alternative:** Fixed-size chunks (e.g. 500 tokens) – would cut clauses in half; local embedding model – more RAM on the server.
 - **Learned:** First retrieval eval: hit@3 = 10/10, but the test is easy (filtered sources, similar wording). Harder version planned for P8.
 
+## Step 9: Schemas and labeled cases (P2)
+- **What:** Pydantic TrackInput and Report (Verdict, Finding, Citation); 15 labeled cases in evals/cases/, labeled only from the snapshots and reviewed by me.
+- **Why:** Test cases before the graph, so every later change can be measured; strict schemas (extra="forbid") catch typos.
+- **Alternative:** Write cases after building the agent – risk of labeling what the agent already does.
+- **Learned:** Each platform is judged only by its own rules; license conflicts are a separate check.
+

@@ -1,0 +1,47 @@
+{
+  "id": "human_ai_mastering_only",
+  "description": "Human-made track, only mastering done by an AI service",
+  "input": {
+    "title": "Human Song",
+    "artist": "Test Artist",
+    "ai_tool": "other",
+    "ai_tool_other_name": "AI mastering service",
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "is_remix": false,
+    "ai_parts": [
+      "mixing_mastering"
+    ],
+    "human_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "youtube_music_cid",
+      "spotify"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "unclear",
+      "key_action": "Check the mastering service's own terms (not in corpus)",
+      "evidence_file": null
+    },
+    "youtube_music_cid": {
+      "verdict": "allowed",
+      "key_action": "Declare 'No Gen AI' (AI mastering is listed as No Gen AI)",
+      "evidence_file": "youtube_music_genai_disclosure.md"
+    },
+    "spotify": {
+      "verdict": "allowed",
+      "key_action": "Optional: credit AI post-production",
+      "evidence_file": "spotify_ai_protections_2025.md"
+    }
+  }
+}

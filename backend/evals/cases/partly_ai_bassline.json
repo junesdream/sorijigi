@@ -1,0 +1,52 @@
+{
+  "id": "partly_ai_bassline",
+  "description": "Suno Pro bassline, human composition, lyrics and vocals",
+  "input": {
+    "title": "Hybrid Song",
+    "artist": "Test Artist",
+    "ai_tool": "suno",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "pro",
+    "official_download": true,
+    "is_remix": false,
+    "ai_parts": [
+      "instrumental"
+    ],
+    "human_parts": [
+      "composition",
+      "lyrics",
+      "vocals"
+    ],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "youtube_channel",
+      "spotify",
+      "apple_music"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Use only the official download; keep Suno's watermark/metadata",
+      "evidence_file": "suno_terms.md"
+    },
+    "youtube_channel": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Set 'AI use' to Yes in YouTube Studio",
+      "evidence_file": "youtube_altered_content.md"
+    },
+    "spotify": {
+      "verdict": "allowed",
+      "key_action": "Optional: credit the AI instrumental role separately",
+      "evidence_file": "spotify_ai_credits_help.md"
+    },
+    "apple_music": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Deliver ai_transparency tag Track",
+      "evidence_file": "apple_music_spec.md"
+    }
+  }
+}
