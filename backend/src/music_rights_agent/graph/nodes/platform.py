@@ -19,11 +19,9 @@ PLATFORM_SOURCES: dict[Platform, list[str]] = {
 def make_platform_node(platform: Platform) -> Callable[[GraphState], Awaitable[dict]]:
     sources = PLATFORM_SOURCES[platform]
 
+    # Only reached when the platform is selected (see graph/routing.py), so no skip check here.
     async def platform_check(state: GraphState) -> dict:
-        track = state["track"]
-        if platform not in track.target_platforms:
-            return {}
-        return await run_check(platform, sources, track)
+        return await run_check(platform, sources, state["track"])
 
     platform_check.__name__ = f"{platform.value}_check"
     return platform_check

@@ -66,3 +66,13 @@
 - **Alternative:** A Udio-specific rule – rejected, it would hide the real problem and not scale.
 - **Learned:** Prompt changes need a full eval run, not just the failing case.
 
+## Step N: Wire all platform nodes with conditional routing
+
+**What:** All six platform nodes are built by one factory (`make_platform_node`). `graph/routing.py` holds a fixed `PLATFORM_ORDER` and a router: after `license_check` and after each platform node, the graph goes to the next *selected* platform or to `AFTER_PLATFORMS` (END for now). There is no `validate_input` node; input is validated by the Pydantic schema at the API.
+
+**Why:** An unselected platform is never entered, so it costs nothing and writes no checkpoint. The fixed order makes runs and the later resume test reproducible.
+
+**Alternative:** Every node checks "selected?" itself and returns early. That is simpler, but the node still runs and writes a checkpoint, which makes the trace noisy.
+
+**Learned:** Routing belongs in the graph's edges, not inside the nodes. Tests with a fake `run_check` check the order without API cost.
+

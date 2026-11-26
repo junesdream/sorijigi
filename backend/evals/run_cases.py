@@ -1,6 +1,6 @@
 """Run labeled cases through the graph and compare verdicts.
 
-Only checks the graph produced are compared (for now: license + youtube_channel).
+Only checks the graph produced are compared (license + each selected platform).
 Run from backend/:  uv run python evals/run_cases.py [--case <id>]
 """
 
