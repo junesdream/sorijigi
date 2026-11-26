@@ -36,3 +36,9 @@
 - **Alternative:** Live web search per run – results change and untrusted web text adds injection risk.
 - **Learned:** Agent tools can silently summarize (WebFetch); for legal text, fetch raw and verify.
 
+## Step 7: More platforms and the persona field
+- **What:** Added SoundCloud to V1 and 7 more snapshots (Spotify 2026: AI Persona badge, AI credits; SoundCloud: monetization terms, terms of use, community guidelines; Deezer July 2026). Added a form field "artist is an AI persona (yes/no)".
+- **Why:** SoundCloud matters for DJs and electronic labels. Apple, Spotify and SoundCloud now all have separate rules for AI personas, so one yes/no field changes verdicts on three platforms.
+- **Alternative:** Keep SoundCloud for later – rejected, the node is generic, so the extra cost is one snapshot and a few test cases.
+- **Learned:** Platform rules changed several times in 2026; every snapshot needs its own date (revised / as_of).
+
