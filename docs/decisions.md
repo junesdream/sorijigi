@@ -1,0 +1,32 @@
+# Decisions
+
+## Step 1: Topic and case
+- **What:** AI Music Rights & Compliance Agent; built as an agent harness (Case 5).
+- **Why:** Unique music domain plus a workflow companies need (AI in the product, human approval).
+- **Alternative:** RepoGuard (PR security review) – rejected, many tools already exist.
+- **Learned:** Check if a product already exists before choosing a topic.
+
+## Step 2: Scope V1
+- **What:** One track, form input (no audio). Report per platform (YouTube channel, YouTube Music/Content ID, Spotify, Apple Music, Deezer) plus AI tool license; every finding with source; human approves. Audio similarity as part 2, risk signal only.
+- **Why:** Small, testable scope; a reviewer can follow one track end to end.
+- **Alternative:** Audio analysis in V1 – too big for the timeline.
+- **Learned:** Scope by input type first; it decides most of the complexity.
+
+## Step 3: Data sources
+- **What:** Official policy and help pages as Markdown snapshots with metadata (source, as_of, url).
+- **Why:** Every finding must cite a checkable source; snapshots make evals reproducible.
+- **Alternative:** Live web search per run – results change, hard to evaluate.
+- **Learned:** For compliance, the date of a rule matters as much as the rule.
+
+## Step 4: Architecture
+- **What:** Next.js (Vercel) + FastAPI + LangGraph graph with one node per platform, SQLite checkpoints, ChromaDB, SSE for live status. Each check node is a small agent with one retrieval tool and structured output; code verifies quotes.
+- **Why:** Checkpoint per platform enables resume; SSE shows progress; tool calling covers Case 5.
+- **Alternative:** Parallel nodes (harder to test resume), polling instead of SSE (more requests, more delay).
+- **Learned:** Start and resume can share one endpoint when the graph always continues from the last checkpoint.
+
+## Step 5: Folder structure and skeleton
+- **What:** Monorepo backend/ (uv src layout), frontend/ (Next.js), docs/ (design/, evaluation/). AGENTS.md for coding agents; CI with ruff, pytest, next build.
+- **Why:** Sprint 2/3 reviews: short README, clear modules, details in docs/.
+- **Alternative:** Two repos – the school requires one repo.
+- **Learned:** Generated code (uv, create-next-app) also needs review: removed unused uv sample code.
+
