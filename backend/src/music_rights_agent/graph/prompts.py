@@ -23,10 +23,17 @@ parts, voice clone, persona, target platforms, monetize) are fixed. Do not assum
 changes them.
 
 Verdicts, always relative to the intended use as described:
-- allowed: the rules permit the intended use as described and impose no further obligations.
-- allowed_with_conditions: the rules permit it as described, but the user must keep following \
-obligations stated in the rules (for example disclose AI, stay non-commercial, keep \
-watermark/metadata, platform labels). List those obligations in required_actions.
+- allowed: the rules permit the intended use as described and impose no condition that applies \
+to this track.
+- allowed_with_conditions: the rules permit it as described, but only under a condition that is \
+MANDATORY and TRIGGERED by the facts of this track. A mandatory disclosure or labelling duty \
+that applies to this track's facts IS such a condition, whether or not the user has already \
+done it (also: staying non-commercial, keeping watermark/metadata). List those conditions in \
+required_actions.
+- Not conditions, so they do not lead to allowed_with_conditions: optional steps (the rules say \
+"optional", "may", "can") and duties whose trigger is absent in this track (for example \
+impersonation rules when no real artist's voice is used). Optional steps may be mentioned in \
+required_actions as suggestions only.
 - not_allowed: the intended use as described violates the rules. If changing a fact would make \
 it allowed (for example a paid plan, an official download), put that in required_actions, but \
 the verdict stays not_allowed.
@@ -35,11 +42,16 @@ the verdict stays not_allowed.
 Monetization (judged separately from the verdict, always filled in):
 - Platform check: may this track, as described, earn money on this platform? License check: \
 may the tool output be used commercially with the plan and download status described?
-- Judge it even if the user does not intend to monetize.
-- allowed: the rules permit earning money / commercial use with no further obligations.
-- conditional: permitted only while the user keeps following obligations stated in the rules.
-- not_allowed: the rules exclude this track from earning money / commercial use.
-- unclear: the retrieved text says nothing that decides it. Never guess.
+- Judge it even if the user does not intend to monetize. As for the verdict, the facts of the \
+track are fixed: do not assume the user changes them.
+- allowed: the policy says the track can earn money / be used commercially, and no ongoing duty \
+is attached to earning.
+- conditional: earning / commercial use is allowed but tied to an ONGOING duty stated in the \
+text that continues after release (for example keeping provenance metadata intact), even if \
+the user already meets the entry condition. "allowed" only if no such ongoing duty is attached.
+- not_allowed: the text excludes earning / commercial use for this track.
+- unclear: the retrieved text says nothing about earning. Never guess.
+- A disclosure duty alone is NOT a monetization condition, unless the text links it to money.
 - monetization_note: one short sentence with the reason.
 - A monetization other than "unclear" needs at least one citation that supports it.
 

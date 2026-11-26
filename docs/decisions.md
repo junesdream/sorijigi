@@ -86,3 +86,22 @@
 
 **Learned:** On resume, the interrupted node runs again from the start, so nothing with side effects may come before `interrupt()`.
 
+## Step N: Monetization as an LLM judgement
+
+**What:** Every finding has `monetization` (allowed / conditional / not_allowed / unclear) plus a short note, filled by the LLM from the retrieved policy chunks. A decided monetization needs a verified quote, otherwise it becomes `unclear`. The report shows it next to `intended_monetization` (the input flag). 40 labels were confirmed by me; `monetization_accuracy` is a separate metric.
+
+**Why:** The scope promises a monetization answer per platform. Before, the report only copied the user's intention. The LLM judges, and code only checks schema and citation.
+
+**Alternative:** Fixed rules per tool and platform. They break with every policy change, and the project rules say no hard-coded rules.
+
+**Learned:** Labels are weakest where a policy talks about disclosure, not money (YouTube channel). These go to findings as borderline cases.
+
+## Step 15: Evaluate prompt changes over several runs
+
+**What:** `run_cases.py --runs N` reports mean/min/max and per-check agreement. Prompt rules: facts are fixed; a condition (verdict) or a monetization condition is an ongoing, mandatory duty triggered by this track. Retrieval returns top hits per source for multi-source nodes.
+
+**Why:** gpt-5-mini answers vary between runs; one run made iteration 5 look like a regression and led to an over-correction.
+
+**Alternative:** Keep tuning on single runs, or switch model now. Both cost time; model ablation is planned in P8.
+
+**Learned:** Measure variance before judging a change. Monetization (72 %) is a known limit: policies rarely talk about money directly.

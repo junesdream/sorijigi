@@ -21,7 +21,8 @@ def main() -> None:
     print("question | expected_file | top-3 files | hit@3")
     hits = 0
     for case in cases:
-        results = search_policy(case["question"], case["sources"], k=TOP_K)
+        # k is per source; keep the top TOP_K overall after the merge.
+        results = search_policy(case["question"], case["sources"], k=TOP_K)[:TOP_K]
         top_files = [doc.metadata["file"] for doc, _score in results]
         hit = case["expected_file"] in top_files
         hits += hit

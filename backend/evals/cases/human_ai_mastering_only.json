@@ -36,7 +36,7 @@
       "monetization_label_status": "confirmed"
     },
     "youtube_music_cid": {
-      "verdict": "allowed",
+      "verdict": "allowed_with_conditions",
       "key_action": "Declare 'No Gen AI' (AI mastering is listed as No Gen AI)",
       "evidence_file": "youtube_music_genai_disclosure.md",
       "expected_monetization": "conditional",
