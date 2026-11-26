@@ -1,0 +1,26 @@
+"""SQLite checkpointer for graph runs."""
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+import aiosqlite
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+
+from music_rights_agent.config import get_settings
+from music_rights_agent.schemas.report import Citation, Finding, Verdict
+from music_rights_agent.schemas.track import AiTool, Part, Plan, Platform, TrackInput
+
+# Our own state types, allowed explicitly so checkpoint loading needs no permissive mode.
+STATE_TYPES = [TrackInput, Finding, Citation, Verdict, AiTool, Plan, Part, Platform]
+
+
+@asynccontextmanager
+async def open_checkpointer() -> AsyncIterator[AsyncSqliteSaver]:
+    db_path = get_settings().checkpoint_db
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    async with aiosqlite.connect(str(db_path)) as conn:
+        # Wait instead of failing if another process (e.g. the CLI) holds a write lock.
+        await conn.execute("PRAGMA busy_timeout = 5000")
+        serde = JsonPlusSerializer(allowed_msgpack_modules=STATE_TYPES)
+        yield AsyncSqliteSaver(conn, serde=serde)

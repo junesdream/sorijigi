@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
+from music_rights_agent.schemas.eval import EvalCase
 from music_rights_agent.schemas.report import Citation, Finding, Report, Verdict
 from music_rights_agent.schemas.track import TrackInput
 
@@ -94,6 +95,7 @@ def test_case_file(path):
     case = json.loads(path.read_text(encoding="utf-8"))
     assert case["id"] == path.stem
     assert case["description"]
+    EvalCase.model_validate(case)
     track = TrackInput.model_validate(case["input"])
     expected = case["expected"]
     assert set(expected) == {"license"} | {p.value for p in track.target_platforms}

@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
 from music_rights_agent.config import get_settings
 
@@ -16,4 +16,15 @@ def get_embeddings() -> OpenAIEmbeddings:
         api_key=settings.openrouter_api_key,
         # OpenRouter expects raw text, not pre-tokenized arrays.
         check_embedding_ctx_length=False,
+    )
+
+
+@lru_cache
+def get_llm() -> ChatOpenAI:
+    settings = get_settings()
+    return ChatOpenAI(
+        model=settings.agent_model,
+        base_url=settings.openrouter_base_url,
+        api_key=settings.openrouter_api_key,
+        temperature=0,
     )

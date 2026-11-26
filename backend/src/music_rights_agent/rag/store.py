@@ -25,3 +25,11 @@ def get_store(metadata: dict | None = None) -> Chroma:
         embedding_function=get_embeddings(),
         collection_metadata={**DISTANCE_METADATA, **metadata} if metadata is not None else None,
     )
+
+
+def get_chunk_texts(chunk_ids: list[str]) -> dict[str, str]:
+    """Chunk text by chunk_id, read directly from the collection (no embedding call).
+    Unknown ids are simply missing from the result."""
+    unique_ids = list(dict.fromkeys(chunk_ids))
+    result = get_client().get_collection(COLLECTION).get(ids=unique_ids, include=["documents"])
+    return dict(zip(result["ids"], result["documents"] or [], strict=True))

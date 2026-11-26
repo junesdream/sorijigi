@@ -54,3 +54,9 @@
 - **Alternative:** Write cases after building the agent – risk of labeling what the agent already does.
 - **Learned:** Each platform is judged only by its own rules; license conflicts are a separate check.
 
+## Step 10: Graph core (P3)
+- **What:** LangGraph graph START → license_check → youtube_channel, each check is a create_agent with one search tool (sources fixed in code), structured output (Finding), citation check in code, SQLite checkpoints. Eval runner with progress, timeout, concurrency.
+- **Why:** One node first to find errors in a small graph; the LLM decides, code only verifies quotes.
+- **Alternative:** All seven nodes at once – one bug would be copied seven times.
+- **Learned:** First run 19/20 (95 %). The miss (Udio license) showed that verdict meanings must be defined relative to the intended use.
+

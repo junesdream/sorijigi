@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     data_dir: Path = Path("./data")
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
+    agent_model: str = "openai/gpt-5-mini"
 
     @property
     def chroma_dir(self) -> Path:
@@ -23,6 +24,10 @@ class Settings(BaseSettings):
     @property
     def policies_dir(self) -> Path:
         return self.data_dir / "policies"
+
+    @property
+    def checkpoint_db(self) -> Path:
+        return self.data_dir / "app.db"
 
 
 @lru_cache

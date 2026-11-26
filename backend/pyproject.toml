@@ -25,7 +25,7 @@ dependencies = [
 ]
 
 [project.scripts]
-music-rights-agent = "music_rights_agent:main"
+music-rights-agent = "music_rights_agent.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.17,<0.13.0"]
