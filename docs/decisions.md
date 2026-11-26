@@ -106,7 +106,7 @@
 
 **Learned:** Measure variance before judging a change. Monetization (72 %) is a known limit: policies rarely talk about money directly.
 
-## Step N: Execution limits and cost tracking
+## Step 16: Execution limits and cost tracking
 
 **What:** Every check agent has ModelCallLimitMiddleware and ToolCallLimitMiddleware (exit_behavior "error", caught → `unclear` finding) and a node timeout (`asyncio.wait_for`). The graph runs with `recursion_limit`. A callback records tokens and OpenRouter's cost per node in the state; the router skips the remaining platforms once `total_cost_usd >= MAX_COST_USD`, and the report marks them "not checked: budget limit". All limits live in `config.py` / `.env`.
 
@@ -116,7 +116,7 @@
 
 **Learned:** langchain-openai keeps OpenRouter's cost only in the raw `response_metadata`; usage accounting has to be requested. A real case costs about $0.02.
 
-## Step N: Retries and PII masking
+## Step 17: Retries and PII masking
 
 **What:** ModelRetryMiddleware and ToolRetryMiddleware retry single calls (max 2, exponential backoff) only for transient errors (429, 5xx, connection, call timeout). A LangGraph RetryPolicy (max 2 attempts) on the check nodes is the safety net; on the last attempt the error becomes an `unclear` finding. The OpenAI client's own retries are off (`max_retries=0`) so retries don't stack. PIIMiddleware redacts email, credit card and IP in the model input.
 
