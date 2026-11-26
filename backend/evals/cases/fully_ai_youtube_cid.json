@@ -28,12 +28,16 @@
     "license": {
       "verdict": "allowed_with_conditions",
       "key_action": "Use only the official download; keep Suno's watermark/metadata",
-      "evidence_file": "suno_terms.md"
+      "evidence_file": "suno_terms.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
     },
     "youtube_music_cid": {
       "verdict": "not_allowed",
       "key_action": "Do not register fully AI tracks as Content ID references",
-      "evidence_file": "distributor_amuse_ugc.md"
+      "evidence_file": "distributor_amuse_ugc.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     }
   }
 }

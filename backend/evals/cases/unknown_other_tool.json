@@ -28,12 +28,16 @@
     "license": {
       "verdict": "unclear",
       "key_action": "Check the tool's own terms for commercial rights (not in corpus)",
-      "evidence_file": null
+      "evidence_file": null,
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
     },
     "spotify": {
       "verdict": "allowed",
       "key_action": "Optional: add AI credits via the distributor",
-      "evidence_file": "spotify_ai_credits_help.md"
+      "evidence_file": "spotify_ai_credits_help.md",
+      "expected_monetization": "allowed",
+      "monetization_label_status": "confirmed"
     }
   }
 }

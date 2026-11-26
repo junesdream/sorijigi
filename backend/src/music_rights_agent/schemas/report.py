@@ -12,6 +12,11 @@ from music_rights_agent.schemas.track import Platform, TrackInput
 Check = Literal["license"] | Platform
 
 
+# May the track earn money on the platform (platform checks) / may the tool output be used
+# commercially with this plan (license check)? Judged by the LLM from retrieved policy text only.
+Monetization = Literal["allowed", "conditional", "not_allowed", "unclear"]
+
+
 class Verdict(StrEnum):
     ALLOWED = "allowed"
     ALLOWED_WITH_CONDITIONS = "allowed_with_conditions"
@@ -35,12 +40,16 @@ class Finding(BaseModel):
     verdict: Verdict
     required_actions: list[str] = Field(default_factory=list)
     reasoning: str = Field(min_length=1)
+    monetization: Monetization
+    monetization_note: str = Field(min_length=1, max_length=500)
     citations: list[Citation] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _cited(self) -> "Finding":
         if self.verdict is not Verdict.UNCLEAR and not self.citations:
             raise ValueError("a decided verdict needs at least one citation")
+        if self.monetization != "unclear" and not self.citations:
+            raise ValueError("a decided monetization needs at least one citation")
         return self
 
 
@@ -74,8 +83,11 @@ class CheckResult(BaseModel):
     check: Check
     verdict: Verdict
     obligations: list[str] = Field(default_factory=list)
-    # The intended use the verdict refers to: was monetization requested? (input fact, not judged)
-    monetization: bool
+    # LLM judgement from the policy text (see Monetization) ...
+    monetization: Monetization
+    monetization_note: str
+    # ... and the user's input flag (did they want to monetize?), shown side by side.
+    intended_monetization: bool
     reasoning: str
     evidence: list[Evidence] = Field(default_factory=list)
     original_verdict: Verdict | None = None

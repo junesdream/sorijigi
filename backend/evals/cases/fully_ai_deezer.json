@@ -28,12 +28,16 @@
     "license": {
       "verdict": "allowed_with_conditions",
       "key_action": "Use only the official download; keep Suno's watermark/metadata",
-      "evidence_file": "suno_terms.md"
+      "evidence_file": "suno_terms.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
     },
     "deezer": {
       "verdict": "allowed_with_conditions",
       "key_action": "Expect AI tag and no recommendations; avoid fraudulent streams",
-      "evidence_file": "deezer_ai_labelling.md"
+      "evidence_file": "deezer_ai_labelling.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
     }
   }
 }

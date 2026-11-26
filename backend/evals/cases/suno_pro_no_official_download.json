@@ -28,12 +28,16 @@
     "license": {
       "verdict": "not_allowed",
       "key_action": "Obtain an official Suno download before any commercial use",
-      "evidence_file": "suno_terms.md"
+      "evidence_file": "suno_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     },
     "spotify": {
       "verdict": "allowed",
       "key_action": "Optional: add AI credits via the distributor",
-      "evidence_file": "spotify_ai_credits_help.md"
+      "evidence_file": "spotify_ai_credits_help.md",
+      "expected_monetization": "allowed",
+      "monetization_label_status": "confirmed"
     }
   }
 }

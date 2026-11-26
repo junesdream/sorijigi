@@ -6,7 +6,7 @@ from music_rights_agent.schemas.report import Finding, Verdict
 # Shorter quotes match too easily by accident to count as evidence.
 MIN_QUOTE_WORDS = 5
 UNVERIFIED_NOTE = (
-    " [Verdict set to unclear: none of the cited quotes could be verified in the policy text.]"
+    " [Set to unclear: none of the cited quotes could be verified in the policy text.]"
 )
 
 
@@ -18,7 +18,7 @@ def verify_citations(finding: Finding) -> Finding:
     """Keep only citations whose quote has at least MIN_QUOTE_WORDS words and is really
     inside the cited chunk.
 
-    If a decided verdict loses all its citations, it becomes "unclear"."""
+    If a decided verdict or monetization loses all its citations, it becomes "unclear"."""
     if not finding.citations:
         return finding
     chunks = get_chunk_texts([c.chunk_id for c in finding.citations])
@@ -29,12 +29,14 @@ def verify_citations(finding: Finding) -> Finding:
         long_enough = len(quote.split()) >= MIN_QUOTE_WORDS
         if long_enough and chunk is not None and quote in _normalize(chunk):
             kept.append(citation)
-    if kept or finding.verdict is Verdict.UNCLEAR:
+    if kept:
         return finding.model_copy(update={"citations": kept})
-    return finding.model_copy(
-        update={
-            "verdict": Verdict.UNCLEAR,
-            "citations": [],
-            "reasoning": finding.reasoning + UNVERIFIED_NOTE,
+    update: dict = {"citations": []}
+    if finding.verdict is not Verdict.UNCLEAR:
+        update |= {"verdict": Verdict.UNCLEAR, "reasoning": finding.reasoning + UNVERIFIED_NOTE}
+    if finding.monetization != "unclear":
+        update |= {
+            "monetization": "unclear",
+            "monetization_note": finding.monetization_note + UNVERIFIED_NOTE,
         }
-    )
+    return finding.model_copy(update=update)

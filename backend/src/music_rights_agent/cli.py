@@ -27,7 +27,9 @@ def print_report(report: Report) -> None:
         verdict = result.verdict.value
         if result.overridden_by_human:
             verdict += f" (overridden; LLM said {result.original_verdict.value})"
-        print(f"\n[{result.check}] {verdict}   monetization requested: {result.monetization}")
+        print(f"\n[{result.check}] {verdict}")
+        print(f"  monetization: {result.monetization} ({result.monetization_note})"
+              f"   requested: {'yes' if result.intended_monetization else 'no'}")
         for obligation in result.obligations:
             print(f"  obligation: {obligation}")
         print(f"  reasoning: {result.reasoning}")

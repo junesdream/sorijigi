@@ -31,17 +31,23 @@
     "license": {
       "verdict": "unclear",
       "key_action": "Check the mastering service's own terms (not in corpus)",
-      "evidence_file": null
+      "evidence_file": null,
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
     },
     "youtube_music_cid": {
       "verdict": "allowed",
       "key_action": "Declare 'No Gen AI' (AI mastering is listed as No Gen AI)",
-      "evidence_file": "youtube_music_genai_disclosure.md"
+      "evidence_file": "youtube_music_genai_disclosure.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
     },
     "spotify": {
       "verdict": "allowed",
       "key_action": "Optional: credit AI post-production",
-      "evidence_file": "spotify_ai_protections_2025.md"
+      "evidence_file": "spotify_ai_protections_2025.md",
+      "expected_monetization": "allowed",
+      "monetization_label_status": "confirmed"
     }
   }
 }

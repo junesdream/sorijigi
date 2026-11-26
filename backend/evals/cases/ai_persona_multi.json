@@ -30,22 +30,30 @@
     "license": {
       "verdict": "allowed_with_conditions",
       "key_action": "Use only the official download; keep Suno's watermark/metadata",
-      "evidence_file": "suno_terms.md"
+      "evidence_file": "suno_terms.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
     },
     "spotify": {
       "verdict": "allowed_with_conditions",
       "key_action": "Self-disclose as AI Persona in Spotify for Artists",
-      "evidence_file": "spotify_ai_persona_2026.md"
+      "evidence_file": "spotify_ai_persona_2026.md",
+      "expected_monetization": "allowed",
+      "monetization_label_status": "confirmed"
     },
     "apple_music": {
       "verdict": "allowed_with_conditions",
       "key_action": "Tag Persona (if photorealistic) plus Track and Composition",
-      "evidence_file": "apple_music_spec.md"
+      "evidence_file": "apple_music_spec.md",
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
     },
     "soundcloud": {
       "verdict": "allowed_with_conditions",
       "key_action": "Do not present the AI persona as a human artist",
-      "evidence_file": "soundcloud_community_guidelines.md"
+      "evidence_file": "soundcloud_community_guidelines.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     }
   }
 }

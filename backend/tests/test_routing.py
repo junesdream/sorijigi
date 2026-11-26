@@ -16,7 +16,14 @@ ALL_NODES = [p.value for p in PLATFORM_ORDER]
 @pytest.fixture(autouse=True)
 def fake_run_check(monkeypatch):
     async def run_check(check, sources, track):
-        return {"findings": [Finding(check=check, verdict=Verdict.UNCLEAR, reasoning="fake")]}
+        finding = Finding(
+            check=check,
+            verdict=Verdict.UNCLEAR,
+            reasoning="fake",
+            monetization="unclear",
+            monetization_note="fake",
+        )
+        return {"findings": [finding]}
 
     monkeypatch.setattr(license_node, "run_check", run_check)
     monkeypatch.setattr(platform_node, "run_check", run_check)

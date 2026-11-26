@@ -30,22 +30,30 @@
     "license": {
       "verdict": "not_allowed",
       "key_action": "Do not download or distribute Udio output on any platform",
-      "evidence_file": "udio_terms.md"
+      "evidence_file": "udio_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     },
     "youtube_channel": {
       "verdict": "allowed_with_conditions",
       "key_action": "Set 'AI use' to Yes in YouTube Studio",
-      "evidence_file": "youtube_altered_content.md"
+      "evidence_file": "youtube_altered_content.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
     },
     "spotify": {
       "verdict": "allowed",
       "key_action": "Optional: add AI credits via the distributor",
-      "evidence_file": "spotify_ai_credits_help.md"
+      "evidence_file": "spotify_ai_credits_help.md",
+      "expected_monetization": "allowed",
+      "monetization_label_status": "confirmed"
     },
     "soundcloud": {
       "verdict": "allowed_with_conditions",
       "key_action": "Do not present the track as human-made",
-      "evidence_file": "soundcloud_community_guidelines.md"
+      "evidence_file": "soundcloud_community_guidelines.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     }
   }
 }

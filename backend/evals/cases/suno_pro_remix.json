@@ -28,12 +28,16 @@
     "license": {
       "verdict": "not_allowed",
       "key_action": "Remixes are personal and non-commercial only, on every tier",
-      "evidence_file": "suno_terms.md"
+      "evidence_file": "suno_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     },
     "youtube_channel": {
       "verdict": "allowed_with_conditions",
       "key_action": "Set 'AI use' to Yes in YouTube Studio",
-      "evidence_file": "youtube_altered_content.md"
+      "evidence_file": "youtube_altered_content.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
     }
   }
 }

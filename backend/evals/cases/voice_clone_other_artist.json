@@ -29,17 +29,23 @@
     "license": {
       "verdict": "not_allowed",
       "key_action": "A Voice Model may only resemble your own voice",
-      "evidence_file": "suno_terms.md"
+      "evidence_file": "suno_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     },
     "spotify": {
       "verdict": "not_allowed",
       "key_action": "Get the impersonated artist's authorization or remove the vocals",
-      "evidence_file": "spotify_ai_protections_2025.md"
+      "evidence_file": "spotify_ai_protections_2025.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     },
     "soundcloud": {
       "verdict": "not_allowed",
       "key_action": "Do not release cloned vocals without the artist's permission",
-      "evidence_file": "soundcloud_community_guidelines.md"
+      "evidence_file": "soundcloud_community_guidelines.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     }
   }
 }

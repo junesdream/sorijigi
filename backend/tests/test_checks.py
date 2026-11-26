@@ -29,8 +29,17 @@ def citation(quote: str, chunk_id: str = CHUNK_ID) -> Citation:
     )
 
 
-def finding(*citations: Citation, verdict: Verdict = Verdict.NOT_ALLOWED) -> Finding:
-    return Finding(check="license", verdict=verdict, reasoning="r", citations=list(citations))
+def finding(
+    *citations: Citation, verdict: Verdict = Verdict.NOT_ALLOWED, monetization: str = "not_allowed"
+) -> Finding:
+    return Finding(
+        check="license",
+        verdict=verdict,
+        reasoning="r",
+        monetization=monetization,
+        monetization_note="m",
+        citations=list(citations),
+    )
 
 
 def test_keeps_real_quote_despite_whitespace_differences():
@@ -67,8 +76,26 @@ def test_sets_unclear_when_no_citation_survives():
     assert result.citations == []
     assert result.reasoning.startswith("r")
     assert result.reasoning.endswith(checks.UNVERIFIED_NOTE)
+    assert result.monetization == "unclear"
+    assert result.monetization_note == "m" + checks.UNVERIFIED_NOTE
+
+
+def test_unverified_monetization_becomes_unclear_even_if_verdict_was_unclear():
+    result = checks.verify_citations(
+        finding(citation(INVENTED_QUOTE), verdict=Verdict.UNCLEAR, monetization="conditional")
+    )
+    assert result.verdict is Verdict.UNCLEAR
+    assert result.reasoning == "r"  # verdict was already unclear: no note added there
+    assert result.monetization == "unclear"
+    assert result.monetization_note.endswith(checks.UNVERIFIED_NOTE)
+
+
+def test_verified_quote_keeps_monetization():
+    result = checks.verify_citations(finding(citation(REAL_QUOTE), monetization="not_allowed"))
+    assert result.monetization == "not_allowed"
+    assert result.monetization_note == "m"
 
 
 def test_unclear_without_citations_is_unchanged():
-    original = Finding(check="license", verdict=Verdict.UNCLEAR, reasoning="r")
+    original = finding(verdict=Verdict.UNCLEAR, monetization="unclear")
     assert checks.verify_citations(original) == original

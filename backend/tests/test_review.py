@@ -35,10 +35,23 @@ def fakes(monkeypatch):
     async def run_check(check, sources, track):
         if check == "spotify":
             citation = Citation(chunk_id=CHUNK_ID, file="x.md", url="https://x", quote=QUOTE)
-            finding = Finding(check=check, verdict=Verdict.ALLOWED, reasoning="fake",
-                              required_actions=["Optional: add AI credits"], citations=[citation])
+            finding = Finding(
+                check=check,
+                verdict=Verdict.ALLOWED,
+                reasoning="fake",
+                required_actions=["Optional: add AI credits"],
+                monetization="allowed",
+                monetization_note="royalties regardless of tools",
+                citations=[citation],
+            )
         else:
-            finding = Finding(check=check, verdict=Verdict.UNCLEAR, reasoning="fake")
+            finding = Finding(
+                check=check,
+                verdict=Verdict.UNCLEAR,
+                reasoning="fake",
+                monetization="unclear",
+                monetization_note="not covered",
+            )
         return {"findings": [finding]}
 
     monkeypatch.setattr(license_node, "run_check", run_check)
@@ -83,7 +96,11 @@ async def test_stops_at_interrupt_with_draft_report(graph):
     spotify = report.checks[1]
     assert spotify.verdict is Verdict.ALLOWED
     assert spotify.obligations == ["Optional: add AI credits"]
-    assert spotify.monetization is True
+    # Monetization comes from the finding; the input flag is kept separately.
+    assert spotify.monetization == "allowed"
+    assert spotify.monetization_note == "royalties regardless of tools"
+    assert spotify.intended_monetization is True
+    assert report.checks[2].monetization == "unclear"
     evidence = spotify.evidence[0]
     # File and url come from the index metadata, not from the LLM-written citation.
     assert (evidence.source, evidence.file, evidence.as_of) == (

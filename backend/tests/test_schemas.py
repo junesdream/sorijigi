@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from music_rights_agent.schemas.eval import EvalCase
+from music_rights_agent.schemas.eval import EvalCase, ExpectedCheck
 from music_rights_agent.schemas.report import Citation, Finding, Report, Verdict
 from music_rights_agent.schemas.track import TrackInput
 
@@ -68,17 +68,49 @@ def test_other_tool_name_and_long_notes_ok():
     assert track.ai_tool_other_name == "Tool"
 
 
+MONETIZATION_VALUES = {"allowed", "conditional", "not_allowed", "unclear"}
+UNCLEAR_MONEY = {"monetization": "unclear", "monetization_note": "n"}
+
+
 def test_finding_needs_citation_unless_unclear():
     with pytest.raises(ValidationError):
-        Finding(check="license", verdict="allowed", reasoning="r")
-    assert Finding(check="license", verdict="unclear", reasoning="r").citations == []
-    finding = Finding(check="spotify", verdict="allowed", reasoning="r", citations=[CITATION])
+        Finding(check="license", verdict="allowed", reasoning="r", **UNCLEAR_MONEY)
+    unclear = Finding(check="license", verdict="unclear", reasoning="r", **UNCLEAR_MONEY)
+    assert unclear.citations == []
+    finding = Finding(
+        check="spotify", verdict="allowed", reasoning="r", citations=[CITATION], **UNCLEAR_MONEY
+    )
     assert finding.citations[0] == Citation(**CITATION)
+
+
+def test_finding_monetization_rules():
+    base = {"check": "license", "verdict": "unclear", "reasoning": "r", "monetization_note": "n"}
+    with pytest.raises(ValidationError):  # decided monetization needs a citation
+        Finding(**base, monetization="allowed")
+    with pytest.raises(ValidationError):  # unknown value
+        Finding(**base, monetization="maybe", citations=[CITATION])
+    with pytest.raises(ValidationError):  # field is required
+        Finding(check="license", verdict="unclear", reasoning="r")
+    assert Finding(**base, monetization="conditional", citations=[CITATION]).monetization == (
+        "conditional"
+    )
 
 
 def test_finding_rejects_unknown_check():
     with pytest.raises(ValidationError):
-        Finding(check="tidal", verdict="unclear", reasoning="r")
+        Finding(check="tidal", verdict="unclear", reasoning="r", **UNCLEAR_MONEY)
+
+
+def test_expected_check_monetization_label_and_status_go_together():
+    base = {"verdict": "allowed", "key_action": "a"}
+    with pytest.raises(ValidationError):
+        ExpectedCheck(**base, expected_monetization="allowed")
+    with pytest.raises(ValidationError):
+        ExpectedCheck(**base, monetization_label_status="draft")
+    label = ExpectedCheck(
+        **base, expected_monetization="allowed", monetization_label_status="draft"
+    )
+    assert label.monetization_label_status == "draft"
 
 
 def test_report_default_disclaimer():
@@ -110,3 +142,5 @@ def test_case_file(path):
             assert evidence, f"{check}: a decided verdict needs an evidence_file"
         if evidence is not None:
             assert (POLICIES_DIR / evidence).is_file(), evidence
+        assert label["expected_monetization"] in MONETIZATION_VALUES
+        assert label["monetization_label_status"] in {"draft", "confirmed"}

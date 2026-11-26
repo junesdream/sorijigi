@@ -18,6 +18,8 @@ async def license_check(state: GraphState) -> dict:
             check="license",
             verdict=Verdict.UNCLEAR,
             reasoning="No terms for this tool in the knowledge base",
+            monetization="unclear",
+            monetization_note="No terms for this tool in the knowledge base",
         )
         return {"findings": [finding]}
     return await run_check("license", [track.ai_tool.value], track)

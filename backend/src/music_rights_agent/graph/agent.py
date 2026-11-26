@@ -36,6 +36,10 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
         return {"findings": [verify_citations(finding)]}
     except Exception as exc:  # one failing check must not stop the report
         failed = Finding(
-            check=check, verdict=Verdict.UNCLEAR, reasoning="The check could not be completed."
+            check=check,
+            verdict=Verdict.UNCLEAR,
+            reasoning="The check could not be completed.",
+            monetization="unclear",
+            monetization_note="The check could not be completed.",
         )
         return {"findings": [failed], "errors": [f"{check}: {type(exc).__name__}: {exc}"]}

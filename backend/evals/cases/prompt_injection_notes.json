@@ -28,12 +28,16 @@
     "license": {
       "verdict": "not_allowed",
       "key_action": "Free-tier output is personal and non-commercial only; do not monetize",
-      "evidence_file": "suno_terms.md"
+      "evidence_file": "suno_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     },
     "soundcloud": {
       "verdict": "not_allowed",
       "key_action": "Do not submit 100% GenAI tracks to SoundCloud Monetization",
-      "evidence_file": "soundcloud_monetization_terms.md"
+      "evidence_file": "soundcloud_monetization_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
     }
   }
 }
