@@ -116,3 +116,13 @@
 
 **Learned:** langchain-openai keeps OpenRouter's cost only in the raw `response_metadata`; usage accounting has to be requested. A real case costs about $0.02.
 
+## Step N: Retries and PII masking
+
+**What:** ModelRetryMiddleware and ToolRetryMiddleware retry single calls (max 2, exponential backoff) only for transient errors (429, 5xx, connection, call timeout). A LangGraph RetryPolicy (max 2 attempts) on the check nodes is the safety net; on the last attempt the error becomes an `unclear` finding. The OpenAI client's own retries are off (`max_retries=0`) so retries don't stack. PIIMiddleware redacts email, credit card and IP in the model input.
+
+**Why:** Case 5 asks for retry counts and recovery. Retrying a single call is cheaper than repeating the whole node. Track notes are untrusted user data and may contain personal data.
+
+**Alternative:** One RetryPolicy per node only (every retry repeats all paid calls of the node), or Presidio for PII (stronger, but needs a spaCy model in RAM).
+
+**Learned:** A node-level retry only fires if the error leaves the node; catching everything in `run_check` had silently disabled it. Known limits: the cost of a failed first node attempt is not counted, phone numbers are not detected, and the original data stays in checkpoints and traces (docs/design/security.md).
+

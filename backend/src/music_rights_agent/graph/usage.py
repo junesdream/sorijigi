@@ -32,6 +32,7 @@ class UsageRecorder(BaseCallbackHandler):
         self._lock = threading.Lock()
         self.calls_started = 0
         self.calls_priced = 0
+        self.failed_attempts = 0  # failed model or tool calls (each retry attempt counts)
         self.tokens_in = 0
         self.tokens_out = 0
         self.known_cost_usd = 0.0
@@ -39,6 +40,19 @@ class UsageRecorder(BaseCallbackHandler):
     def on_chat_model_start(self, serialized: Any, messages: Any, **kwargs: Any) -> None:
         with self._lock:
             self.calls_started += 1
+
+    def on_llm_error(self, error: BaseException, **kwargs: Any) -> None:
+        with self._lock:
+            self.failed_attempts += 1
+
+    def on_tool_error(self, error: BaseException, **kwargs: Any) -> None:
+        with self._lock:
+            self.failed_attempts += 1
+
+    @property
+    def retries(self) -> int:
+        """Retried attempts in a run that ended with an error: every failure but the last."""
+        return max(self.failed_attempts - 1, 0)
 
     def on_llm_end(self, response: LLMResult, **kwargs: Any) -> None:
         for generations in response.generations:

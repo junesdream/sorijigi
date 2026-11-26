@@ -16,6 +16,7 @@ from music_rights_agent.graph.nodes.license import license_check
 from music_rights_agent.graph.nodes.platform import make_platform_node
 from music_rights_agent.graph.nodes.report import build_report
 from music_rights_agent.graph.nodes.review import human_review
+from music_rights_agent.graph.retry import node_retry_policy
 from music_rights_agent.graph.routing import (
     AFTER_PLATFORMS,
     PLATFORM_ORDER,
@@ -38,11 +39,12 @@ def run_config(thread_id: str) -> dict:
 
 def build_workflow() -> StateGraph:
     workflow = StateGraph(GraphState)
-    workflow.add_node("license_check", license_check)
+    retry = node_retry_policy()  # transient errors only; see graph/retry.py
+    workflow.add_node("license_check", license_check, retry_policy=retry)
     workflow.add_edge(START, "license_check")
     workflow.add_conditional_edges("license_check", make_router(None), destinations(None))
     for platform in PLATFORM_ORDER:
-        workflow.add_node(platform.value, make_platform_node(platform))
+        workflow.add_node(platform.value, make_platform_node(platform), retry_policy=retry)
         workflow.add_conditional_edges(
             platform.value, make_router(platform), destinations(platform)
         )

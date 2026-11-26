@@ -23,14 +23,26 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 from reporting import CaseResult, format_verbose, print_multi_summary, print_summary
 
+from music_rights_agent.config import get_settings
 from music_rights_agent.graph.builder import REVIEW_NODE, build_workflow, run_config
+from music_rights_agent.graph.nodes.license import TOOLS_WITH_TERMS
+from music_rights_agent.graph.retry import NODE_MAX_ATTEMPTS
 from music_rights_agent.rag.ingest import build_index
 from music_rights_agent.schemas.eval import EvalCase
 from music_rights_agent.storage.checkpoints import make_serde
 
 CASES_DIR = Path(__file__).parent / "cases"
 CONCURRENCY = 3
-CASE_TIMEOUT_S = 180
+
+
+def case_timeout_s(case: EvalCase) -> float:
+    """Worst case for one case: every selected check uses all attempts, each up to the node limit.
+
+    Selected checks = the target platforms plus the license check (only for tools with terms)."""
+    settings = get_settings()
+    checks = len(case.input.target_platforms) + (case.input.ai_tool in TOOLS_WITH_TERMS)
+    attempts = max(settings.max_retries + 1, NODE_MAX_ATTEMPTS)
+    return checks * settings.node_timeout_s * attempts
 
 
 class SearchSourceRecorder(AsyncCallbackHandler):
@@ -77,12 +89,13 @@ async def run_case(
     async with limit:  # the timeout starts when the case actually runs
         start = time.perf_counter()
         config = run_config(f"eval-{case.id}-{run_id}-{run}")
+        timeout = case_timeout_s(case)
         recorder = SearchSourceRecorder() if verbose else None
         if recorder:
             config["callbacks"] = [recorder]
         try:
             await asyncio.wait_for(
-                graph.ainvoke({"track": case.input}, config=config), CASE_TIMEOUT_S
+                graph.ainvoke({"track": case.input}, config=config), timeout
             )
             paused = await graph.aget_state(config)
             errors = list(paused.values.get("errors", []))
@@ -96,7 +109,7 @@ async def run_case(
                 result.sources = recorder.sources
         except TimeoutError:
             result = CaseResult(
-                case, time.perf_counter() - start, errors=[f"timeout after {CASE_TIMEOUT_S}s"]
+                case, time.perf_counter() - start, errors=[f"timeout after {timeout:g}s"]
             )
         except Exception as exc:  # one broken case must not stop the run
             result = CaseResult(

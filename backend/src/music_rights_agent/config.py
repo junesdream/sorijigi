@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     tool_call_limit: int = 6  # search_policy calls
     node_timeout_s: float = 90
     recursion_limit: int = 40  # LangGraph steps per graph run
+    max_retries: int = 2  # retries of ONE model/tool call after a transient error
+    retry_initial_delay_s: float = 1.0  # first backoff delay; doubles with every retry
 
     @property
     def chroma_dir(self) -> Path:
