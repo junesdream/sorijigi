@@ -14,6 +14,15 @@ class Settings(BaseSettings):
     frontend_origin: str = "http://localhost:3000"
     data_dir: Path = Path("./data")
     langsmith_project: str = "music-rights-agent"
+    embedding_model: str = "openai/text-embedding-3-small"
+
+    @property
+    def chroma_dir(self) -> Path:
+        return self.data_dir / "chroma"
+
+    @property
+    def policies_dir(self) -> Path:
+        return self.data_dir / "policies"
 
 
 @lru_cache

@@ -42,3 +42,9 @@
 - **Alternative:** Keep SoundCloud for later – rejected, the node is generic, so the extra cost is one snapshot and a few test cases.
 - **Learned:** Platform rules changed several times in 2026; every snapshot needs its own date (revised / as_of).
 
+## Step 8: Ingest and retriever (P1)
+- **What:** One chunk per "##" clause (93 chunks), metadata from frontmatter, embeddings with openai/text-embedding-3-small via OpenRouter, ChromaDB with cosine distance, rebuild only when the file hash changes. search_policy filters by source.
+- **Why:** Clause-sized chunks keep quotes verifiable; source filter makes each platform node search only its own rules; hash skip avoids paying for unchanged embeddings.
+- **Alternative:** Fixed-size chunks (e.g. 500 tokens) – would cut clauses in half; local embedding model – more RAM on the server.
+- **Learned:** First retrieval eval: hit@3 = 10/10, but the test is easy (filtered sources, similar wording). Harder version planned for P8.
+

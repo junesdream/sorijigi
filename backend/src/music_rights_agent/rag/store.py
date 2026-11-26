@@ -1,0 +1,27 @@
+"""Access to the persistent Chroma collection that holds the policy chunks."""
+
+import chromadb
+from langchain_chroma import Chroma
+
+from music_rights_agent.config import get_settings
+from music_rights_agent.llm import get_embeddings
+
+COLLECTION = "policies"
+# Cosine distance suits normalized text embeddings; it can only be set when a collection is created.
+DISTANCE_METADATA = {"hnsw:space": "cosine"}
+
+
+def get_client() -> chromadb.ClientAPI:
+    return chromadb.PersistentClient(path=str(get_settings().chroma_dir))
+
+
+def get_store(metadata: dict | None = None) -> Chroma:
+    """Open the collection. Pass `metadata` only when creating it (ingest after delete);
+    it is merged with the cosine distance setting. Without it, an existing collection is
+    opened as is."""
+    return Chroma(
+        client=get_client(),
+        collection_name=COLLECTION,
+        embedding_function=get_embeddings(),
+        collection_metadata={**DISTANCE_METADATA, **metadata} if metadata is not None else None,
+    )

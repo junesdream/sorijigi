@@ -1,0 +1,19 @@
+"""The only place that creates model clients (LLMs and embeddings)."""
+
+from functools import lru_cache
+
+from langchain_openai import OpenAIEmbeddings
+
+from music_rights_agent.config import get_settings
+
+
+@lru_cache
+def get_embeddings() -> OpenAIEmbeddings:
+    settings = get_settings()
+    return OpenAIEmbeddings(
+        model=settings.embedding_model,
+        base_url=settings.openrouter_base_url,
+        api_key=settings.openrouter_api_key,
+        # OpenRouter expects raw text, not pre-tokenized arrays.
+        check_embedding_ctx_length=False,
+    )

@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Can I use songs I generated on Suno's free plan for commercial purposes?",
+    "sources": ["suno"],
+    "expected_file": "suno_terms.md"
+  },
+  {
+    "question": "Am I allowed to download a track made with Udio and upload it to Spotify?",
+    "sources": ["udio"],
+    "expected_file": "udio_terms.md"
+  },
+  {
+    "question": "Do I have to disclose AI-generated music when I upload a video to YouTube?",
+    "sources": ["youtube"],
+    "expected_file": "youtube_altered_content.md"
+  },
+  {
+    "question": "How does a music partner declare a track as Fully Gen AI or Partly Gen AI in a DDEX or CSV delivery?",
+    "sources": ["youtube", "youtube_music"],
+    "expected_file": "youtube_music_genai_disclosure.md"
+  },
+  {
+    "question": "Can sound-alike recordings be used as Content ID reference files?",
+    "sources": ["youtube_cid", "distributor"],
+    "expected_file": "youtube_cid_eligibility.md"
+  },
+  {
+    "question": "How does Spotify label artist profiles whose identity is AI-generated and not a real person?",
+    "sources": ["spotify"],
+    "expected_file": "spotify_ai_persona_2026.md"
+  },
+  {
+    "question": "Is it allowed on Spotify to release a song with an AI clone of another artist's voice?",
+    "sources": ["spotify"],
+    "expected_file": "spotify_ai_protections_2025.md"
+  },
+  {
+    "question": "Which ai_transparency value should a label deliver to Apple Music for an AI-generated photorealistic artist persona?",
+    "sources": ["apple_music"],
+    "expected_file": "apple_music_spec.md"
+  },
+  {
+    "question": "Can Deezer listeners exclude AI-generated music from their search results?",
+    "sources": ["deezer"],
+    "expected_file": "deezer_newsroom_2026_10.md"
+  },
+  {
+    "question": "Can a 100% AI-generated track be distributed and monetized through SoundCloud's monetization program?",
+    "sources": ["soundcloud"],
+    "expected_file": "soundcloud_monetization_terms.md"
+  }
+]
