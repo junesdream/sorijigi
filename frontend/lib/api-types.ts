@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/runs/{run_id}/audio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Audio */
+        post: operations["post_audio_runs__run_id__audio_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/runs/{run_id}": {
         parameters: {
             query?: never;
@@ -98,6 +115,37 @@ export interface components {
          * @enum {string}
          */
         AiTool: "suno" | "udio" | "other" | "none";
+        /**
+         * AudioError
+         * @description Error body of the audio upload: `detail` for people, `code` for programs.
+         */
+        AudioError: {
+            /** Detail */
+            detail: string;
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "too_large" | "unsupported_format" | "too_short" | "too_long" | "unreadable";
+        };
+        /**
+         * AudioSimilarity
+         * @description Result for an uploaded track: the most similar references, best first. No threshold.
+         */
+        AudioSimilarity: {
+            /** Hits */
+            hits: components["schemas"]["SimilarityHit"][];
+            /** Model */
+            model: string;
+            /** Reference Count */
+            reference_count: number;
+            /**
+             * Note
+             * @default Sounds similar to the listed licensed references – a style hint, not evidence of copying. Not legal advice.
+             * @constant
+             */
+            note: "Sounds similar to the listed licensed references – a style hint, not evidence of copying. Not legal advice.";
+        };
         /**
          * CheckResult
          * @description One check in the report: the LLM finding as is, plus the human review fields.
@@ -178,6 +226,13 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Health */
+        Health: {
+            /** Status */
+            status: string;
+            /** Audio Enabled */
+            audio_enabled: boolean;
         };
         /** NodeFinished */
         NodeFinished: {
@@ -356,6 +411,26 @@ export interface components {
             cost_complete: boolean;
             /** Review Error */
             review_error?: string | null;
+            audio?: components["schemas"]["AudioSimilarity"] | null;
+        };
+        /**
+         * SimilarityHit
+         * @description One licensed reference that sounds similar. A hint with its license, never a verdict.
+         */
+        SimilarityHit: {
+            /** Title */
+            title: string;
+            /** Artist */
+            artist: string;
+            /**
+             * License
+             * @enum {string}
+             */
+            license: "CC0 1.0" | "Public Domain Mark 1.0" | "CC-BY 1.0" | "CC-BY 2.0" | "CC-BY 2.5" | "CC-BY 3.0" | "CC-BY 4.0";
+            /** Url */
+            url: string;
+            /** Score */
+            score: number;
         };
         /**
          * TrackInput
@@ -497,6 +572,107 @@ export interface operations {
             };
             /** @description Too many runs from this IP, or the daily budget is used up. */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    post_audio_runs__run_id__audio_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioSimilarity"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run, or audio similarity is off (detail `audio_disabled`). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The run is finished (done or error), already has an audio analysis (detail `audio_already_analysed`), or an upload for it is being analysed. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The upload is larger than AUDIO_MAX_BYTES. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Not a WAV, FLAC or MP3 file (read from the header). */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Too short, too long, unreadable, or not a multipart upload with a `file` field. `code` is too_short, too_long or unreadable. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Too many runs from this IP, or the daily budget is used up. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Audio similarity is on, but the audio packages are not installed. */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -688,9 +864,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: string;
-                    };
+                    "application/json": components["schemas"]["Health"];
                 };
             };
         };

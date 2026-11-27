@@ -54,8 +54,8 @@ def test_embeddings_match_the_manifest_and_the_model_revision(refs) -> None:
     assert refs.manifest.model_revision == MODEL_REVISION  # else: rebuild the references
     assert refs.embeddings.shape == (len(refs.manifest.tracks), EMBEDDING_DIM)
     assert np.allclose(np.linalg.norm(refs.embeddings, axis=1), 1.0, atol=1e-4)
-    reference_rows = [i for i, t in enumerate(refs.manifest.tracks) if t.role == "reference"]
-    assert np.allclose(refs.mean, refs.embeddings[reference_rows].mean(axis=0), atol=1e-5)
+    rows = [i for i, _ in searchable(refs.manifest)]  # verified references: what is matched
+    assert np.allclose(refs.mean, refs.embeddings[rows].mean(axis=0), atol=1e-5)
 
 
 def test_schema_rejects_a_license_outside_the_allow_list_and_an_empty_url() -> None:

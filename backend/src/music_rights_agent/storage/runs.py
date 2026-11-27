@@ -14,12 +14,13 @@ async def init_runs_table(db: aiosqlite.Connection) -> None:
     await db.execute(
         "CREATE TABLE IF NOT EXISTS runs ("
         "run_id TEXT PRIMARY KEY, input_json TEXT NOT NULL, "
-        "status TEXT NOT NULL, created_at TEXT NOT NULL, total_cost_usd REAL)"
+        "status TEXT NOT NULL, created_at TEXT NOT NULL, total_cost_usd REAL, audio_json TEXT)"
     )
     async with db.execute("PRAGMA table_info(runs)") as cursor:
         columns = {row[1] for row in await cursor.fetchall()}
-    if "total_cost_usd" not in columns:  # table from an older version
-        await db.execute("ALTER TABLE runs ADD COLUMN total_cost_usd REAL")
+    for column, kind in (("total_cost_usd", "REAL"), ("audio_json", "TEXT")):
+        if column not in columns:  # table from an older version
+            await db.execute(f"ALTER TABLE runs ADD COLUMN {column} {kind}")
     await db.commit()
 
 
@@ -35,17 +36,31 @@ async def create_run(
 
 async def get_run(db: aiosqlite.Connection, run_id: str) -> dict | None:
     async with db.execute(
-        "SELECT run_id, input_json, status, created_at FROM runs WHERE run_id = ?", (run_id,)
+        "SELECT run_id, input_json, status, created_at, audio_json FROM runs WHERE run_id = ?",
+        (run_id,),
     ) as cursor:
         row = await cursor.fetchone()
     if row is None:
         return None
-    return dict(zip(("run_id", "input_json", "status", "created_at"), row, strict=True))
+    keys = ("run_id", "input_json", "status", "created_at", "audio_json")
+    return dict(zip(keys, row, strict=True))
 
 
 async def set_status(db: aiosqlite.Connection, run_id: str, status: RunStatus) -> None:
     await db.execute("UPDATE runs SET status = ? WHERE run_id = ?", (status.value, run_id))
     await db.commit()
+
+
+async def set_audio(db: aiosqlite.Connection, run_id: str, audio_json: str) -> bool:
+    """Store the similarity result of the run's audio; False if it already has one.
+
+    Only the result is stored, never the audio itself."""
+    cursor = await db.execute(
+        "UPDATE runs SET audio_json = ? WHERE run_id = ? AND audio_json IS NULL",
+        (audio_json, run_id),
+    )
+    await db.commit()
+    return cursor.rowcount == 1
 
 
 async def finish_run(

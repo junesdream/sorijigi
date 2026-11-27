@@ -30,6 +30,7 @@ from huggingface_hub import hf_hub_download
 
 from music_rights_agent.audio.constants import MODEL_ID, MODEL_REVISION
 from music_rights_agent.audio.embed import embed_file
+from music_rights_agent.audio.refs import searchable
 from music_rights_agent.audio.similarity import centered_scores, reference_mean
 from music_rights_agent.schemas.audio import ALLOWED_LICENSES, AudioRef, AudioRefManifest
 
@@ -157,8 +158,11 @@ def main() -> None:
         dataset={"repo": REPO, "revision": REPO_REVISION, "file": name},
     )
     (OUT / "manifest.json").write_text(manifest.model_dump_json(indent=1) + "\n", encoding="utf-8")
-    np.save(OUT / "embeddings.npy", matrix[order].astype(np.float32))
-    np.save(OUT / "mean.npy", mean.astype(np.float32))
+    vectors = matrix[order]
+    # The centering mean covers exactly the references that can be matched (verified ones).
+    centre = reference_mean(vectors[[i for i, _ in searchable(manifest)]])
+    np.save(OUT / "embeddings.npy", vectors.astype(np.float32))
+    np.save(OUT / "mean.npy", centre.astype(np.float32))
 
     refs_t = manifest.of_role("reference")
     print("licenses of the references:", dict(Counter(t.license for t in refs_t)))

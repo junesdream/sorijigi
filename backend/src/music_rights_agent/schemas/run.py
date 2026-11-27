@@ -5,6 +5,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
+from music_rights_agent.schemas.audio import AudioSimilarity
 from music_rights_agent.schemas.report import Check, Monetization, Report, Verdict
 from music_rights_agent.schemas.track import TrackInput
 from music_rights_agent.schemas.usage import NodeUsage
@@ -47,3 +48,4 @@ class RunView(BaseModel):
     total_cost_usd: float = 0.0  # sum of the costs reported so far
     cost_complete: bool = True  # False when a node reported no cost (total is a lower bound)
     review_error: str | None = None  # why the last review decision was rejected, if it was
+    audio: AudioSimilarity | None = None  # style hint for an uploaded track, if there was one

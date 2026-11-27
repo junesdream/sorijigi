@@ -1,5 +1,6 @@
 """FastAPI application: create_app() factory and the module-level `app`."""
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -10,11 +11,13 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+from music_rights_agent.api.audio import create_router as create_audio_router
 from music_rights_agent.api.run_create import create_router
 from music_rights_agent.api.runs import router as runs_router
 from music_rights_agent.api.security import require_access_code, warn_if_open
 from music_rights_agent.config import Settings, get_settings
 from music_rights_agent.graph.builder import build_graph
+from music_rights_agent.schemas.health import Health
 from music_rights_agent.storage.runs import init_runs_table
 
 
@@ -30,6 +33,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.graph = graph
             app.state.db = graph.checkpointer.conn  # shared SQLite connection
             app.state.active_runs = set()  # run ids with an open stream (409 on a second one)
+            app.state.audio_active = set()  # run ids whose audio is being analysed
+            app.state.audio_lock = asyncio.Semaphore(1)  # one audio analysis at a time
             await init_runs_table(app.state.db)
             yield
 
@@ -52,11 +57,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     guarded = [Depends(require_access_code)]  # /health and /docs stay public
     app.include_router(create_router(limiter, settings), dependencies=guarded)
+    app.include_router(create_audio_router(limiter, settings), dependencies=guarded)
     app.include_router(runs_router, dependencies=guarded)
 
     @app.get("/health")
-    def health() -> dict[str, str]:
-        return {"status": "ok"}
+    def health() -> Health:
+        return Health(status="ok", audio_enabled=settings.audio_enabled)
 
     return app
 

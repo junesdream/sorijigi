@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000"  # comma-separated list of allowed origins
     access_code: str = ""  # shared code for /runs (X-Access-Code); empty = auth off (dev only)
     rate_limit_runs: str = "5/hour"  # POST /runs per client IP (slowapi syntax)
+    rate_limit_audio: str = "10/hour"  # POST /runs/{id}/audio per client IP
     daily_budget_usd: float = 2.0  # POST /runs is refused once today's (UTC) runs cost this much
     audio_enabled: bool = False  # audio similarity (needs the `audio` extra); off = never loaded
     audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit, checked before decoding

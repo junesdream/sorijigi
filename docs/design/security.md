@@ -51,6 +51,31 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   score is not a copyright finding and a human decides. Uploads need a size and duration limit and
   are not stored (to do with the upload endpoint).
 
+## Audio upload
+
+`POST /runs/{run_id}/audio` (multipart, field `file`) is off unless `AUDIO_ENABLED=true` (404
+`audio_disabled`). Same access code as the other `/runs` routes and its own rate limit per IP
+(`RATE_LIMIT_AUDIO`, default `10/hour`).
+
+- **Size limit while reading.** FastAPI would parse an `UploadFile` (and spool it to disk) before
+  the route runs, so the route reads the body itself: it rejects by `Content-Length` before
+  reading anything, stops reading a body without that header once it exceeds
+  `AUDIO_MAX_BYTES` + 1 MB of multipart overhead, and reads at most `AUDIO_MAX_BYTES` + 1 bytes of
+  the file (default 20 MB). The upload file objects are always closed in a `finally`.
+- **Header sniffing.** The format is read from the file header with soundfile; the file name and
+  the Content-Type are never used. Only WAV, FLAC and MP3 are accepted (415 otherwise); duration
+  must be between `AUDIO_MIN_SECONDS` and `AUDIO_MAX_SECONDS` (422); the first second is decoded
+  to catch damaged files.
+- **Memory guard.** A small file can decode to a lot of memory (silence in FLAC). Besides the
+  duration limit, anything that would decode to more than 100 million samples (400 MB as float32)
+  is rejected as too large. One analysis runs at a time (semaphore, worker thread), and a run
+  accepts one upload (409 afterwards, also while one is being analysed).
+- **No storage.** The audio is processed in memory and discarded. Only the similarity result
+  (titles, artists, licenses, urls, scores of references) is stored with the run
+  (`runs.audio_json`).
+- **Hint, not evidence.** Responses carry a fixed note that the result is a style hint and not
+  legal advice; there is no threshold and no verdict.
+
 ## Known limits
 
 - **One shared access code.** Everyone who has it has the same access and can read every run

@@ -1,6 +1,6 @@
 """Error responses for the OpenAPI docs, so /docs does not show them as "Undocumented"."""
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel
 from sse_starlette import EventSourceResponse
@@ -27,6 +27,12 @@ UNPROCESSABLE_REVIEW = {
 }
 CONFLICT_REVIEW = {409: _error("The run is not waiting for a review, or it is busy.")}
 CONFLICT_STREAM = {409: _error("The run is already streaming.")}
+
+
+class AudioError(ErrorDetail):
+    """Error body of the audio upload: `detail` for people, `code` for programs."""
+
+    code: Literal["too_large", "unsupported_format", "too_short", "too_long", "unreadable"]
 
 
 class EventStreamDoc(EventSourceResponse):
@@ -56,4 +62,32 @@ SSE_STREAM = {
         "description": "Server-sent events. Each event's name is a field of the model, "
                        "its `data:` is the JSON of that field's type.",
     }
+}
+
+
+# POST /runs/{run_id}/audio
+AUDIO_NOT_FOUND = {
+    404: _error("Unknown run, or audio similarity is off (detail `audio_disabled`).")
+}
+AUDIO_CONFLICT = {
+    409: _error(
+        "The run is finished (done or error), already has an audio analysis (detail "
+        "`audio_already_analysed`), or an upload for it is being analysed."
+    )
+}
+AUDIO_TOO_LARGE = {
+    413: {"model": AudioError, "description": "The upload is larger than AUDIO_MAX_BYTES."}
+}
+AUDIO_UNSUPPORTED = {
+    415: {"model": AudioError, "description": "Not a WAV, FLAC or MP3 file (read from the header)."}
+}
+AUDIO_UNPROCESSABLE = {
+    422: {
+        "model": AudioError,
+        "description": "Too short, too long, unreadable, or not a multipart upload with a `file` "
+        "field. `code` is too_short, too_long or unreadable.",
+    }
+}
+AUDIO_UNAVAILABLE = {
+    503: _error("Audio similarity is on, but the audio packages are not installed.")
 }

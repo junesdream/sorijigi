@@ -5,10 +5,10 @@ first (cheap), then the format is read from the file header with soundfile, then
 """
 
 import io
-from typing import Literal
 
 import soundfile as sf
 
+from music_rights_agent.audio.errors import AudioValidationError, ErrorCode
 from music_rights_agent.config import Settings, get_settings
 from music_rights_agent.schemas.audio import ValidatedAudio
 
@@ -17,16 +17,7 @@ ALLOWED_FORMATS = ("WAV", "FLAC", "MP3")
 # what one embedding may allocate: 100 M samples = 400 MB as float32.
 MAX_DECODED_SAMPLES = 100_000_000
 
-ErrorCode = Literal["too_large", "unsupported_format", "too_short", "too_long", "unreadable"]
-
-
-class AudioValidationError(Exception):
-    """The upload cannot be used. `code` is stable (for the API), `message` is for people."""
-
-    def __init__(self, code: ErrorCode, message: str) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
+__all__ = ["ALLOWED_FORMATS", "AudioValidationError", "ErrorCode", "validate_upload"]
 
 
 def validate_upload(data: bytes, settings: Settings | None = None) -> ValidatedAudio:

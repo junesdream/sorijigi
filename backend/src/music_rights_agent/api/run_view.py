@@ -3,6 +3,7 @@
 from typing import Any
 
 from music_rights_agent.graph.builder import run_config
+from music_rights_agent.schemas.audio import AudioSimilarity
 from music_rights_agent.schemas.run import FindingSummary, RunView
 from music_rights_agent.schemas.track import TrackInput
 
@@ -13,6 +14,7 @@ async def build_run_view(graph: Any, run: dict) -> RunView:
     usage = values.get("usage", [])
     # A paused review carries the reason why the last decision was rejected, if it was.
     review_error = snapshot.interrupts[0].value.get("error") if snapshot.interrupts else None
+    audio_json = run.get("audio_json")
     return RunView(
         run_id=run["run_id"],
         status=run["status"],
@@ -28,4 +30,5 @@ async def build_run_view(graph: Any, run: dict) -> RunView:
         total_cost_usd=values.get("total_cost_usd", 0.0),
         cost_complete=all(u.cost_usd is not None for u in usage),
         review_error=review_error,
+        audio=AudioSimilarity.model_validate_json(audio_json) if audio_json else None,
     )
