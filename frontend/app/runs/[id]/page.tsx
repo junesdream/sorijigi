@@ -4,6 +4,10 @@ import { AccessCodeGate } from "@/components/access-code-gate";
 import { PageShell } from "@/components/page-shell";
 import { RunScreen } from "@/components/run/run-screen";
 
+// The track title is only known after loading the run (the access code is client-side), so the
+// run screen sets `Run · <title>` itself; this is the title until then.
+export const metadata = { title: "Run" };
+
 async function RunContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   return (

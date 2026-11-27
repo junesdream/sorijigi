@@ -1,3 +1,4 @@
+import { SafeMarkdown } from "@/components/safe-markdown";
 import { EvidenceItem } from "@/components/report/evidence-item";
 import { Badge } from "@/components/ui/badge";
 import { VerdictBadge } from "@/components/verdict-badge";
@@ -6,8 +7,9 @@ import { checkLabel, MONETIZATION_LABELS, VERDICT_LABELS } from "@/lib/labels";
 
 type CheckResult = components["schemas"]["CheckResult"];
 
-// One check of the report (the AI tool license or one platform). Plain text only.
-export function CheckCard({ result }: { result: CheckResult }) {
+// One check of the report (the AI tool license or one platform). Sources are collapsed; the
+// draft shows them open because the reviewer needs them.
+export function CheckCard({ result, sourcesOpen }: { result: CheckResult; sourcesOpen: boolean }) {
   const overridden = result.overridden_by_human && result.original_verdict;
   return (
     <section className="flex flex-col gap-3 rounded-lg border p-4" data-check={result.check}>
@@ -23,32 +25,45 @@ export function CheckCard({ result }: { result: CheckResult }) {
           {result.reviewer_note && <> — reason: {result.reviewer_note}</>}
         </p>
       )}
-      <p className="text-sm whitespace-pre-wrap">{result.reasoning}</p>
+      <div className="text-sm">
+        <SafeMarkdown>{result.reasoning}</SafeMarkdown>
+      </div>
       <p className="text-sm">
         <span className="text-muted-foreground">Monetization: </span>
         {MONETIZATION_LABELS[result.monetization]}
-        {result.monetization_note && ` — ${result.monetization_note}`}
         <span className="text-muted-foreground">
           {" "}
           (you {result.intended_monetization ? "plan" : "do not plan"} to monetize)
         </span>
       </p>
+      {result.monetization_note && (
+        <div className="text-sm text-muted-foreground">
+          <SafeMarkdown>{result.monetization_note}</SafeMarkdown>
+        </div>
+      )}
       {result.obligations && result.obligations.length > 0 && (
         <div>
           <p className="text-sm font-medium">Required actions</p>
           <ul className="list-disc pl-5 text-sm">
             {result.obligations.map((obligation) => (
-              <li key={obligation}>{obligation}</li>
+              <li key={obligation}>
+                <SafeMarkdown>{obligation}</SafeMarkdown>
+              </li>
             ))}
           </ul>
         </div>
       )}
       {result.evidence && result.evidence.length > 0 ? (
-        <ul className="flex flex-col gap-3">
-          {result.evidence.map((evidence) => (
-            <EvidenceItem key={`${evidence.file}:${evidence.quote}`} evidence={evidence} />
-          ))}
-        </ul>
+        <details open={sourcesOpen} data-sources className="group">
+          <summary className="cursor-pointer rounded text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            Sources ({result.evidence.length})
+          </summary>
+          <ul className="mt-3 flex flex-col gap-3">
+            {result.evidence.map((evidence) => (
+              <EvidenceItem key={`${evidence.file}:${evidence.quote}`} evidence={evidence} />
+            ))}
+          </ul>
+        </details>
       ) : (
         <p className="text-xs text-muted-foreground">No quote from a policy supports this result.</p>
       )}

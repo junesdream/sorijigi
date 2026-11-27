@@ -1,3 +1,4 @@
+import { PrintControls } from "@/components/report/print-controls";
 import { CheckCard } from "@/components/report/check-card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -17,11 +18,15 @@ export function ReportView({ report }: { report: Report }) {
   const snapshots = Object.entries(report.policy_as_of ?? {});
   return (
     <Card className="w-full" data-testid="report">
-      <CardHeader className="flex-row items-center gap-3">
+      <CardHeader className="flex-row flex-wrap items-center gap-3">
         <CardTitle className="flex-1">{final ? "Final report" : "Draft report"}</CardTitle>
         <Badge variant="secondary">{REPORT_STATUS_LABELS[report.status]}</Badge>
+        {final && <PrintControls />}
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
+        <p className="hidden text-sm print:block">
+          {report.track.title} — {report.track.artist}
+        </p>
         {final && (
           <Alert
             variant={report.status === "rejected" ? "destructive" : "default"}
@@ -48,7 +53,7 @@ export function ReportView({ report }: { report: Report }) {
           </Alert>
         )}
         {(report.checks ?? []).map((result) => (
-          <CheckCard key={result.check} result={result} />
+          <CheckCard key={result.check} result={result} sourcesOpen={!final} />
         ))}
         {snapshots.length > 0 && (
           <p className="text-xs text-muted-foreground">

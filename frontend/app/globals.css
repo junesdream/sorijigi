@@ -128,3 +128,15 @@
     @apply font-sans;
   }
 }
+/* Print / "Save as PDF" of the final report: only the report, on white, no frames. */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  [data-testid="report"] {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+}

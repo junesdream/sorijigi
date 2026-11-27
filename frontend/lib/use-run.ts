@@ -51,7 +51,8 @@ export function useRun(runId: string) {
     setError(null);
     setStreaming(true);
     const opened = openRunStream(runId, (event: RunEvent) => {
-      setSteps((current) => applyEvent(current, event));
+      const now = Date.now(); // outside the updater, which must stay pure
+      setSteps((current) => applyEvent(current, event, now));
       if (event.event === "error") setError({ kind: "other", message: event.data.message });
     });
     stream.current = opened;

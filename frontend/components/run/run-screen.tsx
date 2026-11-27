@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 
 import { InputSummary } from "@/components/run/input-summary";
 import { ReportView } from "@/components/report/report-view";
@@ -17,6 +18,11 @@ import { useRun } from "@/lib/use-run";
 export function RunScreen({ runId }: { runId: string }) {
   const { view, steps, streaming, error, stop, resume, reload, retry } = useRun(runId);
 
+  const title = view?.input.title;
+  useEffect(() => {
+    if (title) document.title = `Run · ${title} · AI Music Rights`;
+  }, [title]);
+
   if (!view) {
     return error ? (
       <RunLoadError error={error} onRetry={retry} />
@@ -31,34 +37,38 @@ export function RunScreen({ runId }: { runId: string }) {
   const canResume = !streaming && ["interrupted", "error", "running", "created"].includes(view.status);
 
   return (
-    <div className="flex w-full flex-col items-center gap-6">
-      <div className="flex w-full items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-muted-foreground">Run {runId}</span>
+    <div className="flex w-full flex-col items-center gap-6 print:block">
+      <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 print:hidden">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="font-mono text-xs break-all text-muted-foreground">Run {runId}</span>
           <Badge variant={badge.variant} data-testid="run-status">{badge.label}</Badge>
         </div>
-        <Link href="/" className="text-sm underline underline-offset-4">
+        <Link href="/" className="rounded text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           New check
         </Link>
       </div>
-      <InputSummary input={view.input} />
-      <StepTimeline input={view.input} steps={steps} runStatus={status} />
-      <RunControls
-        streaming={streaming}
-        canResume={canResume}
-        cost={totalCost(steps)}
-        onStop={stop}
-        onResume={resume}
-      />
-      <RunBanner status={status} streaming={streaming} error={error} onReload={reload} />
+      <div className="flex w-full flex-col items-center gap-6 print:hidden">
+        <InputSummary input={view.input} />
+        <StepTimeline input={view.input} steps={steps} runStatus={status} />
+        <RunControls
+          streaming={streaming}
+          canResume={canResume}
+          cost={totalCost(steps)}
+          onStop={stop}
+          onResume={resume}
+        />
+        <RunBanner status={status} streaming={streaming} error={error} onReload={reload} />
+      </div>
       {view.report && <ReportView report={view.report} />}
       {status === "review_required" && view.report && (
-        <ReviewForm
-          runId={runId}
-          report={view.report}
-          reviewError={view.review_error}
-          onSubmitted={reload}
-        />
+        <div className="w-full print:hidden">
+          <ReviewForm
+            runId={runId}
+            report={view.report}
+            reviewError={view.review_error}
+            onSubmitted={reload}
+          />
+        </div>
       )}
     </div>
   );

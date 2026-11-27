@@ -1,5 +1,6 @@
 import { CheckIcon, CircleDashedIcon, Loader2Icon } from "lucide-react";
 
+import { ElapsedTimer } from "@/components/run/elapsed-timer";
 import { Badge } from "@/components/ui/badge";
 import { VerdictBadge } from "@/components/verdict-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,14 +32,19 @@ function StepRow({ node, step, runStatus }: { node: string; step: Step; runStatu
   const skipped = step.status === "pending" && ["review_required", "done"].includes(runStatus)
     && node !== "human_review";
   return (
-    <li className="flex items-center gap-3 py-2" data-node={node} data-status={step.status}>
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2" data-node={node} data-status={step.status}>
       <StepIcon status={step.status} waiting={waiting} />
-      <span className="flex-1 text-sm">{stepLabel(node)}</span>
+      <span className="min-w-32 flex-1 text-sm">{stepLabel(node)}</span>
       {waiting && <Badge variant="outline">Waiting for review</Badge>}
       {skipped && <Badge variant="outline">Not run</Badge>}
       {step.verdict && <VerdictBadge verdict={step.verdict} />}
+      {step.status === "running" && step.startedAt != null && (
+        <span className="text-xs text-muted-foreground">
+          <ElapsedTimer startedAt={step.startedAt} />
+        </span>
+      )}
       {step.durationS != null && (
-        <span className="w-32 text-right text-xs text-muted-foreground">
+        <span className="text-right text-xs text-muted-foreground sm:w-32">
           {formatCost(step.costUsd)} · {formatDuration(step.durationS)}
         </span>
       )}
@@ -59,11 +65,15 @@ export function StepTimeline({
         <CardTitle>Progress</CardTitle>
       </CardHeader>
       <CardContent>
-        <ol className="divide-y">
+        {/* aria-live: screen readers hear steps start and finish */}
+        <ol className="divide-y" aria-live="polite">
           {nodeOrder(input.target_platforms).map((node) => (
             <StepRow key={node} node={node} step={steps[node] ?? { status: "pending" }} runStatus={runStatus} />
           ))}
         </ol>
+        {runStatus === "running" && (
+          <p className="mt-3 text-xs text-muted-foreground">Each check takes about 10–45 s.</p>
+        )}
       </CardContent>
     </Card>
   );

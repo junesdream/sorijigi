@@ -232,3 +232,13 @@
 
 **Learned:** Stricter validation changed the order of errors: a bare reject now fails with 422 before the 409 "already finished" check. The test was updated to send a valid reject, because its intent is the 409. Validation first, then state, is the correct order.
 
+## Step 29: UI polish (P6.5b)
+
+**What:** Model text and snapshot quotes are rendered with react-markdown (`skipHtml`, small allow-list, no images, links only via `safe-url`). Live elapsed timer on the running step, sources collapsible per check, short "How it works" on the home page, light/dark theme with next-themes, checked at 390 px, "Print / Save as PDF" with print CSS, page titles per route, aria-live on the timeline. README screenshots in `docs/images/`, taken with Playwright against the production build.
+
+**Why:** The reviewer forms an opinion in the first minutes; readable reports and visible progress (10–45 s per check) matter more than extra features. A restricted markdown renderer keeps the plain-text safety of P6.4 while removing raw `**`/`*` from quotes. Print-to-PDF gives labels a shareable report without a PDF library.
+
+**Alternative:** `dangerouslySetInnerHTML` with a sanitizer (more risk, more code); a server-side PDF export (extra dependency and endpoint); screenshots from the dev server (show the dev indicator).
+
+**Learned:** Screenshots for documentation should come from the production build, not the dev server.
+

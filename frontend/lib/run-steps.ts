@@ -10,6 +10,7 @@ export type Step = {
   verdict?: S["Verdict"] | null;
   costUsd?: number | null;
   durationS?: number | null;
+  startedAt?: number; // ms timestamp of node_started (live timer); not stored by the backend
 };
 export type Steps = Record<string, Step>;
 
@@ -42,9 +43,9 @@ export function stepsFromView(view: RunViewData): Steps {
   return steps;
 }
 
-export function applyEvent(steps: Steps, event: RunEvent): Steps {
+export function applyEvent(steps: Steps, event: RunEvent, now: number): Steps {
   if (event.event === "node_started") {
-    return { ...steps, [event.data.node]: { status: "running" } };
+    return { ...steps, [event.data.node]: { status: "running", startedAt: now } };
   }
   if (event.event === "node_finished") {
     const { node, verdict, cost_usd, duration_s } = event.data;
