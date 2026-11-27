@@ -163,3 +163,12 @@
 
 **Why:** A real resume test showed spotify with 0 tokens, 0 cost and 0.013 s after resume, while `cost_complete` was true. Root cause (checked in the
 
+## Step 22: Review endpoint and run view (P5.3)
+
+**What:** `POST /runs/{id}/review` resumes the paused run with `Command(resume=decision)` via `ainvoke` and returns the final report. Invalid decision → 422 with the message from the repeated pause (decision 35); run not waiting or currently streaming → 409. `GET /runs/{id}` returns status, input, report (draft or final), next node and cost so far, built from the runs table and `aget_state`.
+
+**Why:** `finalize` has no LLM call and takes milliseconds, so the review does not need a stream. The run view lets the frontend continue after a reload and shows steps, tokens and cost for observability (decision 13).
+
+**Alternative:** Resume after review through the stream endpoint (extra round trip for a millisecond step); store the review decision in a separate table (duplicates what the checkpoint already holds).
+
+**Learned:** pytest cannot collect two test files with the same name in different folders without `__init__.py`; test file names must be unique (`test_review_api.py`).

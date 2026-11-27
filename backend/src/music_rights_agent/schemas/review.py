@@ -23,7 +23,10 @@ class VerdictOverride(BaseModel):
 
 
 class ReviewDecision(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={"examples": [{"action": "approve", "comment": "Looks right."}]},
+    )
 
     action: ReviewAction
     overrides: list[VerdictOverride] = Field(default_factory=list)

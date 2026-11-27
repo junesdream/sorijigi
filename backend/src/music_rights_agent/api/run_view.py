@@ -1,0 +1,27 @@
+"""Service behind GET /runs/{run_id}: the runs table row combined with the graph checkpoint."""
+
+from typing import Any
+
+from music_rights_agent.graph.builder import run_config
+from music_rights_agent.schemas.run import RunView
+from music_rights_agent.schemas.track import TrackInput
+
+
+async def build_run_view(graph: Any, run: dict) -> RunView:
+    snapshot = await graph.aget_state(run_config(run["run_id"]))
+    values = snapshot.values or {}
+    usage = values.get("usage", [])
+    # A paused review carries the reason why the last decision was rejected, if it was.
+    review_error = snapshot.interrupts[0].value.get("error") if snapshot.interrupts else None
+    return RunView(
+        run_id=run["run_id"],
+        status=run["status"],
+        created_at=run["created_at"],
+        input=TrackInput.model_validate_json(run["input_json"]),
+        report=values.get("report"),
+        next=list(snapshot.next),
+        usage=usage,
+        total_cost_usd=values.get("total_cost_usd", 0.0),
+        cost_complete=all(u.cost_usd is not None for u in usage),
+        review_error=review_error,
+    )
