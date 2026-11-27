@@ -1,27 +1,18 @@
-"""Run routes. Thin: validation by Pydantic, persistence in storage/runs.py."""
-
-from uuid import uuid4
+"""Routes of an existing run (POST /runs is in run_create.py). Thin: logic lives in services."""
 
 from fastapi import APIRouter, HTTPException, Request, status
 from sse_starlette import EventSourceResponse
 
+from music_rights_agent.api import responses
 from music_rights_agent.api.review import submit_review
 from music_rights_agent.api.run_view import build_run_view
 from music_rights_agent.api.streaming import run_events
 from music_rights_agent.schemas.report import Report
 from music_rights_agent.schemas.review import ReviewDecision
-from music_rights_agent.schemas.run import RunCreated, RunStatus, RunView
-from music_rights_agent.schemas.track import TrackInput
-from music_rights_agent.storage.runs import create_run, get_run
+from music_rights_agent.schemas.run import RunView
+from music_rights_agent.storage.runs import get_run
 
 router = APIRouter(prefix="/runs", tags=["runs"])
-
-
-@router.post("", status_code=status.HTTP_201_CREATED, response_model=RunCreated)
-async def post_run(track: TrackInput, request: Request) -> RunCreated:
-    run_id = uuid4().hex  # also the LangGraph thread_id
-    await create_run(request.app.state.db, run_id, track.model_dump_json())
-    return RunCreated(run_id=run_id, status=RunStatus.CREATED)
 
 
 async def _existing_run(request: Request, run_id: str) -> dict:
@@ -31,19 +22,30 @@ async def _existing_run(request: Request, run_id: str) -> dict:
     return run
 
 
-@router.get("/{run_id}", response_model=RunView)
+@router.get(
+    "/{run_id}", response_model=RunView,
+    responses={**responses.UNAUTHORIZED, **responses.NOT_FOUND},
+)
 async def get_run_view(run_id: str, request: Request) -> RunView:
     return await build_run_view(request.app.state.graph, await _existing_run(request, run_id))
 
 
-@router.post("/{run_id}/review", response_model=Report)
+@router.post(
+    "/{run_id}/review", response_model=Report,
+    responses={**responses.UNAUTHORIZED, **responses.NOT_FOUND, **responses.CONFLICT_REVIEW,
+               **responses.UNPROCESSABLE_REVIEW},
+)
 async def post_review(run_id: str, decision: ReviewDecision, request: Request) -> Report:
     run = await _existing_run(request, run_id)
     state = request.app.state
     return await submit_review(state.graph, state.db, state.active_runs, run, decision)
 
 
-@router.get("/{run_id}/stream")
+@router.get(
+    "/{run_id}/stream",
+    responses={**responses.UNAUTHORIZED, **responses.NOT_FOUND, **responses.CONFLICT_STREAM,
+               **responses.SSE_STREAM},
+)
 async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
     state = request.app.state
     run = await _existing_run(request, run_id)

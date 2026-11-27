@@ -29,7 +29,7 @@ class ReviewDecision(BaseModel):
     )
 
     action: ReviewAction
-    overrides: list[VerdictOverride] = Field(default_factory=list)
+    overrides: list[VerdictOverride] = Field(default_factory=list, max_length=len(Platform))
     comment: str | None = Field(default=None, max_length=2000)
 
     @model_validator(mode="after")

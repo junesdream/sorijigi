@@ -172,3 +172,15 @@
 **Alternative:** Resume after review through the stream endpoint (extra round trip for a millisecond step); store the review decision in a separate table (duplicates what the checkpoint already holds).
 
 **Learned:** pytest cannot collect two test files with the same name in different folders without `__init__.py`; test file names must be unique (`test_review_api.py`).
+
+
+## Step 23: Access code, rate limit and daily budget (P5.4)
+
+**What:** All `/runs` endpoints need the `X-Access-Code` header (FastAPI `APIKeyHeader`, compared with `secrets.compare_digest`); `/health` and `/docs` stay public. slowapi limits `POST /runs` per client IP (default 5/hour). A daily budget (default 2 $) sums the stored run costs and refuses new runs with 429. Free-text fields and lists have maximum sizes. All error codes are documented in OpenAPI.
+
+**Why:** A public deploy with a paid API key needs a cheap barrier against strangers and cost spikes (Sprint-2 review point). The per-run budget (0.25 $) does not stop many runs; the daily cap does. The code lives only in the hosting settings, the user types it in the UI.
+
+**Alternative:** User accounts with login (too much for a demo); a key baked into the frontend (public in the browser bundle); a Next.js proxy that holds the key (SSE through serverless functions risks timeouts on 1–3 minute runs).
+
+**Learned:** The browser `EventSource` cannot send custom headers, so the frontend will stream with `fetch` (`@microsoft/fetch-event-source`). Known limits: shared code, IP limit can be bypassed with many IPs, counters reset on restart, the budget only counts finished streams.
+

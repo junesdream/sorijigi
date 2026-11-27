@@ -65,11 +65,11 @@ class TrackInput(BaseModel):
     plan_at_generation: Plan = Plan.UNKNOWN
     official_download: bool | None = None
     is_remix: bool = False
-    ai_parts: list[Part] = Field(default_factory=list)
-    human_parts: list[Part] = Field(default_factory=list)
+    ai_parts: list[Part] = Field(default_factory=list, max_length=len(Part))
+    human_parts: list[Part] = Field(default_factory=list, max_length=len(Part))
     voice_clone_of_other_person: bool = False
     artist_is_ai_persona: bool = False
-    target_platforms: list[Platform] = Field(min_length=1)
+    target_platforms: list[Platform] = Field(min_length=1, max_length=len(Platform))
     monetize: bool
     notes: str = Field(default="", max_length=1000)
 

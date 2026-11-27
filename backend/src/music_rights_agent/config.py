@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     cors_origins: str = "http://localhost:3000"  # comma-separated list of allowed origins
+    access_code: str = ""  # shared code for /runs (X-Access-Code); empty = auth off (dev only)
+    rate_limit_runs: str = "5/hour"  # POST /runs per client IP (slowapi syntax)
+    daily_budget_usd: float = 2.0  # POST /runs is refused once today's (UTC) runs cost this much
     data_dir: Path = Path("./data")
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"

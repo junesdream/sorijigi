@@ -17,7 +17,7 @@ from music_rights_agent.graph.builder import run_config
 from music_rights_agent.graph.runner import initial_state, stream_run
 from music_rights_agent.schemas.run import RunStatus
 from music_rights_agent.schemas.track import TrackInput
-from music_rights_agent.storage.runs import set_status
+from music_rights_agent.storage.runs import finish_run, set_status
 
 
 def to_sse(event: Event) -> dict[str, str]:
@@ -85,4 +85,6 @@ async def run_events(
             if stream is not None:
                 await stream.aclose()  # cancels the running node task and waits for it
             active.discard(run_id)
-            await set_status(db, run_id, status)
+            snapshot = await graph.aget_state(run_config(run_id))
+            cost = (snapshot.values or {}).get("total_cost_usd", 0.0)
+            await finish_run(db, run_id, status, cost)

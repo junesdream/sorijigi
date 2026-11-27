@@ -1,5 +1,8 @@
 """Shared API test setup: app with a temp database, fake checks (no LLM, no Chroma)."""
 
+import itertools
+from contextlib import ExitStack
+
 import pytest
 from fastapi.testclient import TestClient
 from sse_starlette.sse import AppStatus
@@ -12,6 +15,7 @@ from music_rights_agent.graph.nodes import report as report_node
 from music_rights_agent.schemas.report import Finding
 from music_rights_agent.schemas.usage import NodeUsage
 
+CODE = "test-code"
 VALID = {
     "title": "Song",
     "artist": "Artist",
@@ -48,7 +52,23 @@ def calls(monkeypatch) -> list[str]:
 
 
 @pytest.fixture
-def client(tmp_path, calls):
-    # Settings override: the app gets its own Settings with a temp data_dir (-> temp app.db).
-    with TestClient(create_app(Settings(_env_file=None, data_dir=tmp_path))) as c:
-        yield c
+def make_client(tmp_path, calls):
+    """Builds apps with their own Settings (temp data_dir -> temp app.db) and closes them."""
+    stack = ExitStack()
+    count = itertools.count()
+
+    def build(headers: dict | None = None, **settings) -> TestClient:
+        values = {"access_code": CODE, "data_dir": tmp_path / f"app{next(count)}", **settings}
+        app = create_app(Settings(_env_file=None, **values))
+        return stack.enter_context(
+            TestClient(app, headers={"X-Access-Code": CODE} if headers is None else headers)
+        )
+
+    yield build
+    stack.close()
+
+
+@pytest.fixture
+def client(make_client):
+    """A client that sends the right access code."""
+    return make_client()

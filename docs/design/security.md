@@ -7,7 +7,38 @@ The check agents (`graph/agent.py`) use LangChain's `PIIMiddleware` with the bui
 model input only: the user message that contains the track data. Tool results (policy text, URLs,
 quotes) are not touched, so citations stay verbatim. There are no custom word lists or regexes.
 
+## API access and abuse limits
+
+- **Access code.** All `/runs` endpoints need the header `X-Access-Code` (setting `ACCESS_CODE`),
+  compared with `secrets.compare_digest`. A missing or wrong code gives 401. `/health` and the docs
+  (`/docs`, `/openapi.json`) are public; Swagger shows the Authorize button. If `ACCESS_CODE` is
+  empty the check is off and a warning is logged at startup: local development only.
+- **Rate limit.** `POST /runs` is limited per client IP with slowapi (`RATE_LIMIT_RUNS`, default
+  `5/hour`, in-memory counters, reset on restart). Over the limit gives 429. Requests rejected
+  earlier (401, 422) do not count. Behind a reverse proxy uvicorn must run with `--proxy-headers`
+  (and a trusted `--forwarded-allow-ips`), otherwise every client has the proxy's IP. This is set
+  up in P9 (deployment).
+- **Daily budget.** The cost of every run is stored in the `runs` table whenever its stream ends
+  (paused, done, error or cut by a disconnect). `POST /runs` sums the cost of the runs created
+  today (UTC) and answers 429 once it reaches `DAILY_BUDGET_USD` (default 2.0); no graph is
+  started. This is on top of the per-run limit `MAX_COST_USD`.
+- **Input limits.** Free text is capped (title and artist 200, other tool name 100, notes 1000,
+  review comment 2000, override note 1000 characters); lists are capped at the size of their enum.
+  Longer input gives 422.
+- **Documented errors.** Every route lists its 401/404/409/422/429 responses in `/docs`; error
+  bodies are `{"detail": "..."}`.
+
 ## Known limits
+
+- **One shared access code.** Everyone who has it has the same access and can read every run
+  (run ids are random but not secret per user). It cannot be revoked for a single person; rotate
+  `ACCESS_CODE` for all. It is sent in a header, so use HTTPS, and a browser `EventSource` cannot
+  set it (the frontend must stream with `fetch`).
+- **The IP limit can be bypassed** with many IPs, and users behind one NAT share a limit. The
+  counters are per process and lost on restart.
+- **The daily budget is approximate.** A run counts only once its stream has ended, so runs that
+  are in flight (or a process killed mid-stream) are not counted; concurrent starts can overshoot
+  it by their cost.
 
 - **The original form data stays in the graph state.** Only the copy of the data that goes to the
   model is redacted. The unredacted `track` (including `notes`) is stored in the SQLite
