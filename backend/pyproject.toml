@@ -28,7 +28,8 @@ dependencies = [
 [project.optional-dependencies]
 # Audio similarity (docs/evaluation/audio_spike.md). None of these is part of the core install or
 # CI: `uv sync --extra audio` (the app), plus `--extra audio-build` to rebuild the reference
-# collection (scripts/build_audio_refs.py) and `--extra audio-spike` for scripts/spike_clap.py.
+# collection (scripts/build_audio_refs.py), `--extra audio-spike` for scripts/spike_clap.py and
+# `--extra audio-eval` for the chart of evals/audio_eval.py.
 audio = [
     "torch>=2.5",
     "transformers>=4.50",
@@ -37,6 +38,7 @@ audio = [
 ]
 audio-build = ["pyarrow>=17"]
 audio-spike = ["librosa>=0.10"]
+audio-eval = ["matplotlib>=3.8"]  # evals/audio_eval.py draws a chart
 
 [project.scripts]
 music-rights-agent = "music_rights_agent.cli:main"

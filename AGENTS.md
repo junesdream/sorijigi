@@ -64,6 +64,9 @@ docs/             # design, evaluation, images
   `uv sync --extra audio --extra audio-build && uv run python scripts/build_audio_refs.py`, then load
   them into Chroma: `uv run python -m music_rights_agent.audio.refs`. The dataset shard goes to the
   git-ignored `data/audio_refs/_cache`; do not commit audio. Re-run it when the model revision changes.
+- Score bands are measured, not guessed: `cd backend && uv run --extra audio --extra audio-build
+  --extra audio-eval python evals/audio_eval.py` (needs the cached shard; CPU only, no LLM).
+  Results: `docs/evaluation/audio_eval.md`. Re-run it after changing the model or the references.
 
 ## Commands
 
