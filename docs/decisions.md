@@ -242,3 +242,13 @@
 
 **Learned:** Screenshots for documentation should come from the production build, not the dev server.
 
+## Step 30: Audio similarity spike (P7.1)
+
+**What:** Measured two CLAP checkpoints on CPU with 6 CC clips and 18 altered copies (cut, +5 % tempo, noise) before writing app code. Chosen: `laion/clap-htsat-unfused` (pinned revision), centered cosine, 10 s windows averaged. Reference source: FMA commercial-only pack on Hugging Face, filtered to CC0 / Public Domain / CC-BY, each track verified on its FMA page. Audio packages live in an optional `audio` extra with a Linux-only CPU torch index. Results in `docs/evaluation/audio_spike.md`.
+
+**Why:** `larger_clap_music` cannot separate tracks in this pipeline (white noise scores ~0.95 against songs, negative gap); `clap-htsat-unfused` finds every original (18/18) with a clear centered gap (+0.411) and is smaller and faster. Measuring first showed the deployment cost (~+1.6 GB image, ~2 GB RAM), so audio will sit behind a feature flag.
+
+**Alternative:** `larger_clap_music` (music-specific by name, but fails here); MTG-Jamendo or original FMA (mostly non-commercial licenses); audio fingerprinting like Chromaprint (finds exact copies only, not similar-sounding tracks).
+
+**Learned:** A model's name is not evidence; a 6-clip smoke test with white noise as a control exposed a broken checkpoint in minutes. Open: the spike only tests altered copies against other genres; P7.5 needs same-genre different songs as negatives before any threshold is set.
+

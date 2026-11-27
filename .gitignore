@@ -25,3 +25,6 @@ node_modules/
 
 # Raw policy fetches (local only)
 backend/data/policies_raw/
+
+# Audio spike clips (Creative Commons, not redistributed)
+backend/data/audio_spike/

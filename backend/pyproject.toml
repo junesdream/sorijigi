@@ -24,8 +24,28 @@ dependencies = [
     "uvicorn[standard]>=0.54.0",
 ]
 
+[project.optional-dependencies]
+# Audio similarity (spike, docs/evaluation/audio_spike.md): `uv sync --extra audio`.
+# Not part of the core install or CI.
+audio = [
+    "torch>=2.5",
+    "transformers>=4.50",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+]
+
 [project.scripts]
 music-rights-agent = "music_rights_agent.cli:main"
+
+# On Linux the default torch wheel from PyPI pulls CUDA libraries (several GB); the CPU wheel
+# from the PyTorch index does not. macOS wheels from PyPI are CPU-only already.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["uv_build>=0.12.17,<0.13.0"]
