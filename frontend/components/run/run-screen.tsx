@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
+import { AudioHintCard } from "@/components/audio/audio-hint-card";
+import { AudioUploadCard } from "@/components/audio/audio-upload-card";
 import { InputSummary } from "@/components/run/input-summary";
 import { ReportView } from "@/components/report/report-view";
 import { ReviewForm } from "@/components/review/review-form";
@@ -13,10 +15,12 @@ import { StepTimeline } from "@/components/run/step-timeline";
 import { Badge } from "@/components/ui/badge";
 import { runStatusBadge } from "@/lib/labels";
 import { totalCost } from "@/lib/run-steps";
+import { useAudioEnabled } from "@/lib/use-audio-enabled";
 import { useRun } from "@/lib/use-run";
 
 export function RunScreen({ runId }: { runId: string }) {
   const { view, steps, streaming, error, stop, resume, reload, retry } = useRun(runId);
+  const audioEnabled = useAudioEnabled(); // only the upload card depends on it
 
   const title = view?.input.title;
   useEffect(() => {
@@ -60,6 +64,12 @@ export function RunScreen({ runId }: { runId: string }) {
         <RunBanner status={status} streaming={streaming} error={error} onReload={reload} />
       </div>
       {view.report && <ReportView report={view.report} />}
+      {view.audio && <AudioHintCard audio={view.audio} />}
+      {audioEnabled && !view.audio && !["done", "error"].includes(view.status) && (
+        <div className="w-full print:hidden">
+          <AudioUploadCard runId={runId} onAnalysed={reload} />
+        </div>
+      )}
       {status === "review_required" && view.report && (
         <div className="w-full print:hidden">
           <ReviewForm
