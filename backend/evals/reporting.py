@@ -63,6 +63,9 @@ def format_verbose(result: CaseResult) -> str:
         lines += [
             f"  [{f.check}] verdict={f.verdict.value} monetization={f.monetization}",
             f"    monetization_note: {f.monetization_note}",
+            *[f"    monetization_condition: {c}" for c in f.monetization_conditions],
+            *([f"    model said monetization: {f.original_monetization}"]
+              if f.original_monetization else []),
             f"    reasoning: {f.reasoning[:300]}",
         ]
         lines += [f"    quote [{c.file}]: \"{c.quote}\"" for c in f.citations]

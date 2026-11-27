@@ -8,6 +8,8 @@ MIN_QUOTE_WORDS = 5
 UNVERIFIED_NOTE = (
     " [Set to unclear: none of the cited quotes could be verified in the policy text.]"
 )
+CONDITIONS_NOTE = " [Set to conditional: the finding lists monetization conditions.]"
+NO_CONDITION_NOTE = " [Set to unclear: conditional, but no condition is stated.]"
 
 
 def _normalize(text: str) -> str:
@@ -31,12 +33,31 @@ def verify_citations(finding: Finding) -> Finding:
             kept.append(citation)
     if kept:
         return finding.model_copy(update={"citations": kept})
-    update: dict = {"citations": []}
+    update: dict = {"citations": [], "monetization_conditions": []}  # nothing supports them
     if finding.verdict is not Verdict.UNCLEAR:
         update |= {"verdict": Verdict.UNCLEAR, "reasoning": finding.reasoning + UNVERIFIED_NOTE}
     if finding.monetization != "unclear":
         update |= {
             "monetization": "unclear",
             "monetization_note": finding.monetization_note + UNVERIFIED_NOTE,
+            "original_monetization": finding.original_monetization or finding.monetization,
         }
     return finding.model_copy(update=update)
+
+
+def reconcile_monetization(finding: Finding) -> Finding:
+    """Make `monetization` consistent with the conditions the model listed. It only checks:
+    allowed + conditions -> conditional; conditional without a condition -> unclear. Every other
+    combination stays. The model's own value is kept in `original_monetization`."""
+    conditions = bool(finding.monetization_conditions)
+    if finding.monetization == "allowed" and conditions:
+        value, note = "conditional", CONDITIONS_NOTE
+    elif finding.monetization == "conditional" and not conditions:
+        value, note = "unclear", NO_CONDITION_NOTE
+    else:
+        return finding
+    return finding.model_copy(update={
+        "monetization": value,
+        "monetization_note": finding.monetization_note + note,
+        "original_monetization": finding.original_monetization or finding.monetization,
+    })

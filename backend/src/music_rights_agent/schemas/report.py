@@ -2,9 +2,10 @@
 
 from datetime import datetime
 from enum import StrEnum
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic.json_schema import SkipJsonSchema
 
 from music_rights_agent.schemas.track import Platform, TrackInput
 from music_rights_agent.schemas.usage import NodeUsage
@@ -16,6 +17,9 @@ Check = Literal["license"] | Platform
 # May the track earn money on the platform (platform checks) / may the tool output be used
 # commercially with this plan (license check)? Judged by the LLM from retrieved policy text only.
 Monetization = Literal["allowed", "conditional", "not_allowed", "unclear"]
+
+# One duty that the policy text attaches to earning money (short, from a cited quote).
+Condition = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
 
 
 class Verdict(StrEnum):
@@ -43,7 +47,13 @@ class Finding(BaseModel):
     reasoning: str = Field(min_length=1)
     monetization: Monetization
     monetization_note: str = Field(min_length=1, max_length=500)
+    # Ongoing duties the text attaches to earning, each taken from a quote in `citations`.
+    # The code only checks the consistency with `monetization` (graph/checks.py).
+    monetization_conditions: list[Condition] = Field(default_factory=list)
     citations: list[Citation] = Field(default_factory=list)
+    # Set by code, never by the model (hidden from its schema): what the model said before the
+    # code changed `monetization`.
+    original_monetization: SkipJsonSchema[Monetization | None] = None
 
     @model_validator(mode="after")
     def _cited(self) -> "Finding":
@@ -51,6 +61,8 @@ class Finding(BaseModel):
             raise ValueError("a decided verdict needs at least one citation")
         if self.monetization != "unclear" and not self.citations:
             raise ValueError("a decided monetization needs at least one citation")
+        if self.monetization_conditions and not self.citations:
+            raise ValueError("monetization conditions need at least one citation")
         return self
 
 
@@ -87,6 +99,8 @@ class CheckResult(BaseModel):
     # LLM judgement from the policy text (see Monetization) ...
     monetization: Monetization
     monetization_note: str
+    monetization_conditions: list[str] = Field(default_factory=list)
+    original_monetization: Monetization | None = None  # the model's value, if code changed it
     # ... and the user's input flag (did they want to monetize?), shown side by side.
     intended_monetization: bool
     reasoning: str

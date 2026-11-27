@@ -44,11 +44,14 @@ Monetization (judged separately from the verdict, always filled in):
 may the tool output be used commercially with the plan and download status described?
 - Judge it even if the user does not intend to monetize. As for the verdict, the facts of the \
 track are fixed: do not assume the user changes them.
-- allowed: the policy says the track can earn money / be used commercially, and no ongoing duty \
-is attached to earning.
-- conditional: earning / commercial use is allowed but tied to an ONGOING duty stated in the \
-text that continues after release (for example keeping provenance metadata intact), even if \
-the user already meets the entry condition. "allowed" only if no such ongoing duty is attached.
+- monetization_conditions: every ONGOING duty the text attaches to earning / commercial use and \
+that continues after release (for example keeping provenance metadata intact), also if the user \
+already meets it. One short sentence each, taken from a quote you cite. Empty if there is none.
+- allowed: the policy says the track can earn money / be used commercially, and \
+monetization_conditions is empty.
+- conditional: earning / commercial use is allowed, with at least one monetization condition. \
+(The code turns allowed + conditions into conditional and conditional without a condition into \
+unclear.)
 - not_allowed: the text excludes earning / commercial use for this track.
 - unclear: the retrieved text says nothing about earning. Never guess.
 - A disclosure duty alone is NOT a monetization condition, unless the text links it to money.

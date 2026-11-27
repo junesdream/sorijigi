@@ -26,7 +26,7 @@ from langchain_core.messages import HumanMessage
 from langgraph.runtime import get_runtime
 
 from music_rights_agent.config import get_settings
-from music_rights_agent.graph.checks import verify_citations
+from music_rights_agent.graph.checks import reconcile_monetization, verify_citations
 from music_rights_agent.graph.prompts import CHECK_SYSTEM_PROMPT, build_check_message
 from music_rights_agent.graph.retry import NODE_MAX_ATTEMPTS, is_transient
 from music_rights_agent.graph.tools import make_search_tool
@@ -125,7 +125,7 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
             usage.include_earlier_calls(result.get("messages") or [])
             # The check name is fixed by the graph, not by the model.
             finding = result["structured_response"].model_copy(update={"check": check})
-            finding = verify_citations(finding)
+            finding = reconcile_monetization(verify_citations(finding))
         except TimeoutError:
             note = error = f"Check stopped: timed out after {settings.node_timeout_s:g} s."
             logger.warning("Check %s: %s", check, note)

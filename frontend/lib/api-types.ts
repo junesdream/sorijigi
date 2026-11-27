@@ -168,6 +168,10 @@ export interface components {
             monetization: "allowed" | "conditional" | "not_allowed" | "unclear";
             /** Monetization Note */
             monetization_note: string;
+            /** Monetization Conditions */
+            monetization_conditions?: string[];
+            /** Original Monetization */
+            original_monetization?: ("allowed" | "conditional" | "not_allowed" | "unclear") | null;
             /** Intended Monetization */
             intended_monetization: boolean;
             /** Reasoning */

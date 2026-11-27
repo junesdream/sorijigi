@@ -41,6 +41,24 @@ export function CheckCard({ result, sourcesOpen }: { result: CheckResult; source
           <SafeMarkdown>{result.monetization_note}</SafeMarkdown>
         </div>
       )}
+      {result.monetization_conditions && result.monetization_conditions.length > 0 && (
+        <div data-testid="monetization-conditions">
+          <p className="text-sm font-medium">Conditions for earning money</p>
+          <ul className="list-disc pl-5 text-sm">
+            {result.monetization_conditions.map((condition) => (
+              <li key={condition}>
+                <SafeMarkdown>{condition}</SafeMarkdown>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {result.original_monetization && (
+        <p className="text-xs text-muted-foreground" data-testid="monetization-adjusted">
+          The model first answered “{MONETIZATION_LABELS[result.original_monetization]}”. The result
+          was adjusted automatically (see the note above).
+        </p>
+      )}
       {result.obligations && result.obligations.length > 0 && (
         <div>
           <p className="text-sm font-medium">Required actions</p>
