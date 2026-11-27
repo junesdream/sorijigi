@@ -3,7 +3,8 @@
 data/audio_refs/ holds manifest.json (tracks), embeddings.npy (one row per track, same order) and
 mean.npy (mean of the reference rows). Chroma stores the *centered* reference vectors, so its
 cosine distance is the centered cosine of similarity.py. Only role "reference" tracks go in;
-"heldout" tracks stay out (evaluation negatives). Rebuilding is idempotent like the policy ingest.
+"heldout" tracks stay out (evaluation negatives), and so do references whose license page could
+not be verified (verified=false). Rebuilding is idempotent like the policy ingest.
 """
 
 import argparse
@@ -17,7 +18,7 @@ from chromadb.errors import NotFoundError
 
 from music_rights_agent.audio.similarity import center
 from music_rights_agent.config import get_settings
-from music_rights_agent.schemas.audio import AudioMatch, AudioRefManifest
+from music_rights_agent.schemas.audio import AudioMatch, AudioRef, AudioRefManifest
 
 COLLECTION = "audio_refs"
 HASH_KEY = "audio_refs_hash"
@@ -29,6 +30,13 @@ class AudioRefs:
     manifest: AudioRefManifest
     embeddings: np.ndarray  # (tracks, dim), unit vectors
     mean: np.ndarray  # (dim,), mean of the reference rows
+
+
+def searchable(manifest: AudioRefManifest) -> list[tuple[int, AudioRef]]:
+    """(row, track) of the references a user may be matched against: role reference AND verified."""
+    return [
+        (i, t) for i, t in enumerate(manifest.tracks) if t.role == "reference" and t.verified
+    ]
 
 
 def load_refs(directory: Path) -> AudioRefs:
@@ -46,6 +54,7 @@ def load_refs(directory: Path) -> AudioRefs:
 def refs_hash(refs: AudioRefs) -> str:
     """Changes when the manifest, the vectors or the model revision change."""
     digest = hashlib.sha256(refs.manifest.model_dump_json().encode())
+    digest.update(",".join(t.id for _, t in searchable(refs.manifest)).encode())  # the filter
     digest.update(np.ascontiguousarray(refs.embeddings).tobytes())
     digest.update(np.ascontiguousarray(refs.mean).tobytes())
     return digest.hexdigest()
@@ -70,7 +79,7 @@ def build_collection(refs: AudioRefs, client: chromadb.ClientAPI, force: bool = 
     collection = client.create_collection(
         COLLECTION, metadata={**DISTANCE_METADATA, HASH_KEY: current}
     )
-    rows = [(i, t) for i, t in enumerate(refs.manifest.tracks) if t.role == "reference"]
+    rows = searchable(refs.manifest)
     collection.add(
         ids=[t.id for _, t in rows],
         embeddings=center(refs.embeddings[[i for i, _ in rows]], refs.mean).tolist(),

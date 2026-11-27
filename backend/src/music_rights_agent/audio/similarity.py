@@ -1,10 +1,24 @@
 """Centered cosine similarity and top-k matches. Pure numpy: no torch, no model.
 
+`find_similar` (bottom) is the service: validate an upload, embed it with the shared pipeline and
+look up the nearest licensed references. It imports the audio extras only when it is called, so
+this module stays importable (and the math testable) without torch, soundfile or scipy.
+
 Raw cosine between CLAP embeddings of music is dominated by a direction every song shares.
 Subtracting the mean embedding of the reference set removes it (docs/evaluation/audio_spike.md).
 """
 
+from collections.abc import Callable
+from typing import TYPE_CHECKING
+
 import numpy as np
+
+if TYPE_CHECKING:
+    import chromadb
+
+    from music_rights_agent.audio.refs import AudioRefs
+    from music_rights_agent.config import Settings
+    from music_rights_agent.schemas.audio import AudioSimilarity
 
 
 def l2_normalize(x: np.ndarray) -> np.ndarray:
@@ -33,3 +47,51 @@ def top_k(
     scores = centered_scores(query, references, mean)
     order = np.argsort(-scores, kind="stable")[:k]
     return [(int(i), float(scores[i])) for i in order]
+
+
+def find_similar(
+    data: bytes,
+    k: int = 3,
+    *,
+    embedder: Callable[[np.ndarray, int], np.ndarray] | None = None,
+    refs: "AudioRefs | None" = None,
+    client: "chromadb.ClientAPI | None" = None,
+    settings: "Settings | None" = None,
+) -> "AudioSimilarity":
+    """The k licensed references that sound most similar to an uploaded track, best first.
+
+    A style hint only: no threshold, no verdict. The upload is validated first (size, format,
+    duration) and handled in memory; nothing is written to disk. `embedder` (waveform, rate ->
+    unit vector) defaults to the shared CLAP pipeline; tests pass a fake one.
+    """
+    import io
+
+    from music_rights_agent.audio import embed
+    from music_rights_agent.audio.constants import MODEL_ID
+    from music_rights_agent.audio.refs import build_collection, find_matches, load_refs, searchable
+    from music_rights_agent.audio.validation import validate_upload
+    from music_rights_agent.config import get_settings
+    from music_rights_agent.rag.store import get_client
+    from music_rights_agent.schemas.audio import AudioSimilarity, SimilarityHit
+
+    settings = settings or get_settings()
+    validate_upload(data, settings)
+    refs = refs or load_refs(settings.audio_refs_dir)
+    client = client or get_client()
+    build_collection(refs, client)  # no-op when the collection is up to date
+
+    wave, rate = embed.decode_mono(io.BytesIO(data))
+    vector = (embedder or embed.embed_waveform)(wave, rate)
+    matches = find_matches(client, vector, refs.mean, k)
+    hits = sorted(
+        (
+            SimilarityHit(
+                title=m.title, artist=m.artist, license=m.license, url=m.url, score=m.score
+            )
+            for m in matches
+        ),
+        key=lambda hit: -hit.score,
+    )
+    return AudioSimilarity(
+        hits=hits, model=MODEL_ID, reference_count=len(searchable(refs.manifest))
+    )

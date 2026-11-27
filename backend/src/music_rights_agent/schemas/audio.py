@@ -74,3 +74,57 @@ class AudioMatch(BaseModel):
     url: str
     verified: bool
     score: float  # centered cosine similarity, -1..1
+
+
+AUDIO_NOTE = (
+    "Sounds similar to the listed licensed references \u2013 a style hint, not evidence of "
+    "copying. Not legal advice."
+)
+
+
+class ValidatedAudio(BaseModel):
+    """What the upload validation found out about the file (from its header, not its name)."""
+
+    format: Literal["WAV", "FLAC", "MP3"]
+    duration_s: float
+    sample_rate: int
+    channels: int
+    size_bytes: int
+
+
+class SimilarityHit(BaseModel):
+    """One licensed reference that sounds similar. A hint with its license, never a verdict."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    artist: str
+    license: License
+    url: str
+    score: float  # centered cosine similarity, rounded to 2 decimals
+
+    @field_validator("score")
+    @classmethod
+    def _round(cls, value: float) -> float:
+        return round(value, 2)
+
+
+class AudioSimilarity(BaseModel):
+    """Result for an uploaded track: the most similar references, best first. No threshold."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    hits: list[SimilarityHit]
+    model: str
+    reference_count: int  # references searched (only those with a verified license)
+    note: Literal[
+        "Sounds similar to the listed licensed references \u2013 a style hint, not evidence of "
+        "copying. Not legal advice."
+    ] = AUDIO_NOTE
+
+    @model_validator(mode="after")
+    def _sorted(self) -> "AudioSimilarity":
+        scores = [hit.score for hit in self.hits]
+        if scores != sorted(scores, reverse=True):
+            raise ValueError("hits must be sorted by score, best first")
+        return self

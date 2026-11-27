@@ -44,12 +44,13 @@ def refs_dir(tmp_path) -> Path:
     return directory
 
 
-def test_only_reference_tracks_go_into_the_collection(refs_dir, client) -> None:
+def test_only_verified_reference_tracks_go_into_the_collection(refs_dir, client) -> None:
     assert build_collection(load_refs(refs_dir), client) is True
 
     stored = client.get_collection(COLLECTION)
-    assert stored.count() == 3
-    assert sorted(stored.get()["ids"]) == ["fma-0", "fma-1", "fma-2"]  # held-out stay out
+    assert stored.count() == 2
+    # fma-1 is a reference without a verified license, fma-3 and fma-4 are held out
+    assert sorted(stored.get()["ids"]) == ["fma-0", "fma-2"]
 
 
 def test_building_twice_is_a_no_op_and_changed_vectors_rebuild(refs_dir, client) -> None:
@@ -67,12 +68,12 @@ def test_find_matches_returns_nearest_reference_with_license_and_url(refs_dir, c
     build_collection(refs, client)
     mean = reference_mean(refs.embeddings[:3])
 
-    matches = find_matches(client, refs.embeddings[1], mean, k=2)
+    matches = find_matches(client, refs.embeddings[2], mean, k=2)
 
-    assert [m.id for m in matches][0] == "fma-1"
+    assert [m.id for m in matches][0] == "fma-2"
     assert matches[0].score == pytest.approx(1.0, abs=1e-3)
-    assert matches[0].license == "CC-BY 4.0" and matches[0].url.endswith("/1")
-    assert matches[0].verified is False and len(matches) == 2
+    assert matches[0].license == "CC-BY 4.0" and matches[0].url.endswith("/2")
+    assert matches[0].verified is True and len(matches) == 2
     assert matches[0].score >= matches[1].score
 
 

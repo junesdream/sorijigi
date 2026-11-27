@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     rate_limit_runs: str = "5/hour"  # POST /runs per client IP (slowapi syntax)
     daily_budget_usd: float = 2.0  # POST /runs is refused once today's (UTC) runs cost this much
     audio_enabled: bool = False  # audio similarity (needs the `audio` extra); off = never loaded
+    audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit, checked before decoding
+    audio_min_seconds: float = 10  # shorter uploads are rejected
+    audio_max_seconds: float = 600  # longer uploads are rejected
     data_dir: Path = Path("./data")
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"

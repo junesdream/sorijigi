@@ -7,7 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from music_rights_agent.audio.constants import EMBEDDING_DIM, MODEL_ID, MODEL_REVISION
-from music_rights_agent.audio.refs import load_refs
+from music_rights_agent.audio.refs import load_refs, searchable
 from music_rights_agent.schemas.audio import ALLOWED_LICENSES, AudioRef
 
 REFS_DIR = Path(__file__).resolve().parents[2] / "data" / "audio_refs"
@@ -35,6 +35,13 @@ def test_verified_tracks_have_a_verification_date(refs) -> None:
     for track in refs.manifest.tracks:
         if track.verified:
             assert track.verified_at is not None
+
+
+def test_only_verified_references_are_searchable(refs) -> None:
+    searchable_ids = {t.id for _, t in searchable(refs.manifest)}
+
+    assert searchable_ids == {t.id for t in refs.manifest.of_role("reference") if t.verified}
+    assert 25 <= len(searchable_ids) <= 30  # the unverified ones are left out, not the rest
 
 
 def test_one_track_per_artist_so_no_alternate_takes_of_references(refs) -> None:
