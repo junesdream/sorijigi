@@ -1,10 +1,10 @@
-# Retrieval evaluation (P8.1b, hybrid P8.2b)
+# Retrieval evaluation (P8.1b; hybrid ablation P8.2b)
 
 Question: does the retriever put the expected policy snapshot, and the expected section of it,
 at the top, for easy questions (P1) and for harder ones (v2)? Measured only; P8.1b did not change
-the retriever (the sections up to "Limits" describe that vector-only run; the last measured
-section, "Hybrid retrieval", adds the P8.2b hybrid mode). Script: `backend/evals/retrieval_eval.py`,
-raw rows (one per case and mode) in `backend/evals/results/retrieval_eval.csv`.
+the retriever. The section "Hybrid retrieval" reports a hybrid mode that was measured in P8.2b and
+then discarded. Script: `backend/evals/retrieval_eval.py` (vector search only), raw rows (one per
+case and source mode) in `backend/evals/results/retrieval_eval.csv`.
 
 ## Setup
 
@@ -87,15 +87,20 @@ What the misses have in common (observations from this run, no change made):
 
 ## Hybrid retrieval (P8.2b)
 
-`search_policy` can now rank with `RETRIEVAL_MODE=hybrid` (default `vector`): LangChain's
-`EnsembleRetriever` fuses a BM25 ranking (exact words) with the vector ranking by reciprocal rank
-fusion, per source and with the same source filter. Each ranking hands 8 candidates to the fusion
+**Measured in 8b82c2c, discarded.** The hybrid code (`RETRIEVAL_MODE`, `EnsembleRetriever`, BM25) and
+its three dependencies were removed again (P8.2c); the numbers below stay as the record, and the
+code is in commit 8b82c2c.
+
+In that commit `search_policy` could rank with `RETRIEVAL_MODE=hybrid` (default `vector`):
+LangChain's `EnsembleRetriever` fuses a BM25 ranking (exact words) with the vector ranking by
+reciprocal rank fusion, per source and with the same source filter. Each ranking hands 8 candidates to the fusion
 (`K_CANDIDATES`), the top k of the fused list is returned (same k as before), weights 0.5 / 0.5.
 BM25 uses lower-cased words, no stop words and no stemming, over the chunks stored in Chroma.
-The eval now runs every case in both retrieval modes and has a third set, **agent**: 10 queries
-that the check agents wrote in the P8.2a diagnosis run (with the sources of their node and the
-section that answers the query). They are not a random sample: they come from checks with a wrong or
-unstable monetization verdict, and two of them are the YPP queries that missed the right section.
+The eval ran every case in both retrieval modes and got a third set, **agent** (kept, vector only
+now): 10 queries that the check agents wrote in the P8.2a diagnosis run (with the sources of their
+node and the section that answers the query). They are not a random sample: they come from checks
+with a wrong or unstable monetization verdict, and two of them are the YPP queries that missed the
+right section.
 
 | set | filter | retrieval | n | file hit@1 | file hit@3 | file+section hit@1 | file+section hit@3 |
 |---|---|---|---|---|---|---|---|
@@ -112,8 +117,9 @@ unstable monetization verdict, and two of them are the YPP queries that missed t
 | agent | unfiltered | vector | 10 | 8/10 (80 %) | 10/10 (100 %) | 4/10 (40 %) | 6/10 (60 %) |
 | agent | unfiltered | hybrid | 10 | 7/10 (70 %) | 10/10 (100 %) | 4/10 (40 %) | 6/10 (60 %) |
 
-The vector rows reproduce the P8.1b numbers (the CSV column `mode` is now `filter`, and there is a
-new column `retrieval`).
+The vector rows reproduce the P8.1b numbers. The eval's CSV has the column `filter` (it was `mode`
+in P8.1b) and no hybrid rows any more; the vector-only run on all three sets gives the vector rows
+above.
 
 - **Hybrid is not better overall.** With the filter (what the nodes use) it is worse on the hard
   creator questions: v2 file hit@3 90 % -> 80 %, file+section hit@3 70 % -> 55 %, and hit@1 drops
@@ -166,6 +172,6 @@ new column `retrieval`).
 cd backend && uv run python evals/retrieval_eval.py
 ```
 
-About 2 minutes and about 170 embedding calls (one per search; the filtered mode searches
-once per source), for 40 cases x 2 source modes x 2 retrieval modes.
+About 1 minute and about 90 embedding calls (one per search; the filtered mode searches once per
+source), for 40 cases x 2 source modes.
 Writes `evals/results/retrieval_eval.csv` and prints the table and the misses above.

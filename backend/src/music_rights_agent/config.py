@@ -2,7 +2,6 @@
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
 
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -26,9 +25,6 @@ class Settings(BaseSettings):
     # low < audio_band_low, medium in between. Measured in docs/evaluation/audio_eval.md.
     audio_band_high: float = 0.90
     audio_band_low: float = 0.50
-    # How search_policy ranks the chunks of a source: "vector" (embeddings only) or "hybrid"
-    # (BM25 + embeddings, rank fusion). Measured in docs/evaluation/retrieval_eval.md.
-    retrieval_mode: Literal["vector", "hybrid"] = "vector"
     data_dir: Path = Path("./data")
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
