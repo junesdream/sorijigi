@@ -118,6 +118,9 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
                 ),
                 timeout=settings.node_timeout_s,
             )
+            # Calls of an interrupted attempt. A result without messages has nothing to add; the
+            # accounting must never turn a successful agent result into an error.
+            usage.include_earlier_calls(result.get("messages") or [])
             # The check name is fixed by the graph, not by the model.
             finding = result["structured_response"].model_copy(update={"check": check})
             finding = verify_citations(finding)

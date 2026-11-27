@@ -1,26 +1,8 @@
 """API skeleton tests: real lifespan and SQLite on a temp file, no LLM calls."""
 
-import pytest
-from fastapi.testclient import TestClient
+from conftest import VALID
 
-from music_rights_agent.api.main import create_app
-from music_rights_agent.config import Settings
 from music_rights_agent.storage.runs import get_run
-
-VALID = {
-    "title": "Song",
-    "artist": "Artist",
-    "ai_tool": "suno",
-    "target_platforms": ["spotify"],
-    "monetize": True,
-}
-
-
-@pytest.fixture
-def client(tmp_path):
-    # Settings override: the app gets its own Settings with a temp data_dir (-> temp app.db).
-    with TestClient(create_app(Settings(data_dir=tmp_path))) as c:
-        yield c
 
 
 def test_health_ok(client) -> None:

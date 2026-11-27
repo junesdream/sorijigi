@@ -13,7 +13,8 @@ from pathlib import Path
 
 from langgraph.types import Command
 
-from music_rights_agent.graph.builder import DURABILITY, build_graph, run_config
+from music_rights_agent.graph.builder import build_graph, run_config
+from music_rights_agent.graph.runner import initial_state, run_kwargs
 from music_rights_agent.rag.ingest import build_index
 from music_rights_agent.schemas.eval import EvalCase
 from music_rights_agent.schemas.report import Report
@@ -84,9 +85,7 @@ async def run(thread_id: str, case: EvalCase | None) -> None:
     print(f"thread_id: {thread_id}   (resume with: --resume {thread_id})")
     async with build_graph() as graph:
         if case is not None:
-            state = await graph.ainvoke(
-                {"track": case.input}, config=config, durability=DURABILITY
-            )
+            state = await graph.ainvoke(initial_state(case.input), **run_kwargs(thread_id))
         else:
             snapshot = await graph.aget_state(config)
             if not snapshot.values:
@@ -96,7 +95,7 @@ async def run(thread_id: str, case: EvalCase | None) -> None:
                 print_report(snapshot.values["report"])
                 return
             print(f"Resuming at: {', '.join(snapshot.next)}")
-            state = await graph.ainvoke(None, config=config, durability=DURABILITY)
+            state = await graph.ainvoke(None, **run_kwargs(thread_id))
         while interrupts := state.get("__interrupt__"):
             payload = interrupts[0].value
             if payload.get("error"):
@@ -107,9 +106,7 @@ async def run(thread_id: str, case: EvalCase | None) -> None:
             except (EOFError, KeyboardInterrupt):
                 print(f"\nNo decision given; the run stays paused. thread_id: {thread_id}")
                 return
-            state = await graph.ainvoke(
-                Command(resume=decision), config=config, durability=DURABILITY
-            )
+            state = await graph.ainvoke(Command(resume=decision), **run_kwargs(thread_id))
     print_report(state["report"])
     print(f"\nthread_id: {thread_id}")
 

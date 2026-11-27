@@ -147,3 +147,19 @@
 
 **Learned:** `TestClient` only runs the lifespan inside a `with` block. The aiosqlite connection lives in the TestClient's event loop, so tests read it back through `client.portal`.
 
+## Step 20: Event stream with SSE (P5.2)
+
+**What:** `GET /runs/{id}/stream` streams the graph with sse-starlette. One endpoint does start and resume (decision 17): no checkpoint → start with the stored input; paused → only `review_required`; finished → only `done`; otherwise resume with `astream(None)`. Stream modes `tasks` (node_started) and `updates` (node_finished, review_required). Run config moved from the CLI to `graph/runner.py`, so CLI and API share one path. A second stream on the same run gets 409; new status `interrupted` after a disconnect.
+
+**Why:** Live status per step for the UI (STL tip, OpenHands event stream). `tasks` mode is built into LangGraph, so no node has to emit start events itself.
+
+**Alternative:** Polling `GET /runs/{id}` (no live status, more requests); WebSockets (two-way not needed); a separate `POST /resume` endpoint (more API surface, resume less visible in the demo).
+
+**Learned:** Every reconnect after a disconnect is a real resume test: the stream simply continues at the first unfinished node.
+
+## Step 21: Disconnect must cancel the running node
+
+**What:** `stream_run` runs `graph.astream` in its own task and passes chunks through a queue; on disconnect it cancels that task and waits for it (shielded). Usage of model calls made before an interruption is recovered from the agent's saved messages. The run id is claimed inside the generator and released in `finally`.
+
+**Why:** A real resume test showed spotify with 0 tokens, 0 cost and 0.013 s after resume, while `cost_complete` was true. Root cause (checked in the
+

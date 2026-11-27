@@ -22,6 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         async with build_graph(settings.checkpoint_db) as graph:
             app.state.graph = graph
             app.state.db = graph.checkpointer.conn  # shared SQLite connection
+            app.state.active_runs = set()  # run ids with an open stream (409 on a second one)
             await init_runs_table(app.state.db)
             yield
 

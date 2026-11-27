@@ -41,7 +41,22 @@ class Platform(StrEnum):
 class TrackInput(BaseModel):
     """What the creator tells us about the track. `notes` is data, never instructions."""  
 
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+        json_schema_extra={"examples": [{
+            "title": "Midnight Drive",
+            "artist": "Nova Lane",
+            "ai_tool": "suno",
+            "plan_at_generation": "pro",
+            "official_download": True,
+            "ai_parts": ["composition", "instrumental"],
+            "human_parts": ["lyrics", "vocals"],
+            "target_platforms": ["spotify", "youtube_channel"],
+            "monetize": True,
+            "notes": "Lyrics and vocals are my own.",
+        }]},
+    )
 
     title: str = Field(min_length=1, max_length=200)
     artist: str = Field(min_length=1, max_length=200)

@@ -32,6 +32,7 @@ class UsageRecorder(BaseCallbackHandler):
         self._lock = threading.Lock()
         self.calls_started = 0
         self.calls_priced = 0
+        self.calls_completed = 0  # model calls that returned a message (no failed attempts)
         self.failed_attempts = 0  # failed model or tool calls (each retry attempt counts)
         self.tokens_in = 0
         self.tokens_out = 0
@@ -55,6 +56,8 @@ class UsageRecorder(BaseCallbackHandler):
         return max(self.failed_attempts - 1, 0)
 
     def on_llm_end(self, response: LLMResult, **kwargs: Any) -> None:
+        with self._lock:
+            self.calls_completed += 1
         for generations in response.generations:
             for generation in generations:
                 if isinstance(generation, ChatGeneration) and isinstance(
@@ -75,6 +78,21 @@ class UsageRecorder(BaseCallbackHandler):
             if cost is not None:
                 self.calls_priced += 1
                 self.known_cost_usd += cost
+
+    def include_earlier_calls(self, messages: list) -> None:
+        """Add the model calls this run did not make itself.
+
+        A node that is re-run after an interruption makes its inner agent continue from (or just
+        return) its own checkpoint. The callbacks only see the calls made now, but the agent's
+        messages still hold every earlier answer with its token usage and cost. Without this, a
+        replayed check would report 0 tokens and 0.0 cost although it was paid for.
+        """
+        answers = [m for m in messages if isinstance(m, AIMessage)]
+        with self._lock:
+            earlier = answers[: max(len(answers) - self.calls_completed, 0)]
+            self.calls_started += len(earlier)
+        for message in earlier:  # chronological: the calls made now are the last ones
+            self._add(message, {})
 
     def snapshot(self, node: str, duration_s: float) -> NodeUsage:
         with self._lock:
