@@ -78,6 +78,9 @@ export function useRun(runId: string) {
   }, [runId, apply, start]);
 
   const stop = useCallback(() => stream.current?.abort(), []);
+  const reload = useCallback(async () => {
+    apply(await fetchRun(runId));
+  }, [runId, apply]);
 
-  return { view, steps, streaming, error, stop, resume: start };
+  return { view, steps, streaming, error, stop, resume: start, reload };
 }

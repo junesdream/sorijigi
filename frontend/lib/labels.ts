@@ -52,3 +52,24 @@ export const VERDICT_LABELS: Record<Schemas["Verdict"], string> = {
 export function labelOptions<V extends string>(labels: Record<V, string>) {
   return (Object.keys(labels) as V[]).map((value) => ({ value, label: labels[value] }));
 }
+
+type CheckResult = Schemas["CheckResult"];
+
+// "license" is the AI tool's terms; every other check is one platform.
+export function checkLabel(check: CheckResult["check"]): string {
+  return check === "license" ? "AI tool license" : PLATFORM_LABELS[check];
+}
+
+export const MONETIZATION_LABELS: Record<CheckResult["monetization"], string> = {
+  allowed: "Allowed",
+  conditional: "Allowed under conditions",
+  not_allowed: "Not allowed",
+  unclear: "Unclear",
+};
+
+export const REPORT_STATUS_LABELS: Record<Schemas["ReportStatus"], string> = {
+  draft: "Draft",
+  approved: "Approved",
+  edited: "Edited by reviewer",
+  rejected: "Rejected",
+};

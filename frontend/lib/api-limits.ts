@@ -5,3 +5,7 @@ export const TRACK_LIMITS = {
   "aiToolOtherNameMax": 100,
   "notesMax": 1000
 } as const;
+export const REVIEW_LIMITS = {
+  "commentMax": 2000,
+  "overrideNoteMax": 1000
+} as const;

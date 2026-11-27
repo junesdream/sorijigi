@@ -1,5 +1,4 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 // The message under the timeline for the state the run is in.
 export function RunBanner({
@@ -28,26 +27,11 @@ export function RunBanner({
         </Alert>
       )}
       {status === "review_required" && (
-        <>
-          <Alert>
-            <AlertTitle>Ready for human review</AlertTitle>
-            <AlertDescription>The draft report is complete and waits for a decision.</AlertDescription>
-          </Alert>
-          <Placeholder title="Draft report and review" />
-        </>
+        <Alert>
+          <AlertTitle>Ready for human review</AlertTitle>
+          <AlertDescription>The draft report is complete and waits for a decision.</AlertDescription>
+        </Alert>
       )}
-      {status === "done" && <Placeholder title="Final report" />}
     </div>
-  );
-}
-
-function Placeholder({ title }: { title: string }) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-      </CardHeader>
-      <CardContent className="text-sm text-muted-foreground">Coming in P6.4.</CardContent>
-    </Card>
   );
 }

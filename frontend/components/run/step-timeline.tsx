@@ -1,9 +1,10 @@
 import { CheckIcon, CircleDashedIcon, Loader2Icon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { VerdictBadge } from "@/components/verdict-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCost, formatDuration } from "@/lib/format";
-import { PLATFORM_LABELS, VERDICT_LABELS } from "@/lib/labels";
+import { PLATFORM_LABELS } from "@/lib/labels";
 import { nodeOrder, type RunViewData, type Step, type Steps } from "@/lib/run-steps";
 
 type Platform = keyof typeof PLATFORM_LABELS;
@@ -16,12 +17,6 @@ const STATIC_LABELS: Record<string, string> = {
 
 function stepLabel(node: string): string {
   return STATIC_LABELS[node] ?? PLATFORM_LABELS[node as Platform] ?? node;
-}
-
-function verdictVariant(verdict: NonNullable<Step["verdict"]>) {
-  if (verdict === "allowed") return "default";
-  if (verdict === "not_allowed") return "destructive";
-  return verdict === "allowed_with_conditions" ? "secondary" : "outline";
 }
 
 function StepIcon({ status, waiting }: { status: Step["status"]; waiting: boolean }) {
@@ -41,7 +36,7 @@ function StepRow({ node, step, runStatus }: { node: string; step: Step; runStatu
       <span className="flex-1 text-sm">{stepLabel(node)}</span>
       {waiting && <Badge variant="outline">Waiting for review</Badge>}
       {skipped && <Badge variant="outline">Not run</Badge>}
-      {step.verdict && <Badge variant={verdictVariant(step.verdict)}>{VERDICT_LABELS[step.verdict]}</Badge>}
+      {step.verdict && <VerdictBadge verdict={step.verdict} />}
       {step.durationS != null && (
         <span className="w-32 text-right text-xs text-muted-foreground">
           {formatCost(step.costUsd)} · {formatDuration(step.durationS)}

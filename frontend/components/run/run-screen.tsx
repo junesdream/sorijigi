@@ -3,6 +3,8 @@
 import Link from "next/link";
 
 import { InputSummary } from "@/components/run/input-summary";
+import { ReportView } from "@/components/report/report-view";
+import { ReviewForm } from "@/components/review/review-form";
 import { RunBanner } from "@/components/run/run-banner";
 import { RunControls } from "@/components/run/run-controls";
 import { StepTimeline } from "@/components/run/step-timeline";
@@ -12,7 +14,7 @@ import { totalCost } from "@/lib/run-steps";
 import { useRun } from "@/lib/use-run";
 
 export function RunScreen({ runId }: { runId: string }) {
-  const { view, steps, streaming, error, stop, resume } = useRun(runId);
+  const { view, steps, streaming, error, stop, resume, reload } = useRun(runId);
 
   if (!view) {
     return error ? (
@@ -49,6 +51,15 @@ export function RunScreen({ runId }: { runId: string }) {
         onResume={resume}
       />
       <RunBanner status={status} streaming={streaming} error={error} />
+      {view.report && <ReportView report={view.report} />}
+      {status === "review_required" && view.report && (
+        <ReviewForm
+          runId={runId}
+          report={view.report}
+          reviewError={view.review_error}
+          onSubmitted={reload}
+        />
+      )}
     </div>
   );
 }

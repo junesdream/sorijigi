@@ -1,0 +1,25 @@
+import type { components } from "@/lib/api-types";
+import { safeHttpUrl } from "@/lib/safe-url";
+
+type Evidence = components["schemas"]["Evidence"];
+
+// All text is rendered as plain text (React escapes it); the link only for http(s).
+export function EvidenceItem({ evidence }: { evidence: Evidence }) {
+  const href = safeHttpUrl(evidence.url);
+  const source = evidence.source ? `${evidence.source} · ${evidence.file}` : evidence.file;
+  return (
+    <li className="flex flex-col gap-1">
+      <blockquote className="border-l-2 pl-3 text-sm whitespace-pre-wrap">{evidence.quote}</blockquote>
+      <p className="text-xs text-muted-foreground">
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            {source}
+          </a>
+        ) : (
+          source
+        )}
+        {evidence.as_of && ` · snapshot ${evidence.as_of}`}
+      </p>
+    </li>
+  );
+}

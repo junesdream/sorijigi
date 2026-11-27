@@ -214,3 +214,11 @@
 
 **Learned:** The React lint rule `set-state-in-effect` caught a real issue: loading moved into a plain `fetchRun()` function, and state is only set in async callbacks. Fix the root cause instead of disabling the rule.
 
+## Step 27: Human review view and final report (P6.4)
+
+**What:** Draft and final report share one read-only view: verdict, reasoning, monetization, required actions, quotes with source link and snapshot date, list of snapshots used, "Not legal advice". In `review_required` a form lets the reviewer accept or override each platform verdict (override needs a reason) and add a comment. `POST /runs/{id}/review` resumes the graph and returns the final report in the same request; the client reloads `GET /runs/{id}` once. The final report shows "Reviewed by a human" and each override (model verdict → reviewer verdict + reason).
+
+**Why:** HITL is visible and auditable: nothing is final without a human, and every change by the human is recorded next to the model's original verdict. All LLM and snapshot text is rendered as plain text and only http(s) links are allowed (`rel="noopener noreferrer"`), so injected content in a snapshot or model output cannot run as HTML.
+
+**Alternative:** Rendering model output as HTML/markdown
+
