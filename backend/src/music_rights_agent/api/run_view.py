@@ -2,13 +2,14 @@
 
 from typing import Any
 
+from music_rights_agent.audio.bands import parse_stored
+from music_rights_agent.config import Settings
 from music_rights_agent.graph.builder import run_config
-from music_rights_agent.schemas.audio import AudioSimilarity
 from music_rights_agent.schemas.run import FindingSummary, RunView
 from music_rights_agent.schemas.track import TrackInput
 
 
-async def build_run_view(graph: Any, run: dict) -> RunView:
+async def build_run_view(graph: Any, run: dict, settings: Settings) -> RunView:
     snapshot = await graph.aget_state(run_config(run["run_id"]))
     values = snapshot.values or {}
     usage = values.get("usage", [])
@@ -30,5 +31,5 @@ async def build_run_view(graph: Any, run: dict) -> RunView:
         total_cost_usd=values.get("total_cost_usd", 0.0),
         cost_complete=all(u.cost_usd is not None for u in usage),
         review_error=review_error,
-        audio=AudioSimilarity.model_validate_json(audio_json) if audio_json else None,
+        audio=parse_stored(audio_json, settings) if audio_json else None,  # bands: current limits
     )

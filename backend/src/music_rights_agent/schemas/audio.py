@@ -92,6 +92,9 @@ class ValidatedAudio(BaseModel):
     size_bytes: int
 
 
+Band = Literal["high", "medium", "low"]  # how close the score is to the altered-copy range
+
+
 class SimilarityHit(BaseModel):
     """One licensed reference that sounds similar. A hint with its license, never a verdict."""
 
@@ -102,6 +105,7 @@ class SimilarityHit(BaseModel):
     license: License
     url: str
     score: float  # centered cosine similarity, rounded to 2 decimals
+    band: Band  # from the score and the AUDIO_BAND_* settings (audio/bands.py), never stored
 
     @field_validator("score")
     @classmethod
@@ -110,21 +114,28 @@ class SimilarityHit(BaseModel):
 
 
 class AudioSimilarity(BaseModel):
-    """Result for an uploaded track: the most similar references, best first. No threshold."""
+    """Result for an uploaded track: the most similar references, best first.
+
+    Each hit has a band (high / medium / low) and `top_band` is the band of the best hit. The
+    bands come from the settings (docs/evaluation/audio_eval.md): a hint, never a verdict.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
     hits: list[SimilarityHit]
     model: str
     reference_count: int  # references searched (only those with a verified license)
+    top_band: Band | None  # band of hits[0]; None only when there are no hits
     note: Literal[
         "Sounds similar to the listed licensed references \u2013 a style hint, not evidence of "
         "copying. Not legal advice."
     ] = AUDIO_NOTE
 
     @model_validator(mode="after")
-    def _sorted(self) -> "AudioSimilarity":
+    def _consistent(self) -> "AudioSimilarity":
         scores = [hit.score for hit in self.hits]
         if scores != sorted(scores, reverse=True):
             raise ValueError("hits must be sorted by score, best first")
+        if self.top_band != (self.hits[0].band if self.hits else None):
+            raise ValueError("top_band must be the band of the best hit")
         return self

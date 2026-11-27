@@ -27,7 +27,8 @@ async def _existing_run(request: Request, run_id: str) -> dict:
     responses={**responses.UNAUTHORIZED, **responses.NOT_FOUND},
 )
 async def get_run_view(run_id: str, request: Request) -> RunView:
-    return await build_run_view(request.app.state.graph, await _existing_run(request, run_id))
+    run = await _existing_run(request, run_id)
+    return await build_run_view(request.app.state.graph, run, request.app.state.settings)
 
 
 @router.post(

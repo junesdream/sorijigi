@@ -3,6 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,6 +21,10 @@ class Settings(BaseSettings):
     audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit, checked before decoding
     audio_min_seconds: float = 10  # shorter uploads are rejected
     audio_max_seconds: float = 600  # longer uploads are rejected
+    # Score bands of the audio hint (top-1 score shown with two decimals): high >= audio_band_high,
+    # low < audio_band_low, medium in between. Measured in docs/evaluation/audio_eval.md.
+    audio_band_high: float = 0.90
+    audio_band_low: float = 0.50
     data_dir: Path = Path("./data")
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
@@ -32,6 +37,12 @@ class Settings(BaseSettings):
     recursion_limit: int = 40  # LangGraph steps per graph run
     max_retries: int = 2  # retries of ONE model/tool call after a transient error
     retry_initial_delay_s: float = 1.0  # first backoff delay; doubles with every retry
+
+    @model_validator(mode="after")
+    def _bands_in_order(self) -> "Settings":
+        if self.audio_band_low > self.audio_band_high:
+            raise ValueError("AUDIO_BAND_LOW must not be greater than AUDIO_BAND_HIGH")
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:

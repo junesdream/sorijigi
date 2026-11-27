@@ -15,6 +15,7 @@ from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
 from music_rights_agent.api import responses
+from music_rights_agent.audio.bands import with_bands
 from music_rights_agent.audio.errors import AudioValidationError
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio import AudioSimilarity
@@ -136,9 +137,10 @@ def create_router(limiter: Limiter, settings: Settings) -> APIRouter:
                 return _busy()
             await state.audio_lock.acquire()  # free: returns at once, no other task can slip in
             try:  # one analysis at a time (CPU, RAM)
-                result = await run_in_threadpool(_analyse, data)
+                analysed = await run_in_threadpool(_analyse, data)
             finally:
                 state.audio_lock.release()
+            result = with_bands(analysed, settings)  # the limits of this app, not of the worker
             if not await set_audio(state.db, run_id, result.model_dump_json()):
                 raise HTTPException(status.HTTP_409_CONFLICT, "audio_already_analysed")
             return result

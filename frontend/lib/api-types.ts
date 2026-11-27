@@ -130,7 +130,10 @@ export interface components {
         };
         /**
          * AudioSimilarity
-         * @description Result for an uploaded track: the most similar references, best first. No threshold.
+         * @description Result for an uploaded track: the most similar references, best first.
+         *
+         *     Each hit has a band (high / medium / low) and `top_band` is the band of the best hit. The
+         *     bands come from the settings (docs/evaluation/audio_eval.md): a hint, never a verdict.
          */
         AudioSimilarity: {
             /** Hits */
@@ -139,6 +142,8 @@ export interface components {
             model: string;
             /** Reference Count */
             reference_count: number;
+            /** Top Band */
+            top_band: ("high" | "medium" | "low") | null;
             /**
              * Note
              * @default Sounds similar to the listed licensed references – a style hint, not evidence of copying. Not legal advice.
@@ -431,6 +436,11 @@ export interface components {
             url: string;
             /** Score */
             score: number;
+            /**
+             * Band
+             * @enum {string}
+             */
+            band: "high" | "medium" | "low";
         };
         /**
          * TrackInput

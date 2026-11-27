@@ -60,13 +60,15 @@ def find_similar(
 ) -> "AudioSimilarity":
     """The k licensed references that sound most similar to an uploaded track, best first.
 
-    A style hint only: no threshold, no verdict. The upload is validated first (size, format,
-    duration) and handled in memory; nothing is written to disk. `embedder` (waveform, rate ->
-    unit vector) defaults to the shared CLAP pipeline; tests pass a fake one.
+    A style hint only: each hit gets a band (audio/bands.py), never a verdict. The upload is
+    validated first (size, format, duration) and handled in memory; nothing is written to disk.
+    `embedder` (waveform, rate -> unit vector) defaults to the shared CLAP pipeline; tests pass a
+    fake one.
     """
     import io
 
     from music_rights_agent.audio import embed
+    from music_rights_agent.audio.bands import band_of
     from music_rights_agent.audio.constants import MODEL_ID
     from music_rights_agent.audio.refs import build_collection, find_matches, load_refs, searchable
     from music_rights_agent.audio.validation import validate_upload
@@ -86,12 +88,15 @@ def find_similar(
     hits = sorted(
         (
             SimilarityHit(
-                title=m.title, artist=m.artist, license=m.license, url=m.url, score=m.score
+                title=m.title, artist=m.artist, license=m.license, url=m.url,
+                score=round(m.score, 2),  # the shown score decides the band
+                band=band_of(round(m.score, 2), settings),
             )
             for m in matches
         ),
         key=lambda hit: -hit.score,
     )
     return AudioSimilarity(
-        hits=hits, model=MODEL_ID, reference_count=len(searchable(refs.manifest))
+        hits=hits, model=MODEL_ID, reference_count=len(searchable(refs.manifest)),
+        top_band=hits[0].band if hits else None,
     )

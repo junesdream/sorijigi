@@ -11,6 +11,7 @@ import pytest
 sf = pytest.importorskip("soundfile")
 pytest.importorskip("scipy")
 
+from music_rights_agent.audio.bands import band_of  # noqa: E402
 from music_rights_agent.audio.refs import load_refs, searchable  # noqa: E402
 from music_rights_agent.audio.similarity import find_similar  # noqa: E402
 from music_rights_agent.audio.validation import AudioValidationError  # noqa: E402
@@ -67,6 +68,20 @@ def test_top_three_hits_are_sorted_and_carry_license_and_url(refs, client) -> No
         assert hit.score == round(hit.score, 2)  # two decimals
 
 
+def test_every_hit_has_a_band_from_the_settings_and_top_band_is_the_best_ones(
+    refs, client
+) -> None:
+    row, _ = searchable(refs.manifest)[4]
+    fake = embedder_returning(refs.embeddings[row])
+
+    result = search(fake, refs, client, k=5)
+
+    assert result.hits[0].score == 1.0 and result.top_band == "high"
+    assert result.top_band == result.hits[0].band
+    for hit in result.hits:
+        assert hit.band == band_of(hit.score, SETTINGS)
+
+
 def test_only_verified_references_are_searched_and_counted(refs, client) -> None:
     unverified = [t for t in refs.manifest.of_role("reference") if not t.verified]
     row = row_of(refs, unverified[0].id) if unverified else 0
@@ -87,7 +102,8 @@ def test_the_result_is_a_hint_with_a_fixed_note_and_the_model_name(refs, client)
     assert result.note == AUDIO_NOTE and result.model == "laion/clap-htsat-unfused"
     assert "not evidence of copying" in result.note and "Not legal advice" in result.note
     assert "copied" not in result.model_dump_json().lower()
-    assert set(result.model_dump()) == {"hits", "model", "reference_count", "note"}  # no verdict
+    keys = {"hits", "model", "reference_count", "top_band", "note"}
+    assert set(result.model_dump()) == keys  # bands, but no verdict
 
 
 def test_an_invalid_upload_is_rejected_before_the_embedder_runs(refs, client) -> None:

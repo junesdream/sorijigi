@@ -1,5 +1,7 @@
 """POST /runs/{id}/audio without the audio extra: the analysis is replaced by a fake."""
 
+import json
+
 import pytest
 from conftest import VALID
 
@@ -7,14 +9,15 @@ from music_rights_agent.api import audio as audio_api
 from music_rights_agent.audio.errors import AudioValidationError
 from music_rights_agent.schemas.audio import AUDIO_NOTE, AudioSimilarity, SimilarityHit
 from music_rights_agent.schemas.run import RunStatus
-from music_rights_agent.storage.runs import set_status
+from music_rights_agent.storage.runs import set_audio, set_status
 
 HIT = SimilarityHit(
     title="Song", artist="Artist", license="CC-BY 4.0", url="http://freemusicarchive.org/x",
-    score=0.5,
+    score=0.5, band="medium",
 )
 RESULT = AudioSimilarity(
-    hits=[HIT], model="laion/clap-htsat-unfused", reference_count=28, note=AUDIO_NOTE
+    hits=[HIT], model="laion/clap-htsat-unfused", reference_count=28, top_band="medium",
+    note=AUDIO_NOTE,
 )
 
 
@@ -84,11 +87,36 @@ def test_upload_returns_the_similarity_and_the_run_view_has_it(on, analysis) -> 
     body = response.json()
     assert body["hits"][0] == {
         "title": "Song", "artist": "Artist", "license": "CC-BY 4.0",
-        "url": "http://freemusicarchive.org/x", "score": 0.5,
+        "url": "http://freemusicarchive.org/x", "score": 0.5, "band": "medium",
     }
+    assert body["top_band"] == "medium"
     assert body["reference_count"] == 28 and body["note"] == AUDIO_NOTE
     assert on.get(f"/runs/{run_id}").json()["audio"] == body  # stored with the run
     assert analysis.calls == [500]
+
+
+def test_the_bands_use_the_limits_of_the_app_not_those_of_the_analysis(
+    make_client, analysis
+) -> None:
+    client = make_client(audio_enabled=True, audio_band_high=0.4, audio_band_low=0.1)
+    run_id = new_run(client)
+
+    body = upload(client, run_id).json()  # the fake analysis says "medium" for 0.5
+
+    assert body["hits"][0]["band"] == "high" and body["top_band"] == "high"
+    assert client.get(f"/runs/{run_id}").json()["audio"] == body
+
+
+def test_an_old_stored_result_without_bands_gets_them_in_the_run_view(on) -> None:
+    run_id = new_run(on)
+    old = {"hits": [{"title": "Song", "artist": "Artist", "license": "CC-BY 4.0",
+                     "url": "http://freemusicarchive.org/x", "score": 0.93}],
+           "model": "laion/clap-htsat-unfused", "reference_count": 28, "note": AUDIO_NOTE}
+    on.portal.call(set_audio, on.app.state.db, run_id, json.dumps(old))  # as stored before P7.5b
+
+    audio = on.get(f"/runs/{run_id}").json()["audio"]
+
+    assert audio["hits"][0]["band"] == "high" and audio["top_band"] == "high"
 
 
 def test_a_run_without_audio_has_audio_null(on) -> None:
