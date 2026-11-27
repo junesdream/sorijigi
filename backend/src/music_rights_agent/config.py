@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
-    frontend_origin: str = "http://localhost:3000"
+    cors_origins: str = "http://localhost:3000"  # comma-separated list of allowed origins
     data_dir: Path = Path("./data")
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     recursion_limit: int = 40  # LangGraph steps per graph run
     max_retries: int = 2  # retries of ONE model/tool call after a transient error
     retry_initial_delay_s: float = 1.0  # first backoff delay; doubles with every retry
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
     @property
     def chroma_dir(self) -> Path:

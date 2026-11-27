@@ -136,3 +136,14 @@
 **Alternative:** Keep async durability (slightly faster) and accept rare repeats, or build our own step log. Both conflict with "no repeated work" or "library first".
 
 **Learned:** Test the crash window, not only the happy path: the bug only showed up when cancelling right after a node update. Result: 7/7 resumed, only the interrupted node ran twice.
+
+## Step 19: API skeleton and run storage (P5.1)
+
+**What:** FastAPI app factory `create_app(settings=None)` with a lifespan that builds the graph and the AsyncSqliteSaver once (same `build_graph` as the CLI). `POST /runs` validates the form with the `TrackInput` schema and stores it in a small `runs` table in the same SQLite file as the checkpoints. It returns a `run_id` (= LangGraph `thread_id`) and does not start the graph. CORS origins come from `CORS_ORIGINS`.
+
+**Why:** The stream endpoint (decision 17) needs the input before the first checkpoint exists. A table survives restarts, an in-memory dict would not. Validation at the API edge with Pydantic replaces a separate validation node (decision 34). The factory with optional settings lets tests use a temporary database without env vars or cache tricks.
+
+**Alternative:** Write the input as a first checkpoint with `update_state` (less obvious, mixes form data with graph state); keep runs in memory (lost on restart); start the graph directly in `POST /runs` (no clean resume path).
+
+**Learned:** `TestClient` only runs the lifespan inside a `with` block. The aiosqlite connection lives in the TestClient's event loop, so tests read it back through `client.portal`.
+
