@@ -66,7 +66,7 @@
 - **Alternative:** A Udio-specific rule – rejected, it would hide the real problem and not scale.
 - **Learned:** Prompt changes need a full eval run, not just the failing case.
 
-## Step N: Wire all platform nodes with conditional routing
+## Step 12: Wire all platform nodes with conditional routing
 
 **What:** All six platform nodes are built by one factory (`make_platform_node`). `graph/routing.py` holds a fixed `PLATFORM_ORDER` and a router: after `license_check` and after each platform node, the graph goes to the next *selected* platform or to `AFTER_PLATFORMS` (END for now). There is no `validate_input` node; input is validated by the Pydantic schema at the API.
 
@@ -76,7 +76,7 @@
 
 **Learned:** Routing belongs in the graph's edges, not inside the nodes. Tests with a fake `run_check` check the order without API cost.
 
-## Step N: Draft report, human review, finalize
+## Step 13: Draft report, human review, finalize
 
 **What:** `build_report` aggregates findings into a draft (no LLM). `human_review` pauses with `interrupt()` and validates the resume value as `ReviewDecision` (approve / edit / reject). `finalize` sets the status and keeps `original_verdict` for every human override. An invalid review answer pauses again with an error message. Evals use `InMemorySaver`.
 
@@ -86,7 +86,7 @@
 
 **Learned:** On resume, the interrupted node runs again from the start, so nothing with side effects may come before `interrupt()`.
 
-## Step N: Monetization as an LLM judgement
+## Step 14: Monetization as an LLM judgement
 
 **What:** Every finding has `monetization` (allowed / conditional / not_allowed / unclear) plus a short note, filled by the LLM from the retrieved policy chunks. A decided monetization needs a verified quote, otherwise it becomes `unclear`. The report shows it next to `intended_monetization` (the input flag). 40 labels were confirmed by me; `monetization_accuracy` is a separate metric.
 
