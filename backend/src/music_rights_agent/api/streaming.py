@@ -1,5 +1,6 @@
 """Service behind GET /runs/{run_id}/stream: start, resume or just report a run as events."""
 
+import logging
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -18,6 +19,8 @@ from music_rights_agent.schemas.events import ErrorEvent
 from music_rights_agent.schemas.run import RunStatus
 from music_rights_agent.schemas.track import TrackInput
 from music_rights_agent.storage.runs import finish_run, set_status
+
+logger = logging.getLogger(__name__)
 
 
 def to_sse(event: Event) -> dict[str, str]:
@@ -78,6 +81,8 @@ async def run_events(
                 status = RunStatus.DONE
                 yield to_sse(done_event(final.values["report"].status))
         except Exception as exc:  # a failed node: checkpoints stay, the stream can be resumed
+            # the client only gets a short text, the log gets the traceback
+            logger.exception("Run %s failed while streaming", run_id)
             status = RunStatus.ERROR
             yield to_sse(error_event(exc))
     finally:

@@ -7,6 +7,7 @@ reason is recorded in errors.
 """
 
 import asyncio
+import logging
 import time
 from functools import lru_cache
 
@@ -35,6 +36,7 @@ from music_rights_agent.schemas.report import Check, Finding, Verdict
 from music_rights_agent.schemas.track import TrackInput
 
 SEARCH_TOOL = "search_policy"
+logger = logging.getLogger(__name__)
 
 
 @lru_cache
@@ -126,13 +128,22 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
             finding = verify_citations(finding)
         except TimeoutError:
             note = error = f"Check stopped: timed out after {settings.node_timeout_s:g} s."
+            logger.warning("Check %s: %s", check, note)
         except ModelCallLimitExceededError:
             note = error = f"Check stopped: model call limit ({settings.model_call_limit}) reached."
+            logger.warning("Check %s: %s", check, note)
         except ToolCallLimitExceededError:
             note = error = f"Check stopped: search call limit ({settings.tool_call_limit}) reached."
+            logger.warning("Check %s: %s", check, note)
         except Exception as exc:  # one failing check must not stop the report
             attempt = _node_attempt()
-            if is_transient(exc) and attempt is not None and attempt < NODE_MAX_ATTEMPTS:
+            retrying = is_transient(exc) and attempt is not None and attempt < NODE_MAX_ATTEMPTS
+            # The report only keeps "ExceptionType: message": the traceback belongs in the log.
+            logger.exception(
+                "Check %s failed (node attempt %s)%s", check, attempt or 1,
+                "; the node is retried" if retrying else "",
+            )
+            if retrying:
                 raise  # the node's RetryPolicy runs this check once more (graph/retry.py)
             note = "The check could not be completed."
             error = _with_retry_info(f"{type(exc).__name__}: {exc}", usage.retries, attempt or 1)
