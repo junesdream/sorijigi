@@ -43,8 +43,13 @@ async def post_review(run_id: str, decision: ReviewDecision, request: Request) -
 
 @router.get(
     "/{run_id}/stream",
-    responses={**responses.UNAUTHORIZED, **responses.NOT_FOUND, **responses.CONFLICT_STREAM,
-               **responses.SSE_STREAM},
+    response_class=responses.EventStreamDoc,
+    responses={
+        **responses.json_errors(
+            responses.UNAUTHORIZED, responses.NOT_FOUND, responses.CONFLICT_STREAM
+        ),
+        **responses.SSE_STREAM,
+    },
 )
 async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
     state = request.app.state

@@ -204,3 +204,13 @@
 
 **Learned:** Local testing burns the 5/hour rate limit quickly; `RATE_LIMIT_RUNS` is a setting, so it can be raised in the local `.env` while production keeps the default.
 
+## Step 26: Run page with live status, Stop and Resume (P6.3)
+
+**What:** SSE event payloads are Pydantic models exposed in OpenAPI on `GET /runs/{id}/stream`, so the frontend types are generated, not hand-written. `/runs/[id]` loads the run, auto-starts the stream for `created`/`interrupted`, shows a step timeline (verdict, cost, duration per step), total cost, Stop (abort → `interrupted`) and Resume. fetch-event-source runs with no auto-retry and `openWhenHidden: true`; only one stream at a time, also under React StrictMode.
+
+**Why:** Makes the harness visible: checkpoints, resume without repeating finished steps, cost per step. No auto-retry avoids a second stream (409) and double cost; `openWhenHidden` stops a tab switch from cancelling the run.
+
+**Alternative:** Native EventSource (cannot send the `X-Access-Code` header); polling `GET /runs/{id}` (no live per-step updates, more requests); hand-written event types (drift from backend).
+
+**Learned:** The React lint rule `set-state-in-effect` caught a real issue: loading moved into a plain `fetchRun()` function, and state is only set in async callbacks. Fix the root cause instead of disabling the rule.
+

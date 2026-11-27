@@ -37,6 +37,18 @@ export const PLATFORM_LABELS: Record<Schemas["Platform"], string> = {
   soundcloud: "SoundCloud",
 };
 
+// The order in which the backend runs the platform checks (PLATFORM_ORDER in
+// backend/src/music_rights_agent/graph/routing.py). A TypeScript union cannot be iterated, so the
+// order is the key order of PLATFORM_LABELS above, which matches the Platform enum there.
+export const PLATFORM_ORDER = Object.keys(PLATFORM_LABELS) as Schemas["Platform"][];
+
+export const VERDICT_LABELS: Record<Schemas["Verdict"], string> = {
+  allowed: "Allowed",
+  allowed_with_conditions: "Allowed with conditions",
+  not_allowed: "Not allowed",
+  unclear: "Unclear",
+};
+
 export function labelOptions<V extends string>(labels: Record<V, string>) {
   return (Object.keys(labels) as V[]).map((value) => ({ value, label: labels[value] }));
 }

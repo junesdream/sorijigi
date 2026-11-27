@@ -1,6 +1,5 @@
 """Service behind GET /runs/{run_id}/stream: start, resume or just report a run as events."""
 
-import json
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -15,13 +14,14 @@ from music_rights_agent.api.events import (
 )
 from music_rights_agent.graph.builder import run_config
 from music_rights_agent.graph.runner import initial_state, stream_run
+from music_rights_agent.schemas.events import ErrorEvent
 from music_rights_agent.schemas.run import RunStatus
 from music_rights_agent.schemas.track import TrackInput
 from music_rights_agent.storage.runs import finish_run, set_status
 
 
 def to_sse(event: Event) -> dict[str, str]:
-    return {"event": event.name, "data": json.dumps(event.data, default=str)}
+    return {"event": event.name, "data": event.data.model_dump_json()}
 
 
 async def _decide(graph: Any, run: dict) -> tuple[Event | None, Any]:
@@ -51,7 +51,7 @@ async def run_events(
     """
     run_id = run["run_id"]
     if run_id in active:
-        yield to_sse(Event("error", {"message": "This run is already streaming."}))
+        yield to_sse(Event("error", ErrorEvent(message="This run is already streaming.")))
         return
     active.add(run_id)
     status = RunStatus.INTERRUPTED

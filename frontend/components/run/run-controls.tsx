@@ -1,0 +1,29 @@
+import { Button } from "@/components/ui/button";
+import { formatCost } from "@/lib/format";
+
+export function RunControls({
+  streaming, canResume, cost, onStop, onResume,
+}: {
+  streaming: boolean;
+  canResume: boolean;
+  cost: { usd: number; complete: boolean };
+  onStop: () => void;
+  onResume: () => void;
+}) {
+  return (
+    <div className="flex w-full items-center justify-between gap-4">
+      <p className="text-sm" data-testid="total-cost">
+        Total cost: <span className="font-medium">{formatCost(cost.usd)}</span>
+        {!cost.complete && <span className="text-muted-foreground"> (incomplete)</span>}
+      </p>
+      <div className="flex gap-2">
+        {streaming && (
+          <Button variant="outline" onClick={onStop}>
+            Stop
+          </Button>
+        )}
+        {canResume && <Button onClick={onResume}>Resume</Button>}
+      </div>
+    </div>
+  );
+}

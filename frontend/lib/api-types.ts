@@ -130,10 +130,19 @@ export interface components {
             /** Reviewer Note */
             reviewer_note?: string | null;
         };
+        /** Done */
+        Done: {
+            status: components["schemas"]["ReportStatus"];
+        };
         /** ErrorDetail */
         ErrorDetail: {
             /** Detail */
             detail: string;
+        };
+        /** ErrorEvent */
+        ErrorEvent: {
+            /** Message */
+            message: string;
         };
         /**
          * Evidence
@@ -155,6 +164,27 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** NodeFinished */
+        NodeFinished: {
+            /** Node */
+            node: string;
+            verdict?: components["schemas"]["Verdict"] | null;
+            /** Monetization */
+            monetization?: ("allowed" | "conditional" | "not_allowed" | "unclear") | null;
+            /** Tokens In */
+            tokens_in?: number | null;
+            /** Tokens Out */
+            tokens_out?: number | null;
+            /** Cost Usd */
+            cost_usd?: number | null;
+            /** Duration S */
+            duration_s?: number | null;
+        };
+        /** NodeStarted */
+        NodeStarted: {
+            /** Node */
+            node: string;
         };
         /** NodeUsage */
         NodeUsage: {
@@ -251,6 +281,12 @@ export interface components {
             /** Comment */
             comment?: string | null;
         };
+        /** ReviewRequired */
+        ReviewRequired: {
+            report: components["schemas"]["Report"];
+            /** Error */
+            error?: string | null;
+        };
         /** RunCreated */
         RunCreated: {
             /** Run Id */
@@ -262,6 +298,17 @@ export interface components {
          * @enum {string}
          */
         RunStatus: "created" | "running" | "review_required" | "done" | "error" | "interrupted";
+        /**
+         * RunStreamEvents
+         * @description Documentation only: lists the event names and the data each one carries.
+         */
+        RunStreamEvents: {
+            node_started: components["schemas"]["NodeStarted"];
+            node_finished: components["schemas"]["NodeFinished"];
+            review_required: components["schemas"]["ReviewRequired"];
+            done: components["schemas"]["Done"];
+            error: components["schemas"]["ErrorEvent"];
+        };
         /**
          * RunView
          * @description Current state of one run: the runs table row plus what the checkpoint says.
@@ -563,14 +610,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Server-sent events: node_started, node_finished, review_required, done, error. */
+            /** @description Server-sent events. Each event's name is a field of the model, its `data:` is the JSON of that field's type. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
-                    "text/event-stream": string;
+                    "text/event-stream": components["schemas"]["RunStreamEvents"];
                 };
             };
             /** @description Missing or wrong X-Access-Code header. */
