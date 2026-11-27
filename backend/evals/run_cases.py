@@ -8,7 +8,8 @@ Run from backend/:
 
 Verdict accuracy and monetization_accuracy are reported separately. Draft monetization labels
 are scored too, unless --confirmed-only is set.
---verbose prints, per check, the full finding and the sources the search tool returned.
+--verbose prints, per check, the full finding and every search_policy call: the agent's query and
+the chunks it returned (file::section and relevance).
 --runs N runs every case N times and reports mean/min/max per metric plus per-check agreement.
 """
 
@@ -21,7 +22,15 @@ from pathlib import Path
 from langchain_core.callbacks import AsyncCallbackHandler
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
-from reporting import CaseResult, format_verbose, print_multi_summary, print_summary
+from reporting import (
+    CaseResult,
+    SearchCall,
+    format_verbose,
+    parse_chunks,
+    print_multi_summary,
+    print_summary,
+    query_of,
+)
 
 from music_rights_agent.config import get_settings
 from music_rights_agent.graph.builder import REVIEW_NODE, build_workflow, run_config
@@ -45,12 +54,14 @@ def case_timeout_s(case: EvalCase) -> float:
     return checks * settings.node_timeout_s * attempts
 
 
-class SearchSourceRecorder(AsyncCallbackHandler):
-    """Records which policy files each check's search_policy calls returned."""
+class SearchRecorder(AsyncCallbackHandler):
+    """Records every search_policy call of each check: the query and the chunks it returned
+    (file, section, relevance)."""
 
     def __init__(self) -> None:
-        self.sources: dict[str, list[str]] = {}
+        self.searches: dict[str, list[SearchCall]] = {}
         self._check_by_run: dict[object, str] = {}
+        self._open: dict[object, SearchCall] = {}
 
     async def on_tool_start(self, serialized, input_str, *, run_id, metadata=None, **kwargs):
         if (serialized or {}).get("name") != "search_policy":
@@ -58,15 +69,17 @@ class SearchSourceRecorder(AsyncCallbackHandler):
         # The tool runs in the check's inner agent; the outer node is the first namespace part.
         namespace = (metadata or {}).get("langgraph_checkpoint_ns", "")
         node = namespace.split("|")[0].split(":")[0]
-        self._check_by_run[run_id] = "license" if node == "license_check" else node
+        check = "license" if node == "license_check" else node
+        self._check_by_run[run_id] = check
+        call = SearchCall(query_of(str(input_str), kwargs.get("inputs")))
+        self.searches.setdefault(check, []).append(call)
+        self._open[run_id] = call
 
     async def on_tool_end(self, output, *, run_id, **kwargs):
-        check = self._check_by_run.pop(run_id, None)
-        if check is None:
-            return
-        text = str(getattr(output, "content", output))
-        files = [ln.split(":", 1)[1].strip() for ln in text.splitlines() if ln.startswith("file:")]
-        self.sources.setdefault(check, []).extend(files or ["(no result)"])
+        self._check_by_run.pop(run_id, None)
+        call = self._open.pop(run_id, None)
+        if call is not None:
+            call.chunks = parse_chunks(str(getattr(output, "content", output)))
 
 
 def load_cases(case_id: str | None) -> list[EvalCase]:
@@ -90,7 +103,7 @@ async def run_case(
         start = time.perf_counter()
         config = run_config(f"eval-{case.id}-{run_id}-{run}")
         timeout = case_timeout_s(case)
-        recorder = SearchSourceRecorder() if verbose else None
+        recorder = SearchRecorder() if verbose else None
         if recorder:
             config["callbacks"] = [recorder]
         try:
@@ -106,7 +119,7 @@ async def run_case(
             )
             result.usage = paused.values.get("usage", [])
             if recorder:
-                result.sources = recorder.sources
+                result.searches = recorder.searches
         except TimeoutError:
             result = CaseResult(
                 case, time.perf_counter() - start, errors=[f"timeout after {timeout:g}s"]
@@ -166,7 +179,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--verbose",
         action="store_true",
-        help="print verdict, monetization, reasoning, quotes and searched sources per check",
+        help="print verdict, monetization, reasoning, quotes, search queries and chunks per check",
     )
     parser.add_argument(
         "--runs", type=int, default=1, help="run every case N times (mean/min/max, agreement)"

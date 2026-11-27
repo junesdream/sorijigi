@@ -1,0 +1,106 @@
+[
+  {
+    "id": "agent-yt-remix-ypp",
+    "query": "YouTube monetization AI-generated content monetize AI \"monetize\" \"AI\" YouTube policies monetization music AI disclosure \"Partner Program\"",
+    "sources": [
+      "youtube"
+    ],
+    "expected_source": "youtube_altered_content.md",
+    "expected_section": "Risks of not disclosing",
+    "origin": "P8.2a log: suno_pro_remix / youtube_channel / q2"
+  },
+  {
+    "id": "agent-yt-udio-ypp",
+    "query": "YouTube policy AI-generated music synthetic voice disclosure monetization upload channel music policy 'AI-generated' 'synthetic' 'voice' 'music' YouTube Help policy",
+    "sources": [
+      "youtube"
+    ],
+    "expected_source": "youtube_altered_content.md",
+    "expected_section": "Risks of not disclosing",
+    "origin": "P8.2a log: udio_any_platform / youtube_channel / q1"
+  },
+  {
+    "id": "agent-spotify-disclosure",
+    "query": "AI-generated music disclosure synthetic voice policy Spotify AI vocals metadata required publishing on Spotify",
+    "sources": [
+      "spotify"
+    ],
+    "expected_source": "spotify_ai_credits_help.md",
+    "expected_section": "Disclosing AI-generated contributions",
+    "origin": "P8.2a log: ai_persona_multi / spotify / q1"
+  },
+  {
+    "id": "agent-cid-ai-music",
+    "query": "youtube_music_cid AI-generated content CID monetization policy music distributor content ID copyright claim AI vocals instrumental official download 'CID' 'Content ID' 'AI' 'monetize' 'YouTube Music' 'distributor' 'policy'",
+    "sources": [
+      "youtube_music",
+      "youtube_cid",
+      "distributor"
+    ],
+    "expected_source": "distributor_amuse_ugc.md",
+    "expected_section": "What if Content ID isn't available for my release?",
+    "origin": "P8.2a log: fully_ai_youtube_cid / youtube_music_cid / q1"
+  },
+  {
+    "id": "agent-cid-ai-mastering",
+    "query": "AI mastering \"No Gen AI\" YouTube disclose Gen AI \"automated AI mastering\" DDEX No Gen AI example Content ID rights clearing monetization eligibility",
+    "sources": [
+      "youtube_music",
+      "youtube_cid",
+      "distributor"
+    ],
+    "expected_source": "youtube_music_genai_disclosure.md",
+    "expected_section": "Disclose Gen AI content",
+    "origin": "P8.2a log: human_ai_mastering_only / youtube_music_cid / q2"
+  },
+  {
+    "id": "agent-apple-ai-tag",
+    "query": "ai_transparencies tag track 'AI was used to generate a material portion' Apple Music Specification monetization or distribution requirements",
+    "sources": [
+      "apple_music"
+    ],
+    "expected_source": "apple_music_spec.md",
+    "expected_section": "Basic Music Album Metadata Annotated",
+    "origin": "P8.2a log: partly_ai_bassline / apple_music / q2"
+  },
+  {
+    "id": "agent-soundcloud-ai-policy",
+    "query": "soundcloud AI generated content policy upload disclosure monetization synthetic voice AI music label watermark terms of use 'AI' 'synthetic' 'generated' 'artificial' 'voice' 'music' 'upload' 'monetize' 'commercial'",
+    "sources": [
+      "soundcloud"
+    ],
+    "expected_source": "soundcloud_community_guidelines.md",
+    "expected_section": "AI Abuse",
+    "origin": "P8.2a log: udio_any_platform / soundcloud / q1"
+  },
+  {
+    "id": "agent-suno-free-license",
+    "query": "suno free tier commercial use license monetize download terms of service distribution to platforms official download 'free' 'commercial' 'license' 'download' 'free tier' 'suno'",
+    "sources": [
+      "suno"
+    ],
+    "expected_source": "suno_terms.md",
+    "expected_section": "Free or Basic Tier Accounts",
+    "origin": "P8.2a log: suno_free_monetize / license / q1"
+  },
+  {
+    "id": "agent-soundcloud-impersonation",
+    "query": "impersonation SoundCloud policy",
+    "sources": [
+      "soundcloud"
+    ],
+    "expected_source": "soundcloud_community_guidelines.md",
+    "expected_section": "Impersonation & Misleading Metadata",
+    "origin": "P8.2a log: ai_persona_multi / soundcloud / q2"
+  },
+  {
+    "id": "agent-suno-pro-license",
+    "query": "suno license pro plan distribution commercial use publish streaming platforms official download commercial use rights pro plan \"suno\" terms",
+    "sources": [
+      "suno"
+    ],
+    "expected_source": "suno_terms.md",
+    "expected_section": "Permitted Commercial Use",
+    "origin": "P8.2a log: ai_persona_multi / license / q1"
+  }
+]

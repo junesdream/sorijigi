@@ -1,11 +1,44 @@
 """Result container, verbose output and summaries for evals/run_cases.py."""
 
+import ast
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 from music_rights_agent.schemas.eval import EvalCase
 from music_rights_agent.schemas.report import Finding
 from music_rights_agent.schemas.usage import NodeUsage
+
+
+@dataclass
+class SearchCall:
+    """One search_policy call of a check: the query the agent wrote and the chunks it got."""
+
+    query: str
+    chunks: list[str] = field(default_factory=list)  # "file::section (relevance)", best first
+
+
+def query_of(input_str: str, inputs: dict | None = None) -> str:
+    """The query text of a search_policy tool call (LangChain passes it as a dict repr)."""
+    if inputs and isinstance(inputs.get("query"), str):
+        return inputs["query"]
+    try:
+        parsed = ast.literal_eval(input_str)
+    except (ValueError, SyntaxError):
+        return input_str
+    return parsed["query"] if isinstance(parsed, dict) and "query" in parsed else input_str
+
+
+def parse_chunks(tool_output: str) -> list[str]:
+    """'file::section (relevance)' of every chunk in the text the search tool returned."""
+    chunks = []
+    for block in tool_output.split("\n\n---\n\n"):
+        header = block.split("\ntext:", 1)[0]  # the chunk text itself may contain "file: ..."
+        fields = dict(ln.split(": ", 1) for ln in header.splitlines() if ": " in ln)
+        if "file" in fields:
+            chunks.append(
+                f"{fields['file']}::{fields.get('section', '?')} ({fields.get('relevance', '?')})"
+            )
+    return chunks
 
 
 @dataclass
@@ -16,8 +49,8 @@ class CaseResult:
     errors: list[str] = field(default_factory=list)
     run: int = 0  # index of the repetition (--runs)
     usage: list[NodeUsage] = field(default_factory=list)  # per node, as reported by OpenRouter
-    # check name -> policy files returned by search_policy calls (only filled with --verbose)
-    sources: dict[str, list[str]] = field(default_factory=dict)
+    # check name -> its search_policy calls, in order (only filled with --verbose)
+    searches: dict[str, list[SearchCall]] = field(default_factory=dict)
 
 
 def _cost(cost: float | None) -> str:
@@ -33,8 +66,11 @@ def format_verbose(result: CaseResult) -> str:
             f"    reasoning: {f.reasoning[:300]}",
         ]
         lines += [f"    quote [{c.file}]: \"{c.quote}\"" for c in f.citations]
-        searched = result.sources.get(str(f.check))
-        lines.append(f"    search sources: {', '.join(searched) if searched else '(none)'}")
+        calls = result.searches.get(str(f.check), [])
+        lines.append(f"    searches: {len(calls) or '(none)'}")
+        for n, call in enumerate(calls, 1):
+            lines.append(f"      q{n}: {call.query}")
+            lines += [f"        - {chunk}" for chunk in call.chunks or ["(no result)"]]
         node = "license_check" if f.check == "license" else str(f.check)
         for u in (u for u in result.usage if u.node == node):
             lines.append(
