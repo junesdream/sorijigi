@@ -194,3 +194,13 @@
 
 **Learned:** A "layout bug" was a stale browser tab plus a cropped screenshot. Measuring the real DOM with Playwright settled it instead of guessing more CSS fixes.
 
+## Step 25: Track form (P6.2)
+
+**What:** Form built from the generated `TrackInput` type with react-hook-form, split into small sections (track, AI tool + plan, AI vs. human parts, voice/persona, platforms + monetization, notes). Submit calls `POST /runs` and redirects to `/runs/<id>`. Backend 422 errors are mapped by `loc` to the matching field; 429 (rate limit or daily budget) and network errors show an Alert. "Load example" fills a valid demo case.
+
+**Why:** No zod schema in the frontend: Pydantic stays the single source of truth for validation, the UI only shows the backend's answer. "Load example" lets a reviewer start a run in seconds.
+
+**Alternative:** zod + react-hook-form resolver (duplicate rules that can drift from Pydantic); one big form component (harder to read, over 300 lines).
+
+**Learned:** Local testing burns the 5/hour rate limit quickly; `RATE_LIMIT_RUNS` is a setting, so it can be raised in the local `.env` while production keeps the default.
+

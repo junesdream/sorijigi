@@ -38,7 +38,7 @@ export function AccessCodeGate({ children }: { children: ReactNode }) {
   }
 
   return (
-    <Card className="w-full">
+    <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Access code</CardTitle>
         <CardDescription>Enter the access code to use the agent.</CardDescription>
