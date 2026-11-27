@@ -32,7 +32,10 @@ CONFLICT_STREAM = {409: _error("The run is already streaming.")}
 class AudioError(ErrorDetail):
     """Error body of the audio upload: `detail` for people, `code` for programs."""
 
-    code: Literal["too_large", "unsupported_format", "too_short", "too_long", "unreadable"]
+    code: Literal[
+        "too_large", "unsupported_format", "too_short", "too_long", "unreadable",
+        "audio_busy", "audio_unavailable",
+    ]
 
 
 class EventStreamDoc(EventSourceResponse):
@@ -89,5 +92,16 @@ AUDIO_UNPROCESSABLE = {
     }
 }
 AUDIO_UNAVAILABLE = {
-    503: _error("Audio similarity is on, but the audio packages are not installed.")
+    503: {
+        "model": AudioError,
+        "description": "`audio_busy`: another track is being analysed (nothing is queued; retry "
+        "after the `Retry-After` seconds). `audio_unavailable`: audio is on, but the audio "
+        "packages are not installed.",
+        "headers": {
+            "Retry-After": {
+                "description": "Seconds to wait before retrying (with `audio_busy`).",
+                "schema": {"type": "integer"},
+            }
+        },
+    }
 }

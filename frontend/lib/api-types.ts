@@ -126,7 +126,7 @@ export interface components {
              * Code
              * @enum {string}
              */
-            code: "too_large" | "unsupported_format" | "too_short" | "too_long" | "unreadable";
+            code: "too_large" | "unsupported_format" | "too_short" | "too_long" | "unreadable" | "audio_busy" | "audio_unavailable";
         };
         /**
          * AudioSimilarity
@@ -671,13 +671,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Audio similarity is on, but the audio packages are not installed. */
+            /** @description `audio_busy`: another track is being analysed (nothing is queued; retry after the `Retry-After` seconds). `audio_unavailable`: audio is on, but the audio packages are not installed. */
             503: {
                 headers: {
+                    /** @description Seconds to wait before retrying (with `audio_busy`). */
+                    "Retry-After"?: number;
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ErrorDetail"];
+                    "application/json": components["schemas"]["AudioError"];
                 };
             };
         };

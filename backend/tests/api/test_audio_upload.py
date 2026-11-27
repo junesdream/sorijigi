@@ -135,6 +135,21 @@ def test_validation_errors_map_to_status_codes_with_the_code_in_the_body(
     assert upload(on, run_id).status_code == http_status  # and the run can try again
 
 
+def test_a_busy_analysis_fails_fast_with_503_audio_busy_and_retry_after(on, analysis) -> None:
+    run_id = new_run(on)
+    lock = on.app.state.audio_lock
+    on.portal.call(lock.acquire)  # another analysis is running
+
+    busy = upload(on, run_id)
+    on.portal.call(lambda: lock.release())
+    again = upload(on, run_id)
+
+    assert busy.status_code == 503 and busy.json()["code"] == "audio_busy"
+    assert int(busy.headers["retry-after"]) > 0
+    assert analysis.calls == [500]  # only the second request was analysed: nothing was queued
+    assert again.status_code == 200  # the run itself was not used up by the busy answer
+
+
 def test_a_declared_size_over_the_cap_is_rejected_without_reading_the_body(
     make_client, analysis
 ) -> None:

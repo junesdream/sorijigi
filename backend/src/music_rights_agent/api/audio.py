@@ -23,6 +23,7 @@ from music_rights_agent.storage.runs import get_run, set_audio
 
 MULTIPART_OVERHEAD = 1024 * 1024  # boundaries and headers around the file in the request body
 HTTP_STATUS = {"too_large": 413, "unsupported_format": 415}  # everything else: 422
+RETRY_AFTER_S = 30  # how long a client should wait when another analysis is running
 FINISHED = {RunStatus.DONE.value, RunStatus.ERROR.value}
 
 
@@ -37,6 +38,20 @@ def _analyse(data: bytes) -> AudioSimilarity:
 def _error(code: str, message: str) -> JSONResponse:
     return JSONResponse(
         {"detail": message, "code": code}, status_code=HTTP_STATUS.get(code, 422)
+    )
+
+
+def _unavailable(code: str, message: str, retry_after: int | None = None) -> JSONResponse:
+    headers = {"Retry-After": str(retry_after)} if retry_after else None
+    return JSONResponse(
+        {"detail": message, "code": code}, status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        headers=headers,
+    )
+
+
+def _busy() -> JSONResponse:
+    return _unavailable(
+        "audio_busy", "Another track is being analysed. Please try again shortly.", RETRY_AFTER_S
     )
 
 
@@ -110,20 +125,27 @@ def create_router(limiter: Limiter, settings: Settings) -> APIRouter:
             raise HTTPException(status.HTTP_409_CONFLICT, "run_finished")
         if run["audio_json"] or run_id in state.audio_active:
             raise HTTPException(status.HTTP_409_CONFLICT, "audio_already_analysed")
+        if state.audio_lock.locked():  # fail fast instead of queueing (before any reading)
+            return _busy()
         state.audio_active.add(run_id)  # no await since the check: one analysis per run
         try:
             data = await _read_file(request, settings)
             if isinstance(data, JSONResponse):
                 return data
-            async with state.audio_lock:  # one analysis at a time (CPU, RAM)
+            if state.audio_lock.locked():  # someone else started while the body was read
+                return _busy()
+            await state.audio_lock.acquire()  # free: returns at once, no other task can slip in
+            try:  # one analysis at a time (CPU, RAM)
                 result = await run_in_threadpool(_analyse, data)
+            finally:
+                state.audio_lock.release()
             if not await set_audio(state.db, run_id, result.model_dump_json()):
                 raise HTTPException(status.HTTP_409_CONFLICT, "audio_already_analysed")
             return result
         except AudioValidationError as exc:
             return _error(exc.code, exc.message)
-        except ModuleNotFoundError as exc:  # AUDIO_ENABLED, but the `audio` extra is missing
-            raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "audio_unavailable") from exc
+        except ModuleNotFoundError:  # AUDIO_ENABLED, but the `audio` extra is missing
+            return _unavailable("audio_unavailable", "Audio similarity is not installed.")
         finally:
             state.audio_active.discard(run_id)
 
