@@ -25,6 +25,12 @@ export function CheckCard({ result, sourcesOpen }: { result: CheckResult; source
           {result.reviewer_note && <> — reason: {result.reviewer_note}</>}
         </p>
       )}
+      {result.model_verdict && (
+        <p className="text-xs text-muted-foreground" data-testid="verdict-adjusted">
+          The model first answered “{VERDICT_LABELS[result.model_verdict]}”. The verdict was
+          adjusted automatically because required actions are listed.
+        </p>
+      )}
       <div className="text-sm">
         <SafeMarkdown>{result.reasoning}</SafeMarkdown>
       </div>

@@ -52,8 +52,9 @@ class Finding(BaseModel):
     monetization_conditions: list[Condition] = Field(default_factory=list)
     citations: list[Citation] = Field(default_factory=list)
     # Set by code, never by the model (hidden from its schema): what the model said before the
-    # code changed `monetization`.
+    # code changed `monetization` / `verdict`.
     original_monetization: SkipJsonSchema[Monetization | None] = None
+    original_verdict: SkipJsonSchema[Verdict | None] = None
 
     @model_validator(mode="after")
     def _cited(self) -> "Finding":
@@ -101,6 +102,7 @@ class CheckResult(BaseModel):
     monetization_note: str
     monetization_conditions: list[str] = Field(default_factory=list)
     original_monetization: Monetization | None = None  # the model's value, if code changed it
+    model_verdict: Verdict | None = None  # the model's verdict, if code changed it
     # ... and the user's input flag (did they want to monetize?), shown side by side.
     intended_monetization: bool
     reasoning: str

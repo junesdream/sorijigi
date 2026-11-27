@@ -35,8 +35,8 @@
       "monetization_label_status": "confirmed"
     },
     "spotify": {
-      "verdict": "allowed_with_conditions",
-      "key_action": "Self-disclose as AI Persona in Spotify for Artists",
+      "verdict": "allowed",
+      "key_action": "Optional: self-disclose as AI Persona in Spotify for Artists",
       "evidence_file": "spotify_ai_persona_2026.md",
       "expected_monetization": "allowed",
       "monetization_label_status": "confirmed"

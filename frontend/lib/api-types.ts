@@ -172,6 +172,7 @@ export interface components {
             monetization_conditions?: string[];
             /** Original Monetization */
             original_monetization?: ("allowed" | "conditional" | "not_allowed" | "unclear") | null;
+            model_verdict?: components["schemas"]["Verdict"] | null;
             /** Intended Monetization */
             intended_monetization: boolean;
             /** Reasoning */

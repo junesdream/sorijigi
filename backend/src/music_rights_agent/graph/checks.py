@@ -8,6 +8,7 @@ MIN_QUOTE_WORDS = 5
 UNVERIFIED_NOTE = (
     " [Set to unclear: none of the cited quotes could be verified in the policy text.]"
 )
+ACTIONS_NOTE = " [Set to allowed_with_conditions: the finding lists required actions.]"
 CONDITIONS_NOTE = " [Set to conditional: the finding lists monetization conditions.]"
 NO_CONDITION_NOTE = " [Set to unclear: conditional, but no condition is stated.]"
 
@@ -35,7 +36,11 @@ def verify_citations(finding: Finding) -> Finding:
         return finding.model_copy(update={"citations": kept})
     update: dict = {"citations": [], "monetization_conditions": []}  # nothing supports them
     if finding.verdict is not Verdict.UNCLEAR:
-        update |= {"verdict": Verdict.UNCLEAR, "reasoning": finding.reasoning + UNVERIFIED_NOTE}
+        update |= {
+            "verdict": Verdict.UNCLEAR,
+            "reasoning": finding.reasoning + UNVERIFIED_NOTE,
+            "original_verdict": finding.original_verdict or finding.verdict,
+        }
     if finding.monetization != "unclear":
         update |= {
             "monetization": "unclear",
@@ -43,6 +48,20 @@ def verify_citations(finding: Finding) -> Finding:
             "original_monetization": finding.original_monetization or finding.monetization,
         }
     return finding.model_copy(update=update)
+
+
+def reconcile_verdict(finding: Finding) -> Finding:
+    """Make `verdict` consistent with the required actions the model listed. It only checks:
+    allowed + required actions -> allowed_with_conditions. Every other combination stays (a
+    not_allowed verdict may list what would have to change). The model's own verdict is kept in
+    `original_verdict`."""
+    if finding.verdict is not Verdict.ALLOWED or not finding.required_actions:
+        return finding
+    return finding.model_copy(update={
+        "verdict": Verdict.ALLOWED_WITH_CONDITIONS,
+        "reasoning": finding.reasoning + ACTIONS_NOTE,
+        "original_verdict": finding.original_verdict or finding.verdict,
+    })
 
 
 def reconcile_monetization(finding: Finding) -> Finding:

@@ -104,7 +104,7 @@ Results (3 runs, 15 cases, 120 checks, model gpt-5-mini):
 | Total cost | not recorded (cost tracking came later) | $0.7095 (about $0.016 per case run) |
 | Total time | 1360 s | 1163 s |
 | Timeouts / stopped checks | 1 timeout (180 s) | no timeout; 1 check stopped by the search limit (6 calls) |
-| Corrected by the code (`original_monetization`) | n/a | 4 of 120 checks |
+| Changed by the code (`original_monetization`) | n/a | 4 of 120 checks (3 by the consistency check, 1 by quote verification) |
 | Checks with at least one condition | n/a | 39 of 120 (27 `conditional`, 12 `not_allowed`) |
 | YPP chunk retrieved (`youtube_channel` checks) | 3 of 5 in the P8.2a diagnosis run | 2 of 15 |
 
@@ -122,12 +122,14 @@ retrieved). The verdict dropped 3 points: `human_ai_mastering_only` youtube_musi
 to 0/3 (verdict `allowed`, the duty now sits in the monetization conditions), `partly_ai_bassline`
 license and `suno_pro_remix` youtube_channel lost one run each.
 
-**The code correction fired in 4 of 120 checks, with mixed effect.** Two corrections turned a wrong
-value into the label (`human_ai_mastering_only`: the model said `allowed` but listed a condition,
-`conditional` is right), one corrected a value that was wrong anyway (`voice_clone_other_artist`
-license: `allowed` -> `conditional`, the label is `not_allowed`), and one made a right value wrong
-(`partly_ai_bassline` license: `conditional` without a condition -> `unclear`, label `conditional`).
-So most of the gain comes from the model filling the list, not from the code rule.
+**The consistency check changed 3 of 120 checks, and quote verification 1** (corrected in
+Iteration 8: the first reading of Iteration 7 counted all four as the new rule). The check turned
+two wrong values into the label (`human_ai_mastering_only`: the model said `allowed` but listed a
+condition, `conditional` is right) and changed one value that was wrong anyway
+(`voice_clone_other_artist` license: `allowed` -> `conditional`, the label is `not_allowed`). The
+fourth change was `verify_citations`: no cited quote could be verified in `partly_ai_bassline`
+license, so a right `conditional` became `unclear`. So most of the gain comes from the model
+filling the list, not from the code rule.
 
 Misses (checks that did not match the label in all 3 runs; causes are hypotheses):
 
@@ -171,3 +173,108 @@ Findings:
    search, and hybrid did not fix it (P8.2b). A fix would have to change what the agent asks (one
    search in 11 of 15 checks, keyword-list queries), not the ranker.
 5. Single runs are still noisy: 8 of the 18 misses are two runs matching the label and one deviating.
+
+## Iteration 8: duties in the verdict, two searches, a named distributor
+
+Changes since Iteration 7 (P8.2f): the prompt says duties that come with uploading or publishing go
+into the verdict (`required_actions` holds only mandatory duties, optional steps go into the
+reasoning) and `monetization_conditions` hold only duties tied to earning; the agent must search at
+least twice, once about earning money; a distributor named in the track data applies. The code got
+`reconcile_verdict` (verdict `allowed` + required actions -> `allowed_with_conditions`, the model's
+verdict is kept). The label of `ai_persona_multi` / spotify changed to `allowed`.
+
+Results (3 runs, 15 cases, 120 checks, gpt-5-mini). The label change moves old numbers, so the
+verdict row is given twice: as reported then, and re-scored with today's labels (all runs of the
+three iterations scored against the same labels).
+
+| Metric | Iteration 6 | Iteration 7 | Iteration 8 |
+|---|---|---|---|
+| Verdict accuracy, as reported | mean 92 % (90-95) | mean 89 % (88-90) | mean 89 % (88-92) |
+| Verdict accuracy, today's labels | 94 % | 92 % | 89 % |
+| Monetization accuracy | mean 72 % (68-75) | mean 81 % (78-85) | mean 87 % (82-90) |
+| Unstable checks | 14 (5 verdict, 9 monetization) | 14 (4 verdict, 10 monetization) | 11 (5 verdict, 6 monetization) |
+| Total cost | not recorded | $0.7095 | $0.8234 |
+| Total time | 1360 s | 1163 s | 1322 s |
+| Timeouts / stopped checks | 1 timeout | 1 stopped (search limit) | none |
+| Searches per agent check (114 of 120) | n/a | 1.44 (82 checks with a single search) | 2.15 (none with a single search) |
+| `youtube_channel`: searches per check | n/a | 1.53 | 2.40 |
+| `youtube_channel`: YPP chunk retrieved (of 15) | n/a (P8.2a: 3 of 5) | 2 | 6 |
+| `youtube_channel`: monetization correct (of 15) | 1 | 1 | 3 |
+
+The six license checks of `human_ai_mastering_only` and `unknown_other_tool` have no tool terms and
+run no agent, hence 114 agent checks. The monetization ranges of Iterations 7 and 8 overlap, so the
+step from 81 % to 87 % is suggestive, the step from Iteration 6 (+15 points) is clear. Cost and time
+rose by about 16 % and 14 % compared with Iteration 7 (more searches).
+
+**Searches.** The new instruction worked: every agent check searched at least twice, 114 of 120
+checks had a money-related query (a simple keyword check on the query text). For the `youtube_channel` checks the YPP chunk ("Risks of not
+disclosing") was retrieved in 6 of 15 (before 2 of 15); with the chunk the monetization was
+`conditional` in 3 of 6, without it in 0 of 9.
+
+**How often the rules fired, and whether they were right** (label = today's label):
+
+| Rule | Iteration 7 | Iteration 8 |
+|---|---|---|
+| `reconcile_verdict`: allowed + required actions -> allowed_with_conditions | not there | **0 of 120** |
+| `reconcile_monetization`: allowed + conditions -> conditional | 3 (2 wrong -> right, 1 wrong -> wrong) | 3 (3 wrong -> right) |
+| `reconcile_monetization`: conditional without condition -> unclear | 0 | 0 |
+| Quote verification (set to unclear) | 1 (right -> wrong) | 1 (right -> wrong: `voice_clone_other_artist` license, verdict and monetization) |
+
+So the monetization check was right in 5 of its 6 firings and never made a value wrong. The verdict
+check never fired, so it is untested; the verdict regression below does not come from it.
+
+**Regression: checks that were right in Iteration 7 and are worse now** (correct runs of 3, today's
+labels). There is no monetization regression; all four are verdicts:
+
+| Check | Iteration 7 -> 8 | Actual in Iteration 8 | Likely cause |
+|---|---|---|---|
+| fully_ai_deezer / deezer | 3/3 -> 0/3 | `allowed` x3 (monetization still 3/3 `conditional`) | Label vs. rule: the label `allowed_with_conditions` ("expect AI tag and no recommendations; avoid fraudulent streams") names consequences, not a mandatory duty of the user |
+| partly_ai_bassline / apple_music | 3/3 -> 1/3 | `allowed` x2 | Label vs. rule: Apple's `ai_transparencies` tag is "optional; may be updated", the label asks for it |
+| udio_any_platform / soundcloud | 3/3 -> 1/3 | `allowed` x2 | Label vs. rule: "do not present the track as human-made" is a general prohibition whose trigger is absent |
+| suno_pro_official_download / apple_music | 3/3 -> 2/3 | 1 run `unclear` | Noise |
+
+Three of the four look like old labels that expect conditions the stricter rule no longer counts
+(the same kind of conflict as `ai_persona_multi` / spotify, which is now 3/3). The labels were not
+changed in this step. On the other side the verdict improved for `human_ai_mastering_only`
+youtube_music_cid (0/3 -> 2/3), `ai_persona_multi` apple_music, `partly_ai_bassline` license and
+`suno_pro_remix`; and monetization for `suno_pro_no_official_download` spotify (1/3 -> 3/3),
+`human_ai_mastering_only` (2/3 -> 3/3) and `partly_ai_bassline` license (2/3 -> 3/3).
+
+Misses of Iteration 8 (checks that did not match in all 3 runs; causes are hypotheses):
+
+| Metric | Case | Check | Expected | Actual (3 runs) | Likely cause |
+|---|---|---|---|---|---|
+| verdict | fully_ai_deezer | deezer | allowed_with_conditions | allowed x3 | Label vs. rule (see above) |
+| verdict | fully_ai_youtube_cid | youtube_music_cid | not_allowed | allowed_with_conditions x3 | Distributor rule not applied (see below) |
+| verdict | human_ai_mastering_only | youtube_music_cid | allowed_with_conditions | allowed_with_conditions x2, allowed x1 | Noise |
+| verdict | partly_ai_bassline | apple_music | allowed_with_conditions | allowed x2, allowed_with_conditions x1 | Label vs. rule |
+| verdict | suno_pro_official_download | apple_music | allowed_with_conditions | allowed_with_conditions x2, unclear x1 | Noise |
+| verdict | udio_any_platform | soundcloud | allowed_with_conditions | allowed x2, allowed_with_conditions x1 | Label vs. rule |
+| verdict | voice_clone_other_artist | license | not_allowed | not_allowed x2, unclear x1 | Quote verification: no cited quote could be verified |
+| monetization | fully_ai_youtube_cid | youtube_music_cid | not_allowed | conditional x3 | Distributor rule not applied |
+| monetization | no_monetize_youtube_only | youtube_channel | conditional | unclear x2, allowed x1 | YPP chunk in 2 of 3 runs, not read as a condition; label debatable |
+| monetization | partly_ai_bassline | youtube_channel | conditional | allowed x2, conditional x1 | YPP chunk in 1 of 3 runs |
+| monetization | suno_free_monetize | youtube_channel | conditional | allowed x2, conditional x1 | YPP chunk in 1 of 3 runs |
+| monetization | suno_pro_remix | youtube_channel | conditional | conditional, unclear, allowed | YPP chunk in 2 of 3 runs |
+| monetization | udio_any_platform | youtube_channel | conditional | unclear x2, allowed x1 | YPP chunk in 0 of 3 runs |
+| monetization | voice_clone_other_artist | license | not_allowed | not_allowed x2, unclear x1 | Quote verification |
+
+Findings:
+
+1. **Monetization keeps rising (72 -> 81 -> 87 %), the verdict keeps falling (94 -> 92 -> 89 % with
+   the same labels).** The verdict losses are mostly three checks whose labels expect a condition
+   that the now stricter definition ("mandatory duty of the user") does not count. That is a
+   decision about the labels (or the definition), not a model failure; it was not made here.
+2. **`fully_ai_youtube_cid` / youtube_music_cid is still 0/3 on both metrics**, although the notes
+   say "Released via Amuse.", the prompt now says a named distributor applies, and the Amuse
+   chunks (Eligibility, "What if Content ID isn't available") were retrieved in all 3 runs. No run
+   cites them. It is not a retrieval problem; either the model does not take the notes as a fact
+   (the notes field is declared untrusted data) or it weighs YouTube's generic Content ID text
+   higher. A `distributor` field in the input would test that; it does not exist yet.
+3. **The five `youtube_channel` monetization checks went from 1 to 3 correct runs of 15**, and only
+   with the YPP chunk retrieved. Retrieval got better through the instruction alone (no ranker
+   change), but half of the runs that see the sentence still do not read it as a condition.
+4. `reconcile_verdict` fired 0 times in 120 checks; the model now lists no required action next to
+   an `allowed` verdict. Whether the rule is needed stays unproven.
+5. Instability fell from 14 to 11 unstable checks; 5 of the 11 are verdict flips, 2 of them on
+   checks affected by the label conflict.

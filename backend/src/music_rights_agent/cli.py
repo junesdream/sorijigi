@@ -33,6 +33,8 @@ def print_report(report: Report) -> None:
         print(f"\n[{result.check}] {verdict}")
         print(f"  monetization: {result.monetization} ({result.monetization_note})"
               f"   requested: {'yes' if result.intended_monetization else 'no'}")
+        if result.model_verdict:
+            print(f"  (model said verdict: {result.model_verdict.value})")
         for condition in result.monetization_conditions:
             print(f"  monetization condition: {condition}")
         if result.original_monetization:

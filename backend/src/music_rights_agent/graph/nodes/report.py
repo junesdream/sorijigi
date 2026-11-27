@@ -41,6 +41,7 @@ def _check_result(finding: Finding, track: TrackInput, metadata: dict[str, dict]
         monetization_note=finding.monetization_note,
         monetization_conditions=list(finding.monetization_conditions),
         original_monetization=finding.original_monetization,
+        model_verdict=finding.original_verdict,
         intended_monetization=track.monetize,
         reasoning=finding.reasoning,
         evidence=[_evidence(c, metadata.get(c.chunk_id, {})) for c in finding.citations],
