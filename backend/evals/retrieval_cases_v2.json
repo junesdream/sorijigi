@@ -1,0 +1,142 @@
+[
+  {
+    "id": "suno-screen-record",
+    "question": "I made a track on Suno and just screen-recorded it instead of saving the file. Can I still sell it?",
+    "expected_source": "suno_terms.md",
+    "expected_section": "Permitted Commercial Use",
+    "why": "Commercial use is tied to a permitted download, so a screen recording gives no commercial rights even for a song made on a paid plan."
+  },
+  {
+    "id": "suno-cancel-keep-earning",
+    "question": "I had a Suno subscription for a couple of months last year and released a few songs. If I drop my plan, can I keep earning from them?",
+    "expected_source": "suno_faq_commercial.md",
+    "expected_section": "Do I still have commercial rights to my music?",
+    "why": "Songs downloaded as a paying subscriber keep their commercial rights, which is the answer for someone who later stops paying."
+  },
+  {
+    "id": "udio-whose-song",
+    "question": "Whose song is it legally once I have made it on Udio, mine or theirs?",
+    "expected_source": "udio_terms.md",
+    "expected_section": "6.1 Ownership of the Services and Output",
+    "why": "The ownership section says the company and its licensors own the output and any rights that vest in the user are assigned to the company."
+  },
+  {
+    "id": "ypp-skip-ai-setting",
+    "question": "Could YouTube kick me out of YPP if I always skip the AI question when I upload my songs?",
+    "expected_source": "youtube_altered_content.md",
+    "expected_section": "Risks of not disclosing",
+    "why": "It is the only YouTube passage that links ignoring the AI setting to penalties up to suspension from the Partner Program, which decides monetization."
+  },
+  {
+    "id": "youtube-short-ai-tag-position",
+    "question": "Where will people see the AI tag on my YouTube Short compared with a normal long video?",
+    "expected_source": "youtube_ai_labels_blog.md",
+    "expected_section": "More visible, simplified labels",
+    "why": "Only this post says where the tag sits: below the player for long videos and as an overlay on Shorts."
+  },
+  {
+    "id": "youtube-free-songs-get-paid",
+    "question": "I let anyone use my songs for free as long as they credit me. Can I still make YouTube pay me automatically when a video uses one?",
+    "expected_source": "youtube_cid_eligibility.md",
+    "expected_section": "Exclusive rights",
+    "why": "Music released under open or free-of-charge licenses is ineligible for automatic matching because the owner must hold exclusive rights."
+  },
+  {
+    "id": "youtube-music-ai-orchestra",
+    "question": "I played and sang everything myself but had an AI produce the orchestral backing. How should my label describe that release to YouTube?",
+    "expected_source": "youtube_music_genai_disclosure.md",
+    "expected_section": "Disclose Gen AI content",
+    "why": "The section lists the partner scenarios and shows that an AI-made instrumental layer under human vocals counts as a partial AI declaration."
+  },
+  {
+    "id": "spotify-profile-tagged-but-human",
+    "question": "Spotify tagged my artist page as computer-made, but I am a real person. Can I contest that?",
+    "expected_source": "spotify_ai_persona_2026.md",
+    "expected_section": "How it works",
+    "why": "The section explains that Spotify reviews profiles itself and that artists who got the badge are notified and can self-disclose or appeal."
+  },
+  {
+    "id": "multi-spotify-sound-like-famous-singer",
+    "question": "Can I put a track on Spotify where an AI makes the singer sound like a famous artist if it is meant as a tribute?",
+    "expected_source": "spotify_ai_protections_2025.md",
+    "expected_section": "Stronger impersonation rules",
+    "why": "SoundCloud, Suno and Udio have similar anti-imitation clauses, but only the Spotify section says the imitated artist must have authorized it."
+  },
+  {
+    "id": "spotify-older-releases-ai-note",
+    "question": "I run a small label with about 300 releases already on Spotify. Do I have to go back and add AI notes to the old ones?",
+    "expected_source": "spotify_ai_credits_provider.md",
+    "expected_section": "Backfill",
+    "why": "The provider guide says existing catalog does not have to be updated and that credits can come with new releases or redeliveries."
+  },
+  {
+    "id": "apple-cover-art-ai",
+    "question": "My album cover was made with an image generator. Does Apple Music need to know, and where do I say so?",
+    "expected_source": "apple_music_spec.md",
+    "expected_section": "Basic Music Album Metadata Annotated",
+    "why": "The annotated album metadata defines the optional artwork value for AI-generated static and motion artwork."
+  },
+  {
+    "id": "multi-apple-ai-flag-timing",
+    "question": "When is Apple Music going to start flagging AI-made songs for listeners, and who has to supply that information?",
+    "expected_source": "apple_music_memo_2026_08_press.md",
+    "expected_section": "Apple Music to Launch Labels on AI Tracks Later This Year",
+    "why": "YouTube, Spotify and Deezer also flag AI music, but only this memo says Apple Music's flags come later this year and rely on providers' transparency tags."
+  },
+  {
+    "id": "deezer-can-they-tell",
+    "question": "If I make a track in Suno and upload it to Deezer without saying anything, can they tell it is AI?",
+    "expected_source": "deezer_ai_labelling.md",
+    "expected_section": "Deezer's unique AI label",
+    "why": "The section says Deezer scans the signatures left by generators like Suno and Udio and tags such songs automatically."
+  },
+  {
+    "id": "deezer-old-ai-uploads-vanish",
+    "question": "I uploaded a pile of AI songs to Deezer last year and almost nobody plays them. Could they just get deleted?",
+    "expected_source": "deezer_newsroom_2026_07.md",
+    "expected_section": "Takedown of AI tracks",
+    "why": "Deezer announces it will take down AI tracks used for fraud and those not streamed for six months or more."
+  },
+  {
+    "id": "deezer-partly-ai-song",
+    "question": "I only used AI for a drum loop and made everything else myself. Will Deezer handle my song like the entirely machine-made ones?",
+    "expected_source": "deezer_newsroom_2026_10.md",
+    "expected_section": "FAQ",
+    "why": "The FAQ answers that the filter targets fully AI-generated music and that limited AI assistance inside a human process is treated differently."
+  },
+  {
+    "id": "distributor-ai-songs-earn-from-youtubers",
+    "question": "My distributor says it can collect money when YouTubers use my music. Does that include songs I made with an AI app?",
+    "expected_source": "distributor_amuse_ugc.md",
+    "expected_section": "Eligibility",
+    "why": "The eligibility list excludes AI-generated music from this kind of monetization, next to stock music, samples and remixes."
+  },
+  {
+    "id": "multi-soundcloud-flood-ai-tracks",
+    "question": "Is it fine to put hundreds of AI-made songs on SoundCloud as long as each one is slightly different?",
+    "expected_source": "soundcloud_community_guidelines.md",
+    "expected_section": "AI Abuse",
+    "why": "Spotify and Deezer have spam and fraud rules too, but this section names bulk-uploaded AI tracks made to farm royalties as abuse that can cost payouts and the account."
+  },
+  {
+    "id": "soundcloud-prompt-song-earn",
+    "question": "I typed a prompt into an AI app and it made the whole song for me. Can I sign it up with SoundCloud to make money from it?",
+    "expected_source": "soundcloud_monetization_terms.md",
+    "expected_section": "2. Eligibility Criteria",
+    "why": "The material rules list recordings made entirely by AI among the things SoundCloud's monetization does not accept at this time."
+  },
+  {
+    "id": "multi-soundcloud-ai-learning-from-my-songs",
+    "question": "Can SoundCloud feed my songs into AI systems that learn to make music like mine?",
+    "expected_source": "soundcloud_terms_of_use.md",
+    "expected_section": "Grant of license",
+    "why": "Suno and Udio also take licenses to improve their models, but this section promises SoundCloud will not do so without explicit opt-in consent."
+  },
+  {
+    "id": "youtube-found-song-ad-money",
+    "question": "I put a song I found online under my YouTube video without asking anyone. Can I still earn ad money from that video?",
+    "expected_source": "youtube_cid_7037712.md",
+    "expected_section": "Content that is eligible for monetization",
+    "why": "The section says a video containing unlicensed music is not eligible for monetization because all audio and visual rights must be cleared."
+  }
+]
