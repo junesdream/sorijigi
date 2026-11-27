@@ -15,6 +15,7 @@ export type FormValues = {
   ai_tool_other_name: string;
   plan_at_generation: Schemas["Plan"];
   official_download: OfficialDownload;
+  distributor: Schemas["Distributor"];
   is_remix: boolean;
   ai_parts: Schemas["Part"][];
   human_parts: Schemas["Part"][];
@@ -27,7 +28,7 @@ export type FormValues = {
 
 export const FIELD_NAMES: readonly (keyof FormValues)[] = [
   "title", "artist", "ai_tool", "ai_tool_other_name", "plan_at_generation",
-  "official_download", "is_remix", "ai_parts", "human_parts", "voice_clone_of_other_person",
+  "official_download", "distributor", "is_remix", "ai_parts", "human_parts", "voice_clone_of_other_person",
   "artist_is_ai_persona", "target_platforms", "monetize", "notes",
 ];
 
@@ -38,6 +39,7 @@ export const EMPTY_VALUES: FormValues = {
   ai_tool_other_name: "",
   plan_at_generation: "unknown",
   official_download: "unknown",
+  distributor: "none",
   is_remix: false,
   ai_parts: [],
   human_parts: [],
@@ -55,6 +57,7 @@ export const EXAMPLE_VALUES: FormValues = {
   ai_tool_other_name: "",
   plan_at_generation: "pro",
   official_download: "yes",
+  distributor: "none",
   is_remix: false,
   ai_parts: ["composition", "instrumental"],
   human_parts: ["lyrics", "vocals"],
@@ -78,6 +81,8 @@ export function toRequest(v: FormValues): Partial<TrackInput> {
     ai_tool_other_name: v.ai_tool === "other" && v.ai_tool_other_name ? v.ai_tool_other_name : null,
     plan_at_generation: v.plan_at_generation,
     official_download: DOWNLOAD[v.official_download],
+    // Only the YouTube Music / Content ID check uses it, so it is only sent when that applies.
+    distributor: v.target_platforms.includes("youtube_music_cid") ? v.distributor : "none",
     is_remix: v.is_remix,
     ai_parts: noAi ? [] : v.ai_parts,
     human_parts: v.human_parts,

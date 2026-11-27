@@ -19,6 +19,15 @@ class Plan(StrEnum):
     UNKNOWN = "unknown"
 
 
+class Distributor(StrEnum):
+    """Who delivers the release. Only the youtube_music_cid check uses it; `amuse` is the one
+    distributor with rules in the knowledge base, `other` has none, `none` = self-released."""
+
+    NONE = "none"
+    AMUSE = "amuse"
+    OTHER = "other"
+
+
 class Part(StrEnum):
     COMPOSITION = "composition"
     LYRICS = "lyrics"
@@ -64,6 +73,7 @@ class TrackInput(BaseModel):
     ai_tool_other_name: str | None = Field(default=None, max_length=100)
     plan_at_generation: Plan = Plan.UNKNOWN
     official_download: bool | None = None
+    distributor: Distributor = Distributor.NONE
     is_remix: bool = False
     ai_parts: list[Part] = Field(default_factory=list, max_length=len(Part))
     human_parts: list[Part] = Field(default_factory=list, max_length=len(Part))

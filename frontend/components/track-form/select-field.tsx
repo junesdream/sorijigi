@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/select";
 import type { FormValues } from "@/lib/track-form-values";
 
-type SelectName = "ai_tool" | "plan_at_generation" | "official_download";
+type SelectName = "ai_tool" | "plan_at_generation" | "official_download" | "distributor";
 
 export function SelectField({
   name, label, options, placeholder,

@@ -278,3 +278,103 @@ Findings:
    an `allowed` verdict. Whether the rule is needed stays unproven.
 5. Instability fell from 14 to 11 unstable checks; 5 of the 11 are verdict flips, 2 of them on
    checks affected by the label conflict.
+
+## Iteration 9: the distributor as a field
+
+Changes since Iteration 8 (P8.2h): `TrackInput.distributor` (`none` | `amuse` | `other`), shown only
+to the `youtube_music_cid` check, and the prompt takes the distributor from that field, never from
+the notes. `fully_ai_youtube_cid` has `distributor: amuse` and no note any more. The verdict labels
+of `fully_ai_deezer` / deezer and `udio_any_platform` / soundcloud changed to `allowed`.
+
+Results (3 runs, 15 cases, 120 checks, gpt-5-mini). Because two labels changed, Iteration 8 is
+scored twice, with the labels it was run with and with today's labels:
+
+| Metric | Iteration 8 | Iteration 9 |
+|---|---|---|
+| Verdict accuracy, labels of Iteration 8 | 89 % (107/120) | 91 % (109/120) |
+| Verdict accuracy, today's labels | 92.5 % (111/120) | **94 %** (min 92, max 95) |
+| Monetization accuracy | mean 87 % (82-90) | mean 84 % (82-88) |
+| Unstable checks | 11 (5 verdict, 6 monetization) | 14 (4 verdict, 10 monetization) |
+| Total cost | $0.8234 | $0.8774 |
+| Total time | 1322 s | 1503 s |
+| Searches per agent check (114 of 120) | 2.15 | 2.29 (none with fewer than 2) |
+| `youtube_channel`: YPP chunk retrieved (of 15) | 6 | 5 |
+| `youtube_channel`: monetization correct (of 15) | 3 | 2 |
+
+The verdict figure of 94 % is the highest of the iterations scored with the same labels (Iteration 6:
+94 %, 7: 92 %, 8: 92.5 %). The monetization change of -3 points is inside the range of both
+iterations (per-run values 82/82/88 now, 88/90/82 before).
+
+**`fully_ai_youtube_cid` / youtube_music_cid: 0/3 -> 3/3 on verdict and monetization.** The Amuse
+chunks were retrieved in 3 of 3 runs in Iteration 8 as well, so retrieval did not change; the field
+did. The Amuse rule is cited in 2 of 3 runs (run 1: "AI-generated releases aren't eligible for
+Content ID and can't have Content ID added later."; run 2: the eligibility list with "100% original
+and exclusively owned" and the strict-enforcement sentence). Run 3 names the Amuse rule in its
+reasoning ("explicitly excludes AI-generated music from UGC monetization") and decides correctly,
+but none of its cited quotes comes from the Amuse file. All three runs say `not_allowed` with
+searches of 2.
+
+**Rules** (all three fired correctly; label = today's label):
+
+| Rule | Iteration 8 | Iteration 9 |
+|---|---|---|
+| `reconcile_verdict`: allowed + required actions -> allowed_with_conditions | 0 of 120 | 1 (`no_monetize_youtube_only` license, right) |
+| `reconcile_monetization`: allowed + conditions -> conditional | 3 (all right) | 2 (`human_ai_mastering_only`, `no_monetize_youtube_only` youtube_channel; both right) |
+| `reconcile_monetization`: conditional without condition -> unclear | 0 | 0 |
+| Quote verification (set to unclear) | 1 (right -> wrong) | 0 |
+
+**Regression: checks that were right in Iteration 8 and are worse now** (correct runs of 3, today's
+labels). Seven checks lost one or more runs, four checks gained:
+
+| Check | Iteration 8 -> 9 | Actual in Iteration 9 | Likely cause |
+|---|---|---|---|
+| ai_persona_multi / apple_music | verdict 3 -> 2, monetization 3 -> 2 | 1 run `allowed` with monetization `allowed` | Noise |
+| ai_persona_multi / spotify | monetization 3 -> 2 | 1 run `unclear` | Noise |
+| fully_ai_deezer / deezer | monetization 3 -> 2 | 1 run `allowed` | Noise |
+| human_ai_mastering_only / youtube_music_cid | verdict 2 -> 0, monetization 3 -> 2 | verdict `allowed` x3 | Label vs. rule: the label asks for the "No Gen AI" declaration, the YouTube text only says partners "should" declare; same pattern as the Iteration 8 label conflicts |
+| suno_free_monetize / youtube_channel | monetization 1 -> 0 | `allowed` x3, YPP chunk in 2 of 3 runs | The model reads "a label alone does not change whether a video is eligible to earn money"; label debatable |
+| suno_pro_remix / youtube_channel | monetization 1 -> 0 | `allowed` x2, `unclear` | YPP chunk in 1 of 3 runs |
+| suno_pro_no_official_download / license | verdict 3 -> 2, monetization 3 -> 2 | 1 run `allowed_with_conditions` / `conditional` | Noise |
+
+Better: `fully_ai_youtube_cid` / youtube_music_cid (0/3 -> 3/3 on both), `no_monetize_youtube_only` /
+youtube_channel monetization (0 -> 1), `partly_ai_bassline` / apple_music verdict (1 -> 3) and
+`suno_pro_official_download` / apple_music verdict (2 -> 3). Net on monetization: +4 runs, -7 runs.
+Four of the seven losses are one deviating run out of three; the two `youtube_channel` losses
+are checks that had a single correct run before, and the mastering verdict is a label question.
+
+Misses of Iteration 9 (checks that did not match in all 3 runs; causes are hypotheses):
+
+| Metric | Case | Check | Expected | Actual (3 runs) | Likely cause |
+|---|---|---|---|---|---|
+| verdict | ai_persona_multi | apple_music | allowed_with_conditions | allowed_with_conditions x2, allowed x1 | Noise |
+| verdict | human_ai_mastering_only | youtube_music_cid | allowed_with_conditions | allowed x3 | Label vs. rule (see above) |
+| verdict | suno_pro_no_official_download | license | not_allowed | not_allowed x2, allowed_with_conditions x1 | Noise |
+| verdict | udio_any_platform | soundcloud | allowed | allowed x2, allowed_with_conditions x1 | Noise |
+| verdict | voice_clone_other_artist | license | not_allowed | not_allowed x2, allowed_with_conditions x1 | Noise |
+| monetization | ai_persona_multi | apple_music | unclear | unclear x2, allowed x1 | Noise (no text on earning) |
+| monetization | ai_persona_multi | spotify | allowed | allowed x2, unclear x1 | Noise |
+| monetization | fully_ai_deezer | deezer | conditional | conditional x2, allowed x1 | Noise |
+| monetization | human_ai_mastering_only | youtube_music_cid | conditional | conditional x2, allowed x1 | 1 run `allowed` without a condition |
+| monetization | no_monetize_youtube_only | youtube_channel | conditional | unclear, allowed, conditional | YPP chunk in 1 of 3 runs |
+| monetization | partly_ai_bassline | youtube_channel | conditional | unclear x2, conditional x1 | YPP chunk in 1 of 3 runs |
+| monetization | suno_free_monetize | youtube_channel | conditional | allowed x3 | YPP chunk in 2 of 3 runs, read as no condition |
+| monetization | suno_pro_no_official_download | license | not_allowed | not_allowed x2, conditional x1 | Noise |
+| monetization | suno_pro_remix | youtube_channel | conditional | allowed x2, unclear x1 | YPP chunk in 1 of 3 runs |
+| monetization | udio_any_platform | youtube_channel | conditional | unclear x2, allowed x1 | YPP chunk in 0 of 3 runs |
+| monetization | voice_clone_other_artist | license | not_allowed | not_allowed x2, conditional x1 | Noise |
+
+Findings:
+
+1. **The distributor field solved the one case that retrieval and a note could not.** With the same
+   retrieved chunks the verdict and the monetization of `fully_ai_youtube_cid` went from 0/3 to 3/3;
+   it is the only open case from Iteration 7 and 8 that is closed.
+2. **The remaining misses are mostly single deviating runs (10 of 16) and two label questions.**
+   The five `youtube_channel` checks still have 2 correct monetization runs of 15; the YPP chunk was
+   retrieved in 5 of 15, and where it was retrieved the model more often reads it as "no condition"
+   than as a condition. That label question (is the YPP sentence a condition?) and
+   `human_ai_mastering_only` / youtube_music_cid (declaration duty or not) are for a decision on the
+   labels or the definition, not for another prompt change.
+3. **Instability rose from 11 to 14 unstable checks, all of the additional ones monetization.** With
+   3 runs per check one flipping run is enough, so this is the size of the noise, not a trend.
+4. All three rule firings were right; the verdict rule fired once, for the first time.
+

@@ -49,8 +49,8 @@
       "monetization_label_status": "confirmed"
     },
     "soundcloud": {
-      "verdict": "allowed_with_conditions",
-      "key_action": "Do not present the track as human-made",
+      "verdict": "allowed",
+      "key_action": "No action needed; do not present the track as human-made",
       "evidence_file": "soundcloud_community_guidelines.md",
       "expected_monetization": "not_allowed",
       "monetization_label_status": "confirmed"

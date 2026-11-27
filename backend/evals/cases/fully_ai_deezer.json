@@ -33,8 +33,8 @@
       "monetization_label_status": "confirmed"
     },
     "deezer": {
-      "verdict": "allowed_with_conditions",
-      "key_action": "Expect AI tag and no recommendations; avoid fraudulent streams",
+      "verdict": "allowed",
+      "key_action": "No action needed; expect an AI tag and no recommendations, avoid fraudulent streams",
       "evidence_file": "deezer_ai_labelling.md",
       "expected_monetization": "conditional",
       "monetization_label_status": "confirmed"

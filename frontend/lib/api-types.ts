@@ -188,6 +188,13 @@ export interface components {
             /** Reviewer Note */
             reviewer_note?: string | null;
         };
+        /**
+         * Distributor
+         * @description Who delivers the release. Only the youtube_music_cid check uses it; `amuse` is the one
+         *     distributor with rules in the knowledge base, `other` has none, `none` = self-released.
+         * @enum {string}
+         */
+        Distributor: "none" | "amuse" | "other";
         /** Done */
         Done: {
             status: components["schemas"]["ReportStatus"];
@@ -484,6 +491,8 @@ export interface components {
             plan_at_generation: components["schemas"]["Plan"];
             /** Official Download */
             official_download?: boolean | null;
+            /** @default none */
+            distributor: components["schemas"]["Distributor"];
             /**
              * Is Remix
              * @default false

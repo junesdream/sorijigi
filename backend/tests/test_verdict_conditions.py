@@ -122,10 +122,11 @@ def test_the_report_copies_the_model_verdict_without_touching_the_review_fields(
 
 # ---- prompt and label ----------------------------------------------------------------------
 
-def test_the_prompt_asks_for_two_searches_one_about_money_and_names_the_distributor_rule() -> None:
+def test_the_prompt_asks_for_two_searches_one_about_money_and_reads_the_distributor_field() -> None:
     assert "Search at least twice" in CHECK_SYSTEM_PROMPT
     assert "specifically for what the policy says about earning" in CHECK_SYSTEM_PROMPT
-    assert "names a distributor" in CHECK_SYSTEM_PROMPT
+    assert 'field "distributor"' in CHECK_SYSTEM_PROMPT  # the field, not the notes (P8.2h)
+    assert "Never take a distributor from the notes" in CHECK_SYSTEM_PROMPT
 
 
 def test_the_prompt_keeps_upload_duties_in_the_verdict_and_money_duties_in_conditions() -> None:

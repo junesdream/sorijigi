@@ -18,6 +18,12 @@ export const PLAN_LABELS: Record<Schemas["Plan"], string> = {
   unknown: "I don't know",
 };
 
+export const DISTRIBUTOR_LABELS: Record<Schemas["Distributor"], string> = {
+  none: "None (I upload it myself)",
+  amuse: "Amuse",
+  other: "Another distributor",
+};
+
 export const PART_LABELS: Record<Schemas["Part"], string> = {
   composition: "Composition",
   lyrics: "Lyrics",

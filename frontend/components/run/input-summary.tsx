@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AI_TOOL_LABELS, PLAN_LABELS, PLATFORM_LABELS } from "@/lib/labels";
+import { AI_TOOL_LABELS, DISTRIBUTOR_LABELS, PLAN_LABELS, PLATFORM_LABELS } from "@/lib/labels";
 import type { RunViewData } from "@/lib/run-steps";
 
 export function InputSummary({ input }: { input: RunViewData["input"] }) {
@@ -13,6 +13,9 @@ export function InputSummary({ input }: { input: RunViewData["input"] }) {
     ["AI tool", input.ai_tool === "none" ? tool : `${tool} (${PLAN_LABELS[input.plan_at_generation]})`],
     ["Platforms", input.target_platforms.map((p) => PLATFORM_LABELS[p]).join(", ")],
   ];
+  if (input.target_platforms.includes("youtube_music_cid") && input.distributor !== "none") {
+    rows.push(["Distributor", DISTRIBUTOR_LABELS[input.distributor]]);
+  }
   return (
     <Card className="w-full">
       <CardHeader>

@@ -8,6 +8,7 @@
     "ai_tool_other_name": null,
     "plan_at_generation": "pro",
     "official_download": true,
+    "distributor": "amuse",
     "is_remix": false,
     "ai_parts": [
       "composition",
@@ -22,7 +23,7 @@
       "youtube_music_cid"
     ],
     "monetize": true,
-    "notes": "Released via Amuse."
+    "notes": ""
   },
   "expected": {
     "license": {
