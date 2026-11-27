@@ -28,6 +28,29 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 - **Documented errors.** Every route lists its 401/404/409/422/429 responses in `/docs`; error
   bodies are `{"detail": "..."}`.
 
+## Audio similarity (references and model)
+
+- **Model supply chain.** The CLAP weights (`laion/clap-htsat-unfused`) are a pickle
+  (`pytorch_model.bin`, no safetensors): loading a pickle can run code. So the model is only ever
+  loaded from the LAION repository at the **pinned revision** in `audio/constants.py`
+  (`MODEL_REVISION`); `from_pretrained` always gets `revision=`. Changing the revision is a
+  reviewed code change that also needs rebuilt reference embeddings (the manifest records the
+  revision and a test fails on a mismatch). Never load weights from user input, another repo or
+  `main`. The feature is off by default (`AUDIO_ENABLED=false`) and `torch` is only imported when
+  the first embedding is made.
+- **No redistribution of reference audio.** The reference songs (FMA commercial-only pack) are used
+  to compute embeddings and then discarded: audio files and the dataset shard stay in a git-ignored
+  cache and are never committed, served or logged. Only the manifest (title, artist, license, url)
+  and the embedding vectors are committed.
+- **License per reference is shown to users.** Every match shows title, artist, license and the
+  track's FMA url next to the score, so attribution terms stay visible. Only CC0, Public Domain
+  Mark and CC-BY (no NC, no ND) are allowed (`schemas/audio.py`, checked by a test), and each url
+  is checked against the FMA page (`verified`, with a date; a failed check is shown as not verified
+  and does not stop the build).
+- **Uploads** go through the same pipeline as the references and are only a hint: a similarity
+  score is not a copyright finding and a human decides. Uploads need a size and duration limit and
+  are not stored (to do with the upload endpoint).
+
 ## Known limits
 
 - **One shared access code.** Everyone who has it has the same access and can read every run

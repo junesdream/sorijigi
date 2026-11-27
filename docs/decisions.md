@@ -252,3 +252,13 @@
 
 **Learned:** A model's name is not evidence; a 6-clip smoke test with white noise as a control exposed a broken checkpoint in minutes. Open: the spike only tests altered copies against other genres; P7.5 needs same-genre different songs as negatives before any threshold is set.
 
+## Step 31: Audio reference collection (P7.2)
+
+**What:** Package `audio/` with one shared pipeline for references and uploads (soundfile, 16 kHz → 48 kHz, 10 s windows, average, normalize; CLAP at a pinned revision, loaded lazily under a lock), centered cosine in numpy, and a Chroma collection `audio_refs`. A build script takes one pinned shard of the FMA commercial pack, keeps CC0 / CC-BY with a URL, one track per artist, and selects 30 references (farthest-point sampling for variety) plus 15 held-out tracks (closest non-references, as hard negatives). Only manifest, embeddings and mean vector are committed (~110 KB); no audio. `AUDIO_ENABLED` defaults to false.
+
+**Why:** Production needs no dataset download and redistributes no third-party audio; the same pipeline on both sides keeps scores comparable. Licenses and URLs are stored per reference so the UI can attribute them.
+
+**Alternative:** Commit the audio files (redistribution, repo size); download the dataset at startup (slow, fragile); pick by genre (the pack has no genre metadata).
+
+**Learned:** Held-out tracks score 0.69–0.87 against their nearest reference, overlapping with altered copies from the spike (~0.70). CLAP captures style, so it cannot reliably separate "almost the same recording" from "sounds similar". The result stays a hint, never a verdict; thresholds are set in P7.5. 42 of 45 FMA pages answered with the title (license text itself not checked).
+

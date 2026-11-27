@@ -4,7 +4,7 @@ Measures per model: download and load time, peak RAM, embedding time of a 30 s c
 embedding size, and a quality smoke test: do altered copies of a clip (cut to 15 s, +5 % tempo,
 light noise) stay clearly closer to their original than other songs do?
 
-    uv sync --extra audio
+    uv sync --extra audio --extra audio-spike   # the spike also needs librosa
     uv run python scripts/spike_clap.py data/audio_spike          # both models
     uv run python scripts/spike_clap.py data/audio_spike --models laion/clap-htsat-unfused
 

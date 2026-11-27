@@ -28,3 +28,5 @@ backend/data/policies_raw/
 
 # Audio spike clips (Creative Commons, not redistributed)
 backend/data/audio_spike/
+# Audio reference build cache (dataset shard); manifest + embeddings are committed
+backend/data/audio_refs/_cache/

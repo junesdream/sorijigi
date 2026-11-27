@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     access_code: str = ""  # shared code for /runs (X-Access-Code); empty = auth off (dev only)
     rate_limit_runs: str = "5/hour"  # POST /runs per client IP (slowapi syntax)
     daily_budget_usd: float = 2.0  # POST /runs is refused once today's (UTC) runs cost this much
+    audio_enabled: bool = False  # audio similarity (needs the `audio` extra); off = never loaded
     data_dir: Path = Path("./data")
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
@@ -35,6 +36,10 @@ class Settings(BaseSettings):
     @property
     def chroma_dir(self) -> Path:
         return self.data_dir / "chroma"
+
+    @property
+    def audio_refs_dir(self) -> Path:
+        return self.data_dir / "audio_refs"
 
     @property
     def policies_dir(self) -> Path:

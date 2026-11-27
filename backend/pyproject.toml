@@ -25,14 +25,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Audio similarity (spike, docs/evaluation/audio_spike.md): `uv sync --extra audio`.
-# Not part of the core install or CI.
+# Audio similarity (docs/evaluation/audio_spike.md). None of these is part of the core install or
+# CI: `uv sync --extra audio` (the app), plus `--extra audio-build` to rebuild the reference
+# collection (scripts/build_audio_refs.py) and `--extra audio-spike` for scripts/spike_clap.py.
 audio = [
     "torch>=2.5",
     "transformers>=4.50",
-    "librosa>=0.10",
     "soundfile>=0.12",
+    "scipy>=1.11",
 ]
+audio-build = ["pyarrow>=17"]
+audio-spike = ["librosa>=0.10"]
 
 [project.scripts]
 music-rights-agent = "music_rights_agent.cli:main"

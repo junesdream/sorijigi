@@ -37,6 +37,8 @@ docs/             # design, evaluation, images
 - One responsibility per module. Warn if a file exceeds ~300 lines.
 - Code, UI and docs are in English.
 - README stays short; details go to `docs/`.
+- Max line length 100 (ruff E501), including docstrings, comments and test names; check this
+  before handing over.
 
 ## Frontend
 
@@ -50,6 +52,18 @@ docs/             # design, evaluation, images
   clears the stored code). Streaming uses `@microsoft/fetch-event-source`, not `EventSource`
   (it cannot send headers).
 - Keep files under ~300 lines (generated `lib/api-types.ts` and `components/ui/` excepted).
+
+## Audio references (optional)
+
+- Off by default (`AUDIO_ENABLED=false`); needs the `audio` extra: `cd backend && uv sync --extra audio`
+  (CI and the core install do not use it). Package: `src/music_rights_agent/audio/`. Design and
+  numbers: `docs/evaluation/audio_spike.md`.
+- The pinned model revision lives in `audio/constants.py`; never load the CLAP weights (pickle)
+  from anywhere else.
+- Rebuild the references (30 references + held-out tracks, committed in `backend/data/audio_refs/`):
+  `uv sync --extra audio --extra audio-build && uv run python scripts/build_audio_refs.py`, then load
+  them into Chroma: `uv run python -m music_rights_agent.audio.refs`. The dataset shard goes to the
+  git-ignored `data/audio_refs/_cache`; do not commit audio. Re-run it when the model revision changes.
 
 ## Commands
 
