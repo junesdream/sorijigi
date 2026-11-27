@@ -24,9 +24,11 @@ export function nodeOrder(platforms: S["Platform"][]): string[] {
 export function stepsFromView(view: RunViewData): Steps {
   const steps: Steps = {};
   const verdicts = new Map<string, S["Verdict"]>();
-  for (const check of view.report?.checks ?? []) {
-    verdicts.set(check.check === "license" ? "license_check" : check.check, check.verdict);
-  }
+  const nodeOf = (check: string) => (check === "license" ? "license_check" : check);
+  // Finished checks so far (also for a stopped run); the report's verdicts include a human
+  // override, so they win once the report exists.
+  for (const finding of view.findings ?? []) verdicts.set(nodeOf(finding.check), finding.verdict);
+  for (const check of view.report?.checks ?? []) verdicts.set(nodeOf(check.check), check.verdict);
   for (const usage of view.usage ?? []) {
     steps[usage.node] = {
       status: "done",

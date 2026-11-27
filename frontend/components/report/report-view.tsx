@@ -23,11 +23,18 @@ export function ReportView({ report }: { report: Report }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {final && (
-          <Alert data-testid="reviewed-note">
+          <Alert
+            variant={report.status === "rejected" ? "destructive" : "default"}
+            data-testid="reviewed-note"
+          >
             <AlertDescription>
-              <p className="font-medium">Reviewed by a human</p>
+              <p className="font-medium">
+                {report.status === "rejected" ? "Rejected by reviewer" : "Reviewed by a human"}
+              </p>
               {report.reviewed_at && <p>Reviewed {formatReviewedAt(report.reviewed_at)}</p>}
-              {report.reviewer_comment && <p>Comment: {report.reviewer_comment}</p>}
+              {report.reviewer_comment && (
+                <p>{report.status === "rejected" ? "Reason" : "Comment"}: {report.reviewer_comment}</p>
+              )}
             </AlertDescription>
           </Alert>
         )}

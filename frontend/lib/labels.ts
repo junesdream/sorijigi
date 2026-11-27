@@ -73,3 +73,23 @@ export const REPORT_STATUS_LABELS: Record<Schemas["ReportStatus"], string> = {
   edited: "Edited by reviewer",
   rejected: "Rejected",
 };
+
+type RunStatus = Schemas["RunStatus"];
+type BadgeVariant = "default" | "secondary" | "destructive" | "outline";
+
+const RUN_STATUS_BADGES: Record<RunStatus, { label: string; variant: BadgeVariant }> = {
+  created: { label: "Queued", variant: "secondary" },
+  running: { label: "Checking…", variant: "default" },
+  interrupted: { label: "Stopped", variant: "outline" },
+  review_required: { label: "Waiting for review", variant: "secondary" },
+  done: { label: "Done", variant: "default" },
+  error: { label: "Error", variant: "destructive" },
+};
+
+// A finished run whose report the reviewer rejected shows as "Rejected".
+export function runStatusBadge(status: RunStatus, reportStatus?: Schemas["ReportStatus"]) {
+  if (status === "done" && reportStatus === "rejected") {
+    return { label: "Rejected", variant: "destructive" as BadgeVariant };
+  }
+  return RUN_STATUS_BADGES[status];
+}

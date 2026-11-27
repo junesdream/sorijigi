@@ -5,7 +5,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
-from music_rights_agent.schemas.report import Report
+from music_rights_agent.schemas.report import Check, Monetization, Report, Verdict
 from music_rights_agent.schemas.track import TrackInput
 from music_rights_agent.schemas.usage import NodeUsage
 
@@ -24,6 +24,14 @@ class RunCreated(BaseModel):
     status: RunStatus
 
 
+class FindingSummary(BaseModel):
+    """Verdict of one finished check, available while the run is still going."""
+
+    check: Check
+    verdict: Verdict
+    monetization: Monetization
+
+
 class RunView(BaseModel):
     """Current state of one run: the runs table row plus what the checkpoint says."""
 
@@ -34,6 +42,7 @@ class RunView(BaseModel):
     # Draft while paused at the review, final when done, None before the first step is done.
     report: Report | None = None
     next: list[str] = Field(default_factory=list)  # node(s) still to run (empty when done)
+    findings: list[FindingSummary] = Field(default_factory=list)  # finished checks so far
     usage: list[NodeUsage] = Field(default_factory=list)
     total_cost_usd: float = 0.0  # sum of the costs reported so far
     cost_complete: bool = True  # False when a node reported no cost (total is a lower bound)

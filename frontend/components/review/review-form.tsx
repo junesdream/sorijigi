@@ -7,11 +7,13 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { REVIEW_LIMITS } from "@/lib/api-limits";
 import type { components } from "@/lib/api-types";
 import {
-  initialChoices, overridesWithoutReason, toDecision, type Choices, type Platform,
+  initialChoices, overridesWithoutReason, toDecision,
+  type Choices, type Platform, type ReviewMode,
 } from "@/lib/review-decision";
 import { submitReview } from "@/lib/submit-review";
 
@@ -27,6 +29,8 @@ export function ReviewForm({
   reviewError?: string | null;
   onSubmitted: () => Promise<void>;
 }) {
+  const [mode, setMode] = useState<ReviewMode>("approve");
+  const [reasonMissing, setReasonMissing] = useState(false);
   const [choices, setChoices] = useState<Choices>(() => initialChoices(report));
   const [comment, setComment] = useState("");
   const [missing, setMissing] = useState<Platform[]>([]);
@@ -34,12 +38,14 @@ export function ReviewForm({
   const [busy, setBusy] = useState(false);
 
   async function submit() {
-    const withoutReason = overridesWithoutReason(choices);
+    const withoutReason = mode === "approve" ? overridesWithoutReason(choices) : [];
+    const rejectWithoutReason = mode === "reject" && !comment.trim();
     setMissing(withoutReason);
-    if (withoutReason.length > 0) return;
+    setReasonMissing(rejectWithoutReason);
+    if (withoutReason.length > 0 || rejectWithoutReason) return;
     setAlert(null);
     setBusy(true);
-    const result = await submitReview(runId, toDecision(choices, comment));
+    const result = await submitReview(runId, toDecision(mode, choices, comment));
     if (result.kind === "done" || result.reload) await onSubmitted(); // 409: show the real state
     if (result.kind === "error") {
       setAlert(result.message);
@@ -53,8 +59,8 @@ export function ReviewForm({
       <CardHeader>
         <CardTitle>Your review</CardTitle>
         <CardDescription>
-          Accept each platform verdict or override it with a reason. The AI tool license is
-          shown for reference and cannot be overridden.
+          Approve (accept each platform verdict or override it with a reason) or reject the
+          whole report with a reason. The AI tool license cannot be overridden.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -63,29 +69,53 @@ export function ReviewForm({
             <AlertDescription>{alert}</AlertDescription>
           </Alert>
         )}
-        {platformChecks.map((result) => {
-          const platform = result.check as Platform;
-          const choice = choices[platform];
-          if (!choice) return null;
-          return (
-            <CheckDecision
-              key={platform}
-              result={result}
-              choice={choice}
-              reasonMissing={missing.includes(platform)}
-              onChange={(next) => setChoices((current) => ({ ...current, [platform]: next }))}
-            />
-          );
-        })}
+        <RadioGroup
+          value={mode}
+          onValueChange={(value) => setMode(value as ReviewMode)}
+          className="flex gap-6"
+          aria-label="Decision for the whole report"
+        >
+          <div className="flex items-center gap-2">
+            <RadioGroupItem value="approve" id="mode-approve" />
+            <Label htmlFor="mode-approve" className="font-normal">Approve</Label>
+          </div>
+          <div className="flex items-center gap-2">
+            <RadioGroupItem value="reject" id="mode-reject" />
+            <Label htmlFor="mode-reject" className="font-normal">Reject</Label>
+          </div>
+        </RadioGroup>
+        {mode === "approve" &&
+          platformChecks.map((result) => {
+            const platform = result.check as Platform;
+            const choice = choices[platform];
+            if (!choice) return null;
+            return (
+              <CheckDecision
+                key={platform}
+                result={result}
+                choice={choice}
+                reasonMissing={missing.includes(platform)}
+                onChange={(next) => setChoices((current) => ({ ...current, [platform]: next }))}
+              />
+            );
+          })}
         <div className="flex flex-col gap-2">
-          <Label htmlFor="review-comment">Comment (optional)</Label>
+          <Label htmlFor="review-comment">
+            {mode === "reject" ? "Reason for rejecting (required)" : "Comment (optional)"}
+          </Label>
           <Textarea
             id="review-comment"
             rows={3}
             maxLength={REVIEW_LIMITS.commentMax}
             value={comment}
             onChange={(event) => setComment(event.target.value)}
+            aria-invalid={reasonMissing}
           />
+          {reasonMissing && (
+            <p role="alert" className="text-sm text-destructive">
+              Please give a reason for rejecting the report.
+            </p>
+          )}
         </div>
         <Button onClick={submit} disabled={busy} className="self-start">
           {busy ? "Submitting…" : "Submit review"}

@@ -3,7 +3,7 @@
 from typing import Any
 
 from music_rights_agent.graph.builder import run_config
-from music_rights_agent.schemas.run import RunView
+from music_rights_agent.schemas.run import FindingSummary, RunView
 from music_rights_agent.schemas.track import TrackInput
 
 
@@ -20,6 +20,10 @@ async def build_run_view(graph: Any, run: dict) -> RunView:
         input=TrackInput.model_validate_json(run["input_json"]),
         report=values.get("report"),
         next=list(snapshot.next),
+        findings=[
+            FindingSummary(check=f.check, verdict=f.verdict, monetization=f.monetization)
+            for f in values.get("findings", [])
+        ],
         usage=usage,
         total_cost_usd=values.get("total_cost_usd", 0.0),
         cost_complete=all(u.cost_usd is not None for u in usage),

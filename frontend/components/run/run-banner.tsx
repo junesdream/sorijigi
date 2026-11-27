@@ -1,19 +1,29 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import type { RunError } from "@/lib/run-error";
 
 // The message under the timeline for the state the run is in.
 export function RunBanner({
-  status, streaming, error,
+  status, streaming, error, onReload,
 }: {
   status: string;
   streaming: boolean;
-  error: string | null;
+  error: RunError | null;
+  onReload: () => void;
 }) {
   return (
     <div className="flex w-full flex-col gap-4">
       {error && (
         <Alert variant="destructive">
-          <AlertTitle>Error</AlertTitle>
-          <AlertDescription>{error}</AlertDescription>
+          <AlertTitle>{error.kind === "conflict" ? "Already streaming" : "Error"}</AlertTitle>
+          <AlertDescription className="flex flex-col items-start gap-3">
+            <p>{error.message}</p>
+            {error.kind === "conflict" && (
+              <Button variant="outline" size="sm" onClick={onReload}>
+                Reload
+              </Button>
+            )}
+          </AlertDescription>
         </Alert>
       )}
       {!streaming && status === "interrupted" && (

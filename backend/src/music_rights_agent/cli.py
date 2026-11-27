@@ -75,7 +75,12 @@ def ask_decision() -> dict:
         if answer in ANSWERS:
             break
         print("Please type 'a' (approve) or 'r' (reject).")
-    comment = input("Comment (optional, Enter to skip): ").strip() or None
+    if ANSWERS[answer] is ReviewAction.REJECT:  # a reject needs a reason
+        comment = ""
+        while not comment:
+            comment = input("Reason for rejecting (required): ").strip()
+    else:
+        comment = input("Comment (optional, Enter to skip): ").strip() or None
     return ReviewDecision(action=ANSWERS[answer], comment=comment).model_dump(mode="json")
 
 

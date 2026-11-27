@@ -222,3 +222,13 @@
 
 **Alternative:** Rendering model output as HTML/markdown
 
+## Step 28: Review rules in the backend, reject, error states (P6.5a)
+
+**What:** Pydantic now enforces review rules: an override needs a non-empty note and a reject needs a reason (comment), whitespace stripped; tests cover both 422 cases. The review form has a run-level Approve / Reject choice. <REJECT_SATZ> Finished steps keep their verdict badge after Stop or reload. Run statuses have readable labels. `/runs/[id]` shows clear states for 404 (run not found), 409 (streaming in another tab) and network errors.
+
+**Why:** A rule that exists only in the UI can be bypassed with a direct API call; audit data (why a human changed or rejected a verdict) must be guaranteed by the backend. HITL needs all three outcomes: approve, edit, reject.
+
+**Alternative:** Keep the reason check in the frontend only (bypassable); a separate reject endpoint (more surface, same data).
+
+**Learned:** Stricter validation changed the order of errors: a bare reject now fails with 422 before the 409 "already finished" check. The test was updated to send a valid reject, because its intent is the 409. Validation first, then state, is the correct order.
+

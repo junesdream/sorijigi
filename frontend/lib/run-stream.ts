@@ -21,10 +21,14 @@ const EVENT_NAMES: Record<keyof Events, true> = {
 export type StreamOutcome =
   | { kind: "closed" } // the server ended the stream
   | { kind: "aborted" } // we stopped it
-  | { kind: "failed"; message: string };
+  | { kind: "failed"; message: string; status?: number }; // no status = network error
 
 class StreamClosed extends Error {}
-class StreamFailed extends Error {}
+class StreamFailed extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
 
 function httpMessage(status: number): string {
   if (status === 401) return "The access code was rejected.";
@@ -50,7 +54,7 @@ export function openRunStream(runId: string, onEvent: (event: RunEvent) => void)
         return;
       }
       if (response.status === 401) rejectAccessCode();
-      throw new StreamFailed(httpMessage(response.status));
+      throw new StreamFailed(httpMessage(response.status), response.status);
     },
     onmessage(message) {
       if (message.event in EVENT_NAMES) {
@@ -67,7 +71,9 @@ export function openRunStream(runId: string, onEvent: (event: RunEvent) => void)
     (): StreamOutcome => ({ kind: "aborted" }), // the library resolves when aborted
     (error: unknown): StreamOutcome => {
       if (error instanceof StreamClosed) return { kind: "closed" };
-      if (error instanceof StreamFailed) return { kind: "failed", message: error.message };
+      if (error instanceof StreamFailed) {
+        return { kind: "failed", message: error.message, status: error.status };
+      }
       return { kind: "failed", message: "API unreachable" };
     },
   );

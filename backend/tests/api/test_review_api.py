@@ -52,7 +52,8 @@ def test_override_keeps_the_original_verdict(client) -> None:
 
 def test_invalid_decision_is_422_and_the_run_stays_paused(client) -> None:
     run_id = paused_run(client)
-    body = {"action": "edit", "overrides": [{"platform": "soundcloud", "verdict": "allowed"}]}
+    body = {"action": "edit",
+            "overrides": [{"platform": "soundcloud", "verdict": "allowed", "note": "n"}]}
 
     response = review(client, run_id, body)  # soundcloud was not checked in this run
 
@@ -75,7 +76,9 @@ def test_second_review_of_a_finished_run_is_409(client) -> None:
     run_id = paused_run(client)
     review(client, run_id, {"action": "approve"})
 
-    assert review(client, run_id, {"action": "reject"}).status_code == 409
+    second = review(client, run_id, {"action": "reject", "comment": "too late"})  # valid reject
+
+    assert second.status_code == 409
 
 
 def test_review_while_the_run_is_busy_is_409(client) -> None:
@@ -95,6 +98,37 @@ def test_malformed_decision_is_422(client) -> None:
 
     assert review(client, run_id, {"action": "edit"}).status_code == 422  # edit needs overrides
     assert stored_status(client, run_id) == "review_required"
+
+
+def test_override_needs_a_reason(client) -> None:
+    run_id = paused_run(client)
+    override = {"platform": "spotify", "verdict": "not_allowed"}
+
+    missing = review(client, run_id, {"action": "edit", "overrides": [override]})
+    blank = review(client, run_id, {"action": "edit", "overrides": [{**override, "note": "  "}]})
+
+    assert missing.status_code == 422 and blank.status_code == 422
+    assert stored_status(client, run_id) == "review_required"
+
+
+def test_reject_needs_a_reason(client) -> None:
+    run_id = paused_run(client)
+
+    assert review(client, run_id, {"action": "reject"}).status_code == 422
+    assert review(client, run_id, {"action": "reject", "comment": "  "}).status_code == 422
+    assert stored_status(client, run_id) == "review_required"
+
+
+def test_reject_with_a_reason_finishes_the_run_with_a_rejected_report(client) -> None:
+    run_id = paused_run(client)
+
+    response = review(client, run_id, {"action": "reject", "comment": " sources outdated "})
+
+    assert response.status_code == 200
+    report = response.json()
+    assert report["status"] == "rejected" and report["reviewer_comment"] == "sources outdated"
+    assert not any(c["overridden_by_human"] for c in report["checks"])  # verdicts untouched
+    assert stored_status(client, run_id) == "done"  # same run status as an approval
 
 
 def test_get_unknown_run_is_404(client) -> None:
@@ -121,6 +155,9 @@ def test_get_paused_run(client) -> None:
     assert [u["node"] for u in view["usage"]] == ["license_check", "youtube_channel", "spotify"]
     assert view["total_cost_usd"] == pytest.approx(0.03)
     assert view["cost_complete"] is True and view["review_error"] is None
+    assert [(f["check"], f["verdict"]) for f in view["findings"]] == [
+        ("license", "unclear"), ("youtube_channel", "unclear"), ("spotify", "unclear"),
+    ]
 
 
 def test_get_done_run(client) -> None:

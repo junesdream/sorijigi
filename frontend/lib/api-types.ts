@@ -160,6 +160,20 @@ export interface components {
             /** As Of */
             as_of: string | null;
         };
+        /**
+         * FindingSummary
+         * @description Verdict of one finished check, available while the run is still going.
+         */
+        FindingSummary: {
+            /** Check */
+            check: "license" | components["schemas"]["Platform"];
+            verdict: components["schemas"]["Verdict"];
+            /**
+             * Monetization
+             * @enum {string}
+             */
+            monetization: "allowed" | "conditional" | "not_allowed" | "unclear";
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -326,6 +340,8 @@ export interface components {
             report?: components["schemas"]["Report"] | null;
             /** Next */
             next?: string[];
+            /** Findings */
+            findings?: components["schemas"]["FindingSummary"][];
             /** Usage */
             usage?: components["schemas"]["NodeUsage"][];
             /**
@@ -430,7 +446,7 @@ export interface components {
             platform: components["schemas"]["Platform"];
             verdict: components["schemas"]["Verdict"];
             /** Note */
-            note?: string | null;
+            note: string;
         };
     };
     responses: never;

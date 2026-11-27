@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { fetchRun, type LoadResult } from "@/lib/fetch-run";
+import { errorFromStatus, type RunError } from "@/lib/run-error";
 import { applyEvent, stepsFromView, type RunViewData, type Steps } from "@/lib/run-steps";
 import { openRunStream, type RunEvent } from "@/lib/run-stream";
 
@@ -21,7 +22,7 @@ export function useRun(runId: string) {
   const [view, setView] = useState<RunViewData | null>(null);
   const [steps, setSteps] = useState<Steps>({});
   const [streaming, setStreaming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<RunError | null>(null);
   const stream = useRef<Stream | null>(null);
 
   // Puts a loaded run into the state. Only called from async callbacks, never synchronously
@@ -51,14 +52,16 @@ export function useRun(runId: string) {
     setStreaming(true);
     const opened = openRunStream(runId, (event: RunEvent) => {
       setSteps((current) => applyEvent(current, event));
-      if (event.event === "error") setError(event.data.message);
+      if (event.event === "error") setError({ kind: "other", message: event.data.message });
     });
     stream.current = opened;
     void opened.done.then(async (outcome) => {
       if (stream.current !== opened) return; // unmounted
       stream.current = null;
       setStreaming(false);
-      if (outcome.kind === "failed") setError(outcome.message);
+      if (outcome.kind === "failed") {
+        setError(errorFromStatus(outcome.status, outcome.message));
+      }
       await settle();
     });
   }, [runId, settle]);
@@ -79,8 +82,16 @@ export function useRun(runId: string) {
 
   const stop = useCallback(() => stream.current?.abort(), []);
   const reload = useCallback(async () => {
+    setError(null);
     apply(await fetchRun(runId));
   }, [runId, apply]);
 
-  return { view, steps, streaming, error, stop, resume: start, reload };
+  // After a failed load ("API unreachable"): load again and start like on first load.
+  const retry = useCallback(async () => {
+    setError(null);
+    const data = apply(await fetchRun(runId));
+    if (data && (data.status === "created" || data.status === "interrupted")) start();
+  }, [runId, apply, start]);
+
+  return { view, steps, streaming, error, stop, resume: start, reload, retry };
 }

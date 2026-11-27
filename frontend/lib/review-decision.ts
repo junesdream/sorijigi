@@ -33,8 +33,13 @@ export function overridesWithoutReason(choices: Choices): Platform[] {
     .map(([platform]) => platform);
 }
 
-// No override -> approve; at least one -> edit (the API refuses overrides with "approve").
-export function toDecision(choices: Choices, comment: string): ReviewDecision {
+// The run-level choice: approve (per platform accept or override) or reject the whole report.
+export type ReviewMode = "approve" | "reject";
+
+// Reject: the reason is the comment. Approve: no override -> "approve", at least one -> "edit"
+// (the API refuses overrides with "approve").
+export function toDecision(mode: ReviewMode, choices: Choices, comment: string): ReviewDecision {
+  if (mode === "reject") return { action: "reject", overrides: [], comment: comment.trim() };
   const overrides = (Object.entries(choices) as [Platform, CheckChoice][])
     .filter(([, choice]) => choice.override)
     .map(([platform, choice]) => ({
