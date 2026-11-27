@@ -38,6 +38,19 @@ docs/             # design, evaluation, images
 - Code, UI and docs are in English.
 - README stays short; details go to `docs/`.
 
+## Frontend
+
+- Next.js (App Router, TypeScript, Tailwind, shadcn/ui) in `frontend/`; no `src/` dir. Folders:
+  `app/` routes, `components/` (`ui/` = shadcn), `lib/` (API client, access code, utils).
+- The Next.js version has breaking changes: read `frontend/node_modules/next/dist/docs/` first.
+- API types are generated, never hand-written: with the backend running, `npm run gen:api`
+  rewrites `lib/api-types.ts` from `http://localhost:8000/openapi.json`. Commit the result (the
+  Vercel build must not need the backend). Re-run it whenever the backend schema changes.
+- Calls to the API go through the typed client in `lib/api.ts` (adds `X-Access-Code`; a 401
+  clears the stored code). Streaming uses `@microsoft/fetch-event-source`, not `EventSource`
+  (it cannot send headers).
+- Keep files under ~300 lines (generated `lib/api-types.ts` and `components/ui/` excepted).
+
 ## Commands
 
 ```bash
