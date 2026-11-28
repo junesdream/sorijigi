@@ -378,3 +378,10 @@ Findings:
    3 runs per check one flipping run is enough, so this is the size of the noise, not a trend.
 4. All three rule firings were right; the verdict rule fired once, for the first time.
 
+
+## Model ablation (P8.3)
+
+Not a prompt iteration: the same code, prompt and labels as Iteration 9, run with two other models
+(3 runs each). gpt-5-mini stays: 94 % verdict / 84 % monetization against 68 % / 67 % (Gemini
+3.5 Flash Lite) and 71 % / 74 % (DeepSeek V4.1 Flash). Table, failure modes and the limit of the
+comparison (prompt and limits are tuned on gpt-5-mini): [model_ablation.md](model_ablation.md).
