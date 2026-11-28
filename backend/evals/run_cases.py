@@ -5,12 +5,15 @@ Each run stops at the human-review interrupt; findings are scored from that paus
 the run is not resumed.
 Run from backend/:
   uv run python evals/run_cases.py [--case <id>] [--confirmed-only] [--verbose] [--runs N]
+                                   [--model <openrouter id>] [--output <file.json>]
 
 Verdict accuracy and monetization_accuracy are reported separately. Draft monetization labels
 are scored too, unless --confirmed-only is set.
 --verbose prints, per check, the full finding and every search_policy call: the agent's query and
 the chunks it returned (file::section and relevance).
 --runs N runs every case N times and reports mean/min/max per metric plus per-check agreement.
+--model overrides AGENT_MODEL for this run (any OpenRouter model id). The model name is printed
+in the summary and, with --output, written to the JSON result file.
 """
 
 import argparse
@@ -30,6 +33,7 @@ from reporting import (
     print_multi_summary,
     print_summary,
     query_of,
+    write_json,
 )
 
 from music_rights_agent.config import get_settings
@@ -142,8 +146,17 @@ async def run_case(
 
 
 async def main(
-    case_id: str | None, confirmed_only: bool, verbose: bool = False, runs: int = 1
+    case_id: str | None,
+    confirmed_only: bool,
+    verbose: bool = False,
+    runs: int = 1,
+    model: str | None = None,
+    output: Path | None = None,
 ) -> None:
+    settings = get_settings()
+    if model:
+        settings.agent_model = model  # before the first get_llm() call builds the client
+    print(f"model: {settings.agent_model}", flush=True)
     cases = load_cases(case_id)
     if not cases:
         raise SystemExit(f"no case with id {case_id!r} in {CASES_DIR}")
@@ -163,9 +176,19 @@ async def main(
     )
     total = time.perf_counter() - start
     if runs == 1:
-        print_summary(results, total, confirmed_only)
+        print_summary(results, total, confirmed_only, settings.agent_model)
     else:
-        print_multi_summary(results, runs, total, confirmed_only)
+        print_multi_summary(results, runs, total, confirmed_only, settings.agent_model)
+    if output:
+        write_json(
+            output,
+            results,
+            model=settings.agent_model,
+            runs=runs,
+            total_seconds=total,
+            confirmed_only=confirmed_only,
+        )
+        print(f"result written to {output}")
 
 
 if __name__ == "__main__":
@@ -184,7 +207,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--runs", type=int, default=1, help="run every case N times (mean/min/max, agreement)"
     )
+    parser.add_argument(
+        "--model", help="OpenRouter model id; overrides AGENT_MODEL (default: from settings)"
+    )
+    parser.add_argument("--output", type=Path, help="also write the result as JSON to this file")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least 1")
-    asyncio.run(main(args.case, args.confirmed_only, args.verbose, args.runs))
+    asyncio.run(
+        main(args.case, args.confirmed_only, args.verbose, args.runs, args.model, args.output)
+    )

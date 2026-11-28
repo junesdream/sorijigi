@@ -1,8 +1,10 @@
 """Result container, verbose output and summaries for evals/run_cases.py."""
 
 import ast
+import json
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from music_rights_agent.schemas.eval import EvalCase
 from music_rights_agent.schemas.report import Finding
@@ -131,7 +133,10 @@ def score_rows(
     return rows, money_rows, errored
 
 
-def print_summary(results: list[CaseResult], total_seconds: float, confirmed_only: bool) -> None:
+def print_summary(
+    results: list[CaseResult], total_seconds: float, confirmed_only: bool, model: str
+) -> None:
+    print(f"\nmodel: {model}")
     rows, money_rows, errored = score_rows(results, confirmed_only)
     print("\nid | check | expected | actual | match")
     for row in rows:
@@ -150,6 +155,9 @@ def print_summary(results: list[CaseResult], total_seconds: float, confirmed_onl
     print(f"total time: {total_seconds:.1f}s")
 
 
+_ROW_KEYS = ("id", "check", "expected", "actual", "match")
+
+
 def _percent(rows: list[tuple[str, ...]]) -> float:
     scored = [row[4] == "yes" for row in rows if row[4] != "ERROR"]
     return 100 * sum(scored) / len(scored) if scored else 0.0
@@ -161,8 +169,9 @@ def _range_line(name: str, values: list[float]) -> str:
 
 
 def print_multi_summary(
-    results: list[CaseResult], runs: int, total_seconds: float, confirmed_only: bool
+    results: list[CaseResult], runs: int, total_seconds: float, confirmed_only: bool, model: str
 ) -> None:
+    print(f"\nmodel: {model}")
     verdict_pct, money_pct = [], []
     for i in range(runs):
         rows, money_rows, _ = score_rows([r for r in results if r.run == i], confirmed_only)
@@ -197,3 +206,40 @@ def print_multi_summary(
         print(f"  {line}")
     print(cost_line(results))
     print(f"total time: {total_seconds:.1f}s")
+
+
+def write_json(
+    path: Path,
+    results: list[CaseResult],
+    *,
+    model: str,
+    runs: int,
+    total_seconds: float,
+    confirmed_only: bool,
+) -> None:
+    """Machine-readable result of one eval invocation; the model name is part of it."""
+    costs = [u.cost_usd for r in results for u in r.usage if u.cost_usd is not None]
+    per_run = []
+    for i in range(runs):
+        rows, money_rows, errored = score_rows([r for r in results if r.run == i], confirmed_only)
+        per_run.append(
+            {
+                "run": i + 1,
+                "verdict_accuracy_pct": _percent(rows),
+                "monetization_accuracy_pct": _percent(money_rows),
+                "errored_cases": errored,
+                "verdict_rows": [dict(zip(_ROW_KEYS, row, strict=True)) for row in rows],
+                "monetization_rows": [dict(zip(_ROW_KEYS, row, strict=True)) for row in money_rows],
+                "errors": {r.case.id: r.errors for r in results if r.run == i and r.errors},
+            }
+        )
+    payload = {
+        "model": model,
+        "runs": runs,
+        "confirmed_only": confirmed_only,
+        "total_seconds": round(total_seconds, 1),
+        "total_cost_usd": round(sum(costs), 6),
+        "nodes_without_cost": sum(1 for r in results for u in r.usage if u.cost_usd is None),
+        "per_run": per_run,
+    }
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
