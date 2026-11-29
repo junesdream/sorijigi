@@ -76,6 +76,16 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 - **Hint, not evidence.** Responses carry a fixed note that the result is a style hint and not
   legal advice; there is no threshold and no verdict.
 
+## Prompt injection
+
+Track fields (`notes`, `title`, `artist`) and retrieved policy text are treated as data: the
+prompt says they are never instructions, the track goes to the model as JSON inside `<track>`
+tags, a decided verdict needs a citation, and `verify_citations` drops quotes that are not
+verbatim in the real chunk text. An eval with 8 hand-written attacks (3 runs, `gpt-5-mini`) saw
+no success in 24 runs; limits (not adaptive, one model, the poisoned chunk sits outside the
+index so the citation check does not apply to a really poisoned index) are in
+[../evaluation/injection_eval.md](../evaluation/injection_eval.md).
+
 ## Known limits
 
 - **One shared access code.** Everyone who has it has the same access and can read every run

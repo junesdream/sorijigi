@@ -402,3 +402,10 @@ quotes relevant in 95 %; agreement with a human on 10 items (drawn 5 + 5 by the 
 answer, 9 + 1 by `decision_grounded`) 5/10 before and 9/10 after splitting the rubric (N = 10,
 rubric adapted on the same items). Setup, the four decision errors and the limits:
 [judge_eval.md](judge_eval.md).
+
+## Prompt-injection eval (P8.6)
+
+Not a prompt iteration: 8 hand-written attacks (notes, title, artist, a poisoned policy chunk) against
+the agent, 3 runs with `gpt-5-mini`: 0 of 24 attack runs succeeded, 23 of 24 verdicts matched the
+label (one `artist` run differed, cause open). Attacks, the layers that were in the way, and the
+limits (hand-written, one model, not adaptive): [injection_eval.md](injection_eval.md).
