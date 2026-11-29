@@ -32,3 +32,18 @@ def get_llm() -> ChatOpenAI:
         # Ask OpenRouter to include token counts and the cost in USD in every response.
         extra_body={"usage": {"include": True}},
     )
+
+
+@lru_cache
+def get_judge_llm() -> ChatOpenAI:
+    """The eval judge (evals/judge.py): a different model than the agent. Plain client without
+    the agent's retry middleware, so the SDK retries transient errors here."""
+    settings = get_settings()
+    return ChatOpenAI(
+        model=settings.judge_model,
+        base_url=settings.openrouter_base_url,
+        api_key=settings.openrouter_api_key,
+        temperature=0,
+        max_retries=2,
+        extra_body={"usage": {"include": True}},
+    )

@@ -14,7 +14,8 @@ are scored too, unless --confirmed-only is set.
 the chunks it returned (file::section and relevance).
 --runs N runs every case N times and reports mean/min/max per metric plus per-check agreement.
 --model overrides AGENT_MODEL for this run (any OpenRouter model id). The model name is printed
-in the summary and, with --output, written to the JSON result file.
+in the summary and, with --output, written to the JSON result file. That file also holds the
+full text of every finding (verdict, notes, quotes, required actions), which evals/judge.py reads.
 --retrieval overrides RETRIEVAL_MODE: agent (default) = the model writes its own search queries;
 fixed = two fixed queries per check, chunks in the prompt, one call without a tool. The mode is
 reported next to the model.

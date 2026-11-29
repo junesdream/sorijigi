@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"
+    # Judge of evals/judge.py (not the agent's model family, so it does not grade its own style).
+    judge_model: str = "anthropic/claude-sonnet-5.5"
     # agent: the model writes its own search queries (search_policy tool). fixed: code runs two
     # fixed queries per check and puts the chunks in the prompt (one call, no tool). P8.4.
     retrieval_mode: Literal["agent", "fixed"] = "agent"

@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from music_rights_agent.schemas.eval import EvalCase
+from music_rights_agent.schemas.eval import EvalCase, FindingRecord
 from music_rights_agent.schemas.report import Finding
 from music_rights_agent.schemas.usage import NodeUsage
 
@@ -217,6 +217,23 @@ def print_multi_summary(
     print(f"total time: {total_seconds:.1f}s")
 
 
+def finding_records(results: list[CaseResult]) -> list[dict]:
+    """The full finding of every check (verdict, notes, quotes, required actions), for the judge."""
+    records = []
+    for result in sorted(results, key=lambda r: (r.run, r.case.id)):
+        for finding in result.findings:
+            prefix = f"{finding.check}: "
+            errors = [e.removeprefix(prefix) for e in result.errors if e.startswith(prefix)]
+            error = errors[0] if errors else None
+            records.append(
+                FindingRecord(
+                    case_id=result.case.id, run=result.run + 1, check=finding.check,
+                    finding=finding, error=error,
+                ).model_dump(mode="json")
+            )
+    return records
+
+
 def write_json(
     path: Path,
     results: list[CaseResult],
@@ -252,5 +269,8 @@ def write_json(
         "total_cost_usd": round(sum(costs), 6),
         "nodes_without_cost": sum(1 for r in results for u in r.usage if u.cost_usd is None),
         "per_run": per_run,
+        # Read by evals/judge.py: the case inputs once, every finding with its full text.
+        "cases": {r.case.id: r.case.input.model_dump(mode="json") for r in results},
+        "findings": finding_records(results),
     }
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
