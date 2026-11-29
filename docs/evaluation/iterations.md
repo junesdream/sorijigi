@@ -385,3 +385,11 @@ Not a prompt iteration: the same code, prompt and labels as Iteration 9, run wit
 (3 runs each). gpt-5-mini stays: 94 % verdict / 84 % monetization against 68 % / 67 % (Gemini
 3.5 Flash Lite) and 71 % / 74 % (DeepSeek V4.1 Flash). Table, failure modes and the limit of the
 comparison (prompt and limits are tuned on gpt-5-mini): [model_ablation.md](model_ablation.md).
+
+## Tool ablation (P8.4)
+
+Not a prompt iteration: Iteration 9 against the same agent with two fixed queries per check and
+one model call, no search tool (`RETRIEVAL_MODE=fixed`, 3 runs, gpt-5-mini). The tool stays:
+94 % verdict / 84 % monetization with the tool against 89 % / 71 % with fixed search (half the
+time, 0.60x the cost). Table, the checks where the monetization points go (Spotify most) and the
+limit of the comparison (prompt tuned for agent mode): [tool_ablation.md](tool_ablation.md).

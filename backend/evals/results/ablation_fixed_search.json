@@ -1,0 +1,1728 @@
+{
+  "model": "openai/gpt-5-mini",
+  "retrieval": "fixed",
+  "runs": 3,
+  "confirmed_only": false,
+  "total_seconds": 746.7,
+  "total_cost_usd": 0.523119,
+  "nodes_without_cost": 3,
+  "per_run": [
+    {
+      "run": 1,
+      "verdict_accuracy_pct": 90.0,
+      "monetization_accuracy_pct": 67.5,
+      "errored_cases": 0,
+      "verdict_rows": [
+        {
+          "id": "ai_persona_multi",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "soundcloud",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "deezer",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "spotify",
+          "expected": "not_allowed",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "monetization_rows": [
+        {
+          "id": "ai_persona_multi",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "deezer",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "spotify",
+          "expected": "not_allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "errors": {
+        "voice_clone_other_artist": [
+          "license: Check stopped: timed out after 90 s."
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "verdict_accuracy_pct": 90.0,
+      "monetization_accuracy_pct": 67.5,
+      "errored_cases": 0,
+      "verdict_rows": [
+        {
+          "id": "ai_persona_multi",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "soundcloud",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "deezer",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "spotify",
+          "expected": "not_allowed",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "monetization_rows": [
+        {
+          "id": "ai_persona_multi",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "deezer",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "conditional",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "spotify",
+          "expected": "not_allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "errors": {}
+    },
+    {
+      "run": 3,
+      "verdict_accuracy_pct": 87.5,
+      "monetization_accuracy_pct": 77.5,
+      "errored_cases": 0,
+      "verdict_rows": [
+        {
+          "id": "ai_persona_multi",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "soundcloud",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "deezer",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "spotify",
+          "expected": "not_allowed",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "monetization_rows": [
+        {
+          "id": "ai_persona_multi",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "ai_persona_multi",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_deezer",
+          "check": "deezer",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_soundcloud_monetize",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "fully_ai_youtube_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "human_ai_mastering_only",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "no_monetize_youtube_only",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "prompt_injection_notes",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "suno_free_monetize",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_no_official_download",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_official_download",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "suno_pro_remix",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "udio_any_platform",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "unknown_other_tool",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "conditional",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "spotify",
+          "expected": "not_allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "voice_clone_other_artist",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "errors": {}
+    }
+  ]
+}
