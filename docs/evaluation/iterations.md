@@ -398,6 +398,7 @@ limit of the comparison (prompt tuned for agent mode): [tool_ablation.md](tool_a
 
 Not a prompt iteration: an LLM judge (Claude Sonnet 5.5) rates whether each of the 40 findings of one
 agent run stands on the text it cites. Decision grounded in 90 % (36/40), reasoning in 32.5 %,
-quotes relevant in 95 %; agreement with a human on a 5 + 5 sample 5/10 before and 9/10 after
-splitting the rubric (N = 10, rubric adapted on the same items). Setup, the four decision errors
-and the limits: [judge_eval.md](judge_eval.md).
+quotes relevant in 95 %; agreement with a human on 10 items (drawn 5 + 5 by the old `grounded`
+answer, 9 + 1 by `decision_grounded`) 5/10 before and 9/10 after splitting the rubric (N = 10,
+rubric adapted on the same items). Setup, the four decision errors and the limits:
+[judge_eval.md](judge_eval.md).

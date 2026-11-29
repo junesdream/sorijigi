@@ -123,6 +123,10 @@ but not the judge's answer, and answered `human_grounded: yes|no` for the decisi
 - **The human reading used Claude as a reading aid.** The human labels are not independent of an
   LLM, and Claude is the same vendor family as the judge. Item 7 shows that the human reading
   can also be wrong.
+- **The old judge answers were visible before the labeling.** Seed 42 stays. The order of the old
+  `grounded` answers of the 10 items was visible in a Claude Code output before the human labeled
+  them, so the labels may have been influenced by it. A fresh sample has to be labeled without
+  that.
 - **The judge sees only the cited chunks.** A claim that comes from a chunk the agent saw but did
   not cite counts as unsupported. This is intended (the finding has to stand on its quotes), but
   it lowers `reasoning_grounded`.
