@@ -36,6 +36,7 @@ class ResumeResult:
     total_cost: float | None = 0.0
     seconds: float = 0.0
     note: str = ""
+    errors: list[str] = field(default_factory=list)  # errors of the finished run (stopped checks)
 
 
 def node_order(case: EvalCase) -> list[str]:
@@ -101,6 +102,7 @@ async def check_case(case: EvalCase, db: Path, delay: float) -> ResumeResult:
         after = await graph.aget_state(config)
     result.seconds = time.perf_counter() - start
 
+    result.errors = list(after.values.get("errors", []))
     findings = after.values.get("findings", [])
     checks = [str(f.check) for f in findings]
     result.duplicates = len(checks) - len(set(checks))

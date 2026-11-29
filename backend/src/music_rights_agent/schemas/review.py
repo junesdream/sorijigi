@@ -2,10 +2,20 @@
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationInfo,
+    field_validator,
+    model_validator,
+)
 
 from music_rights_agent.schemas.report import Verdict
 from music_rights_agent.schemas.track import Platform
+
+# Validation context of ReviewDecision: the checks of the report that were stopped or failed.
+FAILED_CHECKS = "failed_checks"
 
 
 class ReviewAction(StrEnum):
@@ -50,4 +60,20 @@ class ReviewDecision(BaseModel):
         platforms = [o.platform for o in self.overrides]
         if len(platforms) != len(set(platforms)):
             raise ValueError("each platform can be overridden only once")
+        return self
+
+    @model_validator(mode="after")
+    def _failed_checks_need_a_reason(self, info: ValidationInfo) -> "ReviewDecision":
+        """Approving (or editing) a report with a stopped or failed check needs a reason, like an
+        override does. A check that is overridden has its own reason in the override note; the
+        license check cannot be overridden. Without context (body validation of the API) this
+        passes; human_review validates again with the report's failed checks."""
+        failed = (info.context or {}).get(FAILED_CHECKS) or []
+        overridden = {o.platform.value for o in self.overrides}
+        open_checks = [name for name in failed if name not in overridden]
+        if self.action is not ReviewAction.REJECT and open_checks and not self.comment:
+            raise ValueError(
+                f"the report has stopped or failed checks ({', '.join(open_checks)}): "
+                "approving needs a reason in the comment"
+            )
         return self

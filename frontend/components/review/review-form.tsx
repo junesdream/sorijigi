@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { CheckDecision } from "@/components/review/check-decision";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -11,8 +11,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { REVIEW_LIMITS } from "@/lib/api-limits";
 import type { components } from "@/lib/api-types";
+import { checkLabel } from "@/lib/labels";
 import {
-  initialChoices, overridesWithoutReason, toDecision,
+  failedChecks, failedChecksNeedingReason, initialChoices, overridesWithoutReason, toDecision,
   type Choices, type Platform, type ReviewMode,
 } from "@/lib/review-decision";
 import { submitReview } from "@/lib/submit-review";
@@ -30,19 +31,25 @@ export function ReviewForm({
   onSubmitted: () => Promise<void>;
 }) {
   const [mode, setMode] = useState<ReviewMode>("approve");
-  const [reasonMissing, setReasonMissing] = useState(false);
+  const [commentMissing, setCommentMissing] = useState(false);
   const [choices, setChoices] = useState<Choices>(() => initialChoices(report));
   const [comment, setComment] = useState("");
   const [missing, setMissing] = useState<Platform[]>([]);
   const [alert, setAlert] = useState<string | null>(reviewError ?? null);
   const [busy, setBusy] = useState(false);
 
+  // The comment is required to reject, and to approve while a check did not finish (same rule
+  // as the API; an override of that check carries its own reason).
+  const commentRequired =
+    mode === "reject" ||
+    (mode === "approve" && failedChecksNeedingReason(report, choices).length > 0);
+
   async function submit() {
     const withoutReason = mode === "approve" ? overridesWithoutReason(choices) : [];
-    const rejectWithoutReason = mode === "reject" && !comment.trim();
+    const noComment = commentRequired && !comment.trim();
     setMissing(withoutReason);
-    setReasonMissing(rejectWithoutReason);
-    if (withoutReason.length > 0 || rejectWithoutReason) return;
+    setCommentMissing(noComment);
+    if (withoutReason.length > 0 || noComment) return;
     setAlert(null);
     setBusy(true);
     const result = await submitReview(runId, toDecision(mode, choices, comment));
@@ -54,6 +61,7 @@ export function ReviewForm({
   }
 
   const platformChecks = (report.checks ?? []).filter((result) => result.check !== "license");
+  const failed = failedChecks(report);
   return (
     <Card className="w-full" data-testid="review-form">
       <CardHeader>
@@ -84,6 +92,24 @@ export function ReviewForm({
             <Label htmlFor="mode-reject" className="font-normal">Reject</Label>
           </div>
         </RadioGroup>
+        {mode === "approve" && failed.length > 0 && (
+          <Alert data-testid="failed-checks-warning">
+            <AlertTitle>Some checks did not finish</AlertTitle>
+            <AlertDescription>
+              <p>
+                Their verdict is a placeholder (unclear), not a judgement of the policy text.
+                Approving the report needs a reason in the comment.
+              </p>
+              <ul className="mt-1 list-disc pl-5">
+                {failed.map((result) => (
+                  <li key={result.check}>
+                    {checkLabel(result.check)}: {result.error}
+                  </li>
+                ))}
+              </ul>
+            </AlertDescription>
+          </Alert>
+        )}
         {mode === "approve" &&
           platformChecks.map((result) => {
             const platform = result.check as Platform;
@@ -101,7 +127,11 @@ export function ReviewForm({
           })}
         <div className="flex flex-col gap-2">
           <Label htmlFor="review-comment">
-            {mode === "reject" ? "Reason for rejecting (required)" : "Comment (optional)"}
+            {mode === "reject"
+              ? "Reason for rejecting (required)"
+              : commentRequired
+                ? "Reason for approving (required: a check did not finish)"
+                : "Comment (optional)"}
           </Label>
           <Textarea
             id="review-comment"
@@ -109,11 +139,13 @@ export function ReviewForm({
             maxLength={REVIEW_LIMITS.commentMax}
             value={comment}
             onChange={(event) => setComment(event.target.value)}
-            aria-invalid={reasonMissing}
+            aria-invalid={commentMissing}
           />
-          {reasonMissing && (
+          {commentMissing && (
             <p role="alert" className="text-sm text-destructive">
-              Please give a reason for rejecting the report.
+              {mode === "reject"
+                ? "Please give a reason for rejecting the report."
+                : "Please give a reason for approving although a check did not finish."}
             </p>
           )}
         </div>

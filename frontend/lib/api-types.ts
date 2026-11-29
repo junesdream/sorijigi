@@ -179,6 +179,8 @@ export interface components {
             reasoning: string;
             /** Evidence */
             evidence?: components["schemas"]["Evidence"][];
+            /** Error */
+            error?: string | null;
             original_verdict?: components["schemas"]["Verdict"] | null;
             /**
              * Overridden By Human

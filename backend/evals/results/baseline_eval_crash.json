@@ -1,0 +1,165 @@
+{
+  "faults": "crash",
+  "summary": {
+    "harness": {
+      "cases": 7,
+      "completed": 7,
+      "completion_pct": 100.0,
+      "cost_usd": 0.156443,
+      "cost_unknown": 0,
+      "repeated_checks": 7,
+      "seconds": 761.0
+    },
+    "simple": {
+      "cases": 7,
+      "completed": 7,
+      "completion_pct": 100.0,
+      "cost_usd": 0.248036,
+      "cost_unknown": 0,
+      "repeated_checks": 20,
+      "seconds": 1206.6
+    }
+  },
+  "results": [
+    {
+      "arm": "harness",
+      "case_id": "ai_persona_multi",
+      "completed": true,
+      "cost_usd": 0.02614755,
+      "repeated": 1,
+      "seconds": 130.33253775001504,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "human_ai_mastering_only",
+      "completed": true,
+      "cost_usd": 0.013169,
+      "repeated": 1,
+      "seconds": 64.20942637501867,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "partly_ai_bassline",
+      "completed": true,
+      "cost_usd": 0.027648449999999998,
+      "repeated": 1,
+      "seconds": 130.02769166699727,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "suno_free_monetize",
+      "completed": true,
+      "cost_usd": 0.022090749999999996,
+      "repeated": 1,
+      "seconds": 98.88774116602144,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "suno_pro_official_download",
+      "completed": true,
+      "cost_usd": 0.02311965,
+      "repeated": 1,
+      "seconds": 112.11340845801169,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "udio_any_platform",
+      "completed": true,
+      "cost_usd": 0.025781949999999998,
+      "repeated": 1,
+      "seconds": 131.31904199998826,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "voice_clone_other_artist",
+      "completed": true,
+      "cost_usd": 0.01848595,
+      "repeated": 1,
+      "seconds": 94.09335079201264,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "ai_persona_multi",
+      "completed": true,
+      "cost_usd": 0.0474098,
+      "repeated": 3,
+      "seconds": 227.99877554099658,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "human_ai_mastering_only",
+      "completed": true,
+      "cost_usd": 0.022409600000000005,
+      "repeated": 2,
+      "seconds": 104.53660633301479,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "partly_ai_bassline",
+      "completed": true,
+      "cost_usd": 0.03838935,
+      "repeated": 3,
+      "seconds": 181.39336874999572,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "suno_free_monetize",
+      "completed": true,
+      "cost_usd": 0.0318949,
+      "repeated": 3,
+      "seconds": 150.65817116599646,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "suno_pro_official_download",
+      "completed": true,
+      "cost_usd": 0.028849000000000007,
+      "repeated": 3,
+      "seconds": 147.56142554199323,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "udio_any_platform",
+      "completed": true,
+      "cost_usd": 0.04277075,
+      "repeated": 3,
+      "seconds": 203.65872591699008,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "voice_clone_other_artist",
+      "completed": true,
+      "cost_usd": 0.03631295,
+      "repeated": 3,
+      "seconds": 190.80549204099225,
+      "errors": [],
+      "note": ""
+    }
+  ]
+}

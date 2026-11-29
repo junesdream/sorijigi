@@ -14,7 +14,7 @@ function summary(band: Band, referenceCount: number): string {
     case "high":
       return "Very similar sound – listen and compare before release.";
     case "medium":
-      return "Some stylistic similarity – common within a genre.";
+      return "Some resemblance in sound – the score alone cannot tell a shared style from an altered copy.";
     case "low":
       return `No close match among the ${referenceCount} references – this does not prove originality.`;
   }

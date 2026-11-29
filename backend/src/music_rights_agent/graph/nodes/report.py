@@ -32,7 +32,19 @@ def _evidence(citation: Citation, metadata: dict) -> Evidence:
     )
 
 
-def _check_result(finding: Finding, track: TrackInput, metadata: dict[str, dict]) -> CheckResult:
+def _errors_by_check(errors: list[str], checks: set[str]) -> dict[str, str]:
+    """The error of each stopped or failed check; the state errors read 'check: message'."""
+    by_check: dict[str, str] = {}
+    for entry in errors:
+        name, separator, message = entry.partition(": ")
+        if separator and name in checks:
+            by_check.setdefault(name, message)
+    return by_check
+
+
+def _check_result(
+    finding: Finding, track: TrackInput, metadata: dict[str, dict], error: str | None = None
+) -> CheckResult:
     return CheckResult(
         check=finding.check,
         verdict=finding.verdict,
@@ -45,6 +57,7 @@ def _check_result(finding: Finding, track: TrackInput, metadata: dict[str, dict]
         intended_monetization=track.monetize,
         reasoning=finding.reasoning,
         evidence=[_evidence(c, metadata.get(c.chunk_id, {})) for c in finding.citations],
+        error=error,
     )
 
 
@@ -56,6 +69,7 @@ def _not_checked(platform: str, track: TrackInput) -> CheckResult:
         monetization_note=NOT_CHECKED_NOTE,
         intended_monetization=track.monetize,
         reasoning=NOT_CHECKED_NOTE,
+        error=NOT_CHECKED_NOTE,
     )
 
 
@@ -64,7 +78,8 @@ def build_report(state: GraphState) -> dict:
     findings = state.get("findings", [])
     errors = list(state.get("errors", []))
     metadata = get_chunk_metadata([c.chunk_id for f in findings for c in f.citations])
-    checks = [_check_result(f, track, metadata) for f in findings]
+    failed = _errors_by_check(errors, {str(f.check) for f in findings})
+    checks = [_check_result(f, track, metadata, failed.get(str(f.check))) for f in findings]
 
     # A selected platform without a finding was skipped by the budget limit in the router.
     checked = {str(f.check) for f in findings}

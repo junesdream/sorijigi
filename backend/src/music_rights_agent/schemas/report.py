@@ -107,6 +107,9 @@ class CheckResult(BaseModel):
     intended_monetization: bool
     reasoning: str
     evidence: list[Evidence] = Field(default_factory=list)
+    # Set when the check was stopped, failed or not run (budget): the verdict is then a placeholder
+    # ("unclear") and approving the report needs a reason (schemas/review.py).
+    error: str | None = None
     original_verdict: Verdict | None = None
     overridden_by_human: bool = False
     reviewer_note: str | None = None

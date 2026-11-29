@@ -13,13 +13,20 @@ from pydantic import ValidationError
 
 from music_rights_agent.graph.state import GraphState
 from music_rights_agent.schemas.report import Report
-from music_rights_agent.schemas.review import ReviewDecision
+from music_rights_agent.schemas.review import FAILED_CHECKS, ReviewDecision
+
+
+def failed_checks(report: Report) -> list[str]:
+    """The checks that were stopped, failed or not run: their verdicts are placeholders."""
+    return [str(result.check) for result in report.checks if result.error]
 
 
 def parse_decision(value: Any, report: Report) -> ReviewDecision:
     """Validate a resume value against ReviewDecision and the report. Raises ValueError."""
     try:
-        decision = ReviewDecision.model_validate(value)
+        decision = ReviewDecision.model_validate(
+            value, context={FAILED_CHECKS: failed_checks(report)}
+        )
     except ValidationError as exc:
         details = "; ".join(
             f"{'.'.join(str(part) for part in err['loc']) or 'value'}: {err['msg']}"

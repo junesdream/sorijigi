@@ -1,0 +1,179 @@
+{
+  "faults": "crash+tool",
+  "summary": {
+    "harness": {
+      "cases": 7,
+      "completed": 7,
+      "completion_pct": 100.0,
+      "cost_usd": 0.152875,
+      "cost_unknown": 0,
+      "repeated_checks": 7,
+      "seconds": 739.4
+    },
+    "simple": {
+      "cases": 7,
+      "completed": 0,
+      "completion_pct": 0.0,
+      "cost_usd": 0.19328,
+      "cost_unknown": 0,
+      "repeated_checks": 20,
+      "seconds": 981.4
+    }
+  },
+  "results": [
+    {
+      "arm": "harness",
+      "case_id": "ai_persona_multi",
+      "completed": true,
+      "cost_usd": 0.0286206,
+      "repeated": 1,
+      "seconds": 134.18020712499856,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "human_ai_mastering_only",
+      "completed": true,
+      "cost_usd": 0.011097,
+      "repeated": 1,
+      "seconds": 53.55096149997553,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "partly_ai_bassline",
+      "completed": true,
+      "cost_usd": 0.02704375,
+      "repeated": 1,
+      "seconds": 134.41102312499424,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "suno_free_monetize",
+      "completed": true,
+      "cost_usd": 0.015825449999999998,
+      "repeated": 1,
+      "seconds": 81.60702979200869,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "suno_pro_official_download",
+      "completed": true,
+      "cost_usd": 0.017338199999999998,
+      "repeated": 1,
+      "seconds": 82.7645947090059,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "udio_any_platform",
+      "completed": true,
+      "cost_usd": 0.0307561,
+      "repeated": 1,
+      "seconds": 144.1934492920118,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "harness",
+      "case_id": "voice_clone_other_artist",
+      "completed": true,
+      "cost_usd": 0.02219355,
+      "repeated": 1,
+      "seconds": 108.68582745801541,
+      "errors": [],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "ai_persona_multi",
+      "completed": false,
+      "cost_usd": 0.035558700000000006,
+      "repeated": 3,
+      "seconds": 177.82336858398048,
+      "errors": [
+        "apple_music: APIConnectionError: Connection error."
+      ],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "human_ai_mastering_only",
+      "completed": false,
+      "cost_usd": 0.014524200000000001,
+      "repeated": 2,
+      "seconds": 74.92962337497738,
+      "errors": [
+        "spotify: APIConnectionError: Connection error."
+      ],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "partly_ai_bassline",
+      "completed": false,
+      "cost_usd": 0.03261615,
+      "repeated": 3,
+      "seconds": 160.59694379201392,
+      "errors": [
+        "spotify: APIConnectionError: Connection error."
+      ],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "suno_free_monetize",
+      "completed": false,
+      "cost_usd": 0.025197799999999996,
+      "repeated": 3,
+      "seconds": 132.50148320797598,
+      "errors": [
+        "spotify: APIConnectionError: Connection error."
+      ],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "suno_pro_official_download",
+      "completed": false,
+      "cost_usd": 0.024117849999999996,
+      "repeated": 3,
+      "seconds": 123.2299591670162,
+      "errors": [
+        "apple_music: APIConnectionError: Connection error."
+      ],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "udio_any_platform",
+      "completed": false,
+      "cost_usd": 0.032704199999999996,
+      "repeated": 3,
+      "seconds": 156.82575749998796,
+      "errors": [
+        "spotify: APIConnectionError: Connection error."
+      ],
+      "note": ""
+    },
+    {
+      "arm": "simple",
+      "case_id": "voice_clone_other_artist",
+      "completed": false,
+      "cost_usd": 0.0285615,
+      "repeated": 3,
+      "seconds": 155.51408045800054,
+      "errors": [
+        "soundcloud: APIConnectionError: Connection error."
+      ],
+      "note": ""
+    }
+  ]
+}

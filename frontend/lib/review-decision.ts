@@ -11,6 +11,8 @@ export type Verdict = S["Verdict"];
 export type CheckChoice = { override: boolean; verdict: Verdict; note: string };
 export type Choices = Partial<Record<Platform, CheckChoice>>;
 
+type CheckResult = S["CheckResult"];
+
 export const VERDICTS = Object.keys(VERDICT_LABELS) as Verdict[];
 
 export function otherVerdicts(current: Verdict): Verdict[] {
@@ -31,6 +33,19 @@ export function overridesWithoutReason(choices: Choices): Platform[] {
   return (Object.entries(choices) as [Platform, CheckChoice][])
     .filter(([, choice]) => choice.override && !choice.note.trim())
     .map(([platform]) => platform);
+}
+
+// Checks that were stopped, failed or not run: their verdict is a placeholder ("unclear").
+export function failedChecks(report: S["Report"]): CheckResult[] {
+  return (report.checks ?? []).filter((result) => Boolean(result.error));
+}
+
+// Same rule as the API: approving needs a reason in the comment for every failed check that is
+// not overridden (an override carries its own reason; the license cannot be overridden).
+export function failedChecksNeedingReason(report: S["Report"], choices: Choices): CheckResult[] {
+  return failedChecks(report).filter(
+    (result) => result.check === "license" || !choices[result.check]?.override,
+  );
 }
 
 // The run-level choice: approve (per platform accept or override) or reject the whole report.
