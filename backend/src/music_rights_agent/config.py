@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -29,6 +30,9 @@ class Settings(BaseSettings):
     langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"
+    # agent: the model writes its own search queries (search_policy tool). fixed: code runs two
+    # fixed queries per check and puts the chunks in the prompt (one call, no tool). P8.4.
+    retrieval_mode: Literal["agent", "fixed"] = "agent"
     # Execution limits (per check node unless noted)
     max_cost_usd: float = 0.25  # per run: no further platform is checked once this is reached
     model_call_limit: int = 8

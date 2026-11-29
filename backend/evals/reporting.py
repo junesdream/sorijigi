@@ -134,9 +134,13 @@ def score_rows(
 
 
 def print_summary(
-    results: list[CaseResult], total_seconds: float, confirmed_only: bool, model: str
+    results: list[CaseResult],
+    total_seconds: float,
+    confirmed_only: bool,
+    model: str,
+    retrieval: str,
 ) -> None:
-    print(f"\nmodel: {model}")
+    print(f"\nmodel: {model} | retrieval: {retrieval}")
     rows, money_rows, errored = score_rows(results, confirmed_only)
     print("\nid | check | expected | actual | match")
     for row in rows:
@@ -169,9 +173,14 @@ def _range_line(name: str, values: list[float]) -> str:
 
 
 def print_multi_summary(
-    results: list[CaseResult], runs: int, total_seconds: float, confirmed_only: bool, model: str
+    results: list[CaseResult],
+    runs: int,
+    total_seconds: float,
+    confirmed_only: bool,
+    model: str,
+    retrieval: str,
 ) -> None:
-    print(f"\nmodel: {model}")
+    print(f"\nmodel: {model} | retrieval: {retrieval}")
     verdict_pct, money_pct = [], []
     for i in range(runs):
         rows, money_rows, _ = score_rows([r for r in results if r.run == i], confirmed_only)
@@ -213,6 +222,7 @@ def write_json(
     results: list[CaseResult],
     *,
     model: str,
+    retrieval: str,
     runs: int,
     total_seconds: float,
     confirmed_only: bool,
@@ -235,6 +245,7 @@ def write_json(
         )
     payload = {
         "model": model,
+        "retrieval": retrieval,
         "runs": runs,
         "confirmed_only": confirmed_only,
         "total_seconds": round(total_seconds, 1),

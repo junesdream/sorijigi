@@ -5,7 +5,7 @@ from langchain_core.tools import BaseTool, tool
 from music_rights_agent.rag import retriever
 
 
-def _format_chunk(doc, score: float) -> str:
+def format_chunk(doc, score: float) -> str:
     meta = doc.metadata
     return (
         f"chunk_id: {meta.get('chunk_id')}\n"
@@ -33,6 +33,6 @@ def make_search_tool(sources: list[str]) -> BaseTool:
         results = retriever.search_policy(query, fixed_sources)
         if not results:
             return "No matching policy text found."
-        return "\n\n---\n\n".join(_format_chunk(doc, score) for doc, score in results)
+        return "\n\n---\n\n".join(format_chunk(doc, score) for doc, score in results)
 
     return search_policy

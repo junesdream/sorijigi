@@ -1,4 +1,9 @@
-"""Runs one check with a tool-calling agent and returns a verified Finding as a state update.
+"""Runs one check and returns a verified Finding as a state update.
+
+retrieval_mode=agent (default): a tool-calling agent writes its own search queries.
+retrieval_mode=fixed: two fixed searches run first (graph/fixed_search.py) and the model answers
+with a structured-output call and no tool. Prompt, limits, error handling and code checks are the
+same.
 
 Every check is limited in model calls, search calls and time, retries transient errors, and sees
 the track data with emails, credit card numbers and IP addresses redacted. Hitting a limit or a
@@ -26,12 +31,17 @@ from langchain_core.messages import HumanMessage
 from langgraph.runtime import get_runtime
 
 from music_rights_agent.config import get_settings
+from music_rights_agent.graph import fixed_search
 from music_rights_agent.graph.checks import (
     reconcile_monetization,
     reconcile_verdict,
     verify_citations,
 )
-from music_rights_agent.graph.prompts import CHECK_SYSTEM_PROMPT, build_check_message
+from music_rights_agent.graph.prompts import (
+    CHECK_SYSTEM_PROMPT,
+    FIXED_SYSTEM_PROMPT,
+    build_check_message,
+)
 from music_rights_agent.graph.retry import NODE_MAX_ATTEMPTS, is_transient
 from music_rights_agent.graph.tools import make_search_tool
 from music_rights_agent.graph.usage import record_usage
@@ -43,43 +53,72 @@ SEARCH_TOOL = "search_policy"
 logger = logging.getLogger(__name__)
 
 
+def _middleware(with_tools: bool) -> list:
+    """Limits, PII masking and retries. Order: the limits count completed calls in the
+    before/after-model hooks and PII redacts the last user message in before_model, so both run
+    once per logical call; the retry middlewares sit last and wrap only the raw model/tool call,
+    so a retried attempt is never counted twice and re-sends the already redacted input.
+    Without tools (fixed retrieval) the tool limit and tool retry have nothing to do."""
+    settings = get_settings()
+    # "error": after the last retry the exception reaches run_check (limits, node retry).
+    retry = {
+        "max_retries": settings.max_retries,
+        "retry_on": is_transient,
+        "on_failure": "error",
+        "initial_delay": settings.retry_initial_delay_s,
+    }
+    return [
+        # "error": raise instead of ending quietly, so the check is clearly marked as stopped.
+        ModelCallLimitMiddleware(run_limit=settings.model_call_limit, exit_behavior="error"),
+        *(
+            [
+                ToolCallLimitMiddleware(
+                    tool_name=SEARCH_TOOL, run_limit=settings.tool_call_limit, exit_behavior="error"
+                )
+            ]
+            if with_tools
+            else []
+        ),
+        # Model input only (the last user message with the track data); tool results and the
+        # fixed policy text (URLs, quotes) stay intact. Built-in detectors only.
+        *(PIIMiddleware(kind, strategy="redact") for kind in ("email", "credit_card", "ip")),
+        ModelRetryMiddleware(**retry),
+        *([ToolRetryMiddleware(**retry)] if with_tools else []),
+    ]
+
+
 @lru_cache
 def _check_agent(sources: tuple[str, ...]):
-    settings = get_settings()
     return create_agent(
         model=get_llm(),
         tools=[make_search_tool(list(sources))],
         system_prompt=CHECK_SYSTEM_PROMPT,
         # Tool-based structured output: invalid Findings are sent back to the model to fix.
         response_format=ToolStrategy(Finding),
-        # Order: the limits count completed calls in the before/after-model hooks and PII redacts
-        # the user message in before_model, so both run once per logical call; the retry
-        # middlewares sit last and wrap only the raw model/tool call, so a retried attempt is
-        # never counted twice and re-sends the already redacted input.
-        middleware=[
-            # "error": raise instead of ending quietly, so the check is clearly marked as stopped.
-            ModelCallLimitMiddleware(run_limit=settings.model_call_limit, exit_behavior="error"),
-            ToolCallLimitMiddleware(
-                tool_name=SEARCH_TOOL, run_limit=settings.tool_call_limit, exit_behavior="error"
-            ),
-            # Model input only (the user message with the track data); tool results (policy text,
-            # URLs, quotes) stay intact. Built-in detectors only.
-            *(PIIMiddleware(kind, strategy="redact") for kind in ("email", "credit_card", "ip")),
-            # "error": after the last retry the exception reaches run_check (limits, node retry).
-            ModelRetryMiddleware(
-                max_retries=settings.max_retries,
-                retry_on=is_transient,
-                on_failure="error",
-                initial_delay=settings.retry_initial_delay_s,
-            ),
-            ToolRetryMiddleware(
-                max_retries=settings.max_retries,
-                retry_on=is_transient,
-                on_failure="error",
-                initial_delay=settings.retry_initial_delay_s,
-            ),
-        ],
+        middleware=_middleware(with_tools=True),
     )
+
+
+@lru_cache
+def _fixed_agent():
+    """No search tool: the first model call is the structured answer. Same ToolStrategy settings
+    as in agent mode, so an invalid Finding goes back to the model for a correction (bounded by
+    the model call limit) in both modes."""
+    return create_agent(
+        model=get_llm(),
+        tools=[],
+        system_prompt=FIXED_SYSTEM_PROMPT,
+        response_format=ToolStrategy(Finding),
+        middleware=_middleware(with_tools=False),
+    )
+
+
+async def _invoke(check: Check, sources: list[str], track: TrackInput) -> dict:
+    if get_settings().retrieval_mode == "fixed":
+        messages = await fixed_search.build_messages(check, sources, track)
+        return await _fixed_agent().ainvoke({"messages": messages})
+    message = HumanMessage(build_check_message(check, track))
+    return await _check_agent(tuple(sources)).ainvoke({"messages": [message]})
 
 
 def _unclear(check: Check, note: str) -> Finding:
@@ -119,10 +158,7 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
     with record_usage() as usage:
         try:
             result = await asyncio.wait_for(
-                _check_agent(tuple(sources)).ainvoke(
-                    {"messages": [HumanMessage(build_check_message(check, track))]}
-                ),
-                timeout=settings.node_timeout_s,
+                _invoke(check, sources, track), timeout=settings.node_timeout_s
             )
             # Calls of an interrupted attempt. A result without messages has nothing to add; the
             # accounting must never turn a successful agent result into an error.

@@ -6,6 +6,7 @@ the run is not resumed.
 Run from backend/:
   uv run python evals/run_cases.py [--case <id>] [--confirmed-only] [--verbose] [--runs N]
                                    [--model <openrouter id>] [--output <file.json>]
+                                   [--retrieval agent|fixed]
 
 Verdict accuracy and monetization_accuracy are reported separately. Draft monetization labels
 are scored too, unless --confirmed-only is set.
@@ -14,6 +15,9 @@ the chunks it returned (file::section and relevance).
 --runs N runs every case N times and reports mean/min/max per metric plus per-check agreement.
 --model overrides AGENT_MODEL for this run (any OpenRouter model id). The model name is printed
 in the summary and, with --output, written to the JSON result file.
+--retrieval overrides RETRIEVAL_MODE: agent (default) = the model writes its own search queries;
+fixed = two fixed queries per check, chunks in the prompt, one call without a tool. The mode is
+reported next to the model.
 """
 
 import argparse
@@ -38,6 +42,7 @@ from reporting import (
 
 from music_rights_agent.config import get_settings
 from music_rights_agent.graph.builder import REVIEW_NODE, build_workflow, run_config
+from music_rights_agent.graph.fixed_search import EVENT_NAME as FIXED_SEARCH_EVENT
 from music_rights_agent.graph.nodes.license import TOOLS_WITH_TERMS
 from music_rights_agent.graph.retry import NODE_MAX_ATTEMPTS
 from music_rights_agent.rag.ingest import build_index
@@ -59,8 +64,8 @@ def case_timeout_s(case: EvalCase) -> float:
 
 
 class SearchRecorder(AsyncCallbackHandler):
-    """Records every search_policy call of each check: the query and the chunks it returned
-    (file, section, relevance)."""
+    """Records every search of each check: the query and the chunks it returned (file, section,
+    relevance). Agent mode: the search_policy tool calls. Fixed mode: the fixed_search events."""
 
     def __init__(self) -> None:
         self.searches: dict[str, list[SearchCall]] = {}
@@ -71,13 +76,23 @@ class SearchRecorder(AsyncCallbackHandler):
         if (serialized or {}).get("name") != "search_policy":
             return
         # The tool runs in the check's inner agent; the outer node is the first namespace part.
-        namespace = (metadata or {}).get("langgraph_checkpoint_ns", "")
-        node = namespace.split("|")[0].split(":")[0]
-        check = "license" if node == "license_check" else node
+        check = self._check_of(metadata)
         self._check_by_run[run_id] = check
         call = SearchCall(query_of(str(input_str), kwargs.get("inputs")))
         self.searches.setdefault(check, []).append(call)
         self._open[run_id] = call
+
+    @staticmethod
+    def _check_of(metadata) -> str:
+        namespace = (metadata or {}).get("langgraph_checkpoint_ns", "")
+        node = namespace.split("|")[0].split(":")[0]
+        return "license" if node == "license_check" else node
+
+    async def on_custom_event(self, name, data, *, run_id, metadata=None, **kwargs):
+        if name != FIXED_SEARCH_EVENT:
+            return
+        call = SearchCall(data["query"], list(data["chunks"]))
+        self.searches.setdefault(self._check_of(metadata), []).append(call)
 
     async def on_tool_end(self, output, *, run_id, **kwargs):
         self._check_by_run.pop(run_id, None)
@@ -152,11 +167,14 @@ async def main(
     runs: int = 1,
     model: str | None = None,
     output: Path | None = None,
+    retrieval: str | None = None,
 ) -> None:
     settings = get_settings()
     if model:
         settings.agent_model = model  # before the first get_llm() call builds the client
-    print(f"model: {settings.agent_model}", flush=True)
+    if retrieval:
+        settings.retrieval_mode = retrieval  # read per check, so this is in time
+    print(f"model: {settings.agent_model} | retrieval: {settings.retrieval_mode}", flush=True)
     cases = load_cases(case_id)
     if not cases:
         raise SystemExit(f"no case with id {case_id!r} in {CASES_DIR}")
@@ -176,14 +194,19 @@ async def main(
     )
     total = time.perf_counter() - start
     if runs == 1:
-        print_summary(results, total, confirmed_only, settings.agent_model)
+        print_summary(
+            results, total, confirmed_only, settings.agent_model, settings.retrieval_mode
+        )
     else:
-        print_multi_summary(results, runs, total, confirmed_only, settings.agent_model)
+        print_multi_summary(
+            results, runs, total, confirmed_only, settings.agent_model, settings.retrieval_mode
+        )
     if output:
         write_json(
             output,
             results,
             model=settings.agent_model,
+            retrieval=settings.retrieval_mode,
             runs=runs,
             total_seconds=total,
             confirmed_only=confirmed_only,
@@ -211,9 +234,17 @@ if __name__ == "__main__":
         "--model", help="OpenRouter model id; overrides AGENT_MODEL (default: from settings)"
     )
     parser.add_argument("--output", type=Path, help="also write the result as JSON to this file")
+    parser.add_argument(
+        "--retrieval",
+        choices=["agent", "fixed"],
+        help="overrides RETRIEVAL_MODE: agent = own queries via tool, fixed = two fixed queries",
+    )
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least 1")
     asyncio.run(
-        main(args.case, args.confirmed_only, args.verbose, args.runs, args.model, args.output)
+        main(
+            args.case, args.confirmed_only, args.verbose, args.runs, args.model, args.output,
+            args.retrieval,
+        )
     )
