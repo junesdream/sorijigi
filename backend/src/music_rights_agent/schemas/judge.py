@@ -4,18 +4,26 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class JudgeVerdict(BaseModel):
-    """The judge's answer for one finding. It never sees the expected labels."""
+    """The judge's answer for one finding. It never sees the expected labels.
+
+    The decision (verdict, monetization, actions, conditions) and the reasoning text are judged
+    apart: a finding can decide correctly from its quotes and still word its reasoning loosely."""
 
     model_config = ConfigDict(extra="forbid")
 
-    grounded: bool = Field(
-        description="True only if the verdict, monetization, required actions and conditions "
-        "all follow from the cited policy text (and the track facts)."
+    decision_grounded: bool = Field(
+        description="True if the verdict, the monetization value, the required actions and the "
+        "monetization conditions are supported by the cited policy text. Conclusions drawn from "
+        "the cited text together with the track facts are allowed."
+    )
+    reasoning_grounded: bool = Field(
+        description="True if the reasoning and the notes state nothing that neither the cited "
+        "policy text nor the track data supports."
     )
     unsupported_claims: list[str] = Field(
         default_factory=list,
-        description="Each concrete claim in the finding that neither the cited text nor the "
-        "track data supports, one short sentence each. Empty if there is none.",
+        description="Each concrete claim in the reasoning or the notes that neither the cited "
+        "text nor the track data supports, one short sentence each. Empty if there is none.",
     )
     quotes_relevant: bool = Field(
         description="True if the cited quotes are about what the verdict and the monetization "

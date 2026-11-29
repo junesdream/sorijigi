@@ -13,7 +13,7 @@ from pydantic import Field
 from music_rights_agent import llm
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.eval import EvalCase, EvalOutput, FindingRecord
-from music_rights_agent.schemas.judge import JudgedFinding, JudgeVerdict
+from music_rights_agent.schemas.judge import JudgedFinding, JudgeReport, JudgeVerdict
 from music_rights_agent.schemas.report import Citation, Finding
 from music_rights_agent.schemas.track import TrackInput
 
@@ -59,8 +59,9 @@ def make_output(*records: FindingRecord) -> EvalOutput:
                       findings=list(records))
 
 
-GOOD = {"grounded": True, "unsupported_claims": ["Earning is unlimited."],
-        "quotes_relevant": False, "reason": "The quote is about impersonation."}
+GOOD = {"decision_grounded": True, "reasoning_grounded": False,
+        "unsupported_claims": ["Earning is unlimited."], "quotes_relevant": False,
+        "reason": "The quote is about impersonation."}
 
 
 def answer(**args) -> AIMessage:
@@ -166,7 +167,7 @@ async def test_the_judges_structured_answer_is_returned_per_finding() -> None:
 
 
 async def test_an_invalid_answer_is_recorded_and_does_not_raise() -> None:
-    model = FakeJudge(script=[answer(grounded="maybe")])
+    model = FakeJudge(script=[answer(decision_grounded="maybe")])
     structured = model.with_structured_output(JudgeVerdict, method=judge.STRUCTURED_METHOD)
     judged = await judge.judge_finding(structured, make_record(), make_output(), {})
     assert judged.judge is None and judged.error
@@ -208,21 +209,45 @@ async def test_the_limit_applies_after_skipping(monkeypatch, chunks) -> None:
     assert skipped == 1 and [r.run for r in results] == [2]
 
 
-def test_the_summary_counts_the_answers_and_the_failures() -> None:
+def test_the_summary_counts_both_groundedness_answers_and_the_failures() -> None:
     def judged(run, **args):
         verdict = JudgeVerdict(**{**GOOD, **args})
         return JudgedFinding(case_id="c1", run=run, check="spotify", judge=verdict, cost_usd=0.01)
 
+    both = {"decision_grounded": True, "reasoning_grounded": True, "quotes_relevant": True}
     results = [
-        judged(1, grounded=True, unsupported_claims=[], quotes_relevant=True),
-        judged(2, grounded=False, unsupported_claims=["a", "b"], quotes_relevant=True),
-        JudgedFinding(case_id="c1", run=3, check="spotify", error="boom"),
+        judged(1, **both, unsupported_claims=[]),
+        judged(2, **{**both, "reasoning_grounded": False}, unsupported_claims=["a", "b"]),
+        judged(3, **{**both, "decision_grounded": False, "reasoning_grounded": False},
+               unsupported_claims=["c"]),
+        JudgedFinding(case_id="c1", run=4, check="spotify", error="boom"),
     ]
     assert judge.summarize(results) == {
-        "judged": 2, "judge_errors": 1, "grounded_pct": 50.0, "quotes_relevant_pct": 100.0,
-        "with_unsupported_claims_pct": 50.0, "unsupported_claims": 2,
-        "total_cost_usd": 0.02, "calls_without_cost": 1,
+        "judged": 3, "judge_errors": 1, "decision_grounded_pct": 66.7,
+        "reasoning_grounded_pct": 33.3, "quotes_relevant_pct": 100.0,
+        "with_unsupported_claims_pct": 66.7, "unsupported_claims": 3,
+        "total_cost_usd": 0.03, "calls_without_cost": 1,
     }
+
+
+def test_the_report_shows_both_answers_and_names_what_failed(capsys) -> None:
+    verdict = JudgeVerdict(**{**GOOD, "decision_grounded": True, "reasoning_grounded": False,
+                              "quotes_relevant": True})
+    results = [JudgedFinding(case_id="c1", run=1, check="spotify", judge=verdict, cost_usd=0.01)]
+    judge.print_report(JudgeReport(
+        judge_model="j/m", source_file="r.json", source_model="a/m", retrieval="agent",
+        skipped_stopped_checks=0, summary=judge.summarize(results), results=results,
+    ))
+    out = capsys.readouterr().out
+    assert "decision grounded: 100.0%  reasoning grounded: 0.0%" in out
+    assert "c1 #1 spotify: reasoning not grounded" in out and "decision not grounded" not in out
+
+
+def test_the_rubric_separates_the_decision_from_the_reasoning() -> None:
+    prompt = " ".join(JUDGE_SYSTEM_PROMPT.split())
+    assert "decision_grounded" in prompt and "reasoning_grounded" in prompt
+    assert "Conclusions that follow from the cited text together with the track facts" in prompt
+    assert "Do not let the wording of the reasoning decide" in prompt
 
 
 def test_an_old_result_file_without_finding_texts_is_rejected(tmp_path) -> None:

@@ -393,3 +393,11 @@ one model call, no search tool (`RETRIEVAL_MODE=fixed`, 3 runs, gpt-5-mini). The
 94 % verdict / 84 % monetization with the tool against 89 % / 71 % with fixed search (half the
 time, 0.60x the cost). Table, the checks where the monetization points go (Spotify most) and the
 limit of the comparison (prompt tuned for agent mode): [tool_ablation.md](tool_ablation.md).
+
+## Judge evaluation (P8.5)
+
+Not a prompt iteration: an LLM judge (Claude Sonnet 5.5) rates whether each of the 40 findings of one
+agent run stands on the text it cites. Decision grounded in 90 % (36/40), reasoning in 32.5 %,
+quotes relevant in 95 %; agreement with a human on a 5 + 5 sample 5/10 before and 9/10 after
+splitting the rubric (N = 10, rubric adapted on the same items). Setup, the four decision errors
+and the limits: [judge_eval.md](judge_eval.md).

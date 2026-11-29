@@ -1,12 +1,13 @@
 """Validate the LLM judge against a human: a blind sample, then the agreement.
 
-1. `judge_sample.py` picks 5 findings the judge called grounded and 5 it did not (fixed seed,
-   mixed order) from a judge report (`judge.py --output`) and writes evals/results/
+1. `judge_sample.py` picks 5 findings whose decision the judge called grounded and 5 it did not
+   (fixed seed, mixed order) from a judge report (`judge.py --output`) and writes evals/results/
    judge_validation.md: track facts, the finding text and the full cited chunk text per item,
    then empty `human_grounded:` and `note:` lines. The judge's answer is NOT shown.
-2. Fill in `human_grounded: yes|no` for every item (grounded = verdict, monetization, required
-   actions and conditions all follow from the cited text and the track facts).
-3. `judge_sample.py --score` compares your answers with the judge's and shows where they differ.
+2. Fill in `human_grounded: yes|no` for every item: is the DECISION grounded (verdict,
+   monetization, required actions and conditions follow from the cited text and the track facts)?
+3. `judge_sample.py --score` compares your answers with the judge's `decision_grounded` and
+   shows where they differ. The judge's `reasoning_grounded` is not part of the comparison.
 Run from backend/:
   uv run python evals/judge_sample.py [--report R] [--results F] [--seed N] [--output M] [--force]
   uv run python evals/judge_sample.py --score [--report R] [--validation M]
@@ -20,6 +21,7 @@ from pathlib import Path
 
 from judge import load_output
 from judge_prompt import format_finding
+from pydantic import ValidationError
 
 from music_rights_agent.rag.store import get_chunk_texts
 from music_rights_agent.schemas.eval import EvalOutput, FindingRecord
@@ -31,11 +33,12 @@ SEED = 42
 PER_GROUP = 5
 YES, NO = {"yes", "y", "true", "1", "ja"}, {"no", "n", "false", "0", "nein"}
 INSTRUCTIONS = """\
-For every item decide: is the finding **grounded**? Yes only if the verdict, the monetization
-value, every required action and every monetization condition follow from the cited chunk text
-together with the track facts. No if any of them rests on something the cited text does not say.
-Judge only against the text shown, not from outside knowledge. Write `yes` or `no` after
-`human_grounded:` and, if you like, a short reason after `note:`.
+For every item decide: is the **decision** grounded? Yes if the verdict, the monetization value,
+every required action and every monetization condition are supported by the cited chunk text;
+conclusions that follow from the cited text together with the track facts are fine. No if one of
+them rests on something the cited text does not say. Do not judge the wording of the reasoning,
+only the decision. Judge only against the text shown, not from outside knowledge. Write `yes` or
+`no` after `human_grounded:` and, if you like, a short reason after `note:`.
 """
 HEADING = re.compile(r"^## Item (\d+): (\S+) / (\S+) \(run (\d+)\)$", re.MULTILINE)
 
@@ -47,9 +50,10 @@ def key_of(item: JudgedFinding | FindingRecord) -> tuple[str, int, str]:
 def select(
     report: JudgeReport, seed: int = SEED, per_group: int = PER_GROUP
 ) -> list[JudgedFinding]:
-    """per_group judged-grounded and per_group judged-not-grounded findings, in mixed order."""
+    """per_group findings with a grounded and per_group with a not grounded decision (by the judge),
+    in mixed order."""
     answered = sorted((r for r in report.results if r.judge), key=key_of)
-    groups = [[r for r in answered if r.judge.grounded == g] for g in (True, False)]
+    groups = [[r for r in answered if r.judge.decision_grounded == g] for g in (True, False)]
     rng = random.Random(seed)
     picked = [r for group in groups for r in rng.sample(group, min(per_group, len(group)))]
     rng.shuffle(picked)  # the order must not reveal the judge's answer
@@ -135,12 +139,12 @@ def parse_answers(text: str) -> list[HumanAnswer]:
 def agreement(report: JudgeReport, answers: list[HumanAnswer]) -> dict:
     judged = {key_of(r): r for r in report.results if r.judge}
     scored = [(a, judged[a.key]) for a in answers if a.grounded is not None and a.key in judged]
-    both = [(a.grounded, j.judge.grounded) for a, j in scored]
+    both = [(a.grounded, j.judge.decision_grounded) for a, j in scored]
     n = len(both)
     tp = sum(h and j for h, j in both)
     tn = sum(not h and not j for h, j in both)
-    fp = sum(not h and j for h, j in both)  # judge grounded, human not
-    fn = sum(h and not j for h, j in both)  # judge not grounded, human grounded
+    fp = sum(not h and j for h, j in both)  # judge: decision grounded, human not
+    fn = sum(h and not j for h, j in both)  # judge: decision not grounded, human yes
     observed = (tp + tn) / n if n else 0.0
     expected = (((tp + fp) * (tp + fn)) + ((tn + fn) * (tn + fp))) / (n * n) if n else 0.0
     kappa = (observed - expected) / (1 - expected) if n and expected < 1 else None
@@ -149,7 +153,7 @@ def agreement(report: JudgeReport, answers: list[HumanAnswer]) -> dict:
         "both_grounded": tp, "both_not_grounded": tn,
         "judge_grounded_human_not": fp, "judge_not_grounded_human_grounded": fn,
         "kappa": kappa,
-        "disagreements": [(a, j) for a, j in scored if a.grounded != j.judge.grounded],
+        "disagreements": [(a, j) for a, j in scored if a.grounded != j.judge.decision_grounded],
     }
 
 
@@ -160,15 +164,28 @@ def print_agreement(result: dict) -> None:
           + (f"  Cohen's kappa: {result['kappa']:.2f}" if result["kappa"] is not None else ""))
     print(f"both grounded: {result['both_grounded']}  both not grounded: "
           f"{result['both_not_grounded']}")
-    print(f"judge grounded, human not: {result['judge_grounded_human_not']}  "
-          f"judge not grounded, human grounded: {result['judge_not_grounded_human_grounded']}")
-    print("(5 + 5 by the judge's answer: this is not the judge's overall accuracy)")
+    print(f"judge decision grounded, human not: {result['judge_grounded_human_not']}  "
+          f"judge decision not grounded, human grounded: "
+          f"{result['judge_not_grounded_human_grounded']}")
+    print("(human vs the judge's decision_grounded; 5 + 5 by that answer, so this is not the "
+          "judge's overall accuracy)")
     for answer, judged in result["disagreements"]:
         print(f"\nDISAGREE {answer.key[0]} / {answer.key[2]} (run {answer.key[1]}): "
-              f"human {'grounded' if answer.grounded else 'not grounded'}"
+              f"human decision {'grounded' if answer.grounded else 'not grounded'}"
               f"{' - ' + answer.note if answer.note else ''}\n"
-              f"  judge {'grounded' if judged.judge.grounded else 'not grounded'}: "
+              f"  judge decision {'grounded' if judged.judge.decision_grounded else 'not grounded'}"
+              f" (reasoning {'grounded' if judged.judge.reasoning_grounded else 'not grounded'}): "
               f"{judged.judge.reason}")
+
+
+def load_report(path: Path) -> JudgeReport:
+    try:
+        return JudgeReport.model_validate_json(path.read_text("utf-8"))
+    except ValidationError as exc:
+        raise SystemExit(
+            f"{path} is not a report of the current judge (written with the old single "
+            f"`grounded` rubric?). Run judge.py again.\n{exc}"
+        ) from exc
 
 
 def _has_answers(path: Path) -> bool:
@@ -188,7 +205,7 @@ def main() -> None:
     parser.add_argument("--score", action="store_true", help="compare the human answers")
     parser.add_argument("--force", action="store_true", help="overwrite answered items")
     args = parser.parse_args()
-    report = JudgeReport.model_validate_json(args.report.read_text("utf-8"))
+    report = load_report(args.report)
     if args.score:
         answers = parse_answers(args.validation.read_text("utf-8"))
         print_agreement(agreement(report, answers))

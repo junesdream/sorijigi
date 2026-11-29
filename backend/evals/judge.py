@@ -1,7 +1,8 @@
 """LLM-as-judge: is every finding of an eval run grounded in the text it cites?
 
 Reads a file written by `run_cases.py --output` (it must contain the finding texts), gives the
-judge one finding at a time with the cited chunk text, and reports per finding: grounded,
+judge one finding at a time with the cited chunk text, and reports per finding: decision
+grounded (verdict, monetization, actions, conditions), reasoning grounded (reasoning and notes),
 unsupported claims, quotes relevant, reason. The judge (JUDGE_MODEL, default Anthropic Sonnet
 through OpenRouter) never sees the expected labels. Findings of stopped or failed checks are
 skipped. Run from backend/:
@@ -79,7 +80,8 @@ def summarize(results: list[JudgedFinding]) -> dict[str, float | int]:
     return {
         "judged": n,
         "judge_errors": len(results) - n,
-        "grounded_pct": pct(sum(j.grounded for j in done)),
+        "decision_grounded_pct": pct(sum(j.decision_grounded for j in done)),
+        "reasoning_grounded_pct": pct(sum(j.reasoning_grounded for j in done)),
         "quotes_relevant_pct": pct(sum(j.quotes_relevant for j in done)),
         "with_unsupported_claims_pct": pct(sum(bool(j.unsupported_claims) for j in done)),
         "unsupported_claims": claims,
@@ -113,8 +115,10 @@ def print_report(report: JudgeReport) -> None:
           f"({report.retrieval}) | {report.source_file}")
     print(f"judged {s['judged']} findings ({s['judge_errors']} judge errors, "
           f"{report.skipped_stopped_checks} stopped checks skipped)")
-    print(f"grounded: {s['grounded_pct']}%  quotes relevant: {s['quotes_relevant_pct']}%  "
-          f"with unsupported claims: {s['with_unsupported_claims_pct']}% "
+    print(f"decision grounded: {s['decision_grounded_pct']}%  "
+          f"reasoning grounded: {s['reasoning_grounded_pct']}%  "
+          f"quotes relevant: {s['quotes_relevant_pct']}%")
+    print(f"with unsupported claims: {s['with_unsupported_claims_pct']}% "
           f"({s['unsupported_claims']} claims)")
     print(f"judge cost: ${s['total_cost_usd']:.4f}"
           + (f" (lower bound: {s['calls_without_cost']} call(s) without cost)"
@@ -122,10 +126,14 @@ def print_report(report: JudgeReport) -> None:
     for r in report.results:
         if r.error:
             print(f"  ERROR {r.case_id} #{r.run} {r.check}: {r.error}")
-        elif r.judge and not (r.judge.grounded and r.judge.quotes_relevant):
-            flags = ("not grounded " if not r.judge.grounded else "") + (
-                "quotes not relevant" if not r.judge.quotes_relevant else "")
-            print(f"  {r.case_id} #{r.run} {r.check}: {flags.strip()} | {r.judge.reason}")
+        elif r.judge and not (
+            r.judge.decision_grounded and r.judge.reasoning_grounded and r.judge.quotes_relevant
+        ):
+            flags = [name for name, ok in (
+                ("decision not grounded", r.judge.decision_grounded),
+                ("reasoning not grounded", r.judge.reasoning_grounded),
+                ("quotes not relevant", r.judge.quotes_relevant)) if not ok]
+            print(f"  {r.case_id} #{r.run} {r.check}: {', '.join(flags)} | {r.judge.reason}")
 
 
 async def main(path: Path, output: Path | None, limit: int | None) -> None:

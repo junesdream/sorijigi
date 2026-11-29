@@ -3,6 +3,7 @@
 No API calls and no Chroma: chunk texts are passed in.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -26,9 +27,10 @@ TRACK = TrackInput(
 )
 
 
-def verdict(grounded: bool) -> JudgeVerdict:
-    return JudgeVerdict(grounded=grounded, quotes_relevant=True, reason=REASON,
-                        unsupported_claims=[] if grounded else [CLAIM])
+def verdict(decision: bool, reasoning: bool = True) -> JudgeVerdict:
+    return JudgeVerdict(decision_grounded=decision, reasoning_grounded=reasoning,
+                        quotes_relevant=True, reason=REASON,
+                        unsupported_claims=[] if reasoning else [CLAIM])
 
 
 def finding(check: str) -> Finding:
@@ -38,10 +40,15 @@ def finding(check: str) -> Finding:
 
 
 def report(
-    grounded: int = 8, not_grounded: int = 8, broken: int = 1, check: str = "spotify"
+    grounded: int = 8, not_grounded: int = 8, broken: int = 1, check: str = "spotify",
+    reasoning: bool | None = None,
 ) -> JudgeReport:
+    """`reasoning`: the reasoning_grounded of every finding; None = same as the decision."""
     results = [
-        JudgedFinding(case_id=f"case{i:02d}", run=1, check=check, judge=verdict(i < grounded))
+        JudgedFinding(
+            case_id=f"case{i:02d}", run=1, check=check,
+            judge=verdict(i < grounded, (i < grounded) if reasoning is None else reasoning),
+        )
         for i in range(grounded + not_grounded)
     ]
     results += [JudgedFinding(case_id=f"err{i}", run=1, check=check, error="boom")
@@ -58,7 +65,7 @@ def output_for(rep: JudgeReport) -> EvalOutput:
 
 
 def grounded_of(items) -> list[bool]:
-    return [i.judge.grounded for i in items]
+    return [i.judge.decision_grounded for i in items]
 
 
 # --- the sample ----------------------------------------------------------------------------
@@ -80,6 +87,11 @@ def test_the_order_does_not_group_the_judges_answers() -> None:
     rep = report()
     orders = [grounded_of(js.select(rep, seed=s)) for s in range(10)]
     assert any(o != sorted(o, reverse=True) and o != sorted(o) for o in orders)
+
+
+def test_the_sample_is_split_by_the_decision_not_by_the_reasoning() -> None:
+    items = js.select(report(reasoning=False))  # reasoning is "not grounded" everywhere
+    assert grounded_of(items).count(True) == 5 and len(items) == 10
 
 
 def test_a_small_group_is_taken_whole() -> None:
@@ -145,13 +157,32 @@ def test_the_agreement_counts_both_directions_and_names_the_disagreements() -> N
     rep = report()
     items = js.select(rep)
     # The human follows the judge except for the first two items.
-    words = ["no" if i.judge.grounded else "yes" for i in items[:2]]
-    words += ["yes" if i.judge.grounded else "no" for i in items[2:]]
+    words = ["no" if i.judge.decision_grounded else "yes" for i in items[:2]]
+    words += ["yes" if i.judge.decision_grounded else "no" for i in items[2:]]
     result = js.agreement(rep, js.parse_answers(answered(render(), words)))
     assert (result["scored"], result["agree"], result["agreement"]) == (10, 8, 0.8)
     assert result["judge_grounded_human_not"] + result["judge_not_grounded_human_grounded"] == 2
     assert len(result["disagreements"]) == 2
     assert 0 < result["kappa"] < 1
+
+
+def test_the_human_is_compared_with_the_decision_not_with_the_reasoning() -> None:
+    rep = report(reasoning=False)  # the judge calls every reasoning not grounded
+    words = ["yes" if i.judge.decision_grounded else "no" for i in js.select(rep)]
+    result = js.agreement(rep, js.parse_answers(answered(render(), words)))
+    assert result["agreement"] == 1.0 and result["kappa"] == 1.0
+
+
+def test_a_report_of_the_old_single_grounded_rubric_is_rejected(tmp_path) -> None:
+    old = report().model_dump()
+    for r in old["results"]:
+        if r["judge"]:
+            r["judge"] = {"grounded": True, "unsupported_claims": [], "quotes_relevant": True,
+                          "reason": "old"}
+    path = tmp_path / "old.json"
+    path.write_text(json.dumps(old), "utf-8")
+    with pytest.raises(SystemExit, match="old single"):
+        js.load_report(path)
 
 
 def test_unanswered_items_are_not_scored() -> None:
@@ -161,7 +192,7 @@ def test_unanswered_items_are_not_scored() -> None:
 
 def test_a_perfect_match_has_kappa_one() -> None:
     rep = report()
-    words = ["yes" if i.judge.grounded else "no" for i in js.select(rep)]
+    words = ["yes" if i.judge.decision_grounded else "no" for i in js.select(rep)]
     result = js.agreement(rep, js.parse_answers(answered(render(), words)))
     assert result["agreement"] == 1.0 and result["kappa"] == 1.0 and not result["disagreements"]
 
@@ -191,7 +222,7 @@ def test_answered_items_are_not_overwritten_without_force(tmp_path, monkeypatch)
 
 def test_score_prints_the_agreement(tmp_path, monkeypatch, capsys) -> None:
     rep = report()
-    words = ["yes" if i.judge.grounded else "no" for i in js.select(rep)]
+    words = ["yes" if i.judge.decision_grounded else "no" for i in js.select(rep)]
     validation = tmp_path / "v.md"
     validation.write_text(answered(render(), words), "utf-8")
     run_main(monkeypatch, "--score", "--report", str(write_report(tmp_path)),
