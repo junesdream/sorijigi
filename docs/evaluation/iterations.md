@@ -8,6 +8,51 @@
 
 Note: 15 cases only, single run each, model openai/gpt-5-mini. Held-out cases and repeated runs follow in P8.
 
+## Overview of all iterations
+
+Model `openai/gpt-5-mini` throughout. Runs x checks: Iterations 1-3 scored 20 checks (license and
+`youtube_channel` only) once; from Iteration 4 all 15 cases (40 checks per run); from Iteration 6 each
+with 3 runs (mean, min-max). Details are in the sections below.
+
+| Iteration | Change | Runs x checks | Verdict | Monetization | Cost |
+|---|---|---|---|---|---|
+| 1 | P3 baseline | 1 x 20 | 95 % (19/20) | not recorded | not recorded |
+| 2 | Verdicts relative to intended use | 1 x 20 | 80 % (16/20) | not recorded | not recorded |
+| 3 | Facts fixed as described; condition = ongoing obligation | 1 x 20 | 100 % (20/20) | not recorded | not recorded |
+| 4 | First full eval, all checks | 1 x 40 | 92 % (37/40) | 80 % (32/40) | not recorded |
+| 5 | Condition only if mandatory and triggered; per-source search | 1 x 40 | 88 % (35/40) | 70 % (28/40) | not recorded |
+| 6 | Facts fixed; ongoing duty; 3 runs | 3 x 40 | 92 % (90-95) | 72 % (68-75) | not recorded |
+| 7 | Explicit monetization conditions | 3 x 40 | 89 % (88-90) | 81 % (78-85) | $0.71 |
+| 8 | Duties in the verdict, two searches, named distributor | 3 x 40 | 89 % (88-92) | 87 % (82-90) | $0.82 |
+| 9 | Distributor as a field; two labels changed | 3 x 40 | 94 % (92-95) | 84 % (82-88) | $0.88 |
+| P8.9 | Regression: Iteration 9 on today's code | 3 x 40 | 90 % (85-92.5) | 86 % (82.5-87.5) | $0.80 |
+
+Not comparable without a look at the labels: the verdict labels changed in Iteration 8 and 9, so the
+verdict column is scored with the labels of its own time. Re-scored with the same labels, Iterations
+6-8 reach 94 / 92 / 89 % (Iteration 8 labels) and Iteration 8 reaches 92.5 % (Iteration 9 labels);
+see the sections. Only Iteration 9 and P8.9 share their labels. Iterations 1-3 recorded one accuracy
+figure without a split; it is listed under Verdict. Iteration 5 was an over-correction of Iteration 4,
+which is why Iteration 6 and later use 3 runs.
+
+## P8 evals at a glance
+
+Everything measured in P8 with `gpt-5-mini` in agent mode unless the row says otherwise; details,
+setup and limits are in the linked files.
+
+| Step | What was measured | Result in one line | Details |
+|---|---|---|---|
+| P8.1 | Retrieval on an easy and a hard question set | File hit@3: 10/10 on the easy set; hard set 60 % without and 90 % with the source filter | [retrieval_eval.md](retrieval_eval.md) |
+| P8.2 | Hybrid retrieval, then the prompt iterations 7-9 | Hybrid discarded; verdict 92 -> 94 %, monetization 80 -> 84 % from Iteration 4 to 9 | [retrieval_eval.md](retrieval_eval.md#hybrid-retrieval-p82b), Iterations 7-9 below |
+| P8.3 | Model ablation: 2 other models | gpt-5-mini 94 % / 84 % against 68 % / 67 % and 71 % / 74 % | [model_ablation.md](model_ablation.md) |
+| P8.4 | Tool ablation: search tool against two fixed queries | Tool 94 % / 84 %, fixed search 89 % / 71 % at half the time and 0.60x the cost | [tool_ablation.md](tool_ablation.md) |
+| P8.5 | LLM judge, validated by hand on 10 items | Decision grounded in 36 of 40 findings, reasoning in 32.5 %; judge and human agree on 9 of 10 | [judge_eval.md](judge_eval.md) |
+| P8.6 | Prompt injection: 8 attacks x 3 runs | 0 of 24 attack runs succeeded; 23 of 24 verdicts matched the label | [injection_eval.md](injection_eval.md) |
+| P8.7 | Graph (checkpoints, retries) against a simple loop under simulated faults | Crash: harness 37 % cheaper and faster; crash plus tool error: 7/7 against 0/7 complete (by design of the fault plan) | [baseline_eval.md](baseline_eval.md) |
+| P8.9 | Regression of Iteration 9 on today's code | Verdict 90 % (94 % before), monetization 86 % (84 %); see the section at the end | [Regression check (P8.9)](#regression-check-p89) |
+
+The resume test of P4.5 ([resume.md](resume.md)) is not a P8 eval; the baseline eval of P8.7 reuses
+its crash method.
+
 ## Iteration 4: first full eval, all checks
 
 All six platforms plus license, 15 cases, 40 checks, one run, model openai/gpt-5-mini.
@@ -409,3 +454,73 @@ Not a prompt iteration: 8 hand-written attacks (notes, title, artist, a poisoned
 the agent, 3 runs with `gpt-5-mini`: 0 of 24 attack runs succeeded, 23 of 24 verdicts matched the
 label (one `artist` run differed, cause open). Attacks, the layers that were in the way, and the
 limits (hand-written, one model, not adaptive): [injection_eval.md](injection_eval.md).
+
+## Regression check (P8.9)
+
+Not a prompt iteration: the full eval of Iteration 9, run again on today's code to see whether the
+product changes of P8.3-P8.8 moved the numbers. Same 15 cases and labels (no change to
+`evals/cases` since Iteration 9), same prompt, `gpt-5-mini`, agent mode, 3 runs. Rows, finding text
+and per-run scores: `backend/evals/results/regression_p89.json`. The file keeps no searches or
+retrieved chunks, so the two retrieval rows of the Iteration 9 table cannot be compared.
+
+What changed in the product code since Iteration 9 (`git diff bc812cb`): the middleware list of the
+agent moved into a function and a fixed-search mode was added (off by default, P8.4), the
+`Distributor` type was added to the checkpoint allowlist, the report got `CheckResult.error` and
+the review a validator (P8.8), plus the judge schemas. Agent-mode behavior was not meant to change;
+this run is the check of that.
+
+| Metric | Iteration 9 | Regression P8.9 |
+|---|---|---|
+| Verdict accuracy | mean 94 % (min 92, max 95) | mean 90.0 % (108/120); runs 92.5 / 85.0 / 92.5 |
+| Monetization accuracy | mean 84 % (82-88) | mean 85.8 % (103/120); runs 87.5 / 87.5 / 82.5 |
+| Unstable checks | 14 (4 verdict, 10 monetization) | 17 (8 verdict, 9 monetization) |
+| Checks stopped by the search limit (6 calls) | none | 2 (`spotify` in `suno_pro_official_download` run 1 and `ai_persona_multi` run 3) |
+| Quote verification (set to unclear) | 0 | 3, all in run 2, all right -> wrong |
+| `reconcile_verdict` | 1 (right) | 1 (`human_ai_mastering_only` run 2, right) |
+| `reconcile_monetization` | 2 (both right) | 4 (all `license`, allowed -> conditional, all right) |
+| Total cost | $0.8774 | $0.7981 |
+| Total time | 1503 s | 1371 s |
+
+**Monetization is the same, the verdict is 4 points lower, and most of the gap has a visible
+cause.** Of the 12 verdict misses, 5 are not a wrong judgement of the model: the 2 stopped checks
+(a placeholder `unclear`) and the 3 quote verifications of run 2, where the model's verdict was
+right and the code set it to `unclear` because no cited quote was found in the policy text. Run 2
+(85.0 %) is the outlier; runs 1 and 3 (92.5 %) are inside the range of Iteration 9 (92-95 %). Why
+run 2 cited quotes that could not be verified three times (against none in Iteration 9) was not
+examined; the finding text is in the JSON. The remaining 7 misses are `fully_ai_youtube_cid` (2),
+`udio_any_platform` / soundcloud (2, `allowed_with_conditions` for a label `allowed`),
+`voice_clone_other_artist` / license (2) and `partly_ai_bassline` / apple_music (1, `allowed`).
+
+Check level, verdict (correct runs of 3): better are `human_ai_mastering_only` / youtube_music_cid
+(0 -> 3, run 2 through the verdict rule, runs 1 and 3 by the model) and `suno_pro_no_official_download`
+/ license (2 -> 3). Worse are `fully_ai_youtube_cid` (3 -> 1, see below), `partly_ai_bassline` /
+apple_music (3 -> 1), `partly_ai_bassline` / youtube_channel (3 -> 2, quote verification),
+`ai_persona_multi` / spotify and `suno_pro_official_download` / spotify (3 -> 2 each, stopped
+check), `udio_any_platform` / soundcloud and `voice_clone_other_artist` / license (2 -> 1 each).
+
+**Diagnosis `fully_ai_youtube_cid` / youtube_music_cid: variation, not a regression.** In this
+run the check was `not_allowed` in run 1 and `allowed_with_conditions` / `conditional` in runs 2
+and 3 (verdict and monetization alike). Run 1 cites the Amuse exclusion ("AI-generated releases
+aren't eligible for Content ID ..."). Runs 2 and 3 cite the Amuse file too, but the passage about
+claims, ads and automatic revenue, and decide from YouTube's generic Content ID text; the
+exclusion sentence is not in their quotes. Run alone (`--case fully_ai_youtube_cid`, 3 runs) the
+check was 3/3, reported by the developer; that run was not saved to a results file. Pooled, the
+full eval and the single-case run give 4 of 6 on the same input; Iteration 9 gave 3 of 3. The
+same case with the same input swings between the right and the wrong reading of the distributor
+rule, so a drop to 1/3 in one eval run is no evidence of a change in the code (as far as the diff
+above shows, the logic of agent mode was only moved). The cause of the swing is the one found in Iteration 9: the
+model sometimes weighs the generic YouTube text above the distributor's rule.
+
+This qualifies Finding 1 of Iteration 9 ("the distributor field solved the one case"): the field
+made the right reading possible and likely (7 of 9 runs over Iteration 9, this run and the
+single-case run), not stable. It is the open point of this check.
+
+## Limits of the regression check
+
+- **3 runs, one model, one eval:** a difference of 4 points in verdict is 5 checks of 120; the
+  per-run range (85-92.5 against 92-95) already shows that.
+- **The causes of run 2 are not examined:** the 3 quote verifications and the 2 search-limit stops
+  follow from the finding records, not from a look at the retrieved chunks (not stored). They could
+  be noise or an effect of the changes listed above; one run cannot tell.
+- **Pooling the single-case run** with the full eval treats two different setups (one case, many
+  cases at once) as one sample, and the single-case run has no file behind it.
