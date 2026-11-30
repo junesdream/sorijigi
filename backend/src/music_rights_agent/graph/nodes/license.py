@@ -23,3 +23,4 @@ async def license_check(state: GraphState) -> dict:
         )
         return {"findings": [finding]}
     return await run_check("license", [track.ai_tool.value], track)
+
