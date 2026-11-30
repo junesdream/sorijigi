@@ -86,6 +86,25 @@ no success in 24 runs; limits (not adaptive, one model, the poisoned chunk sits 
 index so the citation check does not apply to a really poisoned index) are in
 [../evaluation/injection_eval.md](../evaluation/injection_eval.md).
 
+## Review of failed checks
+
+A check that was stopped (call, search or time limit), failed, or not run (cost budget) is not a
+judgement of the policy text: its verdict is a placeholder (`unclear`). Such a check carries
+`CheckResult.error` (the reason) in the report, so the review can tell it from a real `unclear`.
+
+- **Approve and edit need a reason.** If the report has a check with an error, a decision other than
+  reject needs a comment. An override of that platform counts as its own reason (like every
+  override note). The license check cannot be overridden, so a failed license check always needs
+  the comment. Reject keeps its own rule (a reason is always required).
+- **The API enforces it, not only the UI.** The `ReviewDecision` validator takes the failed
+  checks from the report as validation context; `human_review` validates the decision against the
+  report. A decision without the reason gets a 422 with the message and the run stays paused and
+  can be reviewed again.
+- **The UI warns above the approve options** ("Some checks did not finish": the checks and their
+  errors) and marks the comment as required while a failed check is not overridden.
+- **Limits.** Any non-empty comment satisfies the rule; its quality is not checked. Reports stored
+  before the field existed have no `error`, so they show no warning.
+
 ## Known limits
 
 - **One shared access code.** Everyone who has it has the same access and can read every run
