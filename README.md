@@ -2,7 +2,7 @@
 
 _Placeholder: short project description goes here._
 
-- **Live:** TBD
+- **Live:** https://music-rights-agent.vercel.app (the access code is available on request)
 - **Showcase:** TBD
 
 > Not legal advice. This tool provides informational guidance only.

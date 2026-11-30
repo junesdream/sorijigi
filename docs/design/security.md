@@ -16,8 +16,10 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 - **Rate limit.** `POST /runs` is limited per client IP with slowapi (`RATE_LIMIT_RUNS`, default
   `5/hour`, in-memory counters, reset on restart). Over the limit gives 429. Requests rejected
   earlier (401, 422) do not count. Behind a reverse proxy uvicorn must run with `--proxy-headers`
-  (and a trusted `--forwarded-allow-ips`), otherwise every client has the proxy's IP. This is set
-  up in P9 (deployment).
+  (and a trusted `--forwarded-allow-ips`), otherwise every client has the proxy's IP. The Docker
+  image of the backend starts uvicorn with `--proxy-headers` and `--forwarded-allow-ips` from
+  `FORWARDED_ALLOW_IPS` (default `*`, which is only safe where nothing but the proxy can reach the
+  port, as on Railway). Setup and a check after the deploy: [deployment.md](deployment.md).
 - **Daily budget.** The cost of every run is stored in the `runs` table whenever its stream ends
   (paused, done, error or cut by a disconnect). `POST /runs` sums the cost of the runs created
   today (UTC) and answers 429 once it reaches `DAILY_BUDGET_USD` (default 2.0); no graph is
