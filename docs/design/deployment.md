@@ -45,7 +45,7 @@ after a policy change (it embeds the policies).
 | `DAILY_BUDGET_USD` | no | Daily cap of all runs (default 2.0). |
 | `RATE_LIMIT_RUNS`, `MAX_COST_USD` | no | Runs per IP and hour (default `5/hour`), cost cap per run (default 0.25). |
 | `AUDIO_ENABLED` | no | Leave unset or `false` (see below). |
-| `LANGSMITH_API_KEY`, `LANGSMITH_TRACING` | no | Tracing; leave unset if traces should not leave the service. |
+| `LANGSMITH_API_KEY`, `LANGSMITH_TRACING`, `LANGSMITH_PROJECT` | no | Tracing. **On in the live service** (`LANGSMITH_TRACING=true`, project `music-rights-agent-live`; checked on 2026-12-01 with a real trace). Traces hold the unmasked track input and are kept 14 days: [security.md](security.md#langsmith-traces). Remove the variables to stop sending traces. |
 
 `PORT` is set by Railway. `DATA_DIR` (`/app/data`) and `FORWARDED_ALLOW_IPS` (`*`) have defaults in
 the image. Changing a variable makes Railway redeploy the service.

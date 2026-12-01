@@ -107,6 +107,26 @@ judgement of the policy text: its verdict is a placeholder (`unclear`). Such a c
 - **Limits.** Any non-empty comment satisfies the rule; its quality is not checked. Reports stored
   before the field existed have no `error`, so they show no warning.
 
+## LangSmith traces
+
+Tracing is **on in the live service** (Railway sets `LANGSMITH_*`, project
+`music-rights-agent-live`; verified on 2026-12-01 with a real trace) and **off by default locally**
+(`LANGSMITH_TRACING` unset or `false`; tests force `false`). What is recorded and how to read it:
+[observability.md](observability.md). The privacy side:
+
+- **Traces hold the unmasked track input.** PII masking happens inside the check agent and only
+  for what the model sees. The graph state, the node inputs and outputs, and the report carry
+  the original `track` (title, artist, `notes`), so LangSmith stores them as written, including
+  an email or IP address the user typed into `notes`. Tool results (policy text) are stored too.
+- **Retention is 14 days** (shown in LangSmith); after that they are deleted. Anyone with access
+  to the LangSmith workspace can read them until then. Live users' `notes` therefore leave the
+  service and sit at LangSmith for that time.
+- **Locally keep it off** for real or personal data; use it for development and the evals. Live
+  runs go to their own project (`music-rights-agent-live`), apart from `music-rights-agent`, so
+  they are easy to find and to delete. To stop sending live traces, remove the variables on
+  Railway ([deployment.md](deployment.md)).
+- `LANGSMITH_API_KEY` is a secret: only in `.env` (git-ignored) or the host's variables.
+
 ## Known limits
 
 - **One shared access code.** Everyone who has it has the same access and can read every run
@@ -122,7 +142,8 @@ judgement of the policy text: its verdict is a placeholder (`unclear`). Such a c
 - **The original form data stays in the graph state.** Only the copy of the data that goes to the
   model is redacted. The unredacted `track` (including `notes`) is stored in the SQLite
   checkpoints (`data/app.db`), appears in the report and in the human-review payload, and is part
-  of the LangGraph/LangSmith traces of the run when tracing is on (`LANGSMITH_TRACING`).
+  of the LangGraph/LangSmith traces of the run when tracing is on (`LANGSMITH_TRACING`, see
+  [LangSmith traces](#langsmith-traces)).
 - **Phone numbers are not detected.** The built-in detectors do not cover them (nor names,
   postal addresses or free-text personal details). Anything a user writes in `notes` that is not an
   email, credit card number or IP address reaches the model as written.
@@ -130,5 +151,5 @@ judgement of the policy text: its verdict is a placeholder (`unclear`). Such a c
   values, but its output is not scanned.
 - The `notes` field is also treated as untrusted data in the prompts (no instructions from it).
 
-Mitigations to consider later: do not store `notes` in checkpoints, disable tracing for runs with
-personal data, or add a phone detector with a reviewed pattern.
+Mitigations to consider later: do not store `notes` in checkpoints, stop tracing live runs or hide
+the `notes` input in traces, or add a phone detector with a reviewed pattern.
