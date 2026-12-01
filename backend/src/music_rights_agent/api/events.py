@@ -16,6 +16,8 @@ from music_rights_agent.schemas.events import (
 )
 from music_rights_agent.schemas.report import ReportStatus
 
+RUN_FAILED_NOTE = "The run could not be completed."
+
 
 class Event(NamedTuple):
     name: str  # the SSE event name
@@ -67,6 +69,6 @@ def done_event(status: ReportStatus) -> Event:
 
 
 def error_event(exc: BaseException) -> Event:
-    """Short message only: exception type and the first line, never a stack trace."""
-    first_line = (str(exc).splitlines() or [""])[0][:200]
-    return Event("error", ErrorEvent(message=f"{type(exc).__name__}: {first_line}".rstrip(": ")))
+    """The exception type and a fixed text. The exception text (provider messages, request
+    details) and the stack trace never go to the client; the caller logs them."""
+    return Event("error", ErrorEvent(message=f"{type(exc).__name__}: {RUN_FAILED_NOTE}"))

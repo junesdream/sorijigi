@@ -16,7 +16,7 @@ from langchain_core.outputs import ChatGeneration, ChatResult
 from music_rights_agent.config import Settings
 from music_rights_agent.graph import agent
 from music_rights_agent.rag import retriever
-from music_rights_agent.schemas.report import Finding, Verdict
+from music_rights_agent.schemas.report import CHECK_ERROR_MAX_LENGTH, CheckResult, Finding, Verdict
 from music_rights_agent.schemas.track import TrackInput
 
 TRACK = TrackInput(
@@ -111,7 +111,50 @@ async def test_other_errors_are_recorded_without_crashing(monkeypatch):
     use_agent(monkeypatch, behaviour)
     update = await agent.run_check("spotify", ["spotify"], TRACK)
     assert update["findings"][0].verdict is Verdict.UNCLEAR
-    assert update["errors"] == ["spotify: RuntimeError: boom"]
+    assert update["errors"] == [f"spotify: RuntimeError: {agent.FAILED_NOTE}"]
+
+
+async def test_the_exception_text_stays_out_of_the_finding_and_the_errors(monkeypatch):
+    async def behaviour():
+        raise RuntimeError("Error code: 402 - insufficient credits for key sk-or-v1-abc123")
+
+    use_settings(monkeypatch)
+    use_agent(monkeypatch, behaviour)
+    update = await agent.run_check("spotify", ["spotify"], TRACK)
+    (finding,) = update["findings"]
+    everything = " ".join([*update["errors"], finding.reasoning, finding.monetization_note])
+    assert "402" not in everything and "sk-or" not in everything and "credits" not in everything
+
+
+async def test_the_error_is_bounded_even_for_a_very_long_exception(monkeypatch):
+    class ProviderError(Exception):
+        pass
+
+    ProviderError.__name__ = "ProviderError" * 40  # a pathological type name: 520 characters
+
+    async def behaviour():
+        raise ProviderError("x" * 10_000)
+
+    use_settings(monkeypatch)
+    use_agent(monkeypatch, behaviour)
+    update = await agent.run_check("spotify", ["spotify"], TRACK)
+    message = update["errors"][0].removeprefix("spotify: ")
+    assert len(message) <= CHECK_ERROR_MAX_LENGTH
+    CheckResult(
+        check="spotify", verdict="unclear", monetization="unclear", monetization_note="n",
+        intended_monetization=True, reasoning="r", error=message,
+    )  # the report schema accepts it
+
+
+async def test_an_answer_without_a_structured_response_is_a_clear_error(monkeypatch):
+    async def behaviour():
+        return {"messages": []}  # the agent ended without a Finding
+
+    use_settings(monkeypatch)
+    use_agent(monkeypatch, behaviour)
+    update = await agent.run_check("spotify", ["spotify"], TRACK)
+    assert_stopped(update, "the model returned no structured answer")
+    assert "KeyError" not in update["errors"][0]
 
 
 class FakeToolModel(BaseChatModel):

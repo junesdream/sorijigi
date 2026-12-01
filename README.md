@@ -48,7 +48,7 @@ Needs Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 22 and an OpenRout
 # Backend (http://localhost:8000, Swagger at /docs)
 cd backend
 uv sync
-cp .env.example .env        # set OPENROUTER_API_KEY; an empty ACCESS_CODE switches the check off
+cp .env.example .env        # set OPENROUTER_API_KEY and ACCESS_CODE (12+ chars; or AUTH_DISABLED=true)
 uv run python -m music_rights_agent.rag.ingest      # builds the policy index (skips if current)
 uv run uvicorn music_rights_agent.api.main:app --reload
 

@@ -20,6 +20,7 @@ Monetization = Literal["allowed", "conditional", "not_allowed", "unclear"]
 
 # One duty that the policy text attaches to earning money (short, from a cited quote).
 Condition = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+CHECK_ERROR_MAX_LENGTH = 300  # CheckResult.error; run_check cuts its message to this
 
 
 class Verdict(StrEnum):
@@ -108,8 +109,9 @@ class CheckResult(BaseModel):
     reasoning: str
     evidence: list[Evidence] = Field(default_factory=list)
     # Set when the check was stopped, failed or not run (budget): the verdict is then a placeholder
-    # ("unclear") and approving the report needs a reason (schemas/review.py).
-    error: str | None = None
+    # ("unclear") and approving the report needs a reason (schemas/review.py). A short message
+    # (error type and a fixed text), never the raw exception text: that is only in the log.
+    error: str | None = Field(default=None, max_length=CHECK_ERROR_MAX_LENGTH)
     original_verdict: Verdict | None = None
     overridden_by_human: bool = False
     reviewer_note: str | None = None

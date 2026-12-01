@@ -81,7 +81,8 @@ async def run_events(
                 status = RunStatus.DONE
                 yield to_sse(done_event(final.values["report"].status))
         except Exception as exc:  # a failed node: checkpoints stay, the stream can be resumed
-            # the client only gets a short text, the log gets the traceback
+            # the client only gets the exception type and a fixed text; the log gets the full
+            # exception text and the traceback
             logger.exception("Run %s failed while streaming", run_id)
             status = RunStatus.ERROR
             yield to_sse(error_event(exc))

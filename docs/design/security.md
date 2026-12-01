@@ -109,6 +109,17 @@ A check that was stopped (call, search or time limit), failed, or not run (cost 
 judgement of the policy text: its verdict is a placeholder (`unclear`). Such a check carries
 `CheckResult.error` (the reason) in the report, so the review can tell it from a real `unclear`.
 
+- **The report never holds the raw exception text.** For an unexpected failure `error` is the
+  exception type and a fixed text ("RateLimitError: The check could not be completed.", plus
+  the retry counts), at most 300 characters (`CheckResult.error` has `max_length=300`, and
+  `run_check` cuts to it). Provider messages (status bodies, credits, moderation text, request
+  details) go only to the server log (`logger.exception`), so they do not reach the API or the
+  UI. A missing structured answer from the model has its own message ("Check failed: the model
+  returned no structured answer.").
+- **The SSE `error` event is the same.** A failure that ends the stream sends
+  `"<ExceptionType>: The run could not be completed."` (`api/events.py: error_event`); the full
+  exception text and the traceback are only in the log (`Run <id> failed while streaming`).
+
 - **Approve and edit need a reason.** If the report has a check with an error, a decision other than
   reject needs a comment. An override of that platform counts as its own reason (like every
   override note). The license check cannot be overridden, so a failed license check always needs

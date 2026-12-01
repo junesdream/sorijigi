@@ -46,11 +46,18 @@ from music_rights_agent.graph.retry import NODE_MAX_ATTEMPTS, is_transient
 from music_rights_agent.graph.tools import make_search_tool
 from music_rights_agent.graph.usage import record_usage
 from music_rights_agent.llm import get_llm
-from music_rights_agent.schemas.report import Check, Finding, Verdict
+from music_rights_agent.schemas.report import CHECK_ERROR_MAX_LENGTH, Check, Finding, Verdict
 from music_rights_agent.schemas.track import TrackInput
 
 SEARCH_TOOL = "search_policy"
+# What the report and the UI say about a check that failed unexpectedly. The exception text
+# itself (provider messages, request details) stays in the server log.
+FAILED_NOTE = "The check could not be completed."
 logger = logging.getLogger(__name__)
+
+
+class NoStructuredAnswerError(RuntimeError):
+    """The agent ended without a structured Finding, so there is nothing to verify."""
 
 
 def _middleware(with_tools: bool) -> list:
@@ -163,8 +170,11 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
             # Calls of an interrupted attempt. A result without messages has nothing to add; the
             # accounting must never turn a successful agent result into an error.
             usage.include_earlier_calls(result.get("messages") or [])
+            answer = result.get("structured_response")
+            if answer is None:
+                raise NoStructuredAnswerError("the model returned no structured answer.")
             # The check name is fixed by the graph, not by the model.
-            finding = result["structured_response"].model_copy(update={"check": check})
+            finding = answer.model_copy(update={"check": check})
             finding = reconcile_verdict(reconcile_monetization(verify_citations(finding)))
         except TimeoutError:
             note = error = f"Check stopped: timed out after {settings.node_timeout_s:g} s."
@@ -175,18 +185,24 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
         except ToolCallLimitExceededError:
             note = error = f"Check stopped: search call limit ({settings.tool_call_limit}) reached."
             logger.warning("Check %s: %s", check, note)
+        except NoStructuredAnswerError as exc:
+            note = error = f"Check failed: {exc}"
+            logger.warning("Check %s: %s", check, note)
         except Exception as exc:  # one failing check must not stop the report
             attempt = _node_attempt()
             retrying = is_transient(exc) and attempt is not None and attempt < NODE_MAX_ATTEMPTS
-            # The report only keeps "ExceptionType: message": the traceback belongs in the log.
+            # The log gets the traceback and the full text; the report only the type and a fixed
+            # text (bounded), because the message can hold provider details.
             logger.exception(
                 "Check %s failed (node attempt %s)%s", check, attempt or 1,
                 "; the node is retried" if retrying else "",
             )
             if retrying:
                 raise  # the node's RetryPolicy runs this check once more (graph/retry.py)
-            note = "The check could not be completed."
-            error = _with_retry_info(f"{type(exc).__name__}: {exc}", usage.retries, attempt or 1)
+            note = FAILED_NOTE
+            error = _with_retry_info(
+                f"{type(exc).__name__}: {FAILED_NOTE}", usage.retries, attempt or 1
+            )[:CHECK_ERROR_MAX_LENGTH]
     update: dict = {
         "usage": [usage.snapshot(node, time.perf_counter() - start)],
         "total_cost_usd": usage.known_cost_usd,

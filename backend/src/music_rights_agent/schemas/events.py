@@ -33,7 +33,7 @@ class Done(BaseModel):
 
 
 class ErrorEvent(BaseModel):
-    message: str  # short: exception type and first line, no stack trace
+    message: str  # exception type and a fixed text; the details are only in the server log
 
 
 class RunStreamEvents(BaseModel):

@@ -1,8 +1,12 @@
 """GET /runs/{run_id}/stream with the fake checks: start, pause at review, no second run."""
 
 import json
+import logging
 
 from conftest import VALID
+
+from music_rights_agent.api.events import RUN_FAILED_NOTE
+from music_rights_agent.graph.nodes import license as license_node
 
 
 def parse(response) -> list[tuple[str, dict]]:
@@ -58,6 +62,23 @@ async def _status(client, run_id) -> str:
     from music_rights_agent.storage.runs import get_run
 
     return (await get_run(client.app.state.db, run_id))["status"]
+
+
+def test_a_failing_node_sends_only_the_type_and_a_fixed_text(client, monkeypatch, caplog) -> None:
+    async def failing(check, sources, track):
+        raise RuntimeError("Error code: 402 - insufficient credits (key sk-or-v1-abc123)")
+
+    monkeypatch.setattr(license_node, "run_check", failing)
+    run_id = create(client)
+
+    with caplog.at_level(logging.ERROR):
+        response = client.get(f"/runs/{run_id}/stream")
+
+    errors = [data for name, data in parse(response) if name == "error"]
+    assert errors == [{"message": f"RuntimeError: {RUN_FAILED_NOTE}"}]
+    assert "402" not in response.text and "sk-or" not in response.text
+    assert "sk-or-v1-abc123" in caplog.text  # the server log keeps the full text
+    assert client.get(f"/runs/{run_id}").json()["status"] == "error"
 
 
 def test_unknown_run_is_404(client) -> None:

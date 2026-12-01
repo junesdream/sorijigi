@@ -2,7 +2,7 @@
 
 from types import SimpleNamespace
 
-from music_rights_agent.api.events import done_event, error_event, map_chunk
+from music_rights_agent.api.events import RUN_FAILED_NOTE, done_event, error_event, map_chunk
 from music_rights_agent.schemas.report import Finding, Report, ReportStatus
 from music_rights_agent.schemas.track import TrackInput
 from music_rights_agent.schemas.usage import NodeUsage
@@ -66,4 +66,12 @@ def test_interrupt_becomes_review_required_with_the_payload() -> None:
 def test_done_and_error_events_are_short() -> None:
     assert done_event(ReportStatus.APPROVED).data.model_dump(mode="json") == {"status": "approved"}
     event = error_event(RuntimeError("boom\nTraceback line 2"))
-    assert event.name == "error" and event.data.model_dump() == {"message": "RuntimeError: boom"}
+    assert event.name == "error"
+    assert event.data.model_dump() == {"message": f"RuntimeError: {RUN_FAILED_NOTE}"}
+
+
+def test_the_error_event_does_not_carry_the_exception_text() -> None:
+    event = error_event(RuntimeError("Error code: 402 - no credits left for key sk-or-v1-abc123"))
+
+    message = event.data.message
+    assert "402" not in message and "credits" not in message and "sk-or" not in message

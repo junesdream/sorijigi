@@ -50,7 +50,9 @@ already set in the shell or on the host wins over the file.
 2. **Find the step that cost or took too much.** Compare `duration_s` and `cost_usd` per step.
    A step with `cost_usd = null` had a model call without a reported cost (error or timeout).
 3. **A check with `error` in the report** (stopped by a call, search or time limit, failed, or not
-   run because of the cost budget): look for the `Check <name>: ...` warning in the server log.
+   run because of the cost budget): the report only says the exception type and a fixed text.
+   The cause is in the server log: `Check <name>: ...` (warning, limits) or `Check <name> failed`
+   with the full traceback and exception text (error).
 4. **Open the trace** (tracing on): in LangSmith, project as above, filter by `tool` to see the
    `search_policy` calls, their query and the chunks returned. Wrong verdict with the right
    chunks = a model problem; wrong or missing chunks = a retrieval problem.

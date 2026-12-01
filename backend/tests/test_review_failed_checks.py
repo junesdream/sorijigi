@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from music_rights_agent.graph.nodes import report as report_node
 from music_rights_agent.graph.nodes.review import failed_checks, parse_decision
-from music_rights_agent.schemas.report import CheckResult, Finding, Report
+from music_rights_agent.schemas.report import CHECK_ERROR_MAX_LENGTH, CheckResult, Finding, Report
 from music_rights_agent.schemas.review import FAILED_CHECKS, ReviewDecision
 from music_rights_agent.schemas.track import TrackInput
 
@@ -25,6 +25,12 @@ def result(check: str, error: str | None = None) -> CheckResult:
     return CheckResult(check=check, verdict="unclear", monetization="unclear",
                        monetization_note="n", intended_monetization=True, reasoning="r",
                        error=error)
+
+
+def test_a_check_error_longer_than_the_limit_is_refused() -> None:
+    assert result("spotify", "x" * CHECK_ERROR_MAX_LENGTH).error is not None
+    with pytest.raises(ValidationError):
+        result("spotify", "x" * (CHECK_ERROR_MAX_LENGTH + 1))
 
 
 def report(*failed: str) -> Report:
