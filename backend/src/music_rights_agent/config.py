@@ -1,15 +1,19 @@
 """Application settings loaded from environment variables and .env."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from dotenv import dotenv_values
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+ENV_FILE = ".env"  # relative to the working directory (backend/ when started from there)
+
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(env_file=ENV_FILE, env_file_encoding="utf-8", extra="ignore")
 
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
@@ -27,7 +31,6 @@ class Settings(BaseSettings):
     audio_band_high: float = 0.90
     audio_band_low: float = 0.50
     data_dir: Path = Path("./data")
-    langsmith_project: str = "music-rights-agent"
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"
     # Judge of evals/judge.py (not the agent's model family, so it does not grade its own style).
@@ -69,6 +72,22 @@ class Settings(BaseSettings):
     @property
     def checkpoint_db(self) -> Path:
         return self.data_dir / "app.db"
+
+
+def export_langsmith_env(env_file: str | Path = ENV_FILE) -> None:
+    """Copy the LANGSMITH_* entries of the .env file into os.environ (empty values are skipped).
+
+    Settings reads the file into itself only, but LangChain and LangSmith read os.environ for the
+    tracing switch, key and project. A variable that is already set wins (like load_dotenv with
+    override=False). Only this prefix is exported: the rest of the file (ACCESS_CODE, DATA_DIR,
+    ...) would otherwise override the defaults of every `Settings(_env_file=None)` in the tests.
+    """
+    for key, value in dotenv_values(env_file).items():
+        if key.startswith("LANGSMITH_") and value:
+            os.environ.setdefault(key, value)
+
+
+export_langsmith_env()  # once, when the settings module is first imported
 
 
 @lru_cache
