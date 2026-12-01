@@ -15,7 +15,7 @@ from music_rights_agent.graph.nodes import report as report_node
 from music_rights_agent.schemas.report import Finding
 from music_rights_agent.schemas.usage import NodeUsage
 
-CODE = "test-code"
+CODE = "test-access-code"  # the startup check needs at least 12 characters
 VALID = {
     "title": "Song",
     "artist": "Artist",
@@ -58,7 +58,12 @@ def make_client(tmp_path, calls):
     count = itertools.count()
 
     def build(headers: dict | None = None, **settings) -> TestClient:
-        values = {"access_code": CODE, "data_dir": tmp_path / f"app{next(count)}", **settings}
+        values = {
+            "access_code": CODE,
+            "data_dir": tmp_path / f"app{next(count)}",
+            "rate_limit_api": "1000/minute",  # out of the way; the tests of the limit lower it
+            **settings,
+        }
         app = create_app(Settings(_env_file=None, **values))
         return stack.enter_context(
             TestClient(app, headers={"X-Access-Code": CODE} if headers is None else headers)

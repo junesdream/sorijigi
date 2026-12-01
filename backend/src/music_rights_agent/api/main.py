@@ -11,10 +11,15 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+from music_rights_agent.api import responses
 from music_rights_agent.api.audio import create_router as create_audio_router
 from music_rights_agent.api.run_create import create_router
 from music_rights_agent.api.runs import router as runs_router
-from music_rights_agent.api.security import require_access_code, warn_if_open
+from music_rights_agent.api.security import (
+    check_access_config,
+    make_api_rate_limit,
+    require_access_code,
+)
 from music_rights_agent.config import Settings, get_settings
 from music_rights_agent.graph.builder import build_graph
 from music_rights_agent.schemas.health import Health
@@ -28,7 +33,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # Same graph + checkpointer setup as the CLI; opened once, closed on shutdown.
-        warn_if_open(settings.access_code)
+        check_access_config(settings.access_code, settings.auth_disabled)  # fail closed
         async with build_graph(settings.checkpoint_db) as graph:
             app.state.graph = graph
             app.state.db = graph.checkpointer.conn  # shared SQLite connection
@@ -55,10 +60,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def rate_limited(request: Request, exc: RateLimitExceeded) -> JSONResponse:
         return JSONResponse({"detail": f"Rate limit exceeded: {exc.detail}"}, status_code=429)
 
-    guarded = [Depends(require_access_code)]  # /health and /docs stay public
-    app.include_router(create_router(limiter, settings), dependencies=guarded)
-    app.include_router(create_audio_router(limiter, settings), dependencies=guarded)
-    app.include_router(runs_router, dependencies=guarded)
+    # Order matters: the IP limit runs first, so wrong codes count too. /health and /docs stay
+    # public. The 429 of the IP limit is documented on every /runs route (json_errors: the
+    # stream route does not have a JSON response class).
+    documented = responses.json_errors(responses.RATE_LIMITED_API)
+    guarded = [
+        Depends(make_api_rate_limit(limiter, settings.rate_limit_api)),
+        Depends(require_access_code),
+    ]
+    app.include_router(create_router(limiter, settings), dependencies=guarded, responses=documented)
+    app.include_router(
+        create_audio_router(limiter, settings), dependencies=guarded, responses=documented
+    )
+    app.include_router(runs_router, dependencies=guarded, responses=documented)
 
     @app.get("/health")
     def health() -> Health:

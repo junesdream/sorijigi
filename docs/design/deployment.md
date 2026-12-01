@@ -40,10 +40,10 @@ after a policy change (it embeds the policies).
 | Variable | Needed | Meaning |
 |---|---|---|
 | `OPENROUTER_API_KEY` | yes | Models and embeddings. The container stops at start if the index has to be built without it. |
-| `ACCESS_CODE` | yes | The shared code of `/runs` (`X-Access-Code`). Empty switches the check off: never in production. |
+| `ACCESS_CODE` | yes | The shared code of `/runs` (`X-Access-Code`), at least 12 characters. The service does not start without it (or with a shorter one) unless `AUTH_DISABLED=true`, which is for local development only: never set it here. |
 | `CORS_ORIGINS` | yes | The frontend origin, see "CORS". |
 | `DAILY_BUDGET_USD` | no | Daily cap of all runs (default 2.0). |
-| `RATE_LIMIT_RUNS`, `MAX_COST_USD` | no | Runs per IP and hour (default `5/hour`), cost cap per run (default 0.25). |
+| `RATE_LIMIT_RUNS`, `RATE_LIMIT_API`, `MAX_COST_USD` | no | Runs per IP and hour (default `5/hour`), all `/runs` requests per IP including wrong codes (default `30/minute`), cost cap per run (default 0.25). |
 | `AUDIO_ENABLED` | no | Leave unset or `false` (see below). |
 | `LANGSMITH_API_KEY`, `LANGSMITH_TRACING`, `LANGSMITH_PROJECT` | no | Tracing. **On in the live service** (`LANGSMITH_TRACING=true`, project `music-rights-agent-live`; checked on 2026-12-01 with a real trace). Traces hold the unmasked track input and are kept 14 days: [security.md](security.md#langsmith-traces). Remove the variables to stop sending traces. |
 
@@ -125,6 +125,8 @@ release while somebody is running a case.
 | Browser console: "blocked by CORS policy", the page shows a network error | `CORS_ORIGINS` does not contain the exact origin (preview address, `http` vs `https`, trailing slash) | Fix the variable, wait for the redeploy |
 | The page throws "NEXT_PUBLIC_API_URL is not set" | Variable missing at build time | Set it, deploy the frontend again |
 | 401 and the access gate asks for the code again | Wrong code, or `ACCESS_CODE` was changed | Enter the current code |
+| The deployment does not start, the log says "ACCESS_CODE is empty" or "too short" | `ACCESS_CODE` missing or under 12 characters | Set a longer code and redeploy (with the single volume the service is down until it starts) |
+| 429 "Rate limit exceeded" on every request of one user, even `GET` | More than `RATE_LIMIT_API` requests per minute from one IP (many users behind one NAT, or a script) | Wait a minute, or raise `RATE_LIMIT_API` |
 | 429 "Rate limit exceeded" for everybody after a few runs | uvicorn does not see the client IP, so all visitors share one counter | Check that `--proxy-headers` and `FORWARDED_ALLOW_IPS` are in effect (see Limits) |
 | 429 although a user has run little | `DAILY_BUDGET_USD` of the day (UTC) is used up | Wait for the next UTC day or raise the cap |
 | Deployment crashes at start, logs end in the ingest step | `OPENROUTER_API_KEY` missing or wrong while the index is built | Set the key, redeploy |

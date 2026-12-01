@@ -2,9 +2,15 @@
 
 import logging
 
+import pytest
 from conftest import CODE, VALID
+from fastapi.testclient import TestClient
+
+from music_rights_agent.api.main import create_app
+from music_rights_agent.config import Settings
 
 BAD_CODE = {"X-Access-Code": "wrong"}
+PUBLIC_PATHS = {"/health", "/docs", "/openapi.json", "/redoc", "/docs/oauth2-redirect"}
 
 
 def test_no_code_is_401(make_client) -> None:
@@ -45,12 +51,116 @@ def test_health_and_docs_are_public(make_client) -> None:
     assert client.get("/openapi.json").status_code == 200
 
 
-def test_auth_is_off_when_the_access_code_is_empty(make_client, caplog) -> None:
+def test_auth_is_off_only_with_auth_disabled_and_no_code(make_client, caplog) -> None:
     with caplog.at_level(logging.WARNING):
-        client = make_client(headers={}, access_code="")
+        client = make_client(headers={}, access_code="", auth_disabled=True)
 
         assert client.post("/runs", json=VALID).status_code == 201
-    assert "ACCESS_CODE is empty" in caplog.text
+    assert "AUTH_DISABLED=true and no ACCESS_CODE" in caplog.text
+
+
+def test_empty_code_refuses_startup_without_auth_disabled(make_client) -> None:
+    with pytest.raises(RuntimeError, match="ACCESS_CODE is empty"):
+        make_client(access_code="")
+
+
+@pytest.mark.parametrize("code", ["s3cr3t", "s3cr3t-abc"])
+def test_short_code_refuses_startup_and_does_not_print_the_code(make_client, code) -> None:
+    with pytest.raises(RuntimeError, match="too short") as error:
+        make_client(access_code=code)
+
+    assert code not in str(error.value)
+
+
+def test_a_code_of_the_minimum_length_starts(make_client) -> None:
+    code = "twelve-chars"
+    assert len(code) == 12
+
+    client = make_client(headers={"X-Access-Code": code}, access_code=code)
+
+    assert client.post("/runs", json=VALID).status_code == 201
+
+
+def test_a_set_code_is_enforced_even_with_auth_disabled(make_client, caplog) -> None:
+    with caplog.at_level(logging.WARNING):
+        client = make_client(headers={}, auth_disabled=True)
+
+        assert client.post("/runs", json=VALID).status_code == 401
+    assert "AUTH_DISABLED is ignored" in caplog.text
+
+
+def test_an_empty_code_without_auth_disabled_lets_nobody_in_even_without_startup(tmp_path) -> None:
+    # No `with`: the startup check does not run here, the dependency has to hold by itself.
+    app = create_app(Settings(_env_file=None, access_code="", data_dir=tmp_path))
+    client = TestClient(app)
+
+    assert client.post("/runs", json=VALID).status_code == 401
+    assert client.post("/runs", json=VALID, headers={"X-Access-Code": ""}).status_code == 401
+
+
+def _operations(client: TestClient) -> set[tuple[str, str]]:
+    """(METHOD, path) of every operation in the app's OpenAPI schema."""
+    http_methods = {"get", "post", "put", "patch", "delete"}
+    return {
+        (method.upper(), path)
+        for path, item in client.app.openapi()["paths"].items()
+        for method in item
+        if method in http_methods
+    }
+
+
+def test_every_runs_route_needs_the_code(make_client) -> None:
+    client = make_client(headers={})  # no default code: the client would send the right one
+    # app.routes holds the included routers, not the routes: the OpenAPI paths list them all.
+    runs = {(m, p) for m, p in _operations(client) if p.startswith("/runs")}
+    assert runs >= {
+        ("POST", "/runs"),
+        ("GET", "/runs/{run_id}"),
+        ("GET", "/runs/{run_id}/stream"),
+        ("POST", "/runs/{run_id}/review"),
+        ("POST", "/runs/{run_id}/audio"),
+    }  # the walk below must not pass because it found nothing
+
+    for method, path in sorted(runs):
+        url = path.replace("{run_id}", "anything")
+        for headers in ({}, BAD_CODE):
+            response = client.request(method, url, headers=headers, json={})
+            assert response.status_code == 401, (method, path, headers)
+
+
+def test_nothing_outside_runs_is_open_except_the_public_paths(client) -> None:
+    paths = {p for _, p in _operations(client) if not p.startswith("/runs")}
+
+    assert paths <= PUBLIC_PATHS, paths - PUBLIC_PATHS
+
+
+def test_wrong_codes_use_up_the_ip_limit_on_every_runs_route(make_client) -> None:
+    client = make_client(headers={}, rate_limit_api="3/minute")
+
+    codes = [client.get("/runs/anything", headers=BAD_CODE).status_code for _ in range(3)]
+    over = client.post("/runs", json=VALID, headers=BAD_CODE)
+
+    assert codes == [401, 401, 401]
+    assert over.status_code == 429
+    assert "Rate limit exceeded" in over.json()["detail"]
+    assert int(over.headers["Retry-After"]) > 0
+    # The right code does not help while the limit is used up, on any /runs route.
+    assert client.get("/runs/anything", headers={"X-Access-Code": CODE}).status_code == 429
+    assert client.get("/runs/anything/stream", headers={"X-Access-Code": CODE}).status_code == 429
+
+
+def test_the_ip_limit_does_not_touch_health_and_docs(make_client) -> None:
+    client = make_client(headers={}, rate_limit_api="1/minute")
+    client.get("/runs/anything", headers=BAD_CODE)
+
+    assert client.get("/runs/anything", headers=BAD_CODE).status_code == 429
+    assert client.get("/health").status_code == 200
+    assert client.get("/openapi.json").status_code == 200
+
+
+def test_a_bad_rate_for_the_ip_limit_fails_at_startup(make_client) -> None:
+    with pytest.raises(ValueError):
+        make_client(rate_limit_api="often")
 
 
 def test_sixth_post_in_the_window_is_429(make_client) -> None:
@@ -113,8 +223,9 @@ def test_openapi_documents_the_errors_and_the_access_code(client) -> None:
     paths = spec["paths"]
 
     assert set(paths["/runs"]["post"]["responses"]) >= {"201", "401", "422", "429"}
-    assert set(paths["/runs/{run_id}"]["get"]["responses"]) >= {"200", "401", "404"}
+    assert set(paths["/runs/{run_id}"]["get"]["responses"]) >= {"200", "401", "404", "429"}
     assert set(paths["/runs/{run_id}/review"]["post"]["responses"]) >= {"401", "404", "409", "422"}
-    assert set(paths["/runs/{run_id}/stream"]["get"]["responses"]) >= {"200", "401", "404", "409"}
+    stream = paths["/runs/{run_id}/stream"]["get"]["responses"]
+    assert set(stream) >= {"200", "401", "404", "409", "429"}
     schemes = spec["components"]["securitySchemes"].values()
     assert any(s["type"] == "apiKey" and s["name"] == "X-Access-Code" for s in schemes)

@@ -19,6 +19,8 @@ def _error(description: str) -> dict[str, Any]:
 UNAUTHORIZED = {401: _error("Missing or wrong X-Access-Code header.")}
 NOT_FOUND = {404: _error("Unknown run_id.")}
 RATE_LIMITED = {429: _error("Too many runs from this IP, or the daily budget is used up.")}
+# Documented on every /runs route (router level): the per-IP limit counts wrong codes too.
+RATE_LIMITED_API = {429: _error("Too many requests from this IP.")}
 # 422 from request validation keeps FastAPI's default schema; only the text is added.
 UNPROCESSABLE_INPUT = {422: {"description": "The request body does not match the schema."}}
 UNPROCESSABLE_REVIEW = {
