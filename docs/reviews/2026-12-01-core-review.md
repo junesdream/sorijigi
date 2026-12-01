@@ -30,6 +30,31 @@ rules (checked: no line over 100 characters).
 | 14 | low | `graph/agent.py:154` | Node name `"license_check"` is a literal here |
 | 15 | low | `graph/agent.py:56` | Missing return types on `_middleware`, `_check_agent` |
 
+## Disposition
+
+Status after the fixes of 2026-12-01 (commits `ed3135a`, `9b98d32`). Fixed = changed in code and
+covered by a test written for it (the tests were not run by the reviewer; the developer runs them).
+
+| # | Finding | Disposition | Commit or reason |
+|---|---|---|---|
+| 1 | Empty `ACCESS_CODE` turns authentication off | fixed | `ed3135a`: refuses startup without a code of 12+ characters unless `AUTH_DISABLED=true` |
+| 2 | Failed codes are not throttled | fixed | `ed3135a`: per-IP limit on all `/runs` routes, counted before the code check (`RATE_LIMIT_API`) |
+| 3 | Raw exception text in the report and the UI | fixed | `9b98d32`: `CheckResult.error` is the type and a fixed text, `max_length=300`; full text only in the log |
+| (3) | Raw exception text in the SSE `error` event (follow-up, not a numbered finding) | fixed | `9b98d32`: `error_event` sends the type and a fixed text; full text only in `logger.exception` |
+| 4 | Usage and cost after a node-level retry not tested | known limit | Not tested; the failed attempt may be missing from the cost; the daily budget is documented as approximate in `security.md` |
+| 5 | Failed codes are not logged | deferred | No user risk; guessing is bounded by the request limit (`ed3135a`), logging would only help detection |
+| 6 | Code comparison depends on encoding and whitespace | deferred | No user risk with an ASCII code; a padded or non-ASCII code fails closed (nobody gets in), noted in `security.md` |
+| 7 | 401 has no `WWW-Authenticate` header | deferred | No user risk; the frontend does not use the header |
+| 8 | No test that every route is guarded | fixed | `ed3135a`: `test_every_runs_route_needs_the_code` and a check that nothing else is open but `/health` |
+| (8) | Routes hidden from OpenAPI are not covered by that test | known limit | The test reads `app.openapi()["paths"]`, so a route with `include_in_schema=False` is not seen; the docs paths are not checked either |
+| 9 | Missing `structured_response` ends as `KeyError` | fixed | `9b98d32`: `NoStructuredAnswerError`, the check ends `unclear` with a clear message |
+| 10 | Builtin `TimeoutError` reported as the node timeout | deferred | No user risk; only the wording of one rare error is wrong |
+| 11 | Timed-out check leaves its search thread running | deferred | No user risk; bounded to one query |
+| 12 | Limits read at two different times | deferred | Readability; the settings change at runtime only in tests |
+| 13 | Four near-identical `except` branches | deferred | Readability |
+| 14 | Node name `"license_check"` is a literal | deferred | Readability |
+| 15 | Missing return types | deferred | Readability |
+
 ## Medium
 
 ### 1. Empty `ACCESS_CODE` turns authentication off
