@@ -99,6 +99,11 @@ endpoints need the header `X-Access-Code`.
 | [docs/decisions.md](docs/decisions.md) | The decision log: what, why, alternative and what was learned, one step each |
 | [docs/design/security.md](docs/design/security.md) | PII masking, access code, rate limit, budget, audio upload, prompt injection, review of failed checks |
 | [docs/design/deployment.md](docs/design/deployment.md) | Railway and Vercel setup, CORS, release, rollback, failure cases |
+| [docs/design/architecture.md](docs/design/architecture.md) | Components, graph nodes, state and resume, API endpoints, key design choices |
+| [docs/design/observability.md](docs/design/observability.md) | What is recorded where (LangSmith, usage, logs), enabling tracing, debugging a run |
+| [docs/design/agentic_coding.md](docs/design/agentic_coding.md) | How the project was built with Claude Code: instructions, planning, skills, review, verification |
+| [docs/reviews/](docs/reviews/2026-12-01-core-review.md) | Code reviews with a disposition per finding |
+| [docs/limitations.md](docs/limitations.md) | Known limits and candidate next steps |
 | [docs/evaluation/iterations.md](docs/evaluation/iterations.md) | Prompt iterations, overview of all iterations and of the P8 evals |
 | [docs/evaluation/retrieval_eval.md](docs/evaluation/retrieval_eval.md) | Retrieval on an easy and a hard question set, hybrid search |
 | [docs/evaluation/model_ablation.md](docs/evaluation/model_ablation.md) | The agent with other models |
