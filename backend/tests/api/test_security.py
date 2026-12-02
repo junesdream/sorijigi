@@ -10,6 +10,7 @@ from music_rights_agent.api.main import create_app
 from music_rights_agent.config import Settings
 
 BAD_CODE = {"X-Access-Code": "wrong"}
+GUARDED_PREFIXES = ("/runs", "/catalogs")  # every route below them needs the code
 PUBLIC_PATHS = {"/health", "/docs", "/openapi.json", "/redoc", "/docs/oauth2-redirect"}
 
 
@@ -20,6 +21,8 @@ def test_no_code_is_401(make_client) -> None:
     assert client.get("/runs/anything").status_code == 401
     assert client.get("/runs/anything/stream").status_code == 401
     assert client.post("/runs/anything/review", json={"action": "approve"}).status_code == 401
+    assert client.post("/catalogs", json={}).status_code == 401
+    assert client.get("/catalogs/anything").status_code == 401
 
 
 def test_wrong_code_is_401(make_client) -> None:
@@ -112,24 +115,26 @@ def _operations(client: TestClient) -> set[tuple[str, str]]:
 def test_every_runs_route_needs_the_code(make_client) -> None:
     client = make_client(headers={})  # no default code: the client would send the right one
     # app.routes holds the included routers, not the routes: the OpenAPI paths list them all.
-    runs = {(m, p) for m, p in _operations(client) if p.startswith("/runs")}
+    runs = {(m, p) for m, p in _operations(client) if p.startswith(GUARDED_PREFIXES)}
     assert runs >= {
         ("POST", "/runs"),
         ("GET", "/runs/{run_id}"),
         ("GET", "/runs/{run_id}/stream"),
         ("POST", "/runs/{run_id}/review"),
         ("POST", "/runs/{run_id}/audio"),
+        ("POST", "/catalogs"),
+        ("GET", "/catalogs/{catalog_id}"),
     }  # the walk below must not pass because it found nothing
 
     for method, path in sorted(runs):
-        url = path.replace("{run_id}", "anything")
+        url = path.replace("{run_id}", "anything").replace("{catalog_id}", "anything")
         for headers in ({}, BAD_CODE):
             response = client.request(method, url, headers=headers, json={})
             assert response.status_code == 401, (method, path, headers)
 
 
 def test_nothing_outside_runs_is_open_except_the_public_paths(client) -> None:
-    paths = {p for _, p in _operations(client) if not p.startswith("/runs")}
+    paths = {p for _, p in _operations(client) if not p.startswith(GUARDED_PREFIXES)}
 
     assert paths <= PUBLIC_PATHS, paths - PUBLIC_PATHS
 

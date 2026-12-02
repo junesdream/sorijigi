@@ -13,6 +13,7 @@ from slowapi.util import get_remote_address
 
 from music_rights_agent.api import responses
 from music_rights_agent.api.audio import create_router as create_audio_router
+from music_rights_agent.api.catalogs import create_router as create_catalogs_router
 from music_rights_agent.api.run_create import create_router
 from music_rights_agent.api.runs import router as runs_router
 from music_rights_agent.api.security import (
@@ -23,6 +24,7 @@ from music_rights_agent.api.security import (
 from music_rights_agent.config import Settings, get_settings
 from music_rights_agent.graph.builder import build_graph
 from music_rights_agent.schemas.health import Health
+from music_rights_agent.storage.catalogs import init_catalogs_table
 from music_rights_agent.storage.runs import init_runs_table
 
 
@@ -41,6 +43,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.audio_active = set()  # run ids whose audio is being analysed
             app.state.audio_lock = asyncio.Semaphore(1)  # one audio analysis at a time
             await init_runs_table(app.state.db)
+            await init_catalogs_table(app.state.db)
             yield
 
     app = FastAPI(title="AI Music Rights & Compliance Agent", lifespan=lifespan)
@@ -61,8 +64,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse({"detail": f"Rate limit exceeded: {exc.detail}"}, status_code=429)
 
     # Order matters: the IP limit runs first, so wrong codes count too. /health and /docs stay
-    # public. The 429 of the IP limit is documented on every /runs route (json_errors: the
-    # stream route does not have a JSON response class).
+    # public. The 429 of the IP limit is documented on every /runs and /catalogs route
+    # (json_errors: the stream route does not have a JSON response class).
     documented = responses.json_errors(responses.RATE_LIMITED_API)
     guarded = [
         Depends(make_api_rate_limit(limiter, settings.rate_limit_api)),
@@ -73,6 +76,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         create_audio_router(limiter, settings), dependencies=guarded, responses=documented
     )
     app.include_router(runs_router, dependencies=guarded, responses=documented)
+    app.include_router(
+        create_catalogs_router(limiter, settings), dependencies=guarded, responses=documented
+    )
 
     @app.get("/health")
     def health() -> Health:

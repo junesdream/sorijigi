@@ -23,7 +23,11 @@ class Settings(BaseSettings):
     rate_limit_runs: str = "5/hour"  # POST /runs per client IP (slowapi syntax)
     rate_limit_api: str = "30/minute"  # every /runs request per client IP, wrong codes included
     rate_limit_audio: str = "10/hour"  # POST /runs/{id}/audio per client IP
+    rate_limit_catalogs: str = "2/hour"  # POST /catalogs per client IP (up to 20 runs each)
     daily_budget_usd: float = 2.0  # POST /runs is refused once today's (UTC) runs cost this much
+    # Total for all runs of one catalog: its tracks that have not started are refused once the
+    # catalog's runs cost this much (on top of MAX_COST_USD per run and the daily budget).
+    catalog_budget_usd: float = 1.0
     audio_enabled: bool = False  # audio similarity (needs the `audio` extra); off = never loaded
     audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit, checked before decoding
     audio_min_seconds: float = 10  # shorter uploads are rejected

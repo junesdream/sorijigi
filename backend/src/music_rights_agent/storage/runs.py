@@ -14,35 +14,47 @@ async def init_runs_table(db: aiosqlite.Connection) -> None:
     await db.execute(
         "CREATE TABLE IF NOT EXISTS runs ("
         "run_id TEXT PRIMARY KEY, input_json TEXT NOT NULL, "
-        "status TEXT NOT NULL, created_at TEXT NOT NULL, total_cost_usd REAL, audio_json TEXT)"
+        "status TEXT NOT NULL, created_at TEXT NOT NULL, total_cost_usd REAL, audio_json TEXT, "
+        "catalog_id TEXT)"
     )
     async with db.execute("PRAGMA table_info(runs)") as cursor:
         columns = {row[1] for row in await cursor.fetchall()}
-    for column, kind in (("total_cost_usd", "REAL"), ("audio_json", "TEXT")):
+    new_columns = (("total_cost_usd", "REAL"), ("audio_json", "TEXT"), ("catalog_id", "TEXT"))
+    for column, kind in new_columns:
         if column not in columns:  # table from an older version
             await db.execute(f"ALTER TABLE runs ADD COLUMN {column} {kind}")
     await db.commit()
 
 
 async def create_run(
-    db: aiosqlite.Connection, run_id: str, input_json: str, status: RunStatus = RunStatus.CREATED
+    db: aiosqlite.Connection,
+    run_id: str,
+    input_json: str,
+    status: RunStatus = RunStatus.CREATED,
+    catalog_id: str | None = None,
+    commit: bool = True,
 ) -> None:
+    """Insert a run. `commit=False` leaves the transaction open (a catalog creates all its
+    runs, and the catalog row, in one transaction: storage/catalogs.py)."""
     await db.execute(
-        "INSERT INTO runs (run_id, input_json, status, created_at) VALUES (?, ?, ?, ?)",
-        (run_id, input_json, status.value, datetime.now(UTC).isoformat()),
+        "INSERT INTO runs (run_id, input_json, status, created_at, catalog_id) "
+        "VALUES (?, ?, ?, ?, ?)",
+        (run_id, input_json, status.value, datetime.now(UTC).isoformat(), catalog_id),
     )
-    await db.commit()
+    if commit:
+        await db.commit()
 
 
 async def get_run(db: aiosqlite.Connection, run_id: str) -> dict | None:
     async with db.execute(
-        "SELECT run_id, input_json, status, created_at, audio_json FROM runs WHERE run_id = ?",
+        "SELECT run_id, input_json, status, created_at, audio_json, catalog_id "
+        "FROM runs WHERE run_id = ?",
         (run_id,),
     ) as cursor:
         row = await cursor.fetchone()
     if row is None:
         return None
-    keys = ("run_id", "input_json", "status", "created_at", "audio_json")
+    keys = ("run_id", "input_json", "status", "created_at", "audio_json", "catalog_id")
     return dict(zip(keys, row, strict=True))
 
 

@@ -66,7 +66,7 @@ stopped or fails becomes an `unclear` finding with an error, never a crash.
 
 ## API
 
-All `/runs` routes need `X-Access-Code`; `/health` and `/docs` are public.
+All `/runs` and `/catalogs` routes need `X-Access-Code`; `/health` and `/docs` are public.
 
 | Endpoint | Purpose |
 |---|---|
@@ -75,6 +75,8 @@ All `/runs` routes need `X-Access-Code`; `/health` and `/docs` are public.
 | `GET /runs/{id}` | `RunView`: status, input, draft or final report, next nodes, findings, usage, cost |
 | `POST /runs/{id}/review` | Resume with a `ReviewDecision`; the final report, 409 if not waiting, 422 if invalid |
 | `POST /runs/{id}/audio` | Optional style hint from an upload; 404 unless `AUDIO_ENABLED=true` |
+| `POST /catalogs` | CSV upload (max 20 rows): one run per track, shared `catalog_id` and budget; 422 lists every bad row ([catalog.md](catalog.md)) |
+| `GET /catalogs/{id}` | The catalog's tracks with status, verdicts and cost |
 | `GET /health` | Status and `audio_enabled` |
 
 ## Key design choices

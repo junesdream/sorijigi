@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Request, status
 from sse_starlette import EventSourceResponse
 
 from music_rights_agent.api import responses
+from music_rights_agent.api.budget import ensure_catalog_budget
 from music_rights_agent.api.review import submit_review
 from music_rights_agent.api.run_view import build_run_view
 from music_rights_agent.api.streaming import run_events
@@ -47,7 +48,8 @@ async def post_review(run_id: str, decision: ReviewDecision, request: Request) -
     response_class=responses.EventStreamDoc,
     responses={
         **responses.json_errors(
-            responses.UNAUTHORIZED, responses.NOT_FOUND, responses.CONFLICT_STREAM
+            responses.UNAUTHORIZED, responses.NOT_FOUND, responses.CONFLICT_STREAM,
+            responses.RATE_LIMITED_STREAM,
         ),
         **responses.SSE_STREAM,
     },
@@ -57,5 +59,6 @@ async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
     run = await _existing_run(request, run_id)
     if run_id in state.active_runs:
         raise HTTPException(status.HTTP_409_CONFLICT, "this run is already streaming")
+    await ensure_catalog_budget(state.db, run)  # 429 for a track that has not started
     # Early check for a clean 409 only; the generator claims the id when it really starts.
     return EventSourceResponse(run_events(state.graph, state.db, state.active_runs, run))

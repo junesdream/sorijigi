@@ -5,6 +5,7 @@ from typing import Any, Literal
 from pydantic import BaseModel
 from sse_starlette import EventSourceResponse
 
+from music_rights_agent.schemas.catalog import CatalogRejected
 from music_rights_agent.schemas.events import RunStreamEvents
 
 
@@ -19,6 +20,9 @@ def _error(description: str) -> dict[str, Any]:
 UNAUTHORIZED = {401: _error("Missing or wrong X-Access-Code header.")}
 NOT_FOUND = {404: _error("Unknown run_id.")}
 RATE_LIMITED = {429: _error("Too many runs from this IP, or the daily budget is used up.")}
+RATE_LIMITED_STREAM = {
+    429: _error("Too many requests from this IP, or the run's catalog has used up its budget.")
+}
 # Documented on every /runs route (router level): the per-IP limit counts wrong codes too.
 RATE_LIMITED_API = {429: _error("Too many requests from this IP.")}
 # 422 from request validation keeps FastAPI's default schema; only the text is added.
@@ -29,6 +33,21 @@ UNPROCESSABLE_REVIEW = {
 }
 CONFLICT_REVIEW = {409: _error("The run is not waiting for a review, or it is busy.")}
 CONFLICT_STREAM = {409: _error("The run is already streaming.")}
+
+
+# POST /catalogs and GET /catalogs/{catalog_id}
+CATALOG_NOT_FOUND = {404: _error("Unknown catalog_id.")}
+CATALOG_TOO_LARGE = {
+    413: {"model": CatalogRejected, "description": "The CSV is larger than 128 KiB."}
+}
+CATALOG_REJECTED = {
+    422: {
+        "model": CatalogRejected,
+        "description": "Not a multipart upload with a `file` field, or the CSV is not valid "
+        "(unknown or missing column, more than 20 rows, an invalid row). `errors` lists every "
+        "problem by row; nothing was created.",
+    }
+}
 
 
 class AudioError(ErrorDetail):

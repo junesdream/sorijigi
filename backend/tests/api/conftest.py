@@ -62,6 +62,7 @@ def make_client(tmp_path, calls):
             "access_code": CODE,
             "data_dir": tmp_path / f"app{next(count)}",
             "rate_limit_api": "1000/minute",  # out of the way; the tests of the limit lower it
+            "rate_limit_catalogs": "1000/hour",  # (default 2/hour is tested explicitly)
             **settings,
         }
         app = create_app(Settings(_env_file=None, **values))

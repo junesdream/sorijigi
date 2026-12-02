@@ -35,7 +35,11 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 - **Daily budget.** The cost of every run is stored in the `runs` table whenever its stream ends
   (paused, done, error or cut by a disconnect). `POST /runs` sums the cost of the runs created
   today (UTC) and answers 429 once it reaches `DAILY_BUDGET_USD` (default 2.0); no graph is
-  started. This is on top of the per-run limit `MAX_COST_USD`.
+  started. This is on top of the per-run limit `MAX_COST_USD`. `POST /catalogs` makes the same
+  check, and has its own per-IP limit (`RATE_LIMIT_CATALOGS`, default `2/hour`) because one
+  upload creates up to 20 runs. A catalog also has a total budget (`CATALOG_BUDGET_USD`, default
+  1.0): its tracks that have not started are refused with 429 once the catalog's runs reach it
+  ([catalog.md](catalog.md)).
 - **Input limits.** Free text is capped (title and artist 200, other tool name 100, notes 1000,
   review comment 2000, override note 1000 characters); lists are capped at the size of their enum.
   Longer input gives 422.

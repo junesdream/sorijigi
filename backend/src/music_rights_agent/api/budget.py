@@ -1,0 +1,44 @@
+"""Cost guards of the API, answered with 429 before any graph is started.
+
+Both sum the costs stored in the `runs` table when a stream ends, so runs still in flight count
+as 0 and concurrent starts can overshoot by their cost (docs/design/security.md).
+"""
+
+from typing import Any
+
+from fastapi import HTTPException, status
+
+from music_rights_agent.config import Settings
+from music_rights_agent.storage.catalogs import catalog_spent, get_catalog
+from music_rights_agent.storage.runs import todays_cost
+
+
+async def ensure_daily_budget(db: Any, settings: Settings) -> None:
+    """429 once today's (UTC) runs cost DAILY_BUDGET_USD. Used by POST /runs and POST /catalogs."""
+    spent = await todays_cost(db)
+    if spent >= settings.daily_budget_usd:
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            f"Daily budget of ${settings.daily_budget_usd:.2f} reached "
+            f"(${spent:.2f} spent today, UTC). Try again tomorrow.",
+        )
+
+
+async def ensure_catalog_budget(db: Any, run: dict) -> None:
+    """429 when a run of a catalog has not started and the catalog's total budget is used up.
+
+    A run that has started (running, paused, interrupted, finished) is never refused here, so
+    it can be resumed and reviewed; its own cost is limited by MAX_COST_USD."""
+    catalog_id = run.get("catalog_id")
+    if catalog_id is None or run["status"] != "created":
+        return
+    catalog = await get_catalog(db, catalog_id)
+    if catalog is None:  # cannot happen (rows are created together); do not block a run on it
+        return
+    spent = await catalog_spent(db, catalog_id)
+    if spent >= catalog["budget_usd"]:
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            f"Catalog budget of ${catalog['budget_usd']:.2f} reached "
+            f"(${spent:.2f} spent). The remaining tracks are not started.",
+        )
