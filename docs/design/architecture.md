@@ -66,7 +66,7 @@ stopped or fails becomes an `unclear` finding with an error, never a crash.
 
 ## API
 
-All `/runs` and `/catalogs` routes need `X-Access-Code`; `/health` and `/docs` are public.
+All `/runs`, `/catalogs` and `/policy-checks` routes need `X-Access-Code`; `/health` and `/docs` are public.
 
 | Endpoint | Purpose |
 |---|---|
@@ -78,6 +78,8 @@ All `/runs` and `/catalogs` routes need `X-Access-Code`; `/health` and `/docs` a
 | `POST /runs/{id}/audio` | Optional style hint from an upload; 404 unless `AUDIO_ENABLED=true` |
 | `POST /catalogs` | CSV upload (max 20 rows): one run per track, shared `catalog_id` and budget; 422 lists every bad row ([catalog.md](catalog.md)) |
 | `GET /catalogs/{id}` | The catalog's tracks with status, verdicts and cost |
+| `POST /policy-checks` | Fetch the live page of every policy snapshot, diff it and let the model judge whether a change matters for AI disclosure or monetization; stored, never re-ingests ([policy_watch.md](policy_watch.md)) |
+| `GET /policy-checks/latest` | The latest stored policy check; 404 if none |
 | `GET /health` | Status and `audio_enabled` |
 
 ## Key design choices

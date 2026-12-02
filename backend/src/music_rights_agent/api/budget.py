@@ -10,12 +10,14 @@ from fastapi import HTTPException, status
 
 from music_rights_agent.config import Settings
 from music_rights_agent.storage.catalogs import catalog_spent, get_catalog
+from music_rights_agent.storage.policy_checks import policy_cost_today
 from music_rights_agent.storage.runs import todays_cost
 
 
 async def ensure_daily_budget(db: Any, settings: Settings) -> None:
-    """429 once today's (UTC) runs cost DAILY_BUDGET_USD. Used by POST /runs and POST /catalogs."""
-    spent = await todays_cost(db)
+    """429 once today's (UTC) runs and policy checks cost DAILY_BUDGET_USD. Used by every route
+    that spends on a model: POST /runs, /catalogs, /runs/{id}/upload-pack and /policy-checks."""
+    spent = await todays_cost(db) + await policy_cost_today(db)
     if spent >= settings.daily_budget_usd:
         raise HTTPException(
             status.HTTP_429_TOO_MANY_REQUESTS,

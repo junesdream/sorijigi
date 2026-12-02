@@ -24,10 +24,12 @@ class Settings(BaseSettings):
     rate_limit_api: str = "30/minute"  # every /runs request per client IP, wrong codes included
     rate_limit_audio: str = "10/hour"  # POST /runs/{id}/audio per client IP
     rate_limit_catalogs: str = "2/hour"  # POST /catalogs per client IP (up to 20 runs each)
+    rate_limit_policy_checks: str = "2/hour"  # POST /policy-checks per client IP (fetches pages)
     daily_budget_usd: float = 2.0  # POST /runs is refused once today's (UTC) runs cost this much
     # Total for all runs of one catalog: its tracks that have not started are refused once the
     # catalog's runs cost this much (on top of MAX_COST_USD per run and the daily budget).
     catalog_budget_usd: float = 1.0
+    policy_fetch_timeout_s: float = 10  # per request of the policy watcher
     audio_enabled: bool = False  # audio similarity (needs the `audio` extra); off = never loaded
     audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit, checked before decoding
     audio_min_seconds: float = 10  # shorter uploads are rejected

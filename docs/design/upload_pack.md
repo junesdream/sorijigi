@@ -25,18 +25,23 @@ informational only and not legal advice.
    model call.
 2. **Model** (`upload_pack/generate.py`, through `llm.py`): one structured-output call
    (`UploadPackDraft`, a tool-less agent with `ToolStrategy` and the retry, limit and PII
-   middleware of the checks). It sees the final report only: verdicts, obligations, monetization
-   conditions and policy quotes of the usable checks, and the track facts without its notes.
-3. **Code check** (`upload_pack/verify.py`): every checklist item and the disclosure cite a
-   finding: a check (the platform's own, or `license`) and a quote. The quote must be a verbatim
-   part (white space and case ignored, at least 3 words) of that check's obligations,
-   monetization conditions or policy quotes. What fails is removed and counted in
-   `removed_items`; a platform left with nothing is listed in `skipped`. The code never writes
-   or changes text.
+   middleware of the checks). It sees the final report only: verdicts and the entries of the
+   usable checks (obligations, monetization conditions, policy quotes), each with an id, and the
+   track facts without its notes. Per platform it writes the AI disclosure (required, from the
+   track facts) and cites entries by id: `disclosure_entry_ids` and `checklist_entry_ids`. It
+   never writes checklist text.
+3. **Code check** (`upload_pack/entries.py`, `upload_pack/verify.py`): ids are built from the
+   report (`spotify.o1` = first obligation of the Spotify check, `m` = monetization condition,
+   `e` = policy quote; `license.*` for the AI tool license). A cited id stays only if it is an
+   entry of that platform's check or of the `license` check; a checklist step must be an
+   obligation or a monetization condition. The pack then holds the exact text of the entry,
+   copied from the report. Unknown ids, ids of another platform and entries of the wrong kind
+   are removed and counted in `removed_items`; a repeated id is listed once. The code never
+   writes or changes text.
 
-The response has the verified `platforms` (verdict, `ai_disclosure`, `disclosure_sources`,
-`checklist` with a `source` per item), `skipped`, `removed_items`, `cost_usd` and `markdown`
-(the whole pack as a file, `upload_pack/markdown.py`).
+The response has the verified `platforms` (verdict, `ai_disclosure`, `disclosure_sources` and
+`checklist`, both lists of entries with `id`, `check`, `kind` and the report `text`), `skipped`,
+`removed_items`, `cost_usd` and `markdown` (the whole pack as a file, `upload_pack/markdown.py`).
 
 ## Frontend
 

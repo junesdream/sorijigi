@@ -42,9 +42,9 @@ export function UploadPackSection({
       <CardHeader>
         <CardTitle>Upload pack</CardTitle>
         <CardDescription>
-          Text to paste and a checklist for each platform you chose, written from the approved
-          report only. Every item names the finding it is based on; items without a verifiable
-          source are removed. Informational only, not legal advice.
+          A disclosure text and a checklist for each platform you chose, written from the approved
+          report only. Checklist items are entries of the report, copied word for word, and name
+          the check they come from. Informational only, not legal advice.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -99,8 +99,9 @@ function PackView({ pack, title }: { pack: UploadPack; title: string }) {
       )}
       {pack.removed_items > 0 && (
         <p className="text-xs text-muted-foreground">
-          {pack.removed_items} written item{pack.removed_items === 1 ? " was" : "s were"} left out
-          because its source could not be verified in the report.
+          {pack.removed_items === 1
+            ? "1 cited item was left out because its source is not in the report."
+            : `${pack.removed_items} cited items were left out because their source is not in the report.`}
         </p>
       )}
       <p className="text-sm font-medium">{pack.disclaimer}</p>

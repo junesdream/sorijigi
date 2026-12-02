@@ -8,11 +8,7 @@ from music_rights_agent.schemas.report import (
     Verdict,
 )
 from music_rights_agent.schemas.track import TrackInput
-from music_rights_agent.schemas.upload_pack import (
-    ChecklistItem,
-    PackSource,
-    PlatformDraft,
-)
+from music_rights_agent.schemas.upload_pack import PlatformDraft
 
 OBLIGATION = "Label the AI-generated parts with AI credits"
 CONDITION = "Keep the provenance metadata intact"
@@ -66,20 +62,13 @@ def make_report(status: ReportStatus = ReportStatus.APPROVED) -> Report:
     )
 
 
-def source(check: str = "spotify", quote: str = OBLIGATION) -> PackSource:
-    return PackSource(check=check, quote=quote)
-
-
-def item(text: str = "Add the AI credits.", check: str = "spotify", quote: str = OBLIGATION):
-    return ChecklistItem(text=text, source=source(check, quote))
-
-
 def draft_entry(platform: str = "spotify", **values) -> PlatformDraft:
-    """A platform entry with one verified item and one verified disclosure, unless overridden."""
+    """A platform entry citing the Spotify obligation (checklist and disclosure), unless
+    overridden. Ids of make_report(): spotify.o1 is OBLIGATION, spotify.e1 is QUOTE, license.o1
+    is LICENSE_OBLIGATION, license.m1 is CONDITION, apple_music.o1 is a not allowed platform's."""
     defaults = {
         "ai_disclosure": "The instrumental was made with Suno; vocals are human.",
-        "disclosure_sources": [source()],
-        "checklist": [item()],
+        "disclosure_entry_ids": ["spotify.o1"],
+        "checklist_entry_ids": ["spotify.o1"],
     }
     return PlatformDraft(platform=platform, **{**defaults, **values})
-

@@ -2,7 +2,7 @@
 
 from music_rights_agent.schemas.report import Verdict
 from music_rights_agent.schemas.track import Platform, TrackInput
-from music_rights_agent.schemas.upload_pack import PackSource, PlatformPack, UploadPack
+from music_rights_agent.schemas.upload_pack import PackEntry, PlatformPack, UploadPack
 
 NAMES: dict[str, str] = {
     "license": "AI tool license",
@@ -21,23 +21,31 @@ VERDICTS = {
 }
 
 
-def _source(source: PackSource) -> str:
-    return f"{NAMES[str(source.check)]} finding: “{' '.join(source.quote.split())}”"
+KINDS: dict[str, str] = {
+    "obligation": "required action",
+    "monetization_condition": "monetization condition",
+    "evidence": "policy quote",
+}
+
+
+def _origin(entry: PackEntry) -> str:
+    return f"{NAMES[str(entry.check)]} check, {KINDS[entry.kind]}"
 
 
 def _platform_lines(entry: PlatformPack) -> list[str]:
     lines = [f"## {NAMES[entry.platform.value]}", ""]
     lines += [f"Final verdict: {VERDICTS[entry.verdict]}", ""]
-    if entry.ai_disclosure:
-        lines += ["### AI disclosure (copy and paste)", ""]
-        lines += [f"> {line}" if line else ">" for line in entry.ai_disclosure.splitlines()]
+    lines += ["### AI disclosure (copy and paste)", ""]
+    lines += [f"> {line}" if line else ">" for line in entry.ai_disclosure.splitlines()]
+    if entry.disclosure_sources:
         lines += ["", "Based on:", ""]
-        lines += [f"- {_source(source)}" for source in entry.disclosure_sources]
-        lines.append("")
+        for source in entry.disclosure_sources:
+            lines.append(f"- {_origin(source)}: “{' '.join(source.text.split())}”")
+    lines.append("")
     if entry.checklist:
         lines += ["### Upload checklist", ""]
         for item in entry.checklist:
-            lines += [f"- [ ] {item.text}", f"  - Based on the {_source(item.source)}"]
+            lines += [f"- [ ] {' '.join(item.text.split())}", f"  - From the {_origin(item)}"]
         lines.append("")
     return lines
 

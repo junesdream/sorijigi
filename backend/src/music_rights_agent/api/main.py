@@ -14,6 +14,7 @@ from slowapi.util import get_remote_address
 from music_rights_agent.api import responses
 from music_rights_agent.api.audio import create_router as create_audio_router
 from music_rights_agent.api.catalogs import create_router as create_catalogs_router
+from music_rights_agent.api.policy_checks import create_router as create_policy_checks_router
 from music_rights_agent.api.run_create import create_router
 from music_rights_agent.api.runs import router as runs_router
 from music_rights_agent.api.security import (
@@ -25,6 +26,7 @@ from music_rights_agent.config import Settings, get_settings
 from music_rights_agent.graph.builder import build_graph
 from music_rights_agent.schemas.health import Health
 from music_rights_agent.storage.catalogs import init_catalogs_table
+from music_rights_agent.storage.policy_checks import init_policy_checks_table
 from music_rights_agent.storage.runs import init_runs_table
 from music_rights_agent.storage.upload_packs import init_upload_packs_table
 
@@ -43,10 +45,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.active_runs = set()  # run ids with an open stream (409 on a second one)
             app.state.audio_active = set()  # run ids whose audio is being analysed
             app.state.pack_active = set()  # run ids whose upload pack is being generated
+            app.state.policy_check_active = False  # a policy check is running (409 on a second)
             app.state.audio_lock = asyncio.Semaphore(1)  # one audio analysis at a time
             await init_runs_table(app.state.db)
             await init_catalogs_table(app.state.db)
             await init_upload_packs_table(app.state.db)
+            await init_policy_checks_table(app.state.db)
             yield
 
     app = FastAPI(title="AI Music Rights & Compliance Agent", lifespan=lifespan)
@@ -67,8 +71,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse({"detail": f"Rate limit exceeded: {exc.detail}"}, status_code=429)
 
     # Order matters: the IP limit runs first, so wrong codes count too. /health and /docs stay
-    # public. The 429 of the IP limit is documented on every /runs and /catalogs route
-    # (json_errors: the stream route does not have a JSON response class).
+    # public. The 429 of the IP limit is documented on every /runs, /catalogs and /policy-checks
+    # route (json_errors: the stream route does not have a JSON response class).
     documented = responses.json_errors(responses.RATE_LIMITED_API)
     guarded = [
         Depends(make_api_rate_limit(limiter, settings.rate_limit_api)),
@@ -81,6 +85,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(runs_router, dependencies=guarded, responses=documented)
     app.include_router(
         create_catalogs_router(limiter, settings), dependencies=guarded, responses=documented
+    )
+    app.include_router(
+        create_policy_checks_router(limiter, settings), dependencies=guarded, responses=documented
     )
 
     @app.get("/health")

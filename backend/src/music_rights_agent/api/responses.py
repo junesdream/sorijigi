@@ -50,6 +50,14 @@ BAD_GATEWAY_PACK = {
 }
 
 
+# POST /policy-checks and GET /policy-checks/latest
+CONFLICT_POLICY_CHECK = {409: _error("A policy check is already running.")}
+RATE_LIMITED_POLICY_CHECK = {
+    429: _error("Too many requests from this IP, or the daily budget is used up.")
+}
+NOT_FOUND_POLICY_CHECK = {404: _error("No policy check has been run yet.")}
+
+
 # POST /catalogs and GET /catalogs/{catalog_id}
 CATALOG_NOT_FOUND = {404: _error("Unknown catalog_id.")}
 CATALOG_TOO_LARGE = {

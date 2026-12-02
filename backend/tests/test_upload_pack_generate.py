@@ -1,10 +1,8 @@
 """Upload pack generation with a scripted model: one structured call, the code check, no API."""
 
 import pytest
-from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage
-from langchain_core.outputs import ChatGeneration, ChatResult
-from pydantic import Field
+from scripted_model import ScriptedModel
 from upload_pack_helpers import LICENSE_OBLIGATION, NOTES, OBLIGATION, make_report
 
 from music_rights_agent.config import Settings
@@ -18,13 +16,8 @@ from music_rights_agent.upload_pack.prompts import PACK_SYSTEM_PROMPT
 GOOD_ENTRY = {
     "platform": "spotify",
     "ai_disclosure": "The instrumental was made with Suno; the vocals are human.",
-    "disclosure_sources": [{"check": "spotify", "quote": OBLIGATION}],
-    "checklist": [
-        {"text": "Add AI credits for the instrumental.",
-         "source": {"check": "spotify", "quote": OBLIGATION}},
-        {"text": "Credit Suno in the description.",
-         "source": {"check": "license", "quote": LICENSE_OBLIGATION}},
-    ],
+    "disclosure_entry_ids": ["spotify.o1"],
+    "checklist_entry_ids": ["spotify.o1", "license.o1"],
 }
 
 
@@ -35,29 +28,6 @@ def answer(*entries: dict, cost: float | None = None) -> AIMessage:
         tool_calls=[{"name": "UploadPackDraft", "id": "p1", "args": {"platforms": list(entries)}}],
         response_metadata=metadata if cost is not None else {},
     )
-
-
-class ScriptedModel(BaseChatModel):
-    script: list
-    calls: int = 0
-    seen: list = Field(default_factory=list)  # message texts of every call
-    bound: list = Field(default_factory=list)  # tool names offered to the model
-
-    @property
-    def _llm_type(self) -> str:
-        return "scripted"
-
-    def bind_tools(self, tools, **kwargs):
-        self.bound = [getattr(t, "__name__", None) or getattr(t, "name", str(t)) for t in tools]
-        return self
-
-    def _generate(self, messages, stop=None, run_manager=None, **kwargs):
-        self.calls += 1
-        self.seen.append([str(m.content) for m in messages])
-        item = self.script[min(self.calls, len(self.script)) - 1]
-        if isinstance(item, Exception):
-            raise item
-        return ChatResult(generations=[ChatGeneration(message=item)])
 
 
 @pytest.fixture
@@ -85,10 +55,12 @@ async def test_the_pack_is_built_from_one_model_call_with_verified_sources(use_m
     assert [p.platform for p in pack.platforms] == [Platform.SPOTIFY]
     spotify = pack.platforms[0]
     assert spotify.verdict is Verdict.ALLOWED_WITH_CONDITIONS
-    assert [i.source.check for i in spotify.checklist] == ["spotify", "license"]
+    assert [i.check for i in spotify.checklist] == ["spotify", "license"]
+    assert [i.text for i in spotify.checklist] == [OBLIGATION, LICENSE_OBLIGATION]  # exact text
+    assert spotify.ai_disclosure.startswith("The instrumental")
     assert pack.removed_items == 0 and pack.run_id == "r1"
     assert pack.disclaimer == "Not legal advice."
-    assert "## Spotify" in pack.markdown and "Add AI credits" in pack.markdown
+    assert "## Spotify" in pack.markdown and f"- [ ] {OBLIGATION}" in pack.markdown
 
 
 async def test_platforms_that_cannot_get_a_pack_are_listed_with_a_reason(use_model) -> None:
@@ -102,17 +74,23 @@ async def test_platforms_that_cannot_get_a_pack_are_listed_with_a_reason(use_mod
     assert "## Not included" in pack.markdown
 
 
-async def test_items_without_a_verifiable_source_are_removed_and_counted(use_model) -> None:
-    invented = {
-        "text": "Upload a lyrics PDF.", "source": {"check": "spotify", "quote": "Lyrics PDF"}
-    }
-    use_model(answer({**GOOD_ENTRY, "checklist": [*GOOD_ENTRY["checklist"], invented]}))
+async def test_ids_that_are_not_in_the_report_are_removed_and_counted(use_model) -> None:
+    ids = [*GOOD_ENTRY["checklist_entry_ids"], "spotify.o9", "apple_music.o1"]
+    use_model(answer({**GOOD_ENTRY, "checklist_entry_ids": ids}))
 
     pack = await build_upload_pack("r1", make_report())
 
-    assert len(pack.platforms[0].checklist) == 2
-    assert pack.removed_items == 1
-    assert "lyrics PDF" not in pack.markdown
+    assert [i.id for i in pack.platforms[0].checklist] == ["spotify.o1", "license.o1"]
+    assert pack.removed_items == 2
+    assert "Use a paid plan" not in pack.markdown
+
+
+async def test_a_paraphrase_of_the_model_never_reaches_the_pack(use_model) -> None:
+    use_model(answer({**GOOD_ENTRY, "checklist_entry_ids": ["spotify.o1"]}))
+
+    pack = await build_upload_pack("r1", make_report())
+
+    assert pack.platforms[0].checklist[0].text == OBLIGATION  # copied from the report by code
 
 
 async def test_the_model_sees_the_findings_first_and_the_track_last_without_its_notes(
@@ -125,6 +103,7 @@ async def test_the_model_sees_the_findings_first_and_the_track_last_without_its_
     system, report, track = model.seen[0]
     assert system == PACK_SYSTEM_PROMPT
     assert report.startswith("Final report:") and OBLIGATION in report
+    assert '"id": "spotify.o1"' in report and '"id": "license.m1"' in report
     assert "apple_music" not in report  # not allowed: no findings of it are sent
     assert "<track>" in track and '"ai_tool": "suno"' in track
     assert all(NOTES not in text for text in (system, report, track))  # notes are never sent
@@ -137,6 +116,15 @@ async def test_an_invalid_draft_goes_back_to_the_model_once_for_a_correction(use
 
     assert model.calls == 2
     assert pack.platforms and any("error" in text.lower() for text in model.seen[1])
+
+
+async def test_a_platform_without_a_disclosure_goes_back_to_the_model(use_model) -> None:
+    no_disclosure = {"platform": "spotify", "checklist_entry_ids": ["spotify.o1"]}
+    model = use_model(answer(no_disclosure), answer(GOOD_ENTRY))
+
+    pack = await build_upload_pack("r1", make_report())
+
+    assert model.calls == 2 and pack.platforms[0].ai_disclosure
 
 
 async def test_a_failing_model_call_raises_and_leaks_nothing(use_model) -> None:

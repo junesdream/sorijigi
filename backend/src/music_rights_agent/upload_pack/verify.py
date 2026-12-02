@@ -1,57 +1,56 @@
 """Code-side check of the model's draft. It only verifies; it never writes or decides content.
 
-An item stays only if its source names a finished check of that platform (or the AI tool license)
-and its quote is really in that check's obligations, monetization conditions or policy quotes.
-A disclosure stays only with at least one verified source. Everything else is dropped and counted.
+The model cites report entries by id. An id stays only if it is an entry of a finished check of
+that platform or of the AI tool license check (and, for the checklist, an obligation or a
+monetization condition). The pack then holds the exact text of the entry, copied from the report.
+Every other id is dropped and counted. The disclosure text is the model's own (from the track
+facts) and is required for every platform.
 """
 
 from music_rights_agent.schemas.report import CheckResult
 from music_rights_agent.schemas.track import Platform
 from music_rights_agent.schemas.upload_pack import (
-    PackSource,
+    EntryKind,
+    PackEntry,
     PlatformPack,
     SkippedPlatform,
     UploadPackDraft,
 )
+from music_rights_agent.upload_pack.entries import entry_index
 
-# Shorter excerpts match too easily by accident, unless they are a whole entry of the report.
-MIN_QUOTE_WORDS = 3
 NO_ENTRY = "the model returned no pack for this platform"
-NOTHING_SOURCED = "no item or disclosure could be tied to a finding of the report"
+CHECKLIST_KINDS: set[EntryKind] = {"obligation", "monetization_condition"}
+ANY_KIND: set[EntryKind] = {"obligation", "monetization_condition", "evidence"}
 
 
-def _normalize(text: str) -> str:
-    return " ".join(text.split()).casefold()
+def resolve_ids(
+    ids: list[str],
+    platform: Platform,
+    index: dict[str, PackEntry],
+    kinds: set[EntryKind],
+) -> tuple[list[PackEntry], int]:
+    """The entries of the cited ids (in the cited order, each once) and the dropped count.
 
-
-def _texts(result: CheckResult) -> list[str]:
-    return [
-        _normalize(text)
-        for text in (
-            *result.obligations,
-            *result.monetization_conditions,
-            *(evidence.quote for evidence in result.evidence),
-        )
-    ]
-
-
-def source_is_verified(
-    source: PackSource, platform: Platform, usable: dict[str, CheckResult]
-) -> bool:
-    """A pack of a platform may rest on that platform's check or on the AI tool license check."""
-    check = str(source.check)
-    result = usable.get(check)
-    if check not in (platform.value, "license") or result is None:
-        return False
-    quote = _normalize(source.quote)
-    enough = len(quote.split()) >= MIN_QUOTE_WORDS
-    return any(quote in text and (enough or quote == text) for text in _texts(result))
+    A platform may cite its own check and the AI tool license check; an unknown id, an id of
+    another platform and an entry of the wrong kind are dropped. A repeated id is not counted."""
+    kept: dict[str, PackEntry] = {}
+    dropped = 0
+    for entry_id in ids:
+        entry = index.get(entry_id.strip())
+        if entry is None or str(entry.check) not in (platform.value, "license"):
+            dropped += 1
+        elif entry.kind not in kinds:
+            dropped += 1
+        else:
+            kept.setdefault(entry.id, entry)
+    return list(kept.values()), dropped
 
 
 def verify_draft(
     draft: UploadPackDraft, eligible: list[Platform], usable: dict[str, CheckResult]
 ) -> tuple[list[PlatformPack], list[SkippedPlatform], int]:
     """The verified platform packs, the platforms left without one, and the dropped count."""
+    index = entry_index(usable)
     entries = {}
     for entry in draft.platforms:  # entries for other platforms are ignored; the first one wins
         if entry.platform in eligible:
@@ -64,19 +63,15 @@ def verify_draft(
         if entry is None:
             skipped.append(SkippedPlatform(platform=platform, reason=NO_ENTRY))
             continue
-        items = [i for i in entry.checklist if source_is_verified(i.source, platform, usable)]
-        sources = [s for s in entry.disclosure_sources if source_is_verified(s, platform, usable)]
-        disclosure = entry.ai_disclosure if sources else None
-        disclosure_dropped = entry.ai_disclosure is not None and disclosure is None
-        removed += len(entry.checklist) - len(items) + int(disclosure_dropped)
-        if not items and disclosure is None:
-            skipped.append(SkippedPlatform(platform=platform, reason=NOTHING_SOURCED))
-            continue
+        checklist, lost_items = resolve_ids(entry.checklist_entry_ids, platform, index,
+                                            CHECKLIST_KINDS)
+        sources, lost_sources = resolve_ids(entry.disclosure_entry_ids, platform, index, ANY_KIND)
+        removed += lost_items + lost_sources
         packs.append(PlatformPack(
             platform=platform,
             verdict=usable[platform.value].verdict,
-            ai_disclosure=disclosure,
-            disclosure_sources=sources if disclosure else [],
-            checklist=items,
+            ai_disclosure=entry.ai_disclosure,
+            disclosure_sources=sources,
+            checklist=checklist,
         ))
     return packs, skipped, removed

@@ -1,23 +1,23 @@
-"""Upload pack: platform selection, source verification and the Markdown file. No model."""
+"""Upload pack: platform selection, id verification and the Markdown file. No model."""
 
 from datetime import UTC, datetime
 
+import pytest
+from pydantic import ValidationError
 from upload_pack_helpers import (
     CONDITION,
     LICENSE_OBLIGATION,
     OBLIGATION,
     QUOTE,
     draft_entry,
-    item,
     make_report,
-    result,
-    source,
 )
 
 from music_rights_agent.schemas.report import Verdict
 from music_rights_agent.schemas.track import Platform
-from music_rights_agent.schemas.upload_pack import UploadPack, UploadPackDraft
+from music_rights_agent.schemas.upload_pack import PlatformDraft, UploadPack, UploadPackDraft
 from music_rights_agent.upload_pack import select, verify
+from music_rights_agent.upload_pack.entries import entry_index
 from music_rights_agent.upload_pack.markdown import render_markdown
 from music_rights_agent.upload_pack.select import split_platforms, usable_results
 from music_rights_agent.upload_pack.verify import verify_draft
@@ -62,106 +62,107 @@ def test_an_unclear_verdict_still_gets_a_pack() -> None:
     assert split_platforms(report)[0] == [Platform.SPOTIFY]
 
 
-# --- sources are verified ---------------------------------------------------------------------
+# --- ids are verified -------------------------------------------------------------------------
 
 
-def test_verified_items_and_disclosure_are_kept_with_the_final_verdict() -> None:
+def test_ids_are_built_per_check_and_kind_from_the_report() -> None:
+    index = entry_index(usable_results(make_report()))
+
+    assert index["spotify.o1"].text == OBLIGATION and index["spotify.o1"].kind == "obligation"
+    assert index["spotify.e1"].text == QUOTE and index["spotify.e1"].kind == "evidence"
+    assert index["license.m1"].text == CONDITION
+    assert index["license.m1"].kind == "monetization_condition"
+    assert index["license.o1"].text == LICENSE_OBLIGATION
+    assert not any(entry_id.startswith("soundcloud") for entry_id in index)  # did not finish
+
+
+def test_cited_entries_are_kept_with_their_exact_text_and_the_final_verdict() -> None:
     packs, skipped, removed = run_verify(draft_entry())
 
     assert skipped == [] and removed == 0
     assert packs[0].platform is Platform.SPOTIFY
     assert packs[0].verdict is Verdict.ALLOWED_WITH_CONDITIONS
-    assert packs[0].ai_disclosure and len(packs[0].checklist) == 1
+    assert packs[0].ai_disclosure
+    assert [(i.id, i.text) for i in packs[0].checklist] == [("spotify.o1", OBLIGATION)]
+    assert [s.id for s in packs[0].disclosure_sources] == ["spotify.o1"]
 
 
-def test_a_source_may_be_an_obligation_a_condition_or_a_policy_quote() -> None:
-    entry = draft_entry(checklist=[
-        item("a", "spotify", OBLIGATION),
-        item("b", "license", CONDITION),
-        item("c", "spotify", "a specific part of a track is generated"),
-        item("d", "license", LICENSE_OBLIGATION),
-    ])
+def test_the_checklist_cites_obligations_and_conditions_of_platform_and_license() -> None:
+    ids = ["license.o1", "spotify.o1", "license.m1"]
 
-    packs, _, removed = run_verify(entry)
+    packs, _, removed = run_verify(draft_entry(checklist_entry_ids=ids))
 
-    assert [i.text for i in packs[0].checklist] == ["a", "b", "c", "d"] and removed == 0
+    assert [i.id for i in packs[0].checklist] == ids  # the cited order
+    assert [i.text for i in packs[0].checklist] == [LICENSE_OBLIGATION, OBLIGATION, CONDITION]
+    assert removed == 0
 
 
-def test_a_quote_matches_ignoring_case_and_white_space() -> None:
-    entry = draft_entry(checklist=[item("a", "spotify", "label the  AI-generated\nparts")])
-
-    packs, _, removed = run_verify(entry)
-
-    assert len(packs[0].checklist) == 1 and removed == 0
-
-
-def test_an_invented_quote_is_removed_and_counted() -> None:
-    entry = draft_entry(checklist=[item(), item("b", "spotify", "Upload a lyrics file first")])
-
-    packs, _, removed = run_verify(entry)
-
-    assert [i.text for i in packs[0].checklist] == ["Add the AI credits."]
-    assert removed == 1
-
-
-def test_an_item_cannot_cite_the_check_of_another_platform() -> None:
-    entry = draft_entry(checklist=[item(), item("b", "apple_music", "Use a paid plan")])
-
-    packs, _, removed = run_verify(entry)
-
-    assert len(packs[0].checklist) == 1 and removed == 1
-
-
-def test_an_item_cannot_cite_a_check_that_did_not_finish() -> None:
-    usable = usable_results(make_report())
-
-    assert "soundcloud" not in usable
-    assert not verify.source_is_verified(source("soundcloud", "Check stopped: timed out."),
-                                         Platform.SOUNDCLOUD, usable)
-
-
-def test_a_very_short_quote_counts_only_as_a_whole_entry() -> None:
-    obligations = ("Add credits", "Add AI credits to the page")
-    usable = {"spotify": result("spotify", obligations=obligations)}
-
-    def verified(quote: str) -> bool:
-        return verify.source_is_verified(source("spotify", quote), Platform.SPOTIFY, usable)
-
-    assert verified("Add credits")  # two words, but the whole obligation
-    assert not verified("Add")  # inside both entries, but too short
-    assert verified("AI credits to")  # three words
-
-
-def test_a_disclosure_needs_a_verified_source() -> None:
-    entry = draft_entry(disclosure_sources=[source("spotify", "made up text of the policy")])
-
-    packs, _, removed = run_verify(entry)
-
-    assert packs[0].ai_disclosure is None and packs[0].disclosure_sources == []
-    assert removed == 1
-    assert len(packs[0].checklist) == 1  # the checklist stays
-
-
-def test_only_the_verified_disclosure_sources_are_kept() -> None:
-    sources = [source("spotify", QUOTE), source("spotify", "nope nope nope")]
-    entry = draft_entry(disclosure_sources=sources)
-
-    packs, _, _ = run_verify(entry)
-
-    assert [s.quote for s in packs[0].disclosure_sources] == [QUOTE]
-
-
-def test_a_platform_without_any_verified_content_is_listed_as_skipped() -> None:
+def test_a_policy_quote_is_no_checklist_step_but_may_be_a_disclosure_source() -> None:
     entry = draft_entry(
-        ai_disclosure=None, disclosure_sources=[], checklist=[item("a", "spotify", "not in there")]
+        checklist_entry_ids=["spotify.o1", "spotify.e1"], disclosure_entry_ids=["spotify.e1"]
     )
 
-    packs, skipped, removed = run_verify(entry)
+    packs, _, removed = run_verify(entry)
 
-    assert packs == [] and removed == 1
-    assert [(s.platform, s.reason) for s in skipped] == [
-        (Platform.SPOTIFY, verify.NOTHING_SOURCED)
-    ]
+    assert [i.id for i in packs[0].checklist] == ["spotify.o1"] and removed == 1
+    assert [s.text for s in packs[0].disclosure_sources] == [QUOTE]
+
+
+def test_an_unknown_id_is_removed_and_counted() -> None:
+    entry = draft_entry(checklist_entry_ids=["spotify.o1", "spotify.o9", "Upload a lyrics file"])
+
+    packs, _, removed = run_verify(entry)
+
+    assert [i.id for i in packs[0].checklist] == ["spotify.o1"] and removed == 2
+
+
+def test_an_id_of_another_platform_is_removed() -> None:
+    entry = draft_entry(
+        checklist_entry_ids=["spotify.o1", "apple_music.o1"],
+        disclosure_entry_ids=["apple_music.o1"],
+    )
+
+    packs, _, removed = run_verify(entry)
+
+    assert [i.id for i in packs[0].checklist] == ["spotify.o1"]
+    assert packs[0].disclosure_sources == [] and removed == 2
+
+
+def test_an_id_of_a_check_that_did_not_finish_is_removed() -> None:
+    entry = draft_entry(checklist_entry_ids=["spotify.o1", "soundcloud.o1"])
+
+    packs, _, removed = run_verify(entry)
+
+    assert [i.id for i in packs[0].checklist] == ["spotify.o1"] and removed == 1
+
+
+def test_a_repeated_id_is_listed_once() -> None:
+    packs, _, removed = run_verify(draft_entry(checklist_entry_ids=["spotify.o1"] * 3))
+
+    assert [i.id for i in packs[0].checklist] == ["spotify.o1"] and removed == 0
+
+
+def test_the_disclosure_is_kept_without_a_source_and_the_checklist_stays() -> None:
+    packs, _, removed = run_verify(draft_entry(disclosure_entry_ids=["nope.o1"]))
+
+    assert packs[0].ai_disclosure and packs[0].disclosure_sources == []
+    assert removed == 1 and len(packs[0].checklist) == 1
+
+
+def test_a_disclosure_is_required_for_every_platform() -> None:
+    with pytest.raises(ValidationError):
+        draft_entry(ai_disclosure="   ")
+    with pytest.raises(ValidationError):
+        PlatformDraft(platform="spotify", checklist_entry_ids=["spotify.o1"])
+
+
+def test_a_platform_with_nothing_cited_still_gets_its_disclosure() -> None:
+    packs, skipped, removed = run_verify(
+        draft_entry(disclosure_entry_ids=[], checklist_entry_ids=["spotify.o7"])
+    )
+
+    assert skipped == [] and removed == 1
+    assert packs[0].checklist == [] and packs[0].ai_disclosure
 
 
 def test_a_missing_entry_is_listed_and_entries_of_other_platforms_are_ignored() -> None:
@@ -172,11 +173,12 @@ def test_a_missing_entry_is_listed_and_entries_of_other_platforms_are_ignored() 
 
 
 def test_for_a_duplicate_entry_the_first_one_wins() -> None:
-    first, second = draft_entry(checklist=[item("first")]), draft_entry(checklist=[item("second")])
+    first = draft_entry(ai_disclosure="first")
+    second = draft_entry(ai_disclosure="second")
 
     packs, _, _ = run_verify(first, second)
 
-    assert [i.text for i in packs[0].checklist] == ["first"]
+    assert packs[0].ai_disclosure == "first"
 
 
 # --- the Markdown file ------------------------------------------------------------------------
@@ -197,7 +199,7 @@ def test_the_markdown_has_the_disclosure_checklist_sources_and_skipped_platforms
     assert text.startswith("# Upload pack: Song by Artist\n")
     assert "## Spotify" in text and "Final verdict: Allowed with conditions" in text
     assert "> Line one.\n>\n> Line two." in text
-    assert "- [ ] Add the AI credits.\n  - Based on the Spotify finding: " in text
-    assert f"“{OBLIGATION}”" in text
+    assert f"- [ ] {OBLIGATION}\n  - From the Spotify check, required action" in text
+    assert f"- Spotify check, required action: “{OBLIGATION}”" in text
     assert "## Not included" in text and "- Apple Music: " in text
     assert text.endswith("\n") and not text.endswith("\n\n")

@@ -40,6 +40,13 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   upload creates up to 20 runs. A catalog also has a total budget (`CATALOG_BUDGET_USD`, default
   1.0): its tracks that have not started are refused with 429 once the catalog's runs reach it
   ([catalog.md](catalog.md)).
+- **Policy watcher.** `POST /policy-checks` (and `GET /policy-checks/latest`) sit behind the same
+  access code and request limit; the POST has its own per-IP limit (`RATE_LIMIT_POLICY_CHECKS`,
+  default `2/hour`), one check at a time (409), and its model cost counts into the daily budget.
+  It is the only code that fetches URLs: the URLs come from the snapshots' front matter, never
+  from a request, and every hop (redirects included) must be https on a host that occurs in a
+  snapshot URL, so it cannot be steered to other hosts or internal addresses. Size and time are
+  capped; the page text goes to the model as untrusted data ([policy_watch.md](policy_watch.md)).
 - **Input limits.** Free text is capped (title and artist 200, other tool name 100, notes 1000,
   review comment 2000, override note 1000 characters); lists are capped at the size of their enum.
   Longer input gives 422.

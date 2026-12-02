@@ -4,18 +4,26 @@ import type { components } from "@/lib/api-types";
 import { checkLabel, PLATFORM_LABELS } from "@/lib/labels";
 
 type PlatformPack = components["schemas"]["PlatformPack"];
-type PackSource = components["schemas"]["PackSource"];
+type PackEntry = components["schemas"]["PackEntry"];
 
-// Every item shows the finding it rests on (the code checked that the quote is in the report).
-function Source({ source }: { source: PackSource }) {
+const KIND_LABELS: Record<PackEntry["kind"], string> = {
+  obligation: "required action",
+  monetization_condition: "monetization condition",
+  evidence: "policy quote",
+};
+
+// Every item is an entry of the report; the text is copied from it by the backend, not written
+// by the model. This line says which check and which part of it the item comes from.
+function Origin({ entry, quote = false }: { entry: PackEntry; quote?: boolean }) {
   return (
     <p className="text-xs text-muted-foreground">
-      Based on the {checkLabel(source.check)} finding: “{source.quote}”
+      {checkLabel(entry.check)} check, {KIND_LABELS[entry.kind]}
+      {quote && <>: “{entry.text}”</>}
     </p>
   );
 }
 
-// One platform of the upload pack. All text is plain text (the model wrote it): never markup.
+// One platform of the upload pack. All text is plain text: never markup.
 export function PlatformPackCard({ pack }: { pack: PlatformPack }) {
   const checklist = pack.checklist ?? [];
   const sources = pack.disclosure_sources ?? [];
@@ -30,18 +38,16 @@ export function PlatformPackCard({ pack }: { pack: PlatformPack }) {
         <h3 className="flex-1 text-base font-medium">{PLATFORM_LABELS[pack.platform]}</h3>
         <VerdictBadge verdict={pack.verdict} />
       </div>
-      {pack.ai_disclosure && (
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <h4 className="flex-1 text-sm font-medium">AI disclosure</h4>
-            <CopyButton text={pack.ai_disclosure} label="Copy disclosure" />
-          </div>
-          <p className="rounded-md bg-muted p-3 text-sm whitespace-pre-wrap">{pack.ai_disclosure}</p>
-          {sources.map((source) => (
-            <Source key={`${source.check}:${source.quote}`} source={source} />
-          ))}
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <h4 className="flex-1 text-sm font-medium">AI disclosure</h4>
+          <CopyButton text={pack.ai_disclosure} label="Copy disclosure" />
         </div>
-      )}
+        <p className="rounded-md bg-muted p-3 text-sm whitespace-pre-wrap">{pack.ai_disclosure}</p>
+        {sources.map((source) => (
+          <Origin key={source.id} entry={source} quote />
+        ))}
+      </div>
       {checklist.length > 0 && (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
@@ -50,9 +56,9 @@ export function PlatformPackCard({ pack }: { pack: PlatformPack }) {
           </div>
           <ol className="flex list-decimal flex-col gap-3 pl-5 text-sm">
             {checklist.map((item) => (
-              <li key={`${item.source.check}:${item.text}`} className="flex flex-col gap-1">
+              <li key={item.id} className="flex flex-col gap-1">
                 <span>{item.text}</span>
-                <Source source={item.source} />
+                <Origin entry={item} />
               </li>
             ))}
           </ol>

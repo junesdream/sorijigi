@@ -143,6 +143,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/policy-checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Policy Check
+         * @description Check every snapshot against its live page and store the result.
+         */
+        post: operations["post_policy_check_policy_checks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/policy-checks/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Latest Policy Check
+         * @description The most recent stored policy check.
+         */
+        get: operations["get_latest_policy_check_policy_checks_latest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -310,6 +350,25 @@ export interface components {
             tracks: components["schemas"]["CatalogTrack"][];
         };
         /**
+         * ChangeAssessment
+         * @description What the model writes for one changed snapshot.
+         */
+        ChangeAssessment: {
+            /** Relevant */
+            relevant: boolean;
+            /** Topics */
+            topics?: ("ai_disclosure" | "monetization")[];
+            /** Summary */
+            summary: string;
+            /** Reasoning */
+            reasoning: string;
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "low" | "medium" | "high";
+        };
+        /**
          * CheckResult
          * @description One check in the report: the LLM finding as is, plus the human review fields.
          */
@@ -347,12 +406,6 @@ export interface components {
             overridden_by_human: boolean;
             /** Reviewer Note */
             reviewer_note?: string | null;
-        };
-        /** ChecklistItem */
-        ChecklistItem: {
-            /** Text */
-            text: string;
-            source: components["schemas"]["PackSource"];
         };
         /**
          * Distributor
@@ -452,15 +505,22 @@ export interface components {
             duration_s: number;
         };
         /**
-         * PackSource
-         * @description The finding an item rests on: the check and a verbatim excerpt of that check's report
-         *     text (an obligation, a monetization condition or a policy quote).
+         * PackEntry
+         * @description One entry of the report (an obligation, a monetization condition or a policy quote) with
+         *     its id. The text is copied from the report by code, never written by the model.
          */
-        PackSource: {
+        PackEntry: {
+            /** Id */
+            id: string;
             /** Check */
             check: "license" | components["schemas"]["Platform"];
-            /** Quote */
-            quote: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "obligation" | "monetization_condition" | "evidence";
+            /** Text */
+            text: string;
         };
         /**
          * Part
@@ -479,17 +539,60 @@ export interface components {
         Platform: "youtube_channel" | "youtube_music_cid" | "spotify" | "apple_music" | "deezer" | "soundcloud";
         /**
          * PlatformPack
-         * @description A verified platform entry: every item and the disclosure have a verified source.
+         * @description A verified platform entry: the checklist and the sources are exact entries of the report.
          */
         PlatformPack: {
             platform: components["schemas"]["Platform"];
-            /** Ai Disclosure */
-            ai_disclosure?: string | null;
-            /** Disclosure Sources */
-            disclosure_sources?: components["schemas"]["PackSource"][];
-            /** Checklist */
-            checklist?: components["schemas"]["ChecklistItem"][];
             verdict: components["schemas"]["Verdict"];
+            /** Ai Disclosure */
+            ai_disclosure: string;
+            /** Disclosure Sources */
+            disclosure_sources?: components["schemas"]["PackEntry"][];
+            /** Checklist */
+            checklist?: components["schemas"]["PackEntry"][];
+        };
+        /** PolicyCheck */
+        PolicyCheck: {
+            /** Check Id */
+            check_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Finished At
+             * Format: date-time
+             */
+            finished_at: string;
+            /** Model */
+            model: string;
+            summary: components["schemas"]["PolicyCheckSummary"];
+            /** Snapshots */
+            snapshots: components["schemas"]["SnapshotCheck"][];
+            /** Cost Usd */
+            cost_usd?: number | null;
+            /**
+             * Disclaimer
+             * @default Not legal advice.
+             * @constant
+             */
+            disclaimer: "Not legal advice.";
+        };
+        /** PolicyCheckSummary */
+        PolicyCheckSummary: {
+            /** Total */
+            total: number;
+            /** Unchanged */
+            unchanged: number;
+            /** Changed */
+            changed: number;
+            /** Relevant */
+            relevant: number;
+            /** Not Comparable */
+            not_comparable: number;
+            /** Errors */
+            errors: number;
         };
         /** Report */
         Report: {
@@ -622,6 +725,25 @@ export interface components {
             audio?: components["schemas"]["AudioSimilarity"] | null;
         };
         /**
+         * SectionChange
+         * @description One passage of a snapshot section that differs from the live page.
+         */
+        SectionChange: {
+            /** Section */
+            section: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "changed" | "removed";
+            /** Before */
+            before: string;
+            /** After */
+            after?: string | null;
+            /** Diff */
+            diff: string;
+        };
+        /**
          * SimilarityHit
          * @description One licensed reference that sounds similar. A hint with its license, never a verdict.
          */
@@ -650,6 +772,43 @@ export interface components {
             platform: components["schemas"]["Platform"];
             /** Reason */
             reason: string;
+        };
+        /** SnapshotCheck */
+        SnapshotCheck: {
+            /** File */
+            file: string;
+            /** Source */
+            source?: string | null;
+            /** Title */
+            title?: string | null;
+            /** Url */
+            url?: string | null;
+            /** As Of */
+            as_of?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "unchanged" | "changed" | "not_comparable" | "error";
+            /** Note */
+            note?: string | null;
+            /** Found Share */
+            found_share?: number | null;
+            /** Changes */
+            changes?: components["schemas"]["SectionChange"][];
+            /**
+             * Changes Omitted
+             * @default 0
+             */
+            changes_omitted: number;
+            /** Diff Hash */
+            diff_hash?: string | null;
+            assessment?: components["schemas"]["ChangeAssessment"] | null;
+            /**
+             * Assessment Reused
+             * @default false
+             */
+            assessment_reused: boolean;
         };
         /**
          * TrackInput
@@ -1314,6 +1473,100 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too many requests from this IP. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    post_policy_check_policy_checks_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyCheck"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description A policy check is already running. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Too many requests from this IP, or the daily budget is used up. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    get_latest_policy_check_policy_checks_latest_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyCheck"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description No policy check has been run yet. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
             /** @description Too many requests from this IP. */
