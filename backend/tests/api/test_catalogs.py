@@ -21,6 +21,9 @@ def test_one_run_per_row_with_a_shared_catalog_id_and_budget(make_client) -> Non
         (1, "Song A", "Artist", "created"),
         (2, "Song B", "Other Artist", "created"),
     ]
+    assert [r["target_platforms"] for r in body["runs"]] == [
+        ["spotify", "youtube_channel"], ["deezer"],
+    ]
     ids = [r["run_id"] for r in body["runs"]]
     assert len(set(ids)) == 2 and all(len(i) == 32 for i in ids)
     for run_id in ids:  # the runs are stored with the catalog's id
@@ -129,6 +132,9 @@ def test_a_new_catalog_lists_its_tracks_as_created(make_client) -> None:
     assert [(t["row"], t["title"], t["status"], t["verdicts"]) for t in view["tracks"]] == [
         (1, "Song A", "created", []),
         (2, "Song B", "created", []),
+    ]
+    assert [t["target_platforms"] for t in view["tracks"]] == [
+        ["spotify", "youtube_channel"], ["deezer"],
     ]
     assert [t["run_id"] for t in view["tracks"]] == [r["run_id"] for r in created["runs"]]
 

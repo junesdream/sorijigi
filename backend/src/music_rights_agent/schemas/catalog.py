@@ -5,6 +5,7 @@ from datetime import datetime
 from pydantic import BaseModel, Field
 
 from music_rights_agent.schemas.run import FindingSummary, RunStatus
+from music_rights_agent.schemas.track import Platform
 
 MAX_CATALOG_TRACKS = 20  # rows of one CSV
 CATALOG_MAX_BYTES = 128 * 1024  # size of the CSV (20 rows of maximal length are about 30 KB)
@@ -34,6 +35,7 @@ class CatalogRunRef(BaseModel):
     run_id: str
     title: str
     artist: str
+    target_platforms: list[Platform]  # the platform checks the track will get (plus the license)
     status: RunStatus
 
 

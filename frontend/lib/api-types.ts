@@ -89,6 +89,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/catalogs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Catalog */
+        post: operations["post_catalog_catalogs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/catalogs/{catalog_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Catalog View */
+        get: operations["get_catalog_view_catalogs__catalog_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -150,6 +184,110 @@ export interface components {
              * @constant
              */
             note: "Sounds similar to the listed licensed references – a style hint, not evidence of copying. Not legal advice.";
+        };
+        /** CatalogCreated */
+        CatalogCreated: {
+            /** Catalog Id */
+            catalog_id: string;
+            /** Budget Usd */
+            budget_usd: number;
+            /** Runs */
+            runs: components["schemas"]["CatalogRunRef"][];
+        };
+        /**
+         * CatalogRejected
+         * @description The 422 body of POST /catalogs: nothing was created.
+         */
+        CatalogRejected: {
+            /** Detail */
+            detail: string;
+            /** Errors */
+            errors?: components["schemas"]["CatalogRowError"][];
+        };
+        /**
+         * CatalogRowError
+         * @description What is wrong in one row. `row` counts the tracks below the header from 1 (blank lines
+         *     are skipped), 0 for a problem of the whole file (header, size, row count). No input value
+         *     is echoed back.
+         */
+        CatalogRowError: {
+            /** Row */
+            row: number;
+            /** Field */
+            field?: string | null;
+            /** Message */
+            message: string;
+        };
+        /**
+         * CatalogRunRef
+         * @description One track of a catalog: its CSV row and the run that belongs to it.
+         */
+        CatalogRunRef: {
+            /** Row */
+            row: number;
+            /** Run Id */
+            run_id: string;
+            /** Title */
+            title: string;
+            /** Artist */
+            artist: string;
+            /** Target Platforms */
+            target_platforms: components["schemas"]["Platform"][];
+            status: components["schemas"]["RunStatus"];
+        };
+        /**
+         * CatalogTrack
+         * @description A track with its progress. `verdicts` come from the report once there is one (including
+         *     the reviewer's changes), otherwise from the checks finished so far.
+         */
+        CatalogTrack: {
+            /** Row */
+            row: number;
+            /** Run Id */
+            run_id: string;
+            /** Title */
+            title: string;
+            /** Artist */
+            artist: string;
+            /** Target Platforms */
+            target_platforms: components["schemas"]["Platform"][];
+            status: components["schemas"]["RunStatus"];
+            /** Verdicts */
+            verdicts?: components["schemas"]["FindingSummary"][];
+            /**
+             * Total Cost Usd
+             * @default 0
+             */
+            total_cost_usd: number;
+            /**
+             * Cost Complete
+             * @default true
+             */
+            cost_complete: boolean;
+        };
+        /** CatalogView */
+        CatalogView: {
+            /** Catalog Id */
+            catalog_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Budget Usd */
+            budget_usd: number;
+            /**
+             * Total Cost Usd
+             * @default 0
+             */
+            total_cost_usd: number;
+            /**
+             * Cost Complete
+             * @default true
+             */
+            cost_complete: boolean;
+            /** Tracks */
+            tracks: components["schemas"]["CatalogTrack"][];
         };
         /**
          * CheckResult
@@ -877,6 +1015,127 @@ export interface operations {
             };
             /** @description The run is already streaming. */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too many requests from this IP, or the run's catalog has used up its budget. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    post_catalog_catalogs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCreated"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The CSV is larger than 128 KiB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogRejected"];
+                };
+            };
+            /** @description Not a multipart upload with a `file` field, or the CSV is not valid (unknown or missing column, more than 20 rows, an invalid row). `errors` lists every problem by row; nothing was created. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogRejected"];
+                };
+            };
+            /** @description Too many runs from this IP, or the daily budget is used up. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    get_catalog_view_catalogs__catalog_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                catalog_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogView"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown catalog_id. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

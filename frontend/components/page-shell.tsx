@@ -2,10 +2,14 @@ import type { ReactNode } from "react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 
-// One centered column with the app title, shared by all pages.
-export function PageShell({ children }: { children: ReactNode }) {
+// One centered column with the app title, shared by all pages. `wide` is for pages with a table.
+export function PageShell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center gap-8 px-4 py-10">
+    <main
+      className={`mx-auto flex w-full flex-1 flex-col items-center gap-8 px-4 py-10 ${
+        wide ? "max-w-5xl" : "max-w-2xl"
+      }`}
+    >
       <header className="relative w-full text-center print:hidden">
         <h1 className="px-12 text-2xl font-semibold tracking-tight">
           AI Music Rights &amp; Compliance Agent

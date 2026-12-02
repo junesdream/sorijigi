@@ -69,3 +69,23 @@ that are streamed at the same time can overshoot it by their cost.
 with the audio upload), `storage/catalogs.py` (table and queries), `schemas/catalog.py`.
 Tests: `tests/api/test_catalogs.py`, `tests/api/test_catalog_csv.py`,
 `tests/test_catalog_csv_parser.py`, `tests/test_catalogs_storage.py`.
+
+## Frontend
+
+`/catalog` (linked from the home page): upload card with a downloadable example CSV, then an
+overview table with one row per track (status, one verdict column per check, cost, a link to
+the run page, which is also where the review happens) and the total cost against the catalog
+budget. `?id=` in the URL makes a reload show the same catalog.
+
+"Check all tracks" streams the tracks one after another with the same `GET /runs/{id}/stream`
+as a single check (`lib/use-catalog.ts`): one stream at a time, each track stops at its human
+review and the next one starts. Stop aborts the open stream; the finished checks stay saved and
+the track can be checked again later. A 429 (catalog budget or rate limit) stops the queue and
+says so. Leaving the page stops the queue like it stops a single run. Tracks that ended with an
+error are not started again by the queue; open the track and resume it there.
+
+The columns of the overview need each track's platforms before it has run, so
+`CatalogTrack.target_platforms` is part of the API. Code: `app/catalog/page.tsx`,
+`components/catalog/`, `lib/use-catalog.ts`, `lib/submit-catalog.ts`, `lib/fetch-catalog.ts`,
+`lib/catalog-example.ts`. Checked with Playwright against the local backend (upload, rejected
+file, example download, Stop, a two-track run to the review, the review link, reload).

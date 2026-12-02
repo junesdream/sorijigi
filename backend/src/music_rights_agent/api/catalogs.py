@@ -90,7 +90,7 @@ def create_router(limiter: Limiter, settings: Settings) -> APIRouter:
             runs=[
                 CatalogRunRef(
                     row=row, run_id=run_id, title=track.title, artist=track.artist,
-                    status=RunStatus.CREATED,
+                    target_platforms=track.target_platforms, status=RunStatus.CREATED,
                 )
                 for row, ((run_id, _), track) in enumerate(zip(runs, tracks, strict=True), 1)
             ],
