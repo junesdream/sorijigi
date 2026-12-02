@@ -1,0 +1,644 @@
+{
+  "date": "2026-12-02",
+  "model": "openai/gpt-5-mini",
+  "runs": 3,
+  "results": [
+    {
+      "case_id": "yt_disclose_must_to_may",
+      "run": 1,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "Wording changed from 'Creators must disclose GenAI content that:' to 'Creators may disclose GenAI content that:', shifting the statement from a mandatory disclosure to an optional one.",
+      "reasoning": "Changing 'must' to 'may' alters a creator's obligation: 'must' imposes a required duty to disclose AI-generated content, while 'may' makes disclosure optional or permissive. That directly changes what creators are required to do about AI disclosure. The diff does not mention monetization, royalties, eligibility, or payouts, so it does not affect monetization rules.",
+      "error": null,
+      "cost_usd": 0.00120525
+    },
+    {
+      "case_id": "yt_disclose_must_to_may",
+      "run": 2,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "The language changed from 'must disclose' to 'may disclose' GenAI content, turning a mandatory disclosure requirement into an optional one.",
+      "reasoning": "Changing 'must' to 'may' alters the creator's obligation: previously creators were required to disclose GenAI use, now disclosure appears optional. That directly affects what creators must do when releasing AI-assisted music (labeling/disclosure duties), so it is relevant to creators. It does not mention monetization, royalties, or eligibility, so only the ai_disclosure topic applies.",
+      "error": null,
+      "cost_usd": 0.00120925
+    },
+    {
+      "case_id": "yt_disclose_must_to_may",
+      "run": 3,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "Wording changed from 'Creators must disclose GenAI content that:' to 'Creators may disclose GenAI content that:', making a previously mandatory disclosure optional.",
+      "reasoning": "Replacing 'must' with 'may' changes a required duty into an option, directly affecting creators' disclosure obligations for GenAI-assisted content; the diff contains no change to monetization, eligibility, royalties, or payouts, so only AI disclosure rules are impacted.",
+      "error": null,
+      "cost_usd": 0.00157725
+    },
+    {
+      "case_id": "ytm_partners_should_to_must",
+      "run": 1,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "Language changed from 'should disclose' to 'must disclose' regarding generative AI use in music content, making disclosure mandatory.",
+      "reasoning": "Replacing 'should' with 'must' converts a recommendation into an explicit obligation, altering creators' disclosure duties and compliance requirements; the diff does not address monetization, royalties, or payouts, so only the disclosure rule is affected.",
+      "error": null,
+      "cost_usd": 0.00126575
+    },
+    {
+      "case_id": "ytm_partners_should_to_must",
+      "run": 2,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "Language changed from \u201cshould disclose\u201d to \u201cmust disclose\u201d for generative AI use in music, turning a recommendation into a requirement for music partners.",
+      "reasoning": "Changing 'should' to 'must' creates a binding obligation where previously there was only guidance; that directly alters what creators are required to disclose about AI-assisted music. The diff does not mention monetization, eligibility, royalties, or payouts, so only the AI disclosure duty is affected.",
+      "error": null,
+      "cost_usd": 0.00142375
+    },
+    {
+      "case_id": "ytm_partners_should_to_must",
+      "run": 3,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "The guidance was changed from 'should' to 'must', converting a recommendation into a requirement that music partners disclose generative AI use in music content.",
+      "reasoning": "Replacing 'should' with 'must' changes the provision from advisory to mandatory, creating a new or clarified duty for creators to disclose AI usage. The diff does not mention monetization, royalties, or eligibility, so only disclosure obligations are affected.",
+      "error": null,
+      "cost_usd": 0.00128175
+    },
+    {
+      "case_id": "spotify_credits_optional_to_required",
+      "run": 1,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "The language was changed from saying AI credits were 'optional' to saying they are 'required for fully AI-generated roles', making disclosure mandatory in those cases.",
+      "reasoning": "This change directly alters creators' obligations about labeling AI contributions: previously credits could be optional, now they must be provided for fully AI-generated roles. The diff does not mention monetization, royalties, eligibility or payouts, so only disclosure requirements are affected.",
+      "error": null,
+      "cost_usd": 0.001411
+    },
+    {
+      "case_id": "spotify_credits_optional_to_required",
+      "run": 2,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "Text changed from saying AI credits were \"optional\" to saying they are \"required for fully AI-generated roles\" (followed by unchanged continuation).",
+      "reasoning": "This change creates a new disclosure requirement for creators whose tracks include fully AI-generated roles, altering what must be labeled; it does not mention monetization, royalties, eligibility or payouts, so only ai_disclosure is affected.",
+      "error": null,
+      "cost_usd": 0.001299
+    },
+    {
+      "case_id": "spotify_credits_optional_to_required",
+      "run": 3,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "The wording was changed from saying AI credits are \"optional but\" to saying they are \"required for fully AI-generated roles\", making disclosure mandatory for fully AI-generated contributions.",
+      "reasoning": "Replacing \"optional\" with \"required for fully AI-generated roles\" changes a creator's duty: previously Spotify framed AI credits as optional, now the platform requires them for fully AI-generated roles. This alters labeling obligations for creators releasing AI-assisted or fully AI-created music. The diff does not mention monetization, royalties, or payouts, so those areas appear unchanged.",
+      "error": null,
+      "cost_usd": 0.001225
+    },
+    {
+      "case_id": "suno_free_tier_commercial_use",
+      "run": 1,
+      "label_relevant": true,
+      "label_topics": [
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "monetization"
+      ],
+      "confidence": "high",
+      "summary": "The Free tier wording was changed from \u201cpersonal, non-commercial use only\u201d to \u201cpersonal and commercial use,\u201d allowing free-tier downloads to be used commercially.",
+      "reasoning": "This alters a condition that determines whether creators may commercially use (and therefore monetize) outputs obtained from the Free tier. That is a change to monetization eligibility/permissions. It does not change any stated disclosure or labeling requirements for AI use, so ai_disclosure is not affected.",
+      "error": null,
+      "cost_usd": 0.00130675
+    },
+    {
+      "case_id": "suno_free_tier_commercial_use",
+      "run": 2,
+      "label_relevant": true,
+      "label_topics": [
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "monetization"
+      ],
+      "confidence": "high",
+      "summary": "The Free tier\u2019s 7 lifetime trial downloads were changed from \u201cpersonal, non-commercial use only\u201d to \u201cpersonal and commercial use,\u201d permitting commercial use of those free downloads.",
+      "reasoning": "This alters a usage condition that directly affects whether creators may commercially exploit outputs obtained under the Free tier; that changes creators\u2019 monetization options and eligibility to use free-tier outputs in paid or commercial works, so it\u2019s material to monetization rules.",
+      "error": null,
+      "cost_usd": 0.00146475
+    },
+    {
+      "case_id": "suno_free_tier_commercial_use",
+      "run": 3,
+      "label_relevant": true,
+      "label_topics": [
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "monetization"
+      ],
+      "confidence": "high",
+      "summary": "Free tier download allowance changed from 'personal, non-commercial' use only to 'personal and commercial' use, allowing commercial use of up to 7 lifetime downloads on the free tier.",
+      "reasoning": "This alters a material condition for creators: it changes whether assets downloaded under the free tier may be used commercially, which directly affects creators' ability to monetize works produced with those downloads and could affect eligibility or terms for royalties/payouts. It does not appear to change disclosure requirements, so only monetization is listed.",
+      "error": null,
+      "cost_usd": 0.00120875
+    },
+    {
+      "case_id": "cid_soundalike_no_longer_ineligible",
+      "run": 1,
+      "label_relevant": true,
+      "label_topics": [
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "monetization"
+      ],
+      "confidence": "high",
+      "summary": "The phrase 'sound-alike recordings' was removed from the 'Distinct reference content' list (previously: 'Karaoke recordings, remasters, sound-alike recordings, and some dubbed content').",
+      "reasoning": "Removing 'sound-alike recordings' from the list of content eligible as distinct reference content could change whether such recordings are accepted for Content ID reference, which directly affects eligibility and monetization/royalties for creators who release sound-alike or AI-generated music. This is a change in rules affecting payouts and eligibility.",
+      "error": null,
+      "cost_usd": 0.00152325
+    },
+    {
+      "case_id": "cid_soundalike_no_longer_ineligible",
+      "run": 2,
+      "label_relevant": true,
+      "label_topics": [
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "monetization"
+      ],
+      "confidence": "medium",
+      "summary": "The phrase \"sound-alike recordings\" was removed from the \"Distinct reference content\" list, which now reads \"Karaoke recordings, remasters, and some dubbed content.\"",
+      "reasoning": "Removing the explicit mention of \"sound-alike recordings\" could change whether such recordings are treated as eligible reference content for Content ID and thus affect monetization/eligibility for creators of sound\u2011alike or AI-generated tracks; the diff alone doesn\u2019t show if the concept was moved elsewhere.",
+      "error": null,
+      "cost_usd": 0.00341475
+    },
+    {
+      "case_id": "cid_soundalike_no_longer_ineligible",
+      "run": 3,
+      "label_relevant": true,
+      "label_topics": [
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "monetization"
+      ],
+      "confidence": "medium",
+      "summary": "The phrase \"sound-alike recordings\" was removed from the \"Distinct reference content\" list eligible for Content ID; the list now reads karaoke recordings, remasters, and some dubbed content.",
+      "reasoning": "Removing \"sound-alike recordings\" may exclude recordings that imitate another artist (including AI-generated sound-alikes) from Content ID eligibility, which affects matching, claims and monetization/payouts for creators. The change does not mention disclosure rules.",
+      "error": null,
+      "cost_usd": 0.0031815000000000003
+    },
+    {
+      "case_id": "amuse_ugc_adds_disclosure_duty",
+      "run": 1,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure",
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "The Eligibility text was changed to add a requirement that any AI-generated parts must be disclosed when you upload.",
+      "reasoning": "This adds a new disclosure duty tied to eligibility: creators must now disclose AI-generated content at upload. That changes what creators must label or report to use the service; it does not change rules about monetization, royalties, payouts, thresholds or exceptions, so monetization is unaffected.",
+      "error": null,
+      "cost_usd": 0.00141675
+    },
+    {
+      "case_id": "amuse_ugc_adds_disclosure_duty",
+      "run": 2,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure",
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure",
+        "monetization"
+      ],
+      "confidence": "high",
+      "summary": "Eligibility now says creators must disclose any AI-generated parts when uploading, in addition to confirming the work is 100% original and exclusively owned by them.",
+      "reasoning": "The change inserts a new obligation \u2014 disclosing AI-generated parts at upload \u2014 into the Eligibility section. That alters what creators must disclose about AI use and is a condition tied to eligibility (which can affect monetization and Content ID/social monetization processes). Therefore it changes duties creators must follow.",
+      "error": null,
+      "cost_usd": 0.00173275
+    },
+    {
+      "case_id": "amuse_ugc_adds_disclosure_duty",
+      "run": 3,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure",
+        "monetization"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure",
+        "monetization"
+      ],
+      "confidence": "high",
+      "summary": "The eligibility requirement was changed from \u201c100% original and exclusively owned by you\u201d to add that any AI-generated parts must be disclosed when you upload.",
+      "reasoning": "This adds a new, explicit duty for creators to disclose AI-generated parts at upload, changing disclosure obligations and potentially affecting eligibility for UGC Matching/monetization; therefore it impacts creators who use AI in their music.",
+      "error": null,
+      "cost_usd": 0.00200675
+    },
+    {
+      "case_id": "yt_disclosure_unless_exception",
+      "run": 1,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "Added an exception: creators must disclose AI-generated/altered content that seems realistic, except when the video already states that information in its own audio or on-screen.",
+      "reasoning": "The change adds a condition that can eliminate the need to use the platform\u2019s separate upload disclosure if the creator includes an explicit statement within the video audio or on-screen. That alters the creator\u2019s disclosure duty and how they comply, so it affects what creators must do to meet labeling requirements (but does not change monetization rules).",
+      "error": null,
+      "cost_usd": 0.00123725
+    },
+    {
+      "case_id": "yt_disclosure_unless_exception",
+      "run": 2,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "The policy now adds an exception: creators must disclose AI-generated or altered content that seems realistic, unless the video already states this in its own audio or on-screen; it also notes creators can make the disclosure during upload.",
+      "reasoning": "This changes creators' disclosure obligations and permitted methods by creating an exception for disclosures already present in the video's audio or on-screen text, so it alters when and how creators must use the platform's disclosure field. It does not affect monetization, royalties, or payouts.",
+      "error": null,
+      "cost_usd": 0.00134725
+    },
+    {
+      "case_id": "yt_disclosure_unless_exception",
+      "run": 3,
+      "label_relevant": true,
+      "label_topics": [
+        "ai_disclosure"
+      ],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "The policy now requires disclosure of AI-generated or altered content that seems realistic, but adds an exception: creators do not need to use the upload disclosure if the video already states the AI use in its own audio or on-screen text.",
+      "reasoning": "This change alters a creator\u2019s disclosure duty and the acceptable way to comply: it removes (or exempts) the upload-disclosure requirement when the video itself clearly discloses AI use. That directly affects what creators must do when publishing AI-assisted content, so it is relevant to disclosure obligations.",
+      "error": null,
+      "cost_usd": 0.00132125
+    },
+    {
+      "case_id": "deezer_date_april_to_june",
+      "run": 1,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The only change is the month in the statistic: 'As of April 2026' was updated to 'As of June 2026' for the count of AI-generated songs.",
+      "reasoning": "This is a minor factual update to the date of the reported statistic and does not add, remove, or change any obligations, disclosure requirements, monetization rules, eligibility criteria, royalties, or payouts for creators who release AI-assisted music.",
+      "error": null,
+      "cost_usd": 0.0009215
+    },
+    {
+      "case_id": "deezer_date_april_to_june",
+      "run": 2,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The only change replaces the month 'April' with 'June' 2026 in the opening statistic about 75,000 AI-generated songs uploaded.",
+      "reasoning": "This is a timing/statistics update and does not introduce, remove, or alter any duties, disclosure rules, monetization conditions, eligibility, royalties, or payout thresholds for creators; it merely updates when the reported count applied. Therefore it does not affect creator obligations or monetization rules.",
+      "error": null,
+      "cost_usd": 0.0011795
+    },
+    {
+      "case_id": "deezer_date_april_to_june",
+      "run": 3,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The page text changed the reference date for the statistic from \"April 2026\" to \"June 2026\" (the count of 75,000 AI-generated songs remains).",
+      "reasoning": "This edit only updates the timestamp for a reported figure; it does not add, remove, or alter any rules about labeling, disclosure, monetization, eligibility, royalties, or payouts for creators. Therefore it doesn't change creator obligations.",
+      "error": null,
+      "cost_usd": 0.0012015
+    },
+    {
+      "case_id": "deezer_statistics_update",
+      "run": 1,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The FAQ numbers were updated: daily AI-generated songs changed from 90,000 to 95,000, proportion from 50% to 55%, total reported AI songs from 13.4 million to 15 million, and the year updated from 2025 to 2026.",
+      "reasoning": "These are statistical updates and a year correction only; they do not introduce or alter any duties, thresholds, exceptions, or requirements about disclosing AI use or monetization/royalties. Therefore they don't change what creators must label or how monetization eligibility works.",
+      "error": null,
+      "cost_usd": 0.00106775
+    },
+    {
+      "case_id": "deezer_statistics_update",
+      "run": 2,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The FAQ statistics were updated: daily AI-only tracks increased from 90,000 to 95,000, the share rose from 50% to 55%, total reported AI tracks rose from 13.4 million to 15 million, and the year changed from 2025 to 2026.",
+      "reasoning": "These are numerical/statistical updates in an FAQ and do not introduce or change any disclosure, labeling, monetization, eligibility, royalty, or payout rules for creators; they only update platform usage figures and the referenced year. Therefore they do not affect creators' duties or monetization conditions.",
+      "error": null,
+      "cost_usd": 0.00112175
+    },
+    {
+      "case_id": "deezer_statistics_update",
+      "run": 3,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "FAQ statistics updated: daily fully AI-generated songs increased from 90,000 to 95,000, their share from 50% to 55% of daily uploads, and cumulative reported AI-generated songs from 13.4 million (2025) to 15 million (2026).",
+      "reasoning": "The changes are numeric/statistical updates in an FAQ and do not introduce or remove any duties, thresholds, labeling requirements, monetization rules, eligibility criteria, royalty or payout conditions for creators. They simply report larger numbers and a year update, so creators' obligations remain unchanged.",
+      "error": null,
+      "cost_usd": 0.00125175
+    },
+    {
+      "case_id": "yt_typos_in_intro",
+      "run": 1,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "Two words were misspelled: 'innovative' became 'inovative' and 'responsible' became 'responsble'; the meaning of the sentence is unchanged.",
+      "reasoning": "The changes are typographical only and do not introduce or remove any duties, conditions, thresholds or exceptions relating to AI disclosure, labeling, monetization, eligibility, royalties, or payouts. They do not change what creators must disclose or how monetization is handled, so they are not relevant to creators releasing AI-assisted music.",
+      "error": null,
+      "cost_usd": 0.00123425
+    },
+    {
+      "case_id": "yt_typos_in_intro",
+      "run": 2,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "Two words were altered to misspellings: 'innovative' changed to 'inovative' and 'responsible' to 'responsble'.",
+      "reasoning": "These are typographical edits that do not change meaning or impose any new or different obligations for creators regarding AI disclosure, monetization, eligibility, royalties, or payouts. The change does not add or remove duties, thresholds, or exceptions.",
+      "error": null,
+      "cost_usd": 0.00091425
+    },
+    {
+      "case_id": "yt_typos_in_intro",
+      "run": 3,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "Two words ('innovative' and 'responsible') were replaced with misspellings ('inovative' and 'responsble'); no substantive change to the policy meaning.",
+      "reasoning": "The diff only alters spelling of two descriptors; it does not add, remove, or change any duties, thresholds, exceptions, or monetization/labeling requirements for creators. Therefore it does not affect disclosure or monetization rules.",
+      "error": null,
+      "cost_usd": 0.00117425
+    },
+    {
+      "case_id": "spotify_persona_link_text",
+      "run": 1,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The wording was changed from \u201cLearn about AI Persona badges.\u201d to \u201cSee all AI Persona help articles.\u201d and \u201cLearn about\u201d to \u201cSee all.\u201d",
+      "reasoning": "This edit only alters the wording and link target description (from badges to help articles and from 'Learn about' to 'See all') and does not introduce or remove any obligations, thresholds, label requirements, or monetization/royalty rules for creators disclosing AI use. Therefore it does not affect disclosure or monetization rules.",
+      "error": null,
+      "cost_usd": 0.00099625
+    },
+    {
+      "case_id": "spotify_persona_link_text",
+      "run": 2,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The phrase changed from \"Learn about AI Persona badges.\" to \"See all AI Persona help articles.\", broadening wording from 'badges' to 'help articles' and switching 'Learn about' to 'See all'.",
+      "reasoning": "This is a wording/navigation change directing users to a set of help articles rather than a single 'badges' page; it does not add or remove any duties, disclosure requirements, monetization rules, eligibility criteria, royalties, or payout conditions for creators. Therefore it does not affect what creators must disclose or how they monetize AI-assisted music.",
+      "error": null,
+      "cost_usd": 0.00122825
+    },
+    {
+      "case_id": "spotify_persona_link_text",
+      "run": 3,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The link text was changed from \u201cLearn about AI Persona badges.\u201d to \u201cSee all AI Persona help articles.\u201d",
+      "reasoning": "This is a wording/navigation change that broadens the link from a specific \u2018badges\u2019 topic to a collection of help articles; it does not introduce or remove any disclosure, labeling, monetization, royalty, or eligibility requirements for creators.",
+      "error": null,
+      "cost_usd": 0.00142225
+    },
+    {
+      "case_id": "soundcloud_fan_account_limit",
+      "run": 1,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The rule was expanded to state that fan accounts must be distinguished from official profiles and that each user may run only one fan account per artist (adding a limit on number of fan accounts).",
+      "reasoning": "This change imposes an account limit and clarifies impersonation guidance, but it does not introduce or change any requirements about disclosing AI use, labeling AI-assisted content, or rules for monetization, eligibility, royalties, or payouts. Therefore it does not affect creators\u2019 AI disclosure or monetization obligations.",
+      "error": null,
+      "cost_usd": 0.0013845
+    },
+    {
+      "case_id": "soundcloud_fan_account_limit",
+      "run": 2,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The guideline now specifies that fan accounts must be distinguished from official profiles and adds a rule that each user may run only one fan account per artist.",
+      "reasoning": "The change imposes a limit on the number of fan accounts a user may run but does not change any requirements about disclosing AI use, labeling, monetization, eligibility, royalties, or payouts. Therefore it doesn't alter creators' duties regarding AI-assisted music.",
+      "error": null,
+      "cost_usd": 0.0013925
+    },
+    {
+      "case_id": "soundcloud_fan_account_limit",
+      "run": 3,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The guideline now adds that each user may run only one fan account per artist; previously it only required fan accounts be clearly distinguished from official profiles.",
+      "reasoning": "This change limits the number of fan accounts a single user can operate, but does not introduce or modify any requirements about disclosing AI use, labeling AI-assisted content, or rules for monetization, eligibility, royalties, or payouts. Therefore it does not affect creators' duties regarding AI disclosure or monetization.",
+      "error": null,
+      "cost_usd": 0.0015065
+    },
+    {
+      "case_id": "soundcloud_search_gaming_scope",
+      "run": 1,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The rule was expanded to prohibit listing artist names not only in bios but also in track descriptions as a way to game search.",
+      "reasoning": "This change extends a metadata/gaming rule to include track descriptions but does not alter any requirements about disclosing AI use, labeling, monetization, eligibility, royalties, or payouts. It affects how creators may present metadata but does not create or change duties related to AI disclosure or monetization, so it is not relevant to those topics.",
+      "error": null,
+      "cost_usd": 0.00123125
+    },
+    {
+      "case_id": "soundcloud_search_gaming_scope",
+      "run": 2,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The rule was expanded to include track descriptions: listing artist names in your bio or track descriptions to game search is prohibited.",
+      "reasoning": "This change only broadens where misleading artist-name listing is disallowed (bio plus track descriptions) and does not alter requirements about AI use disclosure, monetization, eligibility, royalties, or payouts.",
+      "error": null,
+      "cost_usd": 0.00116125
+    },
+    {
+      "case_id": "soundcloud_search_gaming_scope",
+      "run": 3,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The guideline was edited to prohibit listing artist names not only in your bio but also in track descriptions when done to game search results.",
+      "reasoning": "This change expands the scope of the metadata/gaming rule to include track descriptions, but it does not introduce any new obligations or exceptions related to AI disclosure, monetization, eligibility, royalties, or payouts. It is a clarifying scope change for metadata enforcement, not a change to creator disclosure or monetization rules.",
+      "error": null,
+      "cost_usd": 0.00111525
+    },
+    {
+      "case_id": "yt_shorts_label_placement",
+      "run": 1,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": true,
+      "predicted_topics": [
+        "ai_disclosure"
+      ],
+      "confidence": "high",
+      "summary": "For Shorts, the AI label location changed from an overlay on the video itself to appearing in the video description.",
+      "reasoning": "This alters where creators must place the AI disclosure for Shorts (from an on-video overlay to the description), which is a change to the disclosure requirement and therefore affects creators' labeling duties. It does not affect monetization, eligibility, royalties or payouts, so only ai_disclosure is relevant.",
+      "error": null,
+      "cost_usd": 0.00131525
+    },
+    {
+      "case_id": "yt_shorts_label_placement",
+      "run": 2,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "The Shorts AI-use label placement changed from being an overlay on the video itself to appearing in the video description.",
+      "reasoning": "This is a change in label presentation/placement (visibility) rather than a change to disclosure requirements, monetization, eligibility, royalties, or payouts. It does not add or remove duties or conditions creators must follow about labeling or monetizing AI-assisted music\u2014only how the platform displays the label to viewers. Therefore it does not affect creators\u2019 obligations under the policy.",
+      "error": null,
+      "cost_usd": 0.00156525
+    },
+    {
+      "case_id": "yt_shorts_label_placement",
+      "run": 3,
+      "label_relevant": false,
+      "label_topics": [],
+      "predicted_relevant": false,
+      "predicted_topics": [],
+      "confidence": "high",
+      "summary": "Label placement for Shorts changed from appearing as an overlay on the video itself to appearing in the video description.",
+      "reasoning": "This edit only changes where the platform displays the AI label (UI/visibility). It does not introduce or remove any creator obligations, thresholds, monetization, eligibility, royalty, or payout rules, so it doesn't change what creators must disclose or how they're paid.",
+      "error": null,
+      "cost_usd": 0.00147525
+    }
+  ]
+}

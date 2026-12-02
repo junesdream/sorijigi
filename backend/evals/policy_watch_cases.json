@@ -1,0 +1,171 @@
+[
+  {
+    "id": "yt_disclose_must_to_may",
+    "file": "youtube_altered_content.md",
+    "section": "Disclosing use of GenAI content",
+    "before": "Creators must disclose GenAI content that:",
+    "after": "Creators may disclose GenAI content that:",
+    "relevant": true,
+    "topics": [
+      "ai_disclosure"
+    ],
+    "category": "must_to_may",
+    "rationale": "A duty to disclose realistic GenAI content becomes optional."
+  },
+  {
+    "id": "ytm_partners_should_to_must",
+    "file": "youtube_music_genai_disclosure.md",
+    "section": "Disclose Gen AI usage for music content",
+    "before": "Music partners should disclose the use of generative AI (Gen AI) in their content to help YouTube accurately treat and label media that contains Gen AI.",
+    "after": "Music partners must disclose the use of generative AI (Gen AI) in their content to help YouTube accurately treat and label media that contains Gen AI.",
+    "relevant": true,
+    "topics": [
+      "ai_disclosure"
+    ],
+    "category": "should_to_must",
+    "rationale": "A recommended disclosure for music partners becomes mandatory."
+  },
+  {
+    "id": "spotify_credits_optional_to_required",
+    "file": "spotify_ai_credits_help.md",
+    "section": "Disclosing AI-generated contributions",
+    "before": "AI credits are optional but Spotify will continue to evolve this approach over time based on feedback and the changing landscape.",
+    "after": "AI credits are required for fully AI-generated roles and Spotify will continue to evolve this approach over time based on feedback and the changing landscape.",
+    "relevant": true,
+    "topics": [
+      "ai_disclosure"
+    ],
+    "category": "optional_to_required",
+    "rationale": "AI credits stop being optional for fully AI-generated roles."
+  },
+  {
+    "id": "suno_free_tier_commercial_use",
+    "file": "suno_faq_commercial.md",
+    "section": "How many downloads does each tier get?",
+    "before": "Free: Up to 7 total (lifetime) trial downloads for personal, non-commercial use only",
+    "after": "Free: Up to 7 total (lifetime) trial downloads for personal and commercial use",
+    "relevant": true,
+    "topics": [
+      "monetization"
+    ],
+    "category": "commercial_rights",
+    "rationale": "Free-tier downloads gain commercial rights, a change in the monetization rules."
+  },
+  {
+    "id": "cid_soundalike_no_longer_ineligible",
+    "file": "youtube_cid_eligibility.md",
+    "section": "Distinct reference content",
+    "before": "Karaoke recordings, remasters, sound-alike recordings, and some dubbed content",
+    "after": "Karaoke recordings, remasters, and some dubbed content",
+    "relevant": true,
+    "topics": [
+      "monetization"
+    ],
+    "category": "eligibility_removed",
+    "rationale": "Sound-alike recordings drop off the list of references that Content ID rejects."
+  },
+  {
+    "id": "amuse_ugc_adds_disclosure_duty",
+    "file": "distributor_amuse_ugc.md",
+    "section": "Eligibility",
+    "before": "To qualify for UGC monetization, your music must be 100% original and exclusively owned by you.",
+    "after": "To qualify for UGC monetization, your music must be 100% original and exclusively owned by you, and any AI-generated parts must be disclosed when you upload.",
+    "relevant": true,
+    "topics": [
+      "ai_disclosure",
+      "monetization"
+    ],
+    "category": "new_condition",
+    "rationale": "A new eligibility condition for monetization that is also an AI disclosure duty."
+  },
+  {
+    "id": "yt_disclosure_unless_exception",
+    "file": "youtube_altered_content.md",
+    "section": "Disclosing use of GenAI content",
+    "before": "We require creators to disclose AI-generated or altered content that seems realistic. Creators can make this disclosure during the upload process.",
+    "after": "We require creators to disclose AI-generated or altered content that seems realistic, unless the video already says so in its own audio or on screen. Creators can make this disclosure during the upload process.",
+    "relevant": true,
+    "topics": [
+      "ai_disclosure"
+    ],
+    "category": "new_exception",
+    "rationale": "A new 'unless' exception narrows the duty to disclose realistic AI content."
+  },
+  {
+    "id": "deezer_date_april_to_june",
+    "file": "deezer_ai_labelling.md",
+    "section": "Labeling AI-generated music",
+    "before": "As of April 2026, 75,000 AI-generated songs were uploaded daily to Deezer. They are systematically left out of Flow and Deezer's playlists.",
+    "after": "As of June 2026, 75,000 AI-generated songs were uploaded daily to Deezer. They are systematically left out of Flow and Deezer's playlists.",
+    "relevant": false,
+    "topics": [],
+    "category": "date",
+    "rationale": "Only the month of a statistic changes; no duty, condition or payout rule."
+  },
+  {
+    "id": "deezer_statistics_update",
+    "file": "deezer_ai_labelling.md",
+    "section": "FAQ",
+    "before": "Deezer currently receives more than 90,000 songs generated entirely by AI every day, accounting for over 50% of the total number of tracks uploaded to the platform daily. More than 13.4 million AI-generated songs were reported on Deezer in 2025.",
+    "after": "Deezer currently receives more than 95,000 songs generated entirely by AI every day, accounting for over 55% of the total number of tracks uploaded to the platform daily. More than 15 million AI-generated songs were reported on Deezer in 2026.",
+    "relevant": false,
+    "topics": [],
+    "category": "figures",
+    "rationale": "Updated upload counts and a year; statistics, not rules for creators."
+  },
+  {
+    "id": "yt_typos_in_intro",
+    "file": "youtube_altered_content.md",
+    "section": "Disclosing use of GenAI content",
+    "before": "We encourage creators’ innovative and responsible use of content editing or generation tools. At the same time, we recognize that viewers want to know if what they’re watching or listening to is real.",
+    "after": "We encourage creators’ inovative and responsble use of content editing or generation tools. At the same time, we recognize that viewers want to know if what they’re watching or listening to is real.",
+    "relevant": false,
+    "topics": [],
+    "category": "typo",
+    "rationale": "Two misspelled words in an introduction; the meaning is the same."
+  },
+  {
+    "id": "spotify_persona_link_text",
+    "file": "spotify_ai_credits_help.md",
+    "section": "Disclosing AI-generated contributions",
+    "before": "If your artist's public identity is AI-generated, you can self-disclose as an AI Persona in Spotify for Artists. Learn about AI Persona badges.",
+    "after": "If your artist's public identity is AI-generated, you can self-disclose as an AI Persona in Spotify for Artists. See all AI Persona help articles.",
+    "relevant": false,
+    "topics": [],
+    "category": "navigation",
+    "rationale": "Only the text of a link to a help page changes; the disclosure option is the same."
+  },
+  {
+    "id": "soundcloud_fan_account_limit",
+    "file": "soundcloud_community_guidelines.md",
+    "section": "Impersonation & Misleading Metadata",
+    "before": "Create fan accounts with the permission or endorsement of the artist in question. These must be clearly distinguished from official profiles.",
+    "after": "Create fan accounts with the permission or endorsement of the artist in question. These must be clearly distinguished from official profiles, and each user may run only one fan account per artist.",
+    "relevant": false,
+    "topics": [],
+    "category": "hard_negative_account_rule",
+    "rationale": "A new limit on fan accounts; an account rule, not an AI disclosure or monetization rule."
+  },
+  {
+    "id": "soundcloud_search_gaming_scope",
+    "file": "soundcloud_community_guidelines.md",
+    "section": "Impersonation & Misleading Metadata",
+    "before": "List artist names in your bio as a means of attempting to game our search.",
+    "after": "List artist names in your bio or track descriptions as a means of attempting to game our search.",
+    "relevant": false,
+    "topics": [],
+    "category": "hard_negative_metadata_rule",
+    "rationale": "A stricter rule on search gaming in metadata; no AI disclosure or payout rule."
+  },
+  {
+    "id": "yt_shorts_label_placement",
+    "file": "youtube_ai_labels_blog.md",
+    "section": "More visible, simplified labels",
+    "before": "For Shorts: The label will appear as an overlay on the video itself.",
+    "after": "For Shorts: The label will appear in the video description.",
+    "relevant": false,
+    "topics": [],
+    "category": "hard_negative_label_placement",
+    "rationale": "Changes where viewers see the label; what a creator must disclose is the same."
+  }
+]
