@@ -21,6 +21,15 @@ export default function Home() {
           Upload a catalog (CSV)
         </Link>
       </p>
+      <p className="text-sm text-muted-foreground">
+        Are the policy snapshots still current?{" "}
+        <Link
+          href="/policies"
+          className="rounded underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          Policy watcher
+        </Link>
+      </p>
       <AccessCodeGate>
         <ApiStatus />
         <TrackForm />

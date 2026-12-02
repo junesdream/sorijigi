@@ -8,6 +8,7 @@ import { AudioUploadCard } from "@/components/audio/audio-upload-card";
 import { InputSummary } from "@/components/run/input-summary";
 import { ReportView } from "@/components/report/report-view";
 import { ReviewForm } from "@/components/review/review-form";
+import { RecheckBanner } from "@/components/run/recheck-banner";
 import { RunLoadError } from "@/components/run/run-error";
 import { RunBanner } from "@/components/run/run-banner";
 import { RunControls } from "@/components/run/run-controls";
@@ -54,6 +55,7 @@ export function RunScreen({ runId }: { runId: string }) {
           New check
         </Link>
       </div>
+      {view.needs_recheck && <RecheckBanner reasons={view.recheck_reasons ?? []} />}
       <div className="flex w-full flex-col items-center gap-6 print:hidden">
         <InputSummary input={view.input} />
         <StepTimeline input={view.input} steps={steps} runStatus={status} />

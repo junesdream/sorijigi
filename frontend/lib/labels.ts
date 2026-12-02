@@ -99,3 +99,17 @@ export function runStatusBadge(status: RunStatus, reportStatus?: Schemas["Report
   }
   return RUN_STATUS_BADGES[status];
 }
+
+type SnapshotStatus = Schemas["SnapshotCheck"]["status"];
+
+export const SNAPSHOT_STATUS_BADGES: Record<SnapshotStatus, { label: string; variant: BadgeVariant }> = {
+  unchanged: { label: "Unchanged", variant: "secondary" },
+  changed: { label: "Changed", variant: "default" },
+  not_comparable: { label: "Not comparable", variant: "outline" },
+  error: { label: "Error", variant: "destructive" },
+};
+
+export const TOPIC_LABELS: Record<NonNullable<Schemas["ChangeAssessment"]["topics"]>[number], string> = {
+  ai_disclosure: "AI disclosure",
+  monetization: "Monetization",
+};
