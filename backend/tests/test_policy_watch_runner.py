@@ -1,6 +1,7 @@
 """Policy watcher: one check over all snapshots with a fake web and a fake model."""
 
 import hashlib
+from datetime import UTC, datetime
 
 import httpx
 import pytest
@@ -10,12 +11,14 @@ from music_rights_agent.config import Settings
 from music_rights_agent.policy_watch import runner
 from music_rights_agent.policy_watch.assess import AssessmentError
 from music_rights_agent.policy_watch.runner import run_policy_check
-from music_rights_agent.schemas.policy_watch import ChangeAssessment
+from music_rights_agent.schemas.policy_watch import ChangeAssessment, ChangeReview
 
 RELEVANT = ChangeAssessment(
     relevant=True, topics=["ai_disclosure"], confidence="high",
     summary="The AI credit became optional.", reasoning="Creators no longer have to label.",
 )
+
+NOW = datetime(2026, 1, 1, tzinfo=UTC)  # in the past: a finished check ends after it
 
 
 class FakeAssessor:
@@ -137,6 +140,39 @@ async def test_the_same_difference_reuses_the_earlier_assessment(settings, asses
     again = by_file(second)["b_changed.md"]
     assert again.assessment == RELEVANT and again.assessment_reused
     assert second.cost_usd == 0.0 and second.summary.relevant == 1
+
+
+async def test_the_same_difference_keeps_the_decision_of_a_person(settings, assessor) -> None:
+    first, _ = await run(settings)
+    decided = ChangeReview(decision="dismiss", note="only a date", decided_at=NOW)
+    earlier = by_file(first)["b_changed.md"].model_copy(update={"review": decided})
+    previous = first.model_copy(update={"snapshots": [earlier]})
+
+    second, _ = await run(settings, previous=previous)
+
+    assert by_file(second)["b_changed.md"].review == decided
+    assert by_file(first)["b_changed.md"].review is None  # the model never sets a review
+
+
+async def test_a_new_difference_does_not_get_the_old_decision(settings, assessor) -> None:
+    first, _ = await run(settings)
+    decided = ChangeReview(decision="accept", decided_at=NOW)
+    earlier = by_file(first)["b_changed.md"].model_copy(
+        update={"review": decided, "diff_hash": "other"}
+    )
+    previous = first.model_copy(update={"snapshots": [earlier]})
+
+    second, _ = await run(settings, previous=previous)
+
+    assert by_file(second)["b_changed.md"].review is None
+
+
+async def test_an_id_and_start_time_that_are_passed_are_kept(settings, assessor) -> None:
+    async with policy_web().client() as client:
+        check = await run_policy_check(settings, client, check_id="fixed", created_at=NOW)
+
+    assert check.check_id == "fixed" and check.created_at == NOW and check.status == "done"
+    assert check.finished_at is not None and check.finished_at >= NOW
 
 
 async def test_a_new_difference_is_assessed_again(settings, assessor) -> None:

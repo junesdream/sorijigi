@@ -50,12 +50,21 @@ BAD_GATEWAY_PACK = {
 }
 
 
-# POST /policy-checks and GET /policy-checks/latest
+# /policy-checks routes
 CONFLICT_POLICY_CHECK = {409: _error("A policy check is already running.")}
 RATE_LIMITED_POLICY_CHECK = {
     429: _error("Too many requests from this IP, or the daily budget is used up.")
 }
 NOT_FOUND_POLICY_CHECK = {404: _error("No policy check has been run yet.")}
+UNKNOWN_POLICY_CHECK = {404: _error("Unknown check_id.")}
+CONFLICT_POLICY_REVIEW = {
+    409: _error("The check is not finished (still running, or it failed), or a change in the "
+                "request was already reviewed (nothing was applied).")
+}
+UNPROCESSABLE_POLICY_REVIEW = {
+    422: {"description": "Invalid body, or a file that is not a relevant change of this check "
+                         "(then `detail` says which; nothing was applied)."}
+}
 
 
 # POST /catalogs and GET /catalogs/{catalog_id}

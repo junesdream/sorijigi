@@ -1,17 +1,23 @@
 """Shared API test setup: app with a temp database, fake checks (no LLM, no Chroma)."""
 
+import asyncio
 import itertools
+import threading
 from contextlib import ExitStack
 
 import pytest
 from fastapi.testclient import TestClient
+from policy_watch_helpers import policy_web, write_policies
 from sse_starlette.sse import AppStatus
 
+from music_rights_agent.api import policy_check_run
 from music_rights_agent.api.main import create_app
 from music_rights_agent.config import Settings
 from music_rights_agent.graph.nodes import license as license_node
 from music_rights_agent.graph.nodes import platform as platform_node
 from music_rights_agent.graph.nodes import report as report_node
+from music_rights_agent.policy_watch import runner
+from music_rights_agent.schemas.policy_watch import ChangeAssessment
 from music_rights_agent.schemas.report import Finding
 from music_rights_agent.schemas.usage import NodeUsage
 
@@ -78,3 +84,54 @@ def make_client(tmp_path, calls):
 def client(make_client):
     """A client that sends the right access code."""
     return make_client()
+
+
+# ---- policy watcher (tests/api/test_policy_checks.py and test_policy_review.py) ----
+
+RELEVANT = ChangeAssessment(
+    relevant=True, topics=["monetization"], confidence="medium",
+    summary="The payout threshold changed.", reasoning="It changes who can monetize.",
+)
+
+
+@pytest.fixture
+def gate() -> threading.Event:
+    """Open by default. A test that clears it holds the fake model call, so the check stays
+    `running` until the test sets it again."""
+    event = threading.Event()
+    event.set()
+    return event
+
+
+@pytest.fixture
+def assessed(monkeypatch, gate) -> list[str]:
+    """Replaces the model call; the list records the files it was asked about."""
+    files: list[str] = []
+
+    async def assess_change(snapshot, changes):
+        files.append(snapshot.file)
+        while not gate.is_set():
+            await asyncio.sleep(0.01)
+        return RELEVANT, 0.02
+
+    monkeypatch.setattr(runner, "assess_change", assess_change)
+    return files
+
+
+@pytest.fixture
+def web(monkeypatch):
+    """The fake web behind the HTTP client of the check (a real client would use the network)."""
+    fake = policy_web()
+    monkeypatch.setattr(policy_check_run, "make_client", lambda timeout_s: fake.client())
+    return fake
+
+
+@pytest.fixture
+def watcher(make_client, assessed, web):
+    """A client whose data directory holds the fixture snapshots."""
+    def build(**settings):
+        client = make_client(**settings)
+        write_policies(client.app.state.settings.policies_dir)
+        return client
+
+    return build

@@ -26,7 +26,11 @@ from music_rights_agent.config import Settings, get_settings
 from music_rights_agent.graph.builder import build_graph
 from music_rights_agent.schemas.health import Health
 from music_rights_agent.storage.catalogs import init_catalogs_table
-from music_rights_agent.storage.policy_checks import init_policy_checks_table
+from music_rights_agent.storage.policy_checks import (
+    fail_interrupted_checks,
+    init_policy_checks_table,
+)
+from music_rights_agent.storage.rechecks import init_rechecks_table
 from music_rights_agent.storage.runs import init_runs_table
 from music_rights_agent.storage.upload_packs import init_upload_packs_table
 
@@ -46,12 +50,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.audio_active = set()  # run ids whose audio is being analysed
             app.state.pack_active = set()  # run ids whose upload pack is being generated
             app.state.policy_check_active = False  # a policy check is running (409 on a second)
+            app.state.policy_tasks = set()  # the background tasks of the policy checks
+            app.state.policy_review_lock = asyncio.Lock()  # one policy review at a time
             app.state.audio_lock = asyncio.Semaphore(1)  # one audio analysis at a time
             await init_runs_table(app.state.db)
             await init_catalogs_table(app.state.db)
             await init_upload_packs_table(app.state.db)
             await init_policy_checks_table(app.state.db)
+            await init_rechecks_table(app.state.db)
+            await fail_interrupted_checks(app.state.db)  # a restart killed their tasks
             yield
+            tasks = list(app.state.policy_tasks)  # end running checks while the database is open
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
 
     app = FastAPI(title="AI Music Rights & Compliance Agent", lifespan=lifespan)
     app.add_middleware(

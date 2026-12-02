@@ -33,6 +33,18 @@ class FindingSummary(BaseModel):
     monetization: Monetization
 
 
+class RecheckReason(BaseModel):
+    """Why a finished run needs a recheck: a person accepted a relevant change of a policy
+    snapshot that the run's report cites (see docs/design/policy_watch.md)."""
+
+    file: str  # policy file name of the snapshot
+    source: str | None = None
+    title: str | None = None
+    check_id: str  # the policy check in which the change was accepted
+    summary: str  # what changed, as the model wrote it
+    marked_at: datetime
+
+
 class RunView(BaseModel):
     """Current state of one run: the runs table row plus what the checkpoint says."""
 
@@ -49,3 +61,7 @@ class RunView(BaseModel):
     cost_complete: bool = True  # False when a node reported no cost (total is a lower bound)
     review_error: str | None = None  # why the last review decision was rejected, if it was
     audio: AudioSimilarity | None = None  # style hint for an uploaded track, if there was one
+    # A policy the report cites changed after the report was made (accepted by a person). The
+    # report is not changed: start a new run to check the track against the current policy.
+    needs_recheck: bool = False
+    recheck_reasons: list[RecheckReason] = Field(default_factory=list)

@@ -58,6 +58,14 @@ async def get_run(db: aiosqlite.Connection, run_id: str) -> dict | None:
     return dict(zip(keys, row, strict=True))
 
 
+async def done_run_ids(db: aiosqlite.Connection) -> list[str]:
+    """Ids of the finished runs, oldest first."""
+    async with db.execute(
+        "SELECT run_id FROM runs WHERE status = ? ORDER BY created_at", (RunStatus.DONE.value,)
+    ) as cursor:
+        return [row[0] for row in await cursor.fetchall()]
+
+
 async def set_status(db: aiosqlite.Connection, run_id: str, status: RunStatus) -> None:
     await db.execute("UPDATE runs SET status = ? WHERE run_id = ?", (status.value, run_id))
     await db.commit()

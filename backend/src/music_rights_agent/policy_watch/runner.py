@@ -70,8 +70,9 @@ async def _assess(
         diff_hash=digest,
     )
     if earlier is not None and earlier.diff_hash == digest and earlier.assessment is not None:
+        # The same differences: the assessment and the person's decision on them still hold.
         return result.model_copy(update={"assessment": earlier.assessment,
-                                         "assessment_reused": True})
+                                         "assessment_reused": True, "review": earlier.review})
     async with limiter:
         if spend.total >= settings.max_cost_usd:
             return result.model_copy(update={"note": COST_CAP})
@@ -134,11 +135,13 @@ def summarize(snapshots: list[SnapshotCheck]) -> PolicyCheckSummary:
 
 
 async def run_policy_check(
-    settings: Settings, client: httpx.AsyncClient, previous: PolicyCheck | None = None
+    settings: Settings, client: httpx.AsyncClient, previous: PolicyCheck | None = None, *,
+    check_id: str | None = None, created_at: datetime | None = None,
 ) -> PolicyCheck:
     """Checks every snapshot of data/policies against its live page. `previous` (the latest
-    stored check) lets an unchanged difference reuse its earlier assessment."""
-    started = datetime.now(UTC)
+    finished check) lets an unchanged difference reuse its earlier assessment and its review.
+    The id and start time of a check that was already stored as running can be passed."""
+    started = created_at or datetime.now(UTC)
     snapshots = load_snapshots(settings.policies_dir)
     hosts = allowed_hosts([snapshot.url for snapshot in snapshots])
     earlier = {s.file: s for s in previous.snapshots} if previous else {}
@@ -153,7 +156,8 @@ async def run_policy_check(
         for snapshot in snapshots
     ))
     return PolicyCheck(
-        check_id=uuid4().hex,
+        check_id=check_id or uuid4().hex,
+        status="done",
         created_at=started,
         finished_at=datetime.now(UTC),
         model=settings.agent_model,

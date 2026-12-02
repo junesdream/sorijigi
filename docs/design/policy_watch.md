@@ -3,18 +3,30 @@
 The answers of the agent are only as current as the policy snapshots in `backend/data/policies`
 (`as_of` in each front matter). The watcher checks whether the live page of a snapshot still says
 what the snapshot says, and whether a difference matters for AI disclosure or monetization. It
-only reports. It never changes a snapshot, never re-ingests and never touches a run. The output is
-informational and not legal advice.
+only reports. It never changes a snapshot, never re-ingests and never edits a run or its report;
+once a person accepts a relevant change, it only marks the runs that cite that snapshot as
+`needs_recheck`. The output is informational and not legal advice.
 
 ## Endpoints
 
-Both need `X-Access-Code` and count against the per-IP request limit like every `/runs` route.
+All need `X-Access-Code` and count against the per-IP request limit like every `/runs` route.
 
-- `POST /policy-checks` (no body): runs a check over all snapshots and answers `201` with the
-  result when it is done (a few seconds, up to about a minute with slow pages). It is stored.
-  `409` while another check is running. `429` over the per-IP limit (`RATE_LIMIT_POLICY_CHECKS`,
-  default `2/hour`) or when the daily budget is used up (a check's cost counts like a run's).
-- `GET /policy-checks/latest`: the most recent stored check, `404` if there is none yet.
+- `POST /policy-checks` (no body): starts a check in a background task and answers `202` at once
+  with the check (`check_id`, `status: "running"`, no `summary` yet). `409` while another check is
+  running. `429` over the per-IP limit (`RATE_LIMIT_POLICY_CHECKS`, default `2/hour`) or when the
+  daily budget is used up (a check's cost counts like a run's).
+- `GET /policy-checks/{check_id}`: the check; poll it while `status` is `running` (a few seconds,
+  up to about a minute with slow pages). `status` is `done` (with `summary` and `snapshots`) or
+  `error` (the whole check failed: `error` has a fixed text, the details are in the server log).
+  `404` for an unknown id.
+- `GET /policy-checks/latest`: the most recent check, running or finished; `404` if none yet.
+- `POST /policy-checks/{check_id}/review`: a person decides on relevant changes of a finished
+  check (see "Review" below). `404` unknown check, `409` the check is not `done` or a change was
+  already reviewed, `422` invalid body or a file that is not a relevant change of this check.
+
+A check is stored as `running` before the `202`, so a poll never finds nothing. A check that is
+still `running` when the server starts again (its task died with the old process) is marked
+`error` at startup; a normal shutdown cancels the task and marks it the same way.
 
 ## How a check works
 
@@ -42,25 +54,52 @@ Both need `X-Access-Code` and count against the per-IP request limit like every 
    `monetization`, `summary`, `reasoning`, `confidence`). The model sees the front matter and the
    differences only; page text is untrusted data. Code validates (a relevant change must name a
    topic, an irrelevant one none). If the same differences (`diff_hash`) were assessed in the
-   previous check, that assessment is reused (`assessment_reused`) without a call. Up to 3 calls at
+   previous finished check, that assessment (and the person's `review` of it, see below) is reused
+   (`assessment_reused`) without a call. Up to 3 calls at
    a time; once the check's cost reaches `MAX_COST_USD` the rest is left unassessed, with a note.
 
 Per snapshot the result has a `status` (`unchanged`, `changed`, `not_comparable`, `error`), the
 `found_share`, up to 25 `changes` (`changes_omitted` counts the rest), the `assessment` and a
 `note` that says why something is missing. The check has a `summary` (counts), the `model` and
 `cost_usd`. One failing snapshot never stops the others. The results are in the `policy_checks`
-table (one JSON row per check, same SQLite file as the runs).
+table (one JSON row per check, same SQLite file as the runs; the row is updated when the check
+ends).
 
-## What a person does with it
+## Review
 
-A `relevant` change is a hint, not a verdict. Open the `url`, read the passage, and if it holds,
-update the snapshot in `data/policies` (new `as_of`) and run the ingest by hand. The watcher does
-not do that for you on purpose: the index feeds every report, so a change of it needs a human and
-a look at the evaluation.
+A `relevant` change is a hint, not a verdict. A person opens the `url`, reads the passage and
+decides with `POST /policy-checks/{check_id}/review`:
+
+```json
+{"decisions": [{"file": "spotify_ai_policy.md", "decision": "accept", "note": "Read the page."}]}
+```
+
+- Only snapshots of the check whose assessment is `relevant` can be decided, each once per
+  request; any other `file` gives `422`. Several can be decided in one request; all decisions
+  are checked before one is applied, so a bad one changes nothing.
+- `dismiss`: the change does not matter. It is recorded, nothing else happens.
+- `accept`: the change is real. Every finished run whose **approved or edited** report has
+  evidence from that policy file (`evidence[].file`, read from the run's checkpoint) is marked
+  `needs_recheck` (table `run_rechecks`, one row per run and file). `GET /runs/{id}` then shows
+  `needs_recheck: true` and `recheck_reasons` (file, source, title, the check, the model's summary
+  of the change, when). Draft reports (still waiting for a review), rejected reports and runs
+  that cited other files are not marked.
+- The decision is stored in the snapshot's `review` (`decision`, `note`, `decided_at`,
+  `runs_marked`) and is final. The same differences in a later check keep it (no second review).
+
+Nothing else changes: the report of a marked run is not edited, no snapshot in `data/policies`
+is touched and nothing is re-ingested. The index feeds every report, so a person updates the
+snapshot (new `as_of`) and runs the ingest by hand, after a look at the evaluation. A marked run
+is a pointer for the person: start a new run for the track to check it against the new policy.
 
 ## Known limits
 
-- The check is on demand (no schedule) and the POST waits for the whole check.
+- The check is on demand (no schedule). It runs in a task of the server process: one check at a
+  time, and it does not survive a restart (it is marked `error` then).
+- Runs are marked when the change is accepted, so a run finished later is not marked, even if it
+  cites the (still old) snapshot; `needs_recheck` has no way to be cleared yet.
+- The marking matches the policy file name, not the platform: a run that cites another file of
+  the same source is not marked.
 - Pages that need JavaScript, sit behind a login or block the watcher come back as `error` or
   `not_comparable`; nothing is rendered in a browser.
 - Only the snapshot's passages are compared; a new rule in a part the excerpt left out is not seen

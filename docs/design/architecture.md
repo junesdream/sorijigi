@@ -72,14 +72,15 @@ All `/runs`, `/catalogs` and `/policy-checks` routes need `X-Access-Code`; `/hea
 |---|---|
 | `POST /runs` | Validate a `TrackInput`, create a run (201, `run_id`); per-IP rate limit and daily budget (429) |
 | `GET /runs/{id}/stream` | SSE: `node_started`, `node_finished` (verdict, tokens, cost, time), `review_required`, `done`, `error`; starts or resumes; 409 if already streaming |
-| `GET /runs/{id}` | `RunView`: status, input, draft or final report, next nodes, findings, usage, cost |
+| `GET /runs/{id}` | `RunView`: status, input, draft or final report, next nodes, findings, usage, cost, `needs_recheck` |
 | `POST /runs/{id}/review` | Resume with a `ReviewDecision`; the final report, 409 if not waiting, 422 if invalid |
 | `POST /runs/{id}/upload-pack` | After approval: AI-disclosure text and upload checklist per chosen platform, every item tied to a finding; cached ([upload_pack.md](upload_pack.md)) |
 | `POST /runs/{id}/audio` | Optional style hint from an upload; 404 unless `AUDIO_ENABLED=true` |
 | `POST /catalogs` | CSV upload (max 20 rows): one run per track, shared `catalog_id` and budget; 422 lists every bad row ([catalog.md](catalog.md)) |
 | `GET /catalogs/{id}` | The catalog's tracks with status, verdicts and cost |
-| `POST /policy-checks` | Fetch the live page of every policy snapshot, diff it and let the model judge whether a change matters for AI disclosure or monetization; stored, never re-ingests ([policy_watch.md](policy_watch.md)) |
-| `GET /policy-checks/latest` | The latest stored policy check; 404 if none |
+| `POST /policy-checks` | Start a check in the background (202, `check_id`): fetch the live page of every policy snapshot, diff it and let the model judge whether a change matters for AI disclosure or monetization; never edits a snapshot or re-ingests ([policy_watch.md](policy_watch.md)) |
+| `GET /policy-checks/{id}` | The check with its `status` (`running`, `done`, `error`); poll it. `GET /policy-checks/latest` is the newest one, 404 if none |
+| `POST /policy-checks/{id}/review` | A person accepts or dismisses relevant changes; accepting marks the runs whose approved report cites that snapshot `needs_recheck` (shown in `GET /runs/{id}`) |
 | `GET /health` | Status and `audio_enabled` |
 
 ## Key design choices

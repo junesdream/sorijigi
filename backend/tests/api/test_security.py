@@ -25,6 +25,8 @@ def test_no_code_is_401(make_client) -> None:
     assert client.get("/catalogs/anything").status_code == 401
     assert client.post("/policy-checks").status_code == 401
     assert client.get("/policy-checks/latest").status_code == 401
+    assert client.get("/policy-checks/anything").status_code == 401
+    assert client.post("/policy-checks/anything/review", json={}).status_code == 401
 
 
 def test_wrong_code_is_401(make_client) -> None:
@@ -129,10 +131,13 @@ def test_every_runs_route_needs_the_code(make_client) -> None:
         ("GET", "/catalogs/{catalog_id}"),
         ("POST", "/policy-checks"),
         ("GET", "/policy-checks/latest"),
+        ("GET", "/policy-checks/{check_id}"),
+        ("POST", "/policy-checks/{check_id}/review"),
     }  # the walk below must not pass because it found nothing
 
     for method, path in sorted(runs):
         url = path.replace("{run_id}", "anything").replace("{catalog_id}", "anything")
+        url = url.replace("{check_id}", "anything")
         for headers in ({}, BAD_CODE):
             response = client.request(method, url, headers=headers, json={})
             assert response.status_code == 401, (method, path, headers)
@@ -237,8 +242,12 @@ def test_openapi_documents_the_errors_and_the_access_code(client) -> None:
     assert set(paths["/runs/{run_id}/review"]["post"]["responses"]) >= {"401", "404", "409", "422"}
     pack = paths["/runs/{run_id}/upload-pack"]["post"]["responses"]
     assert set(pack) >= {"200", "401", "404", "409", "429", "502"}
-    assert set(paths["/policy-checks"]["post"]["responses"]) >= {"201", "401", "409", "429"}
+    assert set(paths["/policy-checks"]["post"]["responses"]) >= {"202", "401", "409", "429"}
     assert set(paths["/policy-checks/latest"]["get"]["responses"]) >= {"200", "401", "404", "429"}
+    one = paths["/policy-checks/{check_id}"]["get"]["responses"]
+    assert set(one) >= {"200", "401", "404", "429"}
+    review = paths["/policy-checks/{check_id}/review"]["post"]["responses"]
+    assert set(review) >= {"200", "401", "404", "409", "422", "429"}
     stream = paths["/runs/{run_id}/stream"]["get"]["responses"]
     assert set(stream) >= {"200", "401", "404", "409", "429"}
     schemes = spec["components"]["securitySchemes"].values()

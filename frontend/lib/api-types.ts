@@ -154,7 +154,8 @@ export interface paths {
         put?: never;
         /**
          * Post Policy Check
-         * @description Check every snapshot against its live page and store the result.
+         * @description Start a check in the background. The answer has the `check_id` and status `running`;
+         *     poll `GET /policy-checks/{check_id}` until the status is `done` or `error`.
          */
         post: operations["post_policy_check_policy_checks_post"];
         delete?: never;
@@ -172,11 +173,52 @@ export interface paths {
         };
         /**
          * Get Latest Policy Check
-         * @description The most recent stored policy check.
+         * @description The most recent check, running or finished (see its `status`).
          */
         get: operations["get_latest_policy_check_policy_checks_latest_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/policy-checks/{check_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Policy Check By Id
+         * @description One check; poll it while its status is `running`.
+         */
+        get: operations["get_policy_check_by_id_policy_checks__check_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/policy-checks/{check_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Policy Review
+         * @description Accept or dismiss relevant changes of a finished check. Accepting marks the runs whose
+         *     approved report cites that snapshot as `needs_recheck`. The decisions are final.
+         */
+        post: operations["post_policy_review_policy_checks__check_id__review_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -369,6 +411,41 @@ export interface components {
             confidence: "low" | "medium" | "high";
         };
         /**
+         * ChangeDecision
+         * @description A person's decision on one relevant change (input of POST /policy-checks/{id}/review).
+         */
+        ChangeDecision: {
+            /** File */
+            file: string;
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "accept" | "dismiss";
+            /** Note */
+            note?: string | null;
+        };
+        /**
+         * ChangeReview
+         * @description The stored decision of a person on one relevant change. It is final.
+         */
+        ChangeReview: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "accept" | "dismiss";
+            /** Note */
+            note?: string | null;
+            /**
+             * Decided At
+             * Format: date-time
+             */
+            decided_at: string;
+            /** Runs Marked */
+            runs_marked?: string[];
+        };
+        /**
          * CheckResult
          * @description One check in the report: the LLM finding as is, plus the human review fields.
          */
@@ -551,27 +628,36 @@ export interface components {
             /** Checklist */
             checklist?: components["schemas"]["PackEntry"][];
         };
-        /** PolicyCheck */
+        /**
+         * PolicyCheck
+         * @description One check. It is created as `running` (POST answers with it) and finished in the
+         *     background; poll GET /policy-checks/{check_id} until `status` is `done` or `error`.
+         */
         PolicyCheck: {
             /** Check Id */
             check_id: string;
+            /**
+             * Status
+             * @default done
+             * @enum {string}
+             */
+            status: "running" | "done" | "error";
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /**
-             * Finished At
-             * Format: date-time
-             */
-            finished_at: string;
+            /** Finished At */
+            finished_at?: string | null;
             /** Model */
             model: string;
-            summary: components["schemas"]["PolicyCheckSummary"];
+            summary?: components["schemas"]["PolicyCheckSummary"] | null;
             /** Snapshots */
-            snapshots: components["schemas"]["SnapshotCheck"][];
+            snapshots?: components["schemas"]["SnapshotCheck"][];
             /** Cost Usd */
             cost_usd?: number | null;
+            /** Error */
+            error?: string | null;
             /**
              * Disclaimer
              * @default Not legal advice.
@@ -593,6 +679,45 @@ export interface components {
             not_comparable: number;
             /** Errors */
             errors: number;
+        };
+        /**
+         * PolicyReview
+         * @description Body of POST /policy-checks/{check_id}/review: decisions for relevant changes.
+         * @example {
+         *       "decisions": [
+         *         {
+         *           "decision": "accept",
+         *           "file": "spotify_ai_policy.md",
+         *           "note": "Read the page."
+         *         }
+         *       ]
+         *     }
+         */
+        PolicyReview: {
+            /** Decisions */
+            decisions: components["schemas"]["ChangeDecision"][];
+        };
+        /**
+         * RecheckReason
+         * @description Why a finished run needs a recheck: a person accepted a relevant change of a policy
+         *     snapshot that the run's report cites (see docs/design/policy_watch.md).
+         */
+        RecheckReason: {
+            /** File */
+            file: string;
+            /** Source */
+            source?: string | null;
+            /** Title */
+            title?: string | null;
+            /** Check Id */
+            check_id: string;
+            /** Summary */
+            summary: string;
+            /**
+             * Marked At
+             * Format: date-time
+             */
+            marked_at: string;
         };
         /** Report */
         Report: {
@@ -723,6 +848,13 @@ export interface components {
             /** Review Error */
             review_error?: string | null;
             audio?: components["schemas"]["AudioSimilarity"] | null;
+            /**
+             * Needs Recheck
+             * @default false
+             */
+            needs_recheck: boolean;
+            /** Recheck Reasons */
+            recheck_reasons?: components["schemas"]["RecheckReason"][];
         };
         /**
          * SectionChange
@@ -809,6 +941,7 @@ export interface components {
              * @default false
              */
             assessment_reused: boolean;
+            review?: components["schemas"]["ChangeReview"] | null;
         };
         /**
          * TrackInput
@@ -1496,7 +1629,7 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Successful Response */
-            201: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1568,6 +1701,133 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
+            };
+            /** @description Too many requests from this IP. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    get_policy_check_by_id_policy_checks__check_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                check_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyCheck"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown check_id. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too many requests from this IP. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    post_policy_review_policy_checks__check_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                check_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PolicyReview"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyCheck"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown check_id. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The check is not finished (still running, or it failed), or a change in the request was already reviewed (nothing was applied). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Invalid body, or a file that is not a relevant change of this check (then `detail` says which; nothing was applied). */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Too many requests from this IP. */
             429: {
