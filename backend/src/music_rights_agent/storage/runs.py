@@ -86,6 +86,16 @@ async def finish_run(
     await db.commit()
 
 
+async def add_cost(db: aiosqlite.Connection, run_id: str, cost_usd: float) -> None:
+    """Add a cost that came after the run's stream ended (the upload pack), so the daily and
+    the catalog budget count it."""
+    await db.execute(
+        "UPDATE runs SET total_cost_usd = COALESCE(total_cost_usd, 0) + ? WHERE run_id = ?",
+        (cost_usd, run_id),
+    )
+    await db.commit()
+
+
 async def todays_cost(db: aiosqlite.Connection) -> float:
     """Cost of the runs created today (UTC). Runs that have not ended yet count as 0."""
     midnight = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)

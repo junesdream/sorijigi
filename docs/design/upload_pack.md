@@ -1,0 +1,45 @@
+# Upload pack
+
+After a human approved the report, the user can get, for each platform they chose, a text to
+paste where the platform asks about AI use and a checklist for the upload. The output is
+informational only and not legal advice.
+
+## Endpoint
+
+`POST /runs/{run_id}/upload-pack` (no body; same guards as the other `/runs` routes).
+
+- Only for a run that is `done` with an approved or edited report. Not done, or a rejected
+  report: 409. A second request while the pack is being written: 409.
+- The first call asks the model once; the result is stored in the `upload_packs` table (one row
+  per run) and every later call returns it without a model call. A run is final once it is done,
+  so the pack never goes stale. A stored pack that no longer fits the schema is written again.
+- 429 when the daily budget is used up. 502 when the model call fails or times out (the log has
+  the details, the response a fixed text, nothing is stored). The cost is added to the run's
+  cost, so the daily and the catalog budget count it.
+
+## How it is built
+
+1. **Which platforms** (`upload_pack/select.py`, no judgement): the platforms the user chose
+   (`target_platforms`) whose check finished and whose final verdict (after the review) is not
+   `not_allowed`. The others are listed in `skipped` with the reason. With none left there is no
+   model call.
+2. **Model** (`upload_pack/generate.py`, through `llm.py`): one structured-output call
+   (`UploadPackDraft`, a tool-less agent with `ToolStrategy` and the retry, limit and PII
+   middleware of the checks). It sees the final report only: verdicts, obligations, monetization
+   conditions and policy quotes of the usable checks, and the track facts without its notes.
+3. **Code check** (`upload_pack/verify.py`): every checklist item and the disclosure cite a
+   finding: a check (the platform's own, or `license`) and a quote. The quote must be a verbatim
+   part (white space and case ignored, at least 3 words) of that check's obligations,
+   monetization conditions or policy quotes. What fails is removed and counted in
+   `removed_items`; a platform left with nothing is listed in `skipped`. The code never writes
+   or changes text.
+
+The response has the verified `platforms` (verdict, `ai_disclosure`, `disclosure_sources`,
+`checklist` with a `source` per item), `skipped`, `removed_items`, `cost_usd` and `markdown`
+(the whole pack as a file, `upload_pack/markdown.py`).
+
+## Frontend
+
+The run page shows an "Upload pack" section for a done run with an approved report. A button
+asks for the pack; each platform has a copy button for the disclosure and for the checklist, and
+the whole pack can be copied or downloaded as `.md`. Text is shown as plain text.

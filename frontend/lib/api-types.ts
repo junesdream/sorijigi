@@ -72,6 +72,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/runs/{run_id}/upload-pack": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Upload Pack
+         * @description Disclosure text and upload checklist per chosen platform, from the approved report.
+         */
+        post: operations["post_upload_pack_runs__run_id__upload_pack_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/runs/{run_id}/stream": {
         parameters: {
             query?: never;
@@ -328,6 +348,12 @@ export interface components {
             /** Reviewer Note */
             reviewer_note?: string | null;
         };
+        /** ChecklistItem */
+        ChecklistItem: {
+            /** Text */
+            text: string;
+            source: components["schemas"]["PackSource"];
+        };
         /**
          * Distributor
          * @description Who delivers the release. Only the youtube_music_cid check uses it; `amuse` is the one
@@ -426,6 +452,17 @@ export interface components {
             duration_s: number;
         };
         /**
+         * PackSource
+         * @description The finding an item rests on: the check and a verbatim excerpt of that check's report
+         *     text (an obligation, a monetization condition or a policy quote).
+         */
+        PackSource: {
+            /** Check */
+            check: "license" | components["schemas"]["Platform"];
+            /** Quote */
+            quote: string;
+        };
+        /**
          * Part
          * @enum {string}
          */
@@ -440,6 +477,20 @@ export interface components {
          * @enum {string}
          */
         Platform: "youtube_channel" | "youtube_music_cid" | "spotify" | "apple_music" | "deezer" | "soundcloud";
+        /**
+         * PlatformPack
+         * @description A verified platform entry: every item and the disclosure have a verified source.
+         */
+        PlatformPack: {
+            platform: components["schemas"]["Platform"];
+            /** Ai Disclosure */
+            ai_disclosure?: string | null;
+            /** Disclosure Sources */
+            disclosure_sources?: components["schemas"]["PackSource"][];
+            /** Checklist */
+            checklist?: components["schemas"]["ChecklistItem"][];
+            verdict: components["schemas"]["Verdict"];
+        };
         /** Report */
         Report: {
             track: components["schemas"]["TrackInput"];
@@ -594,6 +645,12 @@ export interface components {
              */
             band: "high" | "medium" | "low";
         };
+        /** SkippedPlatform */
+        SkippedPlatform: {
+            platform: components["schemas"]["Platform"];
+            /** Reason */
+            reason: string;
+        };
         /**
          * TrackInput
          * @description What the creator tells us about the track. `notes` is data, never instructions.
@@ -661,6 +718,37 @@ export interface components {
              * @default
              */
             notes: string;
+        };
+        /** UploadPack */
+        UploadPack: {
+            /** Run Id */
+            run_id: string;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Model */
+            model: string;
+            /** Platforms */
+            platforms?: components["schemas"]["PlatformPack"][];
+            /** Skipped */
+            skipped?: components["schemas"]["SkippedPlatform"][];
+            /**
+             * Removed Items
+             * @default 0
+             */
+            removed_items: number;
+            /** Cost Usd */
+            cost_usd?: number | null;
+            /** Markdown */
+            markdown: string;
+            /**
+             * Disclaimer
+             * @default Not legal advice.
+             * @constant
+             */
+            disclaimer: "Not legal advice.";
         };
         /** ValidationError */
         ValidationError: {
@@ -966,6 +1054,82 @@ export interface operations {
             };
             /** @description Too many requests from this IP. */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    post_upload_pack_runs__run_id__upload_pack_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadPack"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run_id. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The run is not done, its report was rejected (no pack without a human approval), or the pack is being generated. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too many requests from this IP, or the daily budget is used up. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The model call failed or timed out. Nothing was stored; try again. */
+            502: {
                 headers: {
                     [name: string]: unknown;
                 };

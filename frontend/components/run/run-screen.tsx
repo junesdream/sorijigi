@@ -12,6 +12,7 @@ import { RunLoadError } from "@/components/run/run-error";
 import { RunBanner } from "@/components/run/run-banner";
 import { RunControls } from "@/components/run/run-controls";
 import { StepTimeline } from "@/components/run/step-timeline";
+import { UploadPackSection } from "@/components/upload-pack/upload-pack-section";
 import { Badge } from "@/components/ui/badge";
 import { runStatusBadge } from "@/lib/labels";
 import { totalCost } from "@/lib/run-steps";
@@ -38,6 +39,8 @@ export function RunScreen({ runId }: { runId: string }) {
   const status = streaming ? "running" : view.status;
   // Resume after a stop, a failed run, or a stream that broke before the run could continue.
   const badge = runStatusBadge(status, view.report?.status);
+  // The upload pack exists only after a human approved the report (the API refuses otherwise).
+  const canPack = view.status === "done" && !streaming && !!view.report && view.report.status !== "rejected";
   const canResume = !streaming && ["interrupted", "error", "running", "created"].includes(view.status);
 
   return (
@@ -64,6 +67,11 @@ export function RunScreen({ runId }: { runId: string }) {
         <RunBanner status={status} streaming={streaming} error={error} onReload={reload} />
       </div>
       {view.report && <ReportView report={view.report} />}
+      {canPack && (
+        <div className="w-full print:hidden">
+          <UploadPackSection runId={runId} title={view.input.title} onRefused={reload} />
+        </div>
+      )}
       {view.audio && <AudioHintCard audio={view.audio} />}
       {audioEnabled && !view.audio && !["done", "error"].includes(view.status) && (
         <div className="w-full print:hidden">

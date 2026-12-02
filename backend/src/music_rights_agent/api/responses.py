@@ -35,6 +35,21 @@ CONFLICT_REVIEW = {409: _error("The run is not waiting for a review, or it is bu
 CONFLICT_STREAM = {409: _error("The run is already streaming.")}
 
 
+# POST /runs/{run_id}/upload-pack
+CONFLICT_PACK = {
+    409: _error(
+        "The run is not done, its report was rejected (no pack without a human approval), or the "
+        "pack is being generated."
+    )
+}
+RATE_LIMITED_PACK = {
+    429: _error("Too many requests from this IP, or the daily budget is used up.")
+}
+BAD_GATEWAY_PACK = {
+    502: _error("The model call failed or timed out. Nothing was stored; try again.")
+}
+
+
 # POST /catalogs and GET /catalogs/{catalog_id}
 CATALOG_NOT_FOUND = {404: _error("Unknown catalog_id.")}
 CATALOG_TOO_LARGE = {

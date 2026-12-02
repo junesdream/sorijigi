@@ -74,6 +74,7 @@ All `/runs` and `/catalogs` routes need `X-Access-Code`; `/health` and `/docs` a
 | `GET /runs/{id}/stream` | SSE: `node_started`, `node_finished` (verdict, tokens, cost, time), `review_required`, `done`, `error`; starts or resumes; 409 if already streaming |
 | `GET /runs/{id}` | `RunView`: status, input, draft or final report, next nodes, findings, usage, cost |
 | `POST /runs/{id}/review` | Resume with a `ReviewDecision`; the final report, 409 if not waiting, 422 if invalid |
+| `POST /runs/{id}/upload-pack` | After approval: AI-disclosure text and upload checklist per chosen platform, every item tied to a finding; cached ([upload_pack.md](upload_pack.md)) |
 | `POST /runs/{id}/audio` | Optional style hint from an upload; 404 unless `AUDIO_ENABLED=true` |
 | `POST /catalogs` | CSV upload (max 20 rows): one run per track, shared `catalog_id` and budget; 422 lists every bad row ([catalog.md](catalog.md)) |
 | `GET /catalogs/{id}` | The catalog's tracks with status, verdicts and cost |

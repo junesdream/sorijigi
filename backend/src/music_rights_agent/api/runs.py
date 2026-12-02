@@ -8,9 +8,11 @@ from music_rights_agent.api.budget import ensure_catalog_budget
 from music_rights_agent.api.review import submit_review
 from music_rights_agent.api.run_view import build_run_view
 from music_rights_agent.api.streaming import run_events
+from music_rights_agent.api.upload_pack import get_upload_pack
 from music_rights_agent.schemas.report import Report
 from music_rights_agent.schemas.review import ReviewDecision
 from music_rights_agent.schemas.run import RunView
+from music_rights_agent.schemas.upload_pack import UploadPack
 from music_rights_agent.storage.runs import get_run
 
 router = APIRouter(prefix="/runs", tags=["runs"])
@@ -41,6 +43,18 @@ async def post_review(run_id: str, decision: ReviewDecision, request: Request) -
     run = await _existing_run(request, run_id)
     state = request.app.state
     return await submit_review(state.graph, state.db, state.active_runs, run, decision)
+
+
+@router.post(
+    "/{run_id}/upload-pack", response_model=UploadPack,
+    responses={**responses.UNAUTHORIZED, **responses.NOT_FOUND, **responses.CONFLICT_PACK,
+               **responses.RATE_LIMITED_PACK, **responses.BAD_GATEWAY_PACK},
+)
+async def post_upload_pack(run_id: str, request: Request) -> UploadPack:
+    """Disclosure text and upload checklist per chosen platform, from the approved report."""
+    run = await _existing_run(request, run_id)
+    state = request.app.state
+    return await get_upload_pack(state.graph, state.db, state.settings, state.pack_active, run)
 
 
 @router.get(

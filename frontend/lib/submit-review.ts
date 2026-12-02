@@ -1,19 +1,10 @@
 import { api } from "@/lib/api";
+import { detailText } from "@/lib/detail-text";
 import type { ReviewDecision } from "@/lib/review-decision";
 
 export type ReviewResult =
   | { kind: "done" } // the backend finished the run: the final report is stored
   | { kind: "error"; message: string; reload: boolean };
-
-// FastAPI "detail" is a string (our errors) or a list of validation items (422 from Pydantic).
-function detailText(error: unknown, fallback: string): string {
-  const detail = (error as { detail?: unknown } | undefined)?.detail;
-  if (typeof detail === "string") return detail;
-  if (Array.isArray(detail)) {
-    return detail.map((item: { msg?: string }) => item.msg ?? "invalid").join("; ");
-  }
-  return fallback;
-}
 
 export async function submitReview(runId: string, decision: ReviewDecision): Promise<ReviewResult> {
   try {

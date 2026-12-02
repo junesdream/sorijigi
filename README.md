@@ -101,6 +101,7 @@ endpoints need the header `X-Access-Code`.
 | [docs/design/deployment.md](docs/design/deployment.md) | Railway and Vercel setup, CORS, release, rollback, failure cases |
 | [docs/design/architecture.md](docs/design/architecture.md) | Components, graph nodes, state and resume, API endpoints, key design choices |
 | [docs/design/catalog.md](docs/design/catalog.md) | Catalog mode: CSV upload, one run per track, shared budget |
+| [docs/design/upload_pack.md](docs/design/upload_pack.md) | Upload pack: disclosure text and checklist per platform after approval |
 | [docs/design/observability.md](docs/design/observability.md) | What is recorded where (LangSmith, usage, logs), enabling tracing, debugging a run |
 | [docs/design/agentic_coding.md](docs/design/agentic_coding.md) | How the project was built with Claude Code: instructions, planning, skills, review, verification |
 | [docs/reviews/](docs/reviews/2026-12-01-core-review.md) | Code reviews with a disposition per finding |

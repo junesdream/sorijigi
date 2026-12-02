@@ -60,11 +60,12 @@ class NoStructuredAnswerError(RuntimeError):
     """The agent ended without a structured Finding, so there is nothing to verify."""
 
 
-def _middleware(with_tools: bool) -> list:
-    """Limits, PII masking and retries. Order: the limits count completed calls in the
-    before/after-model hooks and PII redacts the last user message in before_model, so both run
-    once per logical call; the retry middlewares sit last and wrap only the raw model/tool call,
-    so a retried attempt is never counted twice and re-sends the already redacted input.
+def check_middleware(with_tools: bool) -> list:
+    """Limits, PII masking and retries (also used by the upload pack). Order: the limits count
+    completed calls in the before/after-model hooks and PII redacts the last user message in
+    before_model, so both run once per logical call; the retry middlewares sit last and wrap
+    only the raw model/tool call, so a retried attempt is never counted twice and re-sends the
+    already redacted input.
     Without tools (fixed retrieval) the tool limit and tool retry have nothing to do."""
     settings = get_settings()
     # "error": after the last retry the exception reaches run_check (limits, node retry).
@@ -102,7 +103,7 @@ def _check_agent(sources: tuple[str, ...]):
         system_prompt=CHECK_SYSTEM_PROMPT,
         # Tool-based structured output: invalid Findings are sent back to the model to fix.
         response_format=ToolStrategy(Finding),
-        middleware=_middleware(with_tools=True),
+        middleware=check_middleware(with_tools=True),
     )
 
 
@@ -116,7 +117,7 @@ def _fixed_agent():
         tools=[],
         system_prompt=FIXED_SYSTEM_PROMPT,
         response_format=ToolStrategy(Finding),
-        middleware=_middleware(with_tools=False),
+        middleware=check_middleware(with_tools=False),
     )
 
 

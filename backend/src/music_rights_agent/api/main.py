@@ -26,6 +26,7 @@ from music_rights_agent.graph.builder import build_graph
 from music_rights_agent.schemas.health import Health
 from music_rights_agent.storage.catalogs import init_catalogs_table
 from music_rights_agent.storage.runs import init_runs_table
+from music_rights_agent.storage.upload_packs import init_upload_packs_table
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -41,9 +42,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.db = graph.checkpointer.conn  # shared SQLite connection
             app.state.active_runs = set()  # run ids with an open stream (409 on a second one)
             app.state.audio_active = set()  # run ids whose audio is being analysed
+            app.state.pack_active = set()  # run ids whose upload pack is being generated
             app.state.audio_lock = asyncio.Semaphore(1)  # one audio analysis at a time
             await init_runs_table(app.state.db)
             await init_catalogs_table(app.state.db)
+            await init_upload_packs_table(app.state.db)
             yield
 
     app = FastAPI(title="AI Music Rights & Compliance Agent", lifespan=lifespan)

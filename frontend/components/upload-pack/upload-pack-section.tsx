@@ -1,0 +1,109 @@
+"use client";
+
+import { useState } from "react";
+
+import { CopyButton } from "@/components/upload-pack/copy-button";
+import { PlatformPackCard } from "@/components/upload-pack/platform-pack-card";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { downloadText, packFilename } from "@/lib/download-text";
+import { PLATFORM_LABELS } from "@/lib/labels";
+import { submitUploadPack, type UploadPack } from "@/lib/submit-upload-pack";
+
+// After a human approved the report: disclosure text and an upload checklist for each platform
+// the user chose. On demand (it asks the model once; the backend stores the result).
+export function UploadPackSection({
+  runId, title, onRefused,
+}: {
+  runId: string;
+  title: string;
+  onRefused: () => Promise<void>; // the run is not what this page shows: reload it
+}) {
+  const [pack, setPack] = useState<UploadPack | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function generate() {
+    setError(null);
+    setBusy(true);
+    const result = await submitUploadPack(runId);
+    setBusy(false);
+    if (result.kind === "done") {
+      setPack(result.pack);
+      return;
+    }
+    setError(result.message);
+    if (result.reload) await onRefused();
+  }
+
+  return (
+    <Card className="w-full" data-testid="upload-pack">
+      <CardHeader>
+        <CardTitle>Upload pack</CardTitle>
+        <CardDescription>
+          Text to paste and a checklist for each platform you chose, written from the approved
+          report only. Every item names the finding it is based on; items without a verifiable
+          source are removed. Informational only, not legal advice.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {error && (
+          <Alert variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
+        {!pack && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Button onClick={generate} disabled={busy}>
+              {busy ? "Preparing…" : "Prepare upload pack"}
+            </Button>
+            <p aria-live="polite" className="text-sm text-muted-foreground">
+              {busy && "Writing the pack from the report… this can take a few seconds."}
+            </p>
+          </div>
+        )}
+        {pack && <PackView pack={pack} title={title} />}
+      </CardContent>
+    </Card>
+  );
+}
+
+function PackView({ pack, title }: { pack: UploadPack; title: string }) {
+  const platforms = pack.platforms ?? [];
+  const skipped = pack.skipped ?? [];
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="outline" size="sm" onClick={() => downloadText(packFilename(title), pack.markdown)}>
+          Download .md
+        </Button>
+        <CopyButton text={pack.markdown} label="Copy all as Markdown" />
+      </div>
+      {platforms.map((entry) => (
+        <PlatformPackCard key={entry.platform} pack={entry} />
+      ))}
+      {skipped.length > 0 && (
+        <Alert data-testid="pack-skipped">
+          <AlertDescription>
+            <p className="font-medium">Not included</p>
+            <ul className="list-disc pl-5">
+              {skipped.map((entry) => (
+                <li key={entry.platform}>
+                  {PLATFORM_LABELS[entry.platform]}: {entry.reason}
+                </li>
+              ))}
+            </ul>
+          </AlertDescription>
+        </Alert>
+      )}
+      {pack.removed_items > 0 && (
+        <p className="text-xs text-muted-foreground">
+          {pack.removed_items} written item{pack.removed_items === 1 ? " was" : "s were"} left out
+          because its source could not be verified in the report.
+        </p>
+      )}
+      <p className="text-sm font-medium">{pack.disclaimer}</p>
+    </div>
+  );
+}
