@@ -35,6 +35,12 @@ export function overridesWithoutReason(choices: Choices): Platform[] {
     .map(([platform]) => platform);
 }
 
+// Same rule as the API: overriding a verdict (action "edit") needs a reason in the comment, like
+// a reject, on top of the note of each override.
+export function hasOverrides(choices: Choices): boolean {
+  return Object.values(choices).some((choice) => choice?.override);
+}
+
 // Checks that were stopped, failed or not run: their verdict is a placeholder ("unclear").
 export function failedChecks(report: S["Report"]): CheckResult[] {
   return (report.checks ?? []).filter((result) => Boolean(result.error));

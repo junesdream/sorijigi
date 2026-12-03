@@ -77,3 +77,11 @@ class ReviewDecision(BaseModel):
                 "approving needs a reason in the comment"
             )
         return self
+
+    @model_validator(mode="after")
+    def _edit_needs_a_comment(self) -> "ReviewDecision":
+        """An override needs a comment, like a reject. It comes in addition to the rules above
+        and is checked after them, so a failed check that is not overridden is named first."""
+        if self.action is ReviewAction.EDIT and not self.comment:
+            raise ValueError("action 'edit' (an override) needs a reason in the comment")
+        return self

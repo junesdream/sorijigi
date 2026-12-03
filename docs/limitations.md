@@ -28,6 +28,12 @@ not legal advice.
 | Logs have no run id on every line and no central collection; traces exist only for runs made with tracing on | [observability.md](design/observability.md#limits) |
 | Audio similarity is off in the live service (the Free plan does not fit it) | [deployment.md](design/deployment.md) |
 
+## Policy watcher
+
+| Limit | Source |
+|---|---|
+| On the live server the Deezer newsroom pages (`newsroom-deezer.com` snapshots) answer HTTP 403, so a check reports them as `error` ("not checked: the server answered HTTP 403") instead of comparing them; the same fetch works locally. Seen by the developer, not investigated (the cause is not known) | [policy_watch.md](design/policy_watch.md#known-limits) |
+
 ## Evaluation
 
 | Limit | Source |

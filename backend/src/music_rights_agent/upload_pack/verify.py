@@ -3,8 +3,9 @@
 The model cites report entries by id. An id stays only if it is an entry of a finished check of
 that platform or of the AI tool license check (and, for the checklist, an obligation or a
 monetization condition). The pack then holds the exact text of the entry, copied from the report.
-Every other id is dropped and counted. The disclosure text is the model's own (from the track
-facts) and is required for every platform.
+Every other id is dropped and counted. A checklist step with the same text as an earlier one is
+listed once (not counted: the step is still on the list). The disclosure text is the model's own
+(from the track facts) and is required for every platform.
 """
 
 from music_rights_agent.schemas.report import CheckResult
@@ -46,6 +47,20 @@ def resolve_ids(
     return list(kept.values()), dropped
 
 
+def drop_repeated_texts(entries: list[PackEntry]) -> list[PackEntry]:
+    """Each text once, the first entry wins. Only exact repeats (ignoring case and spacing) are
+    dropped here; the model is asked to cite one id per meaning, and code does not guess
+    whether two different texts mean the same."""
+    seen: set[str] = set()
+    kept: list[PackEntry] = []
+    for entry in entries:
+        key = " ".join(entry.text.casefold().split())
+        if key not in seen:
+            seen.add(key)
+            kept.append(entry)
+    return kept
+
+
 def verify_draft(
     draft: UploadPackDraft, eligible: list[Platform], usable: dict[str, CheckResult]
 ) -> tuple[list[PlatformPack], list[SkippedPlatform], int]:
@@ -65,6 +80,7 @@ def verify_draft(
             continue
         checklist, lost_items = resolve_ids(entry.checklist_entry_ids, platform, index,
                                             CHECKLIST_KINDS)
+        checklist = drop_repeated_texts(checklist)  # not a removal: the step is still listed
         sources, lost_sources = resolve_ids(entry.disclosure_entry_ids, platform, index, ANY_KIND)
         removed += lost_items + lost_sources
         packs.append(PlatformPack(

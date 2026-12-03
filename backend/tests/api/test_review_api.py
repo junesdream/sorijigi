@@ -37,13 +37,14 @@ def test_approve_returns_the_final_report_and_marks_the_run_done(client) -> None
 
 def test_override_keeps_the_original_verdict(client) -> None:
     run_id = paused_run(client)
-    body = {"action": "edit",
+    body = {"action": "edit", "comment": "my reason",
             "overrides": [{"platform": "spotify", "verdict": "not_allowed", "note": "n"}]}
 
     report = review(client, run_id, body).json()
 
     spotify = next(c for c in report["checks"] if c["check"] == "spotify")
     assert report["status"] == "edited"
+    assert report["reviewer_comment"] == "my reason"
     assert spotify["verdict"] == "not_allowed"
     assert spotify["original_verdict"] == "unclear"
     assert spotify["overridden_by_human"] is True
@@ -52,7 +53,7 @@ def test_override_keeps_the_original_verdict(client) -> None:
 
 def test_invalid_decision_is_422_and_the_run_stays_paused(client) -> None:
     run_id = paused_run(client)
-    body = {"action": "edit",
+    body = {"action": "edit", "comment": "c",
             "overrides": [{"platform": "soundcloud", "verdict": "allowed", "note": "n"}]}
 
     response = review(client, run_id, body)  # soundcloud was not checked in this run
@@ -104,10 +105,23 @@ def test_override_needs_a_reason(client) -> None:
     run_id = paused_run(client)
     override = {"platform": "spotify", "verdict": "not_allowed"}
 
-    missing = review(client, run_id, {"action": "edit", "overrides": [override]})
-    blank = review(client, run_id, {"action": "edit", "overrides": [{**override, "note": "  "}]})
+    edit = {"action": "edit", "comment": "c"}
+    missing = review(client, run_id, {**edit, "overrides": [override]})
+    blank = review(client, run_id, {**edit, "overrides": [{**override, "note": "  "}]})
 
     assert missing.status_code == 422 and blank.status_code == 422
+    assert stored_status(client, run_id) == "review_required"
+
+
+def test_override_needs_a_comment_like_reject(client) -> None:
+    run_id = paused_run(client)
+    override = {"platform": "spotify", "verdict": "not_allowed", "note": "n"}
+
+    missing = review(client, run_id, {"action": "edit", "overrides": [override]})
+    blank = review(client, run_id, {"action": "edit", "comment": "  ", "overrides": [override]})
+
+    assert missing.status_code == 422 and blank.status_code == 422
+    assert "needs a reason in the comment" in missing.text
     assert stored_status(client, run_id) == "review_required"
 
 

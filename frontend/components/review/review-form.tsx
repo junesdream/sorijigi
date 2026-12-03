@@ -13,7 +13,7 @@ import { REVIEW_LIMITS } from "@/lib/api-limits";
 import type { components } from "@/lib/api-types";
 import { checkLabel } from "@/lib/labels";
 import {
-  failedChecks, failedChecksNeedingReason, initialChoices, overridesWithoutReason, toDecision,
+  failedChecks, failedChecksNeedingReason, hasOverrides, initialChoices, overridesWithoutReason, toDecision,
   type Choices, type Platform, type ReviewMode,
 } from "@/lib/review-decision";
 import { submitReview } from "@/lib/submit-review";
@@ -38,10 +38,12 @@ export function ReviewForm({
   const [alert, setAlert] = useState<string | null>(reviewError ?? null);
   const [busy, setBusy] = useState(false);
 
-  // The comment is required to reject, and to approve while a check did not finish (same rule
-  // as the API; an override of that check carries its own reason).
+  // The comment is required to reject, to override a verdict, and to approve while a check did
+  // not finish (same rules as the API).
+  const overriding = mode === "approve" && hasOverrides(choices);
   const commentRequired =
     mode === "reject" ||
+    overriding ||
     (mode === "approve" && failedChecksNeedingReason(report, choices).length > 0);
 
   async function submit() {
@@ -67,8 +69,8 @@ export function ReviewForm({
       <CardHeader>
         <CardTitle>Your review</CardTitle>
         <CardDescription>
-          Approve (accept each platform verdict or override it with a reason) or reject the
-          whole report with a reason. The AI tool license cannot be overridden.
+          Approve (accept each platform verdict or override it with a note per platform and a
+          comment) or reject the whole report with a reason. The AI tool license cannot be overridden.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -129,9 +131,11 @@ export function ReviewForm({
           <Label htmlFor="review-comment">
             {mode === "reject"
               ? "Reason for rejecting (required)"
-              : commentRequired
-                ? "Reason for approving (required: a check did not finish)"
-                : "Comment (optional)"}
+              : overriding
+                ? "Comment on your override (required)"
+                : commentRequired
+                  ? "Reason for approving (required: a check did not finish)"
+                  : "Comment (optional)"}
           </Label>
           <Textarea
             id="review-comment"
@@ -145,7 +149,9 @@ export function ReviewForm({
             <p role="alert" className="text-sm text-destructive">
               {mode === "reject"
                 ? "Please give a reason for rejecting the report."
-                : "Please give a reason for approving although a check did not finish."}
+                : overriding
+                  ? "Please add a comment on your override."
+                  : "Please give a reason for approving although a check did not finish."}
             </p>
           )}
         </div>

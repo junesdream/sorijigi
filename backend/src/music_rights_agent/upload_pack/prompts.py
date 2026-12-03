@@ -28,6 +28,10 @@ say in one sentence that no AI was used. Never claim more human work than the tr
 to act on when uploading, in the order to do them. Take them from this platform's check and from \
 the "license" check (the AI tool's terms). Include every obligation and condition that is an \
 upload step; leave out those the findings only call optional. Policy quotes are no steps.
+- One step per meaning: the same duty can appear several times (for example as a required \
+action of the license check and as a monetization condition of the platform check, worded \
+differently). Cite only ONE id for each meaning, the one with the clearest wording; the \
+checklist must not list the same step twice.
 
 Entries are cited by id ONLY. Never copy, shorten or rewrite their text: the code prints the \
 exact text of each entry you cite. Use only ids that appear in the report, and only ids of the \

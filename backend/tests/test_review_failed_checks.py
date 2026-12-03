@@ -106,7 +106,13 @@ def test_without_context_the_decision_validates_as_before() -> None:
 
 def test_an_override_of_the_failed_check_is_its_own_reason() -> None:
     body = {"action": "edit", "overrides": [override("spotify")]}
-    assert decide(body, "spotify").action == "edit"
+    assert decide({**body, "comment": "Overridden by hand."}, "spotify").action == "edit"
+
+
+def test_an_edit_still_needs_its_comment_when_it_overrides_the_failed_check() -> None:
+    body = {"action": "edit", "overrides": [override("spotify")]}
+    with pytest.raises(ValidationError, match="edit.*needs a reason in the comment"):
+        decide(body, "spotify")
 
 
 def test_overriding_another_platform_does_not_excuse_the_failed_check() -> None:

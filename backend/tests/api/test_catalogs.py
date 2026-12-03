@@ -164,6 +164,7 @@ def test_a_review_decision_shows_in_the_catalog(client) -> None:
     stream(client, run_id)
     client.post(f"/runs/{run_id}/review", json={
         "action": "edit",
+        "comment": "c",
         "overrides": [{"platform": "spotify", "verdict": "not_allowed", "note": "n"}],
     })
 

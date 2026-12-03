@@ -36,8 +36,11 @@ informational only and not legal advice.
    entry of that platform's check or of the `license` check; a checklist step must be an
    obligation or a monetization condition. The pack then holds the exact text of the entry,
    copied from the report. Unknown ids, ids of another platform and entries of the wrong kind
-   are removed and counted in `removed_items`; a repeated id is listed once. The code never
-   writes or changes text.
+   are removed and counted in `removed_items`; a repeated id is listed once. The prompt asks for
+   one id per meaning (the same duty can be a license obligation and a platform monetization
+   condition); code only drops a checklist step whose text equals an earlier one (ignoring case
+   and spacing, not counted) and never judges whether two different texts mean the same. The
+   code never writes or changes text.
 
 The response has the verified `platforms` (verdict, `ai_disclosure`, `disclosure_sources` and
 `checklist`, both lists of entries with `id`, `check`, `kind` and the report `text`), `skipped`,

@@ -128,9 +128,10 @@ async def test_approve(graph):
 async def test_edit_keeps_original_verdict(graph):
     await start(graph)
     override = {"platform": "spotify", "verdict": "not_allowed", "note": "impersonation"}
-    state = await resume(graph, {"action": "edit", "overrides": [override]})
+    state = await resume(graph, {"action": "edit", "overrides": [override], "comment": "checked"})
     report = state["report"]
     assert report.status is ReportStatus.EDITED
+    assert report.reviewer_comment == "checked"
     spotify, soundcloud = report.checks[1], report.checks[2]
     assert spotify.verdict is Verdict.NOT_ALLOWED
     assert spotify.original_verdict is Verdict.ALLOWED
@@ -156,15 +157,22 @@ async def test_reject(graph):
         ({"action": "approve",
           "overrides": [{"platform": "spotify", "verdict": "allowed", "note": "n"}]},
          "only allowed with action 'edit'"),
-        ({"action": "edit",
+        ({"action": "edit", "comment": "c",
           "overrides": [{"platform": "deezer", "verdict": "allowed", "note": "n"}]},
          "not in the report"),
-        ({"action": "edit", "overrides": [{"platform": "spotify", "verdict": "allowed"}]},
+        ({"action": "edit", "comment": "c",
+          "overrides": [{"platform": "spotify", "verdict": "allowed"}]},
          "note"),
-        ({"action": "edit",
+        ({"action": "edit", "comment": "c",
           "overrides": [{"platform": "spotify", "verdict": "allowed", "note": "   "}]},
          "at least 1 character"),
         ({"action": "reject"}, "needs a reason"),
+        ({"action": "edit",
+          "overrides": [{"platform": "spotify", "verdict": "allowed", "note": "n"}]},
+         "needs a reason in the comment"),
+        ({"action": "edit", "comment": "  ",
+          "overrides": [{"platform": "spotify", "verdict": "allowed", "note": "n"}]},
+         "needs a reason in the comment"),
         ({"action": "reject", "comment": "   "}, "needs a reason"),
         ({"action": "approve", "surprise": 1}, "surprise"),
     ],

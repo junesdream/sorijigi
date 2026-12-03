@@ -71,7 +71,7 @@ def test_an_approved_run_gets_its_pack(client, builds) -> None:
 
 
 def test_an_edited_report_counts_as_approved(client, builds) -> None:
-    edit = {"action": "edit",
+    edit = {"action": "edit", "comment": "c",
             "overrides": [{"platform": "spotify", "verdict": "allowed", "note": "checked"}]}
     run_id = reviewed_run(client, edit)
 

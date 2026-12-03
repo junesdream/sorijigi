@@ -135,9 +135,11 @@ judgement of the policy text: its verdict is a placeholder (`unclear`). Such a c
   exception text and the traceback are only in the log (`Run <id> failed while streaming`).
 
 - **Approve and edit need a reason.** If the report has a check with an error, a decision other than
-  reject needs a comment. An override of that platform counts as its own reason (like every
-  override note). The license check cannot be overridden, so a failed license check always needs
-  the comment. Reject keeps its own rule (a reason is always required).
+  reject needs a comment. An override of that platform counts as its own reason for this rule
+  (like every override note). The license check cannot be overridden, so a failed license check
+  always needs the comment. On top of that, an override (`edit`) always needs a comment, like a
+  reject; it is checked after the failed-check rule. Reject keeps its own rule (a reason is
+  always required).
 - **The API enforces it, not only the UI.** The `ReviewDecision` validator takes the failed
   checks from the report as validation context; `human_review` validates the decision against the
   report. A decision without the reason gets a 422 with the message and the run stays paused and

@@ -101,7 +101,7 @@ def test_accepting_marks_the_runs_whose_approved_report_cites_the_file(
 
 def test_an_edited_report_counts_like_an_approved_one(watcher, cites) -> None:
     client = watcher()
-    edit = {"action": "edit",
+    edit = {"action": "edit", "comment": "c",
             "overrides": [{"platform": "spotify", "verdict": "allowed", "note": "checked"}]}
     run_id = reviewed_run(client, edit)
     check = run_check(client)

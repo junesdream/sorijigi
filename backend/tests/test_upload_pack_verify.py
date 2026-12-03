@@ -142,6 +142,37 @@ def test_a_repeated_id_is_listed_once() -> None:
     assert [i.id for i in packs[0].checklist] == ["spotify.o1"] and removed == 0
 
 
+def test_a_checklist_step_with_the_same_text_is_listed_once() -> None:
+    report = make_report()
+    twin = report.checks[1].model_copy(
+        update={"monetization_conditions": ["  keep the PROVENANCE metadata\nintact "]}
+    )
+    usable = usable_results(report.model_copy(update={"checks": [report.checks[0], twin]}))
+    ids = ["license.m1", "spotify.m1", "spotify.o1"]  # same meaning twice, then another step
+
+    packs, _, removed = verify_draft(
+        UploadPackDraft(platforms=[draft_entry(checklist_entry_ids=ids)]), SPOTIFY, usable
+    )
+
+    assert [i.id for i in packs[0].checklist] == ["license.m1", "spotify.o1"]  # first one wins
+    assert removed == 0  # not a removed citation: the step is still on the list
+
+
+def test_different_texts_are_never_merged_by_code() -> None:
+    ids = ["license.o1", "license.m1", "spotify.o1"]
+
+    packs, _, _ = run_verify(draft_entry(checklist_entry_ids=ids))
+
+    assert len(packs[0].checklist) == 3
+
+
+def test_the_prompt_asks_for_one_id_per_meaning() -> None:
+    from music_rights_agent.upload_pack.prompts import PACK_SYSTEM_PROMPT
+
+    assert "One step per meaning" in PACK_SYSTEM_PROMPT
+    assert "ONE id" in PACK_SYSTEM_PROMPT
+
+
 def test_the_disclosure_is_kept_without_a_source_and_the_checklist_stays() -> None:
     packs, _, removed = run_verify(draft_entry(disclosure_entry_ids=["nope.o1"]))
 
