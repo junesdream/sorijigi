@@ -10,7 +10,7 @@ from music_rights_agent.api.main import create_app
 from music_rights_agent.config import Settings
 
 BAD_CODE = {"X-Access-Code": "wrong"}
-GUARDED_PREFIXES = ("/runs", "/catalogs", "/policy-checks")  # all need the code
+GUARDED_PREFIXES = ("/runs", "/catalogs", "/policy-checks", "/auth")  # all need the code
 PUBLIC_PATHS = {"/health", "/docs", "/openapi.json", "/redoc", "/docs/oauth2-redirect"}
 
 
@@ -27,6 +27,7 @@ def test_no_code_is_401(make_client) -> None:
     assert client.get("/policy-checks/latest").status_code == 401
     assert client.get("/policy-checks/anything").status_code == 401
     assert client.post("/policy-checks/anything/review", json={}).status_code == 401
+    assert client.get("/auth/check").status_code == 401
 
 
 def test_wrong_code_is_401(make_client) -> None:
@@ -48,6 +49,14 @@ def test_right_code_creates_a_run(make_client) -> None:
     client = make_client(headers={"X-Access-Code": CODE})
 
     assert client.post("/runs", json=VALID).status_code == 201
+
+
+def test_auth_check_tells_a_right_code_from_a_wrong_one(make_client) -> None:
+    right = make_client(headers={"X-Access-Code": CODE}).get("/auth/check")
+    wrong = make_client(headers=BAD_CODE).get("/auth/check")
+
+    assert (right.status_code, right.json()) == (200, {"ok": True})
+    assert (wrong.status_code, wrong.json()) == (401, {"detail": "missing or wrong access code"})
 
 
 def test_health_and_docs_are_public(make_client) -> None:
@@ -133,6 +142,7 @@ def test_every_runs_route_needs_the_code(make_client) -> None:
         ("GET", "/policy-checks/latest"),
         ("GET", "/policy-checks/{check_id}"),
         ("POST", "/policy-checks/{check_id}/review"),
+        ("GET", "/auth/check"),
     }  # the walk below must not pass because it found nothing
 
     for method, path in sorted(runs):
@@ -212,6 +222,16 @@ def test_budget_reached_is_429_and_no_run_is_created(make_client, calls) -> None
     assert response.status_code == 429
     assert "Daily budget" in response.json()["detail"]
     assert calls == []  # no graph start
+
+
+def test_a_small_budget_is_not_rounded_to_zero_in_the_message(make_client) -> None:
+    client = make_client(daily_budget_usd=0.004)
+    run_id = client.post("/runs", json=VALID).json()["run_id"]
+    client.get(f"/runs/{run_id}/stream")  # costs 0.03
+
+    detail = client.post("/runs", json=VALID).json()["detail"]
+
+    assert detail.startswith("Daily budget of $0.004 reached ($0.03 spent today")
 
 
 def test_budget_not_reached_still_creates_runs(make_client) -> None:

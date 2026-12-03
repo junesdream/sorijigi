@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { checkAccessCode, INVALID_CODE_MESSAGE } from "@/lib/check-access-code";
 import {
   getAccessCode,
   setAccessCode,
@@ -27,15 +28,26 @@ export function AccessCodeGate({ children }: { children: ReactNode }) {
   const code = useAccessCode();
   const rejected = useCodeRejected();
   const [value, setValue] = useState("");
+  const [checking, setChecking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (code === undefined) return null;
   if (code) return <>{children}</>;
 
-  function submit(event: FormEvent) {
+  // The code is asked from the API first (GET /auth/check) and stored only when it is right.
+  async function submit(event: FormEvent) {
     event.preventDefault();
     const trimmed = value.trim();
-    if (trimmed) setAccessCode(trimmed);
+    if (!trimmed || checking) return;
+    setChecking(true);
+    setError(null);
+    const result = await checkAccessCode(trimmed);
+    setChecking(false);
+    if (result.ok) setAccessCode(trimmed);
+    else setError(result.message);
   }
+
+  const message = error ?? (rejected ? INVALID_CODE_MESSAGE : null);
 
   return (
     <Card className="w-full max-w-md">
@@ -45,9 +57,9 @@ export function AccessCodeGate({ children }: { children: ReactNode }) {
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="flex flex-col gap-4">
-          {rejected && (
+          {message && (
             <Alert variant="destructive">
-              <AlertDescription>Invalid access code. Please try again.</AlertDescription>
+              <AlertDescription>{message}</AlertDescription>
             </Alert>
           )}
           <div className="flex flex-col gap-2">
@@ -57,11 +69,15 @@ export function AccessCodeGate({ children }: { children: ReactNode }) {
               type="password"
               autoComplete="off"
               value={value}
-              onChange={(event) => setValue(event.target.value)}
+              aria-invalid={message ? true : undefined}
+              onChange={(event) => {
+                setValue(event.target.value);
+                setError(null);
+              }}
             />
           </div>
-          <Button type="submit" disabled={!value.trim()}>
-            Continue
+          <Button type="submit" disabled={!value.trim() || checking}>
+            {checking ? "Checking…" : "Continue"}
           </Button>
         </form>
       </CardContent>

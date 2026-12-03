@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 
 import { AccessCodeGate } from "@/components/access-code-gate";
@@ -29,12 +28,6 @@ export default function CatalogPage({
   // Reading the search params happens inside Suspense (cacheComponents).
   return (
     <PageShell wide>
-      <Link
-        href="/"
-        className="self-start rounded text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-      >
-        Check a single track
-      </Link>
       <Suspense fallback={null}>
         <CatalogContent searchParams={searchParams} />
       </Suspense>

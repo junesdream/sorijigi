@@ -7,6 +7,7 @@ findings; evidence details (source, file, url, as_of) come from the indexed chun
 from music_rights_agent.config import get_settings
 from music_rights_agent.graph.routing import PLATFORM_ORDER
 from music_rights_agent.graph.state import GraphState
+from music_rights_agent.money import format_usd
 from music_rights_agent.rag.store import get_chunk_metadata
 from music_rights_agent.schemas.report import (
     CheckResult,
@@ -89,7 +90,8 @@ def build_report(state: GraphState) -> dict:
     if skipped:
         cost, limit = state.get("total_cost_usd", 0.0), get_settings().max_cost_usd
         new_errors.append(
-            f"budget limit reached (${cost:.4f} >= ${limit:.2f}); not checked: {', '.join(skipped)}"
+            f"budget limit reached ({format_usd(cost)} >= {format_usd(limit)}); "
+            f"not checked: {', '.join(skipped)}"
         )
         checks += [_not_checked(name, track) for name in skipped]
 

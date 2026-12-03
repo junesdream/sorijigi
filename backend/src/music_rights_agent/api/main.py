@@ -13,6 +13,7 @@ from slowapi.util import get_remote_address
 
 from music_rights_agent.api import responses
 from music_rights_agent.api.audio import create_router as create_audio_router
+from music_rights_agent.api.auth import router as auth_router
 from music_rights_agent.api.catalogs import create_router as create_catalogs_router
 from music_rights_agent.api.policy_checks import create_router as create_policy_checks_router
 from music_rights_agent.api.run_create import create_router
@@ -83,8 +84,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse({"detail": f"Rate limit exceeded: {exc.detail}"}, status_code=429)
 
     # Order matters: the IP limit runs first, so wrong codes count too. /health and /docs stay
-    # public. The 429 of the IP limit is documented on every /runs, /catalogs and /policy-checks
-    # route (json_errors: the stream route does not have a JSON response class).
+    # public. The 429 of the IP limit is documented on every /runs, /catalogs, /policy-checks and
+    # /auth route (json_errors: the stream route does not have a JSON response class).
     documented = responses.json_errors(responses.RATE_LIMITED_API)
     guarded = [
         Depends(make_api_rate_limit(limiter, settings.rate_limit_api)),
@@ -95,6 +96,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         create_audio_router(limiter, settings), dependencies=guarded, responses=documented
     )
     app.include_router(runs_router, dependencies=guarded, responses=documented)
+    app.include_router(auth_router, dependencies=guarded, responses=documented)
     app.include_router(
         create_catalogs_router(limiter, settings), dependencies=guarded, responses=documented
     )

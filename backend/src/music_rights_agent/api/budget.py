@@ -9,6 +9,7 @@ from typing import Any
 from fastapi import HTTPException, status
 
 from music_rights_agent.config import Settings
+from music_rights_agent.money import format_usd
 from music_rights_agent.storage.catalogs import catalog_spent, get_catalog
 from music_rights_agent.storage.policy_checks import policy_cost_today
 from music_rights_agent.storage.runs import todays_cost
@@ -21,8 +22,8 @@ async def ensure_daily_budget(db: Any, settings: Settings) -> None:
     if spent >= settings.daily_budget_usd:
         raise HTTPException(
             status.HTTP_429_TOO_MANY_REQUESTS,
-            f"Daily budget of ${settings.daily_budget_usd:.2f} reached "
-            f"(${spent:.2f} spent today, UTC). Try again tomorrow.",
+            f"Daily budget of {format_usd(settings.daily_budget_usd)} reached "
+            f"({format_usd(spent)} spent today, UTC). Try again tomorrow.",
         )
 
 
@@ -41,6 +42,6 @@ async def ensure_catalog_budget(db: Any, run: dict) -> None:
     if spent >= catalog["budget_usd"]:
         raise HTTPException(
             status.HTTP_429_TOO_MANY_REQUESTS,
-            f"Catalog budget of ${catalog['budget_usd']:.2f} reached "
-            f"(${spent:.2f} spent). The remaining tracks are not started.",
+            f"Catalog budget of {format_usd(catalog['budget_usd'])} reached "
+            f"({format_usd(spent)} spent). The remaining tracks are not started.",
         )
