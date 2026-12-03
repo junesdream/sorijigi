@@ -1,0 +1,85 @@
+/*
+ * Design tokens of the app: "80s synthwave", dark only. Black background, silver text, six neon
+ * accents. The shadcn tokens (--background, --primary, ...) are mapped in globals.css; the
+ * effects (glow, neon borders, rainbow line) are in synthwave.css. <html> carries class `dark`
+ * (app/layout.tsx), so the `dark:` variants of the shadcn components apply; there is no light
+ * theme and no toggle.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Neon accents */
+  --sw-pink: oklch(0.72 0.27 350);
+  --sw-cyan: oklch(0.86 0.14 205);
+  --sw-green: oklch(0.88 0.25 145);
+  --sw-yellow: oklch(0.92 0.18 100);
+  --sw-violet: oklch(0.68 0.24 300);
+  --sw-orange: oklch(0.78 0.17 60);
+
+  /* The rainbow, twice over: any 100% window of a 200% wide background shows every colour, and
+     sliding it by 200% loops without a jump (the header line and the title use it). */
+  --sw-rainbow: linear-gradient(
+    90deg,
+    var(--sw-pink), var(--sw-orange), var(--sw-yellow), var(--sw-green), var(--sw-cyan),
+    var(--sw-violet), var(--sw-pink), var(--sw-orange), var(--sw-yellow), var(--sw-green),
+    var(--sw-cyan), var(--sw-violet), var(--sw-pink)
+  );
+
+  /* Tokens used by the shadcn components. Surfaces are opaque: the matrix rain stays behind. */
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.86 0.008 280); /* silver */
+  --card: oklch(0.1 0.025 300);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.12 0.03 300);
+  --popover-foreground: var(--foreground);
+  --primary: var(--sw-pink);
+  --primary-foreground: oklch(0.1 0 0);
+  --secondary: oklch(0.22 0.07 300);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.16 0.03 295);
+  --muted-foreground: oklch(0.75 0.02 285); /* still > 7:1 on black */
+  --accent: oklch(0.24 0.09 300);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.68 0.24 25); /* red: not the pink, not the orange */
+  --border: color-mix(in oklch, var(--sw-violet) 55%, transparent);
+  --input: color-mix(in oklch, var(--sw-cyan) 45%, transparent);
+  --ring: var(--sw-cyan);
+  --radius: 0.625rem;
+
+  /* Status colours: green = ok, red = error (never the pink, never the orange) */
+  --sw-ok: var(--sw-green);
+
+  --chart-1: var(--sw-pink);
+  --chart-2: var(--sw-cyan);
+  --chart-3: var(--sw-green);
+  --chart-4: var(--sw-yellow);
+  --chart-5: var(--sw-violet);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* Print / "Save as PDF": the tokens go back to black on white (ink, not neon). */
+@media print {
+  :root {
+    color-scheme: light;
+    --background: white;
+    --foreground: black;
+    --card: white;
+    --card-foreground: black;
+    --popover: white;
+    --popover-foreground: black;
+    --muted: oklch(0.96 0 0);
+    --muted-foreground: oklch(0.4 0 0);
+    --border: oklch(0.8 0 0);
+    --input: oklch(0.8 0 0);
+    --destructive: oklch(0.5 0.22 27);
+    --sw-ok: oklch(0.45 0.15 145);
+  }
+}

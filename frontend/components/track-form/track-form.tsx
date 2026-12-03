@@ -16,6 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { submitTrack } from "@/lib/submit-track";
 import { EMPTY_VALUES, EXAMPLE_VALUES, type FormValues } from "@/lib/track-form-values";
+import { Equalizer } from "@/components/equalizer";
 
 export function TrackForm() {
   const router = useRouter();
@@ -70,7 +71,7 @@ export function TrackForm() {
             <NotesSection />
             <div className="flex gap-3">
               <Button type="submit" disabled={busy}>
-                {busy ? "Submitting…" : "Check track"}
+                {busy ? <><Equalizer size="xs" />Submitting…</> : "Check track"}
               </Button>
               <Button
                 type="button"

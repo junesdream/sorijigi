@@ -1,9 +1,11 @@
 import { Suspense, type ReactNode } from "react";
 
+import { Logo } from "@/components/logo";
 import { SiteNav, SiteNavFallback } from "@/components/site-nav";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { BrandTooltip } from "@/components/brand-tooltip";
+import { APP_MEANING, APP_NAME, APP_NAME_HINT, APP_SUBTITLE, APP_WORDMARK } from "@/lib/brand";
 
-// One centered column with the app title, shared by all pages. `wide` is for pages with a table.
+// One centered column with the app name, shared by all pages. `wide` is for pages with a table.
 export function PageShell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
     <main
@@ -11,16 +13,25 @@ export function PageShell({ children, wide = false }: { children: ReactNode; wid
         wide ? "max-w-5xl" : "max-w-2xl"
       }`}
     >
-      <header className="relative flex w-full flex-col gap-3 text-center print:hidden">
-        <h1 className="px-12 text-2xl font-semibold tracking-tight">
-          AI Music Rights &amp; Compliance Agent
-        </h1>
-        <Suspense fallback={<SiteNavFallback />}>
-          <SiteNav />
-        </Suspense>
-        <div className="absolute top-0 right-0">
-          <ThemeToggle />
+      <header className="flex w-full flex-col gap-3 text-center print:hidden">
+        {/* The text of the header sits on a soft dark backdrop; the rainbow line does not. */}
+        <div className="text-backdrop mx-auto flex w-fit max-w-full flex-col gap-3 px-6 py-3">
+          <div className="flex flex-col gap-1">
+            <BrandTooltip hint={APP_NAME_HINT}>
+              <Logo className="size-[clamp(2.25rem,11vw,3.25rem)] shrink-0" />
+              <h1 className="neon-title-rainbow font-[family-name:var(--font-dokdo)] text-[clamp(3.25rem,16vw,5rem)] leading-none font-normal">
+                {APP_NAME}
+              </h1>
+            </BrandTooltip>
+            <p className="text-sm text-muted-foreground">
+              {APP_WORDMARK} ({APP_MEANING}) · {APP_SUBTITLE}
+            </p>
+          </div>
+          <Suspense fallback={<SiteNavFallback />}>
+            <SiteNav />
+          </Suspense>
         </div>
+        <div className="neon-rainbow mt-2" aria-hidden="true" />
       </header>
       {children}
     </main>

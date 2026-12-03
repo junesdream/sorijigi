@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { submitAudio } from "@/lib/submit-audio";
+import { Equalizer } from "@/components/equalizer";
 
 const MAX_BYTES = 20 * 1024 * 1024; // only to save a round trip: the server decides
 
@@ -70,7 +71,7 @@ export function AudioUploadCard({
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" disabled={!file || busy || file.size > MAX_BYTES}>
-              {busy ? "Analysing…" : "Analyse audio"}
+              {busy ? <><Equalizer size="xs" />Analysing…</> : "Analyse audio"}
             </Button>
             <p aria-live="polite" className="text-sm text-muted-foreground">
               {busy && "Analysing audio… (first upload can take ~5 s)"}

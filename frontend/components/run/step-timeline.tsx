@@ -1,4 +1,4 @@
-import { CheckIcon, CircleDashedIcon, Loader2Icon } from "lucide-react";
+import { CheckIcon, CircleDashedIcon } from "lucide-react";
 
 import { ElapsedTimer } from "@/components/run/elapsed-timer";
 import { Badge } from "@/components/ui/badge";
@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCost, formatDuration } from "@/lib/format";
 import { PLATFORM_LABELS } from "@/lib/labels";
 import { nodeOrder, type RunViewData, type Step, type Steps } from "@/lib/run-steps";
+import { Equalizer } from "@/components/equalizer";
 
 type Platform = keyof typeof PLATFORM_LABELS;
 
@@ -21,8 +22,12 @@ function stepLabel(node: string): string {
 }
 
 function StepIcon({ status, waiting }: { status: Step["status"]; waiting: boolean }) {
-  if (status === "running") return <Loader2Icon className="size-4 animate-spin" aria-label="running" />;
-  if (status === "done") return <CheckIcon className="size-4 text-green-600" aria-label="done" />;
+  if (status === "running") return (
+      <span role="img" aria-label="running" className="inline-flex">
+        <Equalizer size="xs" tone="neon" />
+      </span>
+    );
+  if (status === "done") return <CheckIcon className="size-4 text-neon-green" aria-label="done" />;
   return <CircleDashedIcon className={`size-4 ${waiting ? "" : "text-muted-foreground"}`} aria-label="pending" />;
 }
 

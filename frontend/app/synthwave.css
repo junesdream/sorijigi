@@ -1,0 +1,182 @@
+/*
+ * Synthwave effects on every page (tokens: theme.css). Element-level rules live in
+ * `@layer base`, so a utility class on the element still wins. Component rules (neon boxes,
+ * status badges) are unlayered on purpose: they have to beat the ring and shadow utilities of the
+ * shadcn components.
+ */
+
+@layer base {
+  /* Headings: Orbitron. Body, labels, inputs and buttons stay in the normal sans font. */
+  :is(h1, h2, h3, [data-slot="card-title"]) {
+    font-family: var(--font-orbitron), var(--font-sans), sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  a:not([data-slot="button"]) {
+    color: var(--sw-cyan);
+  }
+  a:not([data-slot="button"]):hover {
+    color: var(--sw-pink);
+  }
+
+  /* Section headings take the colour of their section: six accents in turn. */
+  main section { --section: var(--sw-cyan); }
+  main section:nth-of-type(6n + 1) { --section: var(--sw-pink); }
+  main section:nth-of-type(6n + 2) { --section: var(--sw-cyan); }
+  main section:nth-of-type(6n + 3) { --section: var(--sw-green); }
+  main section:nth-of-type(6n + 4) { --section: var(--sw-yellow); }
+  main section:nth-of-type(6n + 5) { --section: var(--sw-violet); }
+  main section:nth-of-type(6n + 6) { --section: var(--sw-orange); }
+  main section > h2 {
+    color: var(--section);
+    text-shadow: 0 0 10px color-mix(in oklch, var(--section) 45%, transparent);
+  }
+}
+
+/*
+ * A soft dark backdrop behind loose text (the header, the intro sentence): a translucent black
+ * panel whose edge is feathered by a shadow of the same colour, so the matrix rain stays visible
+ * all around it and calms down behind the words. Cards do not need it: they are opaque.
+ */
+.text-backdrop {
+  border-radius: 1rem;
+  background: oklch(0 0 0 / 0.6);
+  box-shadow: 0 0 20px 14px oklch(0 0 0 / 0.6);
+}
+
+/* The seal beside the title: a red neon glow (it is a red seal) */
+.neon-logo {
+  filter: drop-shadow(0 0 7px color-mix(in oklch, var(--destructive) 70%, transparent));
+}
+
+/*
+ * The wordmark: the rainbow of the header line as text colour, sliding like the line, with a
+ * soft glow. text-shadow would show through the transparent fill, so the glow is a drop-shadow.
+ */
+.neon-title-rainbow {
+  background: var(--sw-rainbow);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px color-mix(in oklch, var(--sw-violet) 55%, transparent));
+  animation: sw-slide 10s linear infinite;
+}
+
+/*
+ * Neon border with a soft glow on every card (the shadcn Card carries the class) and on the
+ * boxes that are cards in all but name (check results, tables, "how it works" steps). The glow
+ * colour is --glow: pink, cyan and violet in turn for the cards of one column, never green,
+ * yellow or orange, which mean "ok" and "warning" in the status badges.
+ */
+.neon-box {
+  --glow: var(--sw-pink);
+  background-color: var(--card); /* opaque: the matrix rain must not shine through */
+  border: 1px solid color-mix(in oklch, var(--glow) 85%, transparent);
+  box-shadow:
+    0 0 14px color-mix(in oklch, var(--glow) 32%, transparent),
+    inset 0 0 14px color-mix(in oklch, var(--glow) 7%, transparent);
+}
+.neon-box:nth-child(3n + 2) { --glow: var(--sw-cyan); }
+.neon-box:nth-child(3n + 3) { --glow: var(--sw-violet); }
+/* A box inside a card: a quieter, flatter frame, so the card stays the loudest line. */
+.neon-box .neon-box {
+  box-shadow: none;
+  border-color: color-mix(in oklch, var(--glow) 55%, transparent);
+}
+
+/* "How it works": the numbered steps, in the six accents */
+ol > .neon-box:nth-child(6n + 1) { --glow: var(--sw-cyan); }
+ol > .neon-box:nth-child(6n + 2) { --glow: var(--sw-green); }
+ol > .neon-box:nth-child(6n + 3) { --glow: var(--sw-yellow); }
+.neon-box > .neon-step {
+  /* the number badge: glow colour on black, readable on every neon */
+  background: var(--glow);
+  color: oklch(0.1 0 0);
+  font-family: var(--font-orbitron), var(--font-sans), sans-serif;
+  font-weight: 700;
+}
+
+:is(input, textarea, [role="combobox"]):focus-visible {
+  border-color: var(--sw-cyan);
+  box-shadow: 0 0 12px color-mix(in oklch, var(--sw-cyan) 45%, transparent);
+}
+
+/* Status colours stay unambiguous: green = ok, red = error (never pink, never orange). */
+[data-slot="badge"][data-status="ok"] {
+  background: color-mix(in oklch, var(--sw-ok) 14%, transparent);
+  color: var(--sw-ok);
+  border-color: color-mix(in oklch, var(--sw-ok) 60%, transparent);
+}
+[data-slot="badge"][data-status="checking"] {
+  background: transparent;
+  color: var(--muted-foreground);
+  border-color: var(--border);
+}
+[data-slot="badge"][data-status="unreachable"] {
+  background: color-mix(in oklch, var(--destructive) 16%, transparent);
+  color: var(--destructive);
+  border-color: color-mix(in oklch, var(--destructive) 65%, transparent);
+}
+[data-slot="alert"].text-destructive {
+  border-color: var(--destructive);
+  box-shadow: 0 0 12px color-mix(in oklch, var(--destructive) 30%, transparent);
+}
+[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+/* Rainbow neon line under the header */
+.neon-rainbow {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--sw-rainbow);
+  background-size: 200% 100%;
+  animation: sw-slide 10s linear infinite;
+}
+.neon-rainbow::after {
+  /* the glow: the same gradient, blurred */
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(9px);
+  opacity: 0.75;
+  animation: inherit;
+}
+@keyframes sw-slide {
+  to { background-position: 200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-rainbow,
+  .neon-rainbow::after,
+  .neon-title-rainbow {
+    animation: none;
+  }
+}
+
+/* Print: ink on paper, no neon, no rain */
+@media print {
+  .neon-box,
+  [data-slot="alert"] {
+    box-shadow: none;
+  }
+  .neon-box {
+    border-color: var(--border);
+  }
+  [data-matrix-rain] {
+    display: none;
+  }
+  .text-backdrop {
+    background: none;
+    box-shadow: none;
+  }
+  .neon-title-rainbow {
+    background: none;
+    color: black;
+    filter: none;
+  }
+}

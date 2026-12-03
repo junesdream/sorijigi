@@ -1,0 +1,52 @@
+/*
+ * The equalizer loader (components/equalizer.tsx): five bars that bounce like a level meter.
+ * Imported by the component, so the CSS ships wherever the loader is used.
+ */
+
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: var(--eq-h, 1rem);
+  vertical-align: middle;
+}
+.eq[data-size="xs"] { --eq-h: 0.8rem; --eq-w: 2px; gap: 1.5px; }
+.eq[data-size="sm"] { --eq-h: 1.1rem; --eq-w: 3px; }
+.eq[data-size="md"] { --eq-h: 2rem; --eq-w: 5px; gap: 3px; }
+
+.eq-bar {
+  width: var(--eq-w, 3px);
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: bottom;
+  /* Each bar has its own speed and phase, so the five never move in step. */
+  animation: eq-bounce calc(0.5s + var(--i) * 0.11s) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+
+/* The standalone loader is multicoloured with a glow; inside a button it takes the text colour. */
+.eq[data-tone="neon"] .eq-bar:nth-child(5n + 1) { --bar: var(--sw-pink); }
+.eq[data-tone="neon"] .eq-bar:nth-child(5n + 2) { --bar: var(--sw-orange); }
+.eq[data-tone="neon"] .eq-bar:nth-child(5n + 3) { --bar: var(--sw-yellow); }
+.eq[data-tone="neon"] .eq-bar:nth-child(5n + 4) { --bar: var(--sw-green); }
+.eq[data-tone="neon"] .eq-bar:nth-child(5n + 5) { --bar: var(--sw-cyan); }
+.eq[data-tone="neon"] .eq-bar {
+  background: var(--bar);
+  box-shadow: 0 0 8px color-mix(in oklch, var(--bar) 70%, transparent);
+}
+
+@keyframes eq-bounce {
+  from { transform: scaleY(0.18); }
+  to { transform: scaleY(1); }
+}
+
+/* Reduced motion: the bars stand still at different heights. */
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar { animation: none; }
+  .eq-bar:nth-child(1) { transform: scaleY(0.45); }
+  .eq-bar:nth-child(2) { transform: scaleY(0.8); }
+  .eq-bar:nth-child(3) { transform: scaleY(0.6); }
+  .eq-bar:nth-child(4) { transform: scaleY(1); }
+  .eq-bar:nth-child(5) { transform: scaleY(0.35); }
+}

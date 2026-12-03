@@ -13,6 +13,7 @@ import type { SnapshotCheckData } from "@/lib/fetch-policy-check";
 import { formatTimestamp } from "@/lib/format";
 import { TOPIC_LABELS } from "@/lib/labels";
 import { safeHttpUrl } from "@/lib/safe-url";
+import { Equalizer } from "@/components/equalizer";
 
 type Decision = "accept" | "dismiss";
 
@@ -62,10 +63,10 @@ function ReviewForm({
       )}
       <div className="flex flex-wrap gap-3">
         <Button disabled={busy !== null} onClick={() => void decide("accept")}>
-          {busy === "accept" ? "Saving…" : "Accept change"}
+          {busy === "accept" ? <><Equalizer size="xs" />Saving…</> : "Accept change"}
         </Button>
         <Button variant="outline" disabled={busy !== null} onClick={() => void decide("dismiss")}>
-          {busy === "dismiss" ? "Saving…" : "Dismiss"}
+          {busy === "dismiss" ? <><Equalizer size="xs" />Saving…</> : "Dismiss"}
         </Button>
       </div>
     </div>
@@ -141,7 +142,7 @@ export function ChangeCard({
         </div>
         <ul className="flex flex-col gap-3">
           {changes.slice(0, MAX_SHOWN).map((change, i) => (
-            <li key={i} className="flex flex-col gap-1 rounded-md border p-3">
+            <li key={i} className="neon-box flex flex-col gap-1 rounded-md p-3">
               <span className="text-xs text-muted-foreground">
                 {change.section} · {change.kind === "removed" ? "no similar text on the page" : "changed"}
               </span>
@@ -157,7 +158,7 @@ export function ChangeCard({
             </summary>
             <ul className="mt-3 flex flex-col gap-3">
               {changes.slice(MAX_SHOWN).map((change, i) => (
-                <li key={i} className="flex flex-col gap-1 rounded-md border p-3">
+                <li key={i} className="neon-box flex flex-col gap-1 rounded-md p-3">
                   <span className="text-xs text-muted-foreground">{change.section}</span>
                   <WordDiff diff={change.diff} />
                 </li>

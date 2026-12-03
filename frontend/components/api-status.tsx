@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { Equalizer } from "@/components/equalizer";
 import { Badge } from "@/components/ui/badge";
 import { api } from "@/lib/api";
 
@@ -28,7 +29,8 @@ export function ApiStatus() {
   }, []);
 
   return (
-    <Badge variant={status === "unreachable" ? "destructive" : "secondary"}>
+    <Badge variant={status === "unreachable" ? "destructive" : "secondary"} data-status={status}>
+      {status === "checking" && <Equalizer size="xs" />}
       {LABEL[status]}
     </Badge>
   );

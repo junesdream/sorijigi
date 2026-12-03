@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { downloadText, packFilename } from "@/lib/download-text";
 import { PLATFORM_LABELS } from "@/lib/labels";
 import { submitUploadPack, type UploadPack } from "@/lib/submit-upload-pack";
+import { Equalizer } from "@/components/equalizer";
 
 // After a human approved the report: disclosure text and an upload checklist for each platform
 // the user chose. On demand (it asks the model once; the backend stores the result).
@@ -56,7 +57,7 @@ export function UploadPackSection({
         {!pack && (
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={generate} disabled={busy}>
-              {busy ? "Preparing…" : "Prepare upload pack"}
+              {busy ? <><Equalizer size="xs" />Preparing…</> : "Prepare upload pack"}
             </Button>
             <p aria-live="polite" className="text-sm text-muted-foreground">
               {busy && "Writing the pack from the report… this can take a few seconds."}

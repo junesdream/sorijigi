@@ -12,7 +12,7 @@ type CheckResult = components["schemas"]["CheckResult"];
 export function CheckCard({ result, sourcesOpen }: { result: CheckResult; sourcesOpen: boolean }) {
   const overridden = result.overridden_by_human && result.original_verdict;
   return (
-    <section className="flex flex-col gap-3 rounded-lg border p-4" data-check={result.check}>
+    <section className="neon-box flex flex-col gap-3 rounded-lg p-4" data-check={result.check}>
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="flex-1 font-medium">{checkLabel(result.check)}</h3>
         {overridden && <Badge variant="outline">Overridden by reviewer</Badge>}

@@ -17,6 +17,7 @@ import {
   type Choices, type Platform, type ReviewMode,
 } from "@/lib/review-decision";
 import { submitReview } from "@/lib/submit-review";
+import { Equalizer } from "@/components/equalizer";
 
 type Report = components["schemas"]["Report"];
 
@@ -156,7 +157,7 @@ export function ReviewForm({
           )}
         </div>
         <Button onClick={submit} disabled={busy} className="self-start">
-          {busy ? "Submitting…" : "Submit review"}
+          {busy ? <><Equalizer size="xs" />Submitting…</> : "Submit review"}
         </Button>
       </CardContent>
     </Card>

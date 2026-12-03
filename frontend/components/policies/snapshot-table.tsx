@@ -66,7 +66,7 @@ function SnapshotRow({ snapshot }: { snapshot: SnapshotCheckData }) {
 // One row per policy snapshot, as the watcher reported it.
 export function SnapshotTable({ snapshots }: { snapshots: SnapshotCheckData[] }) {
   return (
-    <div className="relative w-full overflow-x-auto rounded-lg border" data-testid="snapshot-table">
+    <div className="neon-box relative w-full overflow-x-auto rounded-lg" data-testid="snapshot-table">
       <table className="w-full text-left text-sm">
         <thead className="bg-muted/50 text-muted-foreground">
           <tr>

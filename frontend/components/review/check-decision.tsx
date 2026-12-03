@@ -23,7 +23,7 @@ export function CheckDecision({
 }) {
   const name = `decision-${result.check}`;
   return (
-    <div className="flex flex-col gap-3 rounded-lg border p-4" data-decision={result.check}>
+    <div className="neon-box flex flex-col gap-3 rounded-lg p-4" data-decision={result.check}>
       <div className="flex items-center gap-2">
         <span className="flex-1 font-medium">{checkLabel(result.check)}</span>
         <VerdictBadge verdict={result.verdict} />

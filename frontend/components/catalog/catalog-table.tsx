@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Equalizer } from "@/components/equalizer";
 import { Badge } from "@/components/ui/badge";
 import { VerdictBadge } from "@/components/verdict-badge";
 import type { components } from "@/lib/api-types";
@@ -35,7 +36,7 @@ function VerdictCell({
       </span>
     );
   }
-  return <span className="text-muted-foreground">{checking ? "…" : "Pending"}</span>;
+  return <span className="text-muted-foreground">{checking ? <Equalizer size="xs" /> : "Pending"}</span>;
 }
 
 function TrackRow({
@@ -54,7 +55,10 @@ function TrackRow({
         <div className="text-muted-foreground">{track.artist}</div>
       </td>
       <td className="px-3 py-2">
-        <Badge variant={badge.variant} data-testid="track-status">{badge.label}</Badge>
+        <Badge variant={badge.variant} data-testid="track-status">
+          {checking && <Equalizer size="xs" />}
+          {badge.label}
+        </Badge>
       </td>
       {columns.map((check) => (
         <td key={check} className="px-3 py-2" data-check={check}>
@@ -83,7 +87,7 @@ export function CatalogTable({
 }) {
   const columns = checkColumns(view.tracks);
   return (
-    <div className="w-full overflow-x-auto rounded-lg border" data-testid="catalog-table">
+    <div className="neon-box relative w-full overflow-x-auto rounded-lg" data-testid="catalog-table">
       <table className="w-full text-left text-sm">
         <thead className="bg-muted/50 text-muted-foreground">
           <tr>

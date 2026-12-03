@@ -15,10 +15,12 @@ import { RunControls } from "@/components/run/run-controls";
 import { StepTimeline } from "@/components/run/step-timeline";
 import { UploadPackSection } from "@/components/upload-pack/upload-pack-section";
 import { Badge } from "@/components/ui/badge";
+import { APP_FULL_NAME } from "@/lib/brand";
 import { runStatusBadge } from "@/lib/labels";
 import { totalCost } from "@/lib/run-steps";
 import { useAudioEnabled } from "@/lib/use-audio-enabled";
 import { useRun } from "@/lib/use-run";
+import { Equalizer, Loading } from "@/components/equalizer";
 
 export function RunScreen({ runId }: { runId: string }) {
   const { view, steps, streaming, error, stop, resume, reload, retry } = useRun(runId);
@@ -26,14 +28,14 @@ export function RunScreen({ runId }: { runId: string }) {
 
   const title = view?.input.title;
   useEffect(() => {
-    if (title) document.title = `Run · ${title} · AI Music Rights`;
+    if (title) document.title = `Run · ${title} · ${APP_FULL_NAME}`;
   }, [title]);
 
   if (!view) {
     return error ? (
       <RunLoadError error={error} onRetry={retry} />
     ) : (
-      <p className="text-sm text-muted-foreground">Loading…</p>
+      <Loading />
     );
   }
 
@@ -49,7 +51,10 @@ export function RunScreen({ runId }: { runId: string }) {
       <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 print:hidden">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-xs break-all text-muted-foreground">Run {runId}</span>
-          <Badge variant={badge.variant} data-testid="run-status">{badge.label}</Badge>
+          <Badge variant={badge.variant} data-testid="run-status">
+            {status === "running" && <Equalizer size="xs" />}
+            {badge.label}
+          </Badge>
         </div>
         <Link href="/" className="rounded text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           New check

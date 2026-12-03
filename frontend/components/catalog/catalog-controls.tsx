@@ -1,3 +1,4 @@
+import { Equalizer } from "@/components/equalizer";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import type { CatalogViewData } from "@/lib/fetch-catalog";
@@ -55,7 +56,8 @@ export function CatalogControls({
       </div>
       {running && (
         <Alert>
-          <AlertDescription>
+          <AlertDescription className="flex items-center gap-3">
+            <Equalizer size="md" tone="neon" />
             Checking the tracks one after another. You can leave this page open; Stop keeps the
             finished checks.
           </AlertDescription>

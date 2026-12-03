@@ -6,6 +6,7 @@ import { CatalogUploadCard } from "@/components/catalog/catalog-upload-card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useCatalog } from "@/lib/use-catalog";
+import { Loading } from "@/components/equalizer";
 
 // The catalog page: upload first, then the overview with the queue that checks every track.
 export function CatalogScreen({ initialId }: { initialId: string | null }) {
@@ -24,7 +25,7 @@ export function CatalogScreen({ initialId }: { initialId: string | null }) {
         </AlertDescription>
       </Alert>
     ) : (
-      <p className="text-sm text-muted-foreground">Loading…</p>
+      <Loading />
     );
   }
 

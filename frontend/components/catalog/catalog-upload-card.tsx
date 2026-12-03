@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { EXAMPLE_CSV_FILENAME, EXAMPLE_CSV_HREF } from "@/lib/catalog-example";
 import { submitCatalog, type CatalogRowIssue } from "@/lib/submit-catalog";
+import { Equalizer } from "@/components/equalizer";
 
 const MAX_BYTES = 128 * 1024; // only to save a round trip: the server decides
 
@@ -93,7 +94,7 @@ export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" disabled={!file || busy || file.size > MAX_BYTES}>
-              {busy ? "Creating…" : "Create catalog"}
+              {busy ? <><Equalizer size="xs" />Creating…</> : "Create catalog"}
             </Button>
             <a
               href={EXAMPLE_CSV_HREF}

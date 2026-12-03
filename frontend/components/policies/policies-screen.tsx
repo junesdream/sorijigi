@@ -1,5 +1,6 @@
 "use client";
 
+import { Equalizer, Loading } from "@/components/equalizer";
 import { ChangeCard } from "@/components/policies/change-card";
 import { SnapshotTable } from "@/components/policies/snapshot-table";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -27,7 +28,7 @@ export function PoliciesScreen() {
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Button onClick={() => void run()} disabled={starting || running || !loaded}>
-            {starting || running ? "Checking…" : "Run policy check"}
+            {starting || running ? <><Equalizer size="xs" />Checking…</> : "Run policy check"}
           </Button>
           {check && (
             <span className="text-xs text-muted-foreground" data-testid="check-meta">
@@ -43,7 +44,7 @@ export function PoliciesScreen() {
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
-      {!loaded && !error && <p className="text-sm text-muted-foreground">Loading…</p>}
+      {!loaded && !error && <Loading />}
       {loaded && !check && !error && (
         <p className="text-sm text-muted-foreground" data-testid="no-check">
           No check has been run yet.
@@ -51,7 +52,8 @@ export function PoliciesScreen() {
       )}
       {running && (
         <Alert aria-live="polite" data-testid="check-running">
-          <AlertDescription>
+          <AlertDescription className="flex items-center gap-3">
+            <Equalizer size="md" tone="neon" />
             Fetching the live pages and comparing them. This takes a few seconds up to about a minute.
           </AlertDescription>
         </Alert>

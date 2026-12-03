@@ -14,6 +14,7 @@ import {
   subscribeAccessCode,
   wasCodeRejected,
 } from "@/lib/access-code";
+import { Equalizer } from "@/components/equalizer";
 
 // undefined = server render / before hydration: the stored code is not known yet.
 function useAccessCode(): string | null | undefined {
@@ -77,7 +78,7 @@ export function AccessCodeGate({ children }: { children: ReactNode }) {
             />
           </div>
           <Button type="submit" disabled={!value.trim() || checking}>
-            {checking ? "Checking…" : "Continue"}
+            {checking ? <><Equalizer size="xs" />Checking…</> : "Continue"}
           </Button>
         </form>
       </CardContent>

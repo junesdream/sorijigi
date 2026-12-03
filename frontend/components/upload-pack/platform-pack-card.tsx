@@ -30,7 +30,7 @@ export function PlatformPackCard({ pack }: { pack: PlatformPack }) {
   const checklistText = checklist.map((item) => `- [ ] ${item.text}`).join("\n");
   return (
     <section
-      className="flex flex-col gap-4 rounded-lg border p-4"
+      className="neon-box flex flex-col gap-4 rounded-lg p-4"
       aria-label={PLATFORM_LABELS[pack.platform]}
       data-testid={`pack-${pack.platform}`}
     >
