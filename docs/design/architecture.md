@@ -49,7 +49,7 @@ flowchart LR
 Each check (`graph/agent.py: run_check`) is a LangChain agent: it searches with `search_policy`,
 answers with a structured `Finding`, and the code then drops quotes that are not verbatim in the
 chunk and makes verdict and monetization consistent with the listed conditions. Limits (model and
-tool calls, 90 s), PII masking of the model input and retries are middleware; a check that is
+tool calls, 120 s), PII masking of the model input and retries are middleware; a check that is
 stopped or fails becomes an `unclear` finding with an error, never a crash.
 
 ## State, checkpoint and resume

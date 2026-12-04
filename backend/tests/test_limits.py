@@ -72,6 +72,12 @@ async def test_success_returns_finding_and_usage(monkeypatch):
     assert update["usage"][0].cost_usd == 0.0  # no model call happened in the fake
 
 
+def test_the_default_node_timeout_leaves_room_for_a_rejected_answer() -> None:
+    """Trace of 2026-12-04 (docs/design/observability.md): one structured answer took 25-62 s, and
+    a rejected answer is repeated; 90 s stopped a check after two of them."""
+    assert Settings(_env_file=None).node_timeout_s == 120
+
+
 async def test_timeout_gives_unclear_finding_and_error(monkeypatch):
     async def behaviour():
         await asyncio.sleep(5)

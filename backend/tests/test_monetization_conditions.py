@@ -6,7 +6,8 @@ from pydantic import ValidationError
 
 from music_rights_agent.graph import checks
 from music_rights_agent.graph.nodes import report as report_node
-from music_rights_agent.schemas.report import Citation, Finding, Verdict
+from music_rights_agent.graph.prompts import CHECK_SYSTEM_PROMPT, FIXED_SYSTEM_PROMPT
+from music_rights_agent.schemas.report import CONDITION_MAX_LENGTH, Citation, Finding, Verdict
 from music_rights_agent.schemas.track import TrackInput
 
 CHUNK_ID = "suno_terms::7"
@@ -58,6 +59,29 @@ def test_a_condition_is_trimmed_and_cannot_be_empty_or_very_long() -> None:
     for bad in ("", "   ", "x" * 301):
         with pytest.raises(ValidationError):
             finding("conditional", [bad])
+
+
+def test_the_model_sees_the_length_limit_and_that_a_condition_is_not_a_pasted_quote() -> None:
+    """A condition over the limit is rejected and the model must answer again (25-60 s). In the
+    trace of 2026-12-04 the model pasted verbatim quotes here, twice, and the check timed out."""
+    item = Finding.model_json_schema()["properties"]["monetization_conditions"]["items"]
+
+    assert item["maxLength"] == CONDITION_MAX_LENGTH == 300
+    assert "own words" in item["description"] and "quote" in item["description"]
+    assert finding("conditional", ["x" * CONDITION_MAX_LENGTH]).monetization_conditions
+    with pytest.raises(ValidationError, match="at most 300 characters"):
+        finding("conditional", ["x" * (CONDITION_MAX_LENGTH + 1)])
+
+
+@pytest.mark.parametrize("prompt", [CHECK_SYSTEM_PROMPT, FIXED_SYSTEM_PROMPT],
+                         ids=["agent", "fixed"])
+def test_both_prompts_ask_for_a_short_own_words_condition_and_no_pasted_quote(prompt) -> None:
+    text = " ".join(prompt.split())
+
+    assert "at most 200 characters" in text  # below the 300 of the schema, so there is margin
+    assert "in your own words" in text
+    assert "Never paste the quote into this field" in text
+    assert "taken from a quote you cite" not in text  # the old wording that invited copying
 
 
 def test_conditions_default_to_none_and_the_original_value_is_hidden_from_the_model() -> None:

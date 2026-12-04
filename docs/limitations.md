@@ -28,6 +28,12 @@ not legal advice.
 | Logs have no run id on every line and no central collection; traces exist only for runs made with tracing on | [observability.md](design/observability.md#limits) |
 | Audio similarity is off in the live service (the Free plan does not fit it) | [deployment.md](design/deployment.md) |
 
+## Run time
+
+| Limit | Source |
+|---|---|
+| A check takes 23-90 s (license plus 6 platforms: 377 s in the one trace). The time is the model's structured answer (reasoning tokens), not retrieval or prompt size; the checks run one after another. A rejected answer is repeated (25-60 s) and `NODE_TIMEOUT_S` (120 s) can still be reached; the prompt fix was tried in one run only | [observability.md](design/observability.md#why-a-check-takes-so-long) |
+
 ## Policy watcher
 
 | Limit | Source |

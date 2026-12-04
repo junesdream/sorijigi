@@ -18,8 +18,15 @@ Check = Literal["license"] | Platform
 # commercially with this plan (license check)? Judged by the LLM from retrieved policy text only.
 Monetization = Literal["allowed", "conditional", "not_allowed", "unclear"]
 
-# One duty that the policy text attaches to earning money (short, from a cited quote).
-Condition = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+# One duty that the policy text attaches to earning money: a short sentence in the model's own
+# words, based on a cited quote (the verbatim text goes in `citations`). A longer entry is
+# rejected and the model must answer again, so the limit is part of the schema it sees.
+CONDITION_MAX_LENGTH = 300
+Condition = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=CONDITION_MAX_LENGTH),
+    Field(description="One short sentence in your own words, not a pasted quote."),
+]
 CHECK_ERROR_MAX_LENGTH = 300  # CheckResult.error; run_check cuts its message to this
 
 
@@ -48,7 +55,7 @@ class Finding(BaseModel):
     reasoning: str = Field(min_length=1)
     monetization: Monetization
     monetization_note: str = Field(min_length=1, max_length=500)
-    # Ongoing duties the text attaches to earning, each taken from a quote in `citations`.
+    # Ongoing duties the text attaches to earning, each based on a quote in `citations`.
     # The code only checks the consistency with `monetization` (graph/checks.py).
     monetization_conditions: list[Condition] = Field(default_factory=list)
     citations: list[Citation] = Field(default_factory=list)

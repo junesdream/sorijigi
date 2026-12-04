@@ -53,9 +53,11 @@ may the tool output be used commercially with the plan and download status descr
 track are fixed: do not assume the user changes them.
 - monetization_conditions: only duties tied to EARNING money: every ONGOING duty the text \
 attaches to earning / commercial use and that continues after release (for example keeping \
-provenance metadata intact), also if the user already meets it. One short sentence each, taken \
-from a quote you cite. Upload or publishing duties (disclosure, labelling) belong to the verdict \
-and required_actions, not here. Empty if there is none.
+provenance metadata intact), also if the user already meets it. One short sentence each (at \
+most 200 characters), written in your own words and based on a quote you cite. Never paste the \
+quote into this field: the verbatim text belongs only in citations, and a longer entry is \
+rejected, which costs a full extra answer. Upload or publishing duties (disclosure, labelling) \
+belong to the verdict and required_actions, not here. Empty if there is none.
 - allowed: the policy says the track can earn money / be used commercially, and \
 monetization_conditions is empty.
 - conditional: earning / commercial use is allowed, with at least one monetization condition. \

@@ -53,7 +53,8 @@ class Settings(BaseSettings):
     max_cost_usd: float = 0.25  # per run: no further platform is checked once this is reached
     model_call_limit: int = 8
     tool_call_limit: int = 6  # search_policy calls
-    node_timeout_s: float = 90
+    # Per attempt of a check. One structured answer takes 25-60 s (docs/design/observability.md).
+    node_timeout_s: float = 120
     recursion_limit: int = 40  # LangGraph steps per graph run
     max_retries: int = 2  # retries of ONE model/tool call after a transient error
     retry_initial_delay_s: float = 1.0  # first backoff delay; doubles with every retry
