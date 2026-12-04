@@ -1,4 +1,5 @@
 import type { components } from "@/lib/api-types";
+import { PLATFORM_ORDER } from "@/lib/labels";
 
 type Schemas = components["schemas"];
 export type TrackInput = Schemas["TrackInput"];
@@ -63,7 +64,7 @@ export const EXAMPLE_VALUES: FormValues = {
   human_parts: ["lyrics", "vocals"],
   voice_clone_of_other_person: false,
   artist_is_ai_persona: false,
-  target_platforms: ["youtube_channel", "spotify"],
+  target_platforms: [...PLATFORM_ORDER], // all six: the example shows the full report
   monetize: true,
   notes: "Lyrics and vocals are my own.",
 };

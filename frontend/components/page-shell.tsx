@@ -5,6 +5,9 @@ import { SiteNav, SiteNavFallback } from "@/components/site-nav";
 import { BrandTooltip } from "@/components/brand-tooltip";
 import { APP_MEANING, APP_NAME, APP_NAME_HINT, APP_SUBTITLE, APP_WORDMARK } from "@/lib/brand";
 
+// Both seals have the same size; it shrinks with the screen so seals and title fit at 390 px.
+const SEAL_SIZE = "size-[clamp(2rem,10vw,3.25rem)] shrink-0";
+
 // One centered column with the app name, shared by all pages. `wide` is for pages with a table.
 export function PageShell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
@@ -18,10 +21,11 @@ export function PageShell({ children, wide = false }: { children: ReactNode; wid
         <div className="text-backdrop mx-auto flex w-fit max-w-full flex-col gap-3 px-6 py-3">
           <div className="flex flex-col gap-1">
             <BrandTooltip hint={APP_NAME_HINT}>
-              <Logo className="size-[clamp(2.25rem,11vw,3.25rem)] shrink-0" />
+              <Logo seal="sori" className={SEAL_SIZE} />
               <h1 className="neon-title-rainbow font-[family-name:var(--font-dokdo)] text-[clamp(3.25rem,16vw,5rem)] leading-none font-normal">
                 {APP_NAME}
               </h1>
+              <Logo seal="jigi" className={SEAL_SIZE} />
             </BrandTooltip>
             <p className="text-sm text-muted-foreground">
               {APP_WORDMARK} ({APP_MEANING}) · {APP_SUBTITLE}
