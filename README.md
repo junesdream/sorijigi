@@ -74,8 +74,9 @@ The Docker image for Railway is `backend/Dockerfile`; the optional audio extra i
    from the policy, with the link and date of the snapshot.
 4. Review the draft: approve it, override a verdict with a reason, or reject it. A check that
    stopped or failed is marked, and approving then needs a comment.
-5. Read or print the final report. If audio is enabled, an uploaded track also gets a hint
-   of how similar it sounds to licensed reference songs.
+5. Read or print the final report. With `AUDIO_MODE=light` an optional audio file shows its
+   length, format and tags (and plays in the browser); with `AUDIO_MODE=full` (local only) it also
+   gets a hint of how similar it sounds to licensed reference songs.
 
 ![Report](docs/images/report.png)
 
@@ -89,7 +90,7 @@ uv run python -m music_rights_agent.cli --resume <thread_id>   # continue an int
 
 API: `POST /runs` creates a run, `GET /runs/{id}/stream` streams the steps (SSE),
 `POST /runs/{id}/review` submits the decision, `GET /runs/{id}` returns the current state,
-`POST /runs/{id}/audio` takes the optional audio, `GET /health` is public. All `/runs`
+`POST /runs/{id}/audio-info` (light) or `POST /runs/{id}/audio` (full) takes the optional audio, `GET /health` is public. All `/runs`
 endpoints need the header `X-Access-Code`.
 
 ## Docs

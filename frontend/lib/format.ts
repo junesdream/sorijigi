@@ -14,3 +14,15 @@ export function formatDuration(seconds: number | null | undefined): string {
 export function formatTimestamp(value: string | null | undefined): string {
   return value ? `${value.slice(0, 16).replace("T", " ")} UTC` : "";
 }
+
+// 185.4 -> "3:05" (length of a track).
+export function formatTrackLength(seconds: number): string {
+  const whole = Math.round(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+export function formatBytes(bytes: number): string {
+  return bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}

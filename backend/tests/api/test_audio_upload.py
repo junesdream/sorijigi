@@ -44,8 +44,8 @@ def analysis(monkeypatch) -> Analysis:
 
 @pytest.fixture
 def on(make_client):
-    """A client with audio switched on."""
-    return make_client(audio_enabled=True)
+    """A client with the full audio mode (similarity) switched on."""
+    return make_client(audio_mode="full")
 
 
 def new_run(client) -> str:
@@ -59,7 +59,7 @@ def upload(client, run_id: str, data: bytes = b"audio" * 100, **kwargs):
 
 
 def test_no_access_code_is_401(make_client, analysis) -> None:
-    client = make_client(headers={}, audio_enabled=True)
+    client = make_client(headers={}, audio_mode="full")
 
     assert upload(client, "any").status_code == 401
     assert analysis.calls == []
@@ -98,7 +98,7 @@ def test_upload_returns_the_similarity_and_the_run_view_has_it(on, analysis) -> 
 def test_the_bands_use_the_limits_of_the_app_not_those_of_the_analysis(
     make_client, analysis
 ) -> None:
-    client = make_client(audio_enabled=True, audio_band_high=0.4, audio_band_low=0.1)
+    client = make_client(audio_mode="full", audio_band_high=0.4, audio_band_low=0.1)
     run_id = new_run(client)
 
     body = upload(client, run_id).json()  # the fake analysis says "medium" for 0.5
@@ -181,7 +181,7 @@ def test_a_busy_analysis_fails_fast_with_503_audio_busy_and_retry_after(on, anal
 def test_a_declared_size_over_the_cap_is_rejected_without_reading_the_body(
     make_client, analysis
 ) -> None:
-    client = make_client(audio_enabled=True, audio_max_bytes=1000)
+    client = make_client(audio_mode="full", audio_max_bytes=1000)
     run_id = new_run(client)
     too_big = b"x" * (1000 + 1024 * 1024 + 1)  # more than the cap plus multipart overhead
 
@@ -192,7 +192,7 @@ def test_a_declared_size_over_the_cap_is_rejected_without_reading_the_body(
 
 
 def test_a_body_without_content_length_is_capped_while_reading(make_client, analysis) -> None:
-    client = make_client(audio_enabled=True, audio_max_bytes=1000)
+    client = make_client(audio_mode="full", audio_max_bytes=1000)
     run_id = new_run(client)
     boundary = "xxboundaryxx"
     head = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; '
@@ -212,7 +212,7 @@ def test_a_body_without_content_length_is_capped_while_reading(make_client, anal
 
 
 def test_at_most_max_bytes_plus_one_of_the_file_is_read(make_client, analysis) -> None:
-    client = make_client(audio_enabled=True, audio_max_bytes=1000)
+    client = make_client(audio_mode="full", audio_max_bytes=1000)
     run_id = new_run(client)
 
     upload(client, run_id, b"x" * 1500)  # inside the body cap, over the file cap
@@ -228,7 +228,7 @@ def test_a_request_without_a_file_field_is_422(on, analysis) -> None:
 
 
 def test_audio_is_rate_limited_per_ip(make_client, analysis) -> None:
-    client = make_client(audio_enabled=True, rate_limit_audio="2/hour")
+    client = make_client(audio_mode="full", rate_limit_audio="2/hour")
     run_id = new_run(client)
 
     codes = [upload(client, run_id).status_code for _ in range(3)]
@@ -236,6 +236,15 @@ def test_audio_is_rate_limited_per_ip(make_client, analysis) -> None:
     assert codes == [200, 409, 429]
 
 
-def test_health_shows_whether_audio_is_enabled(client, on) -> None:
-    assert client.get("/health").json() == {"status": "ok", "audio_enabled": False}
-    assert on.get("/health").json() == {"status": "ok", "audio_enabled": True}
+def test_the_similarity_route_is_404_in_light_mode(make_client, analysis) -> None:
+    client = make_client(audio_mode="light")
+
+    response = upload(client, new_run(client))
+
+    assert response.status_code == 404 and response.json() == {"detail": "audio_disabled"}
+    assert analysis.calls == []
+
+
+def test_health_shows_the_audio_mode(client, on) -> None:
+    assert client.get("/health").json() == {"status": "ok", "audio_mode": "off"}
+    assert on.get("/health").json() == {"status": "ok", "audio_mode": "full"}

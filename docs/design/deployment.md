@@ -44,7 +44,7 @@ after a policy change (it embeds the policies).
 | `CORS_ORIGINS` | yes | The frontend origin, see "CORS". |
 | `DAILY_BUDGET_USD` | no | Daily cap of all runs (default 2.0). |
 | `RATE_LIMIT_RUNS`, `RATE_LIMIT_API`, `MAX_COST_USD` | no | Runs per IP and hour (default `5/hour`), all `/runs` requests per IP including wrong codes (default `30/minute`), cost cap per run (default 0.25). |
-| `AUDIO_ENABLED` | no | Leave unset or `false` (see below). |
+| `AUDIO_MODE` | no | Leave unset (`off`) or `light` (see below); never `full` here. |
 | `LANGSMITH_API_KEY`, `LANGSMITH_TRACING`, `LANGSMITH_PROJECT` | no | Tracing. **On in the live service** (`LANGSMITH_TRACING=true`, project `music-rights-agent-live`; checked on 2026-12-01 with a real trace). Traces hold the unmasked track input and are kept 14 days: [security.md](security.md#langsmith-traces). Remove the variables to stop sending traces. |
 
 `PORT` is set by Railway. `DATA_DIR` (`/app/data`) and `FORWARDED_ALLOW_IPS` (`*`) have defaults in
@@ -54,13 +54,15 @@ the image. Changing a variable makes Railway redeploy the service.
 `.gitignore` and `backend/.railwayignore` decide what is left out (`.env`, `.venv`, tests, local
 databases, the Chroma folder). Deploy from a clean, committed tree, or the image contains files
 that no commit has. Follow the build with `railway logs` and check
-`curl https://<service>.up.railway.app/health`: `{"status": "ok", "audio_enabled": false}`.
+`curl https://<service>.up.railway.app/health`: `{"status": "ok", "audio_mode": "off"}`.
 
-**Audio is off.** The audio similarity needs the `audio` extra (CPU torch, the CLAP model, about
-+1.6 GB image) and at least 2 GB RAM (`docs/evaluation/audio_spike.md`). That does not fit the
-Free plan, so the image is built without it and `AUDIO_ENABLED` stays `false`: `/health` reports
-it and the frontend hides the audio card. Turning it on later means a build with `AUDIO=1`,
-`AUDIO_ENABLED=true` and a plan with enough memory.
+**Audio is off or light.** The audio similarity (`AUDIO_MODE=full`) needs the `audio` extra (CPU
+torch, the CLAP model, about +1.6 GB image) and at least 2 GB RAM (`docs/evaluation/audio_spike.md`).
+That does not fit the Free plan, so the image is built without it and `AUDIO_MODE` is never `full`
+here: `/health` reports the mode and the frontend shows only what it allows. `AUDIO_MODE=light`
+needs only the core install (mutagen reads duration, format and tags; no similarity), so it can be
+set on the Free plan; its memory use there was not measured. The old `AUDIO_ENABLED` variable is
+ignored: remove it, or the audio stays off.
 
 ## Frontend on Vercel
 

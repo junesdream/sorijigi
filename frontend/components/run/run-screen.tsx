@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
+import { AudioFileCard } from "@/components/audio/audio-file-card";
 import { AudioHintCard } from "@/components/audio/audio-hint-card";
 import { AudioUploadCard } from "@/components/audio/audio-upload-card";
 import { InputSummary } from "@/components/run/input-summary";
@@ -18,13 +19,14 @@ import { Badge } from "@/components/ui/badge";
 import { APP_FULL_NAME } from "@/lib/brand";
 import { runStatusBadge } from "@/lib/labels";
 import { totalCost } from "@/lib/run-steps";
-import { useAudioEnabled } from "@/lib/use-audio-enabled";
+import { recallAudio } from "@/lib/audio-preview";
+import { useAudioMode } from "@/lib/use-audio-mode";
 import { useRun } from "@/lib/use-run";
 import { Equalizer, Loading } from "@/components/equalizer";
 
 export function RunScreen({ runId }: { runId: string }) {
   const { view, steps, streaming, error, stop, resume, reload, retry } = useRun(runId);
-  const audioEnabled = useAudioEnabled(); // only the upload card depends on it
+  const audioMode = useAudioMode(); // only the upload card depends on it
 
   const title = view?.input.title;
   useEffect(() => {
@@ -44,6 +46,10 @@ export function RunScreen({ runId }: { runId: string }) {
   const badge = runStatusBadge(status, view.report?.status);
   // The upload pack exists only after a human approved the report (the API refuses otherwise).
   const canPack = view.status === "done" && !streaming && !!view.report && view.report.status !== "rejected";
+  // Full mode adds the similarity result, light mode the file's properties, once each.
+  const canAddAudio =
+    !["done", "error"].includes(view.status) &&
+    !(audioMode === "full" ? view.audio : view.audio_file);
   const canResume = !streaming && ["interrupted", "error", "running", "created"].includes(view.status);
 
   return (
@@ -80,9 +86,10 @@ export function RunScreen({ runId }: { runId: string }) {
         </div>
       )}
       {view.audio && <AudioHintCard audio={view.audio} />}
-      {audioEnabled && !view.audio && !["done", "error"].includes(view.status) && (
+      {view.audio_file && <AudioFileCard info={view.audio_file} file={recallAudio(runId)?.file} />}
+      {canAddAudio && audioMode !== "off" && (
         <div className="w-full print:hidden">
-          <AudioUploadCard runId={runId} onAnalysed={reload} />
+          <AudioUploadCard runId={runId} mode={audioMode} onAnalysed={reload} />
         </div>
       )}
       {status === "review_required" && view.report && (

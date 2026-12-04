@@ -13,6 +13,7 @@ from slowapi.util import get_remote_address
 
 from music_rights_agent.api import responses
 from music_rights_agent.api.audio import create_router as create_audio_router
+from music_rights_agent.api.audio_info import create_router as create_audio_info_router
 from music_rights_agent.api.auth import router as auth_router
 from music_rights_agent.api.catalogs import create_router as create_catalogs_router
 from music_rights_agent.api.policy_checks import create_router as create_policy_checks_router
@@ -95,6 +96,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(
         create_audio_router(limiter, settings), dependencies=guarded, responses=documented
     )
+    app.include_router(
+        create_audio_info_router(limiter, settings), dependencies=guarded, responses=documented
+    )
     app.include_router(runs_router, dependencies=guarded, responses=documented)
     app.include_router(auth_router, dependencies=guarded, responses=documented)
     app.include_router(
@@ -106,7 +110,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/health")
     def health() -> Health:
-        return Health(status="ok", audio_enabled=settings.audio_enabled)
+        return Health(status="ok", audio_mode=settings.audio_mode)
 
     return app
 

@@ -55,9 +55,10 @@ docs/             # design, evaluation, images
 
 ## Audio references (optional)
 
-- Off by default (`AUDIO_ENABLED=false`); needs the `audio` extra: `cd backend && uv sync --extra audio`
-  (CI and the core install do not use it). Package: `src/music_rights_agent/audio/`. Design and
-  numbers: `docs/evaluation/audio_spike.md`.
+- `AUDIO_MODE=off|light|full`, off by default. `light` (optional upload, duration/format/tags via
+  mutagen, core install, `audio/metadata.py`) needs no extra. `full` (CLAP similarity) needs the
+  `audio` extra: `cd backend && uv sync --extra audio` (CI and the core install do not use it).
+  Package: `src/music_rights_agent/audio/`. Design and numbers: `docs/evaluation/audio_spike.md`.
 - The pinned model revision lives in `audio/constants.py`; never load the CLAP weights (pickle)
   from anywhere else.
 - Rebuild the references (30 references + held-out tracks, committed in `backend/data/audio_refs/`):

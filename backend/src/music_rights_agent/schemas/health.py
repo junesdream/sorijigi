@@ -1,8 +1,10 @@
 """Response of GET /health."""
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 
 class Health(BaseModel):
     status: str
-    audio_enabled: bool  # the audio similarity feature is on (AUDIO_ENABLED)
+    audio_mode: Literal["off", "light", "full"]  # what the audio upload does (AUDIO_MODE)

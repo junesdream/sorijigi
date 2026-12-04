@@ -1,4 +1,5 @@
-"""POST /runs/{run_id}/audio: an uploaded track -> the most similar licensed references (a hint).
+"""POST /runs/{run_id}/audio (AUDIO_MODE=full): an uploaded track -> the most similar licensed
+references (a hint).
 
 The upload is read with a hard cap (api/uploads.py) and handled in memory; the audio itself is
 never stored, only the similarity result.
@@ -10,31 +11,27 @@ from fastapi.responses import JSONResponse
 from slowapi import Limiter
 
 from music_rights_agent.api import responses
-from music_rights_agent.api.uploads import MULTIPART_OVERHEAD, read_body, read_file_field
+from music_rights_agent.api.audio_upload import (
+    FINISHED,
+    MULTIPART_BODY,
+    audio_error,
+    read_audio_file,
+)
 from music_rights_agent.audio.bands import with_bands
 from music_rights_agent.audio.errors import AudioValidationError
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio import AudioSimilarity
-from music_rights_agent.schemas.run import RunStatus
 from music_rights_agent.storage.runs import get_run, set_audio
 
-HTTP_STATUS = {"too_large": 413, "unsupported_format": 415}  # everything else: 422
 RETRY_AFTER_S = 30  # how long a client should wait when another analysis is running
-FINISHED = {RunStatus.DONE.value, RunStatus.ERROR.value}
 
 
 def _analyse(data: bytes) -> AudioSimilarity:
     """Validate and compare (blocking, runs in a worker thread). The audio packages are imported
-    here, so nothing of them is loaded while AUDIO_ENABLED is false."""
+    here, so nothing of them is loaded unless AUDIO_MODE is full."""
     from music_rights_agent.audio.similarity import find_similar
 
     return find_similar(data, 3)
-
-
-def _error(code: str, message: str) -> JSONResponse:
-    return JSONResponse(
-        {"detail": message, "code": code}, status_code=HTTP_STATUS.get(code, 422)
-    )
 
 
 def _unavailable(code: str, message: str, retry_after: int | None = None) -> JSONResponse:
@@ -51,30 +48,14 @@ def _busy() -> JSONResponse:
     )
 
 
-async def _read_file(request: Request, settings: Settings) -> bytes | JSONResponse:
-    """At most AUDIO_MAX_BYTES + 1 bytes of the `file` field, or the error response."""
-    body = await read_body(request, settings.audio_max_bytes + MULTIPART_OVERHEAD)
-    if body is None:
-        return _error("too_large", f"The upload is larger than {settings.audio_max_bytes} bytes.")
-    data = await read_file_field(request, body, settings.audio_max_bytes)
-    if data is None:
-        return _error("unreadable", "Expected a multipart/form-data upload with a `file` field.")
-    return data
-
-
 def create_router(limiter: Limiter, settings: Settings) -> APIRouter:
     """Router with the audio route (its rate limit comes from the settings)."""
     router = APIRouter(prefix="/runs", tags=["audio"])
-    multipart = {"multipart/form-data": {"schema": {
-        "type": "object",
-        "properties": {"file": {"type": "string", "format": "binary"}},
-        "required": ["file"],
-    }}}
 
     @router.post(
         "/{run_id}/audio",
         response_model=AudioSimilarity,
-        openapi_extra={"requestBody": {"required": True, "content": multipart}},
+        openapi_extra={"requestBody": {"required": True, "content": MULTIPART_BODY}},
         responses={
             **responses.UNAUTHORIZED, **responses.AUDIO_NOT_FOUND, **responses.AUDIO_CONFLICT,
             **responses.AUDIO_TOO_LARGE, **responses.AUDIO_UNSUPPORTED,
@@ -84,7 +65,7 @@ def create_router(limiter: Limiter, settings: Settings) -> APIRouter:
     )
     @limiter.limit(settings.rate_limit_audio)  # needs the `request` argument
     async def post_audio(request: Request, run_id: str):
-        if not settings.audio_enabled:
+        if settings.audio_mode != "full":
             raise HTTPException(status.HTTP_404_NOT_FOUND, "audio_disabled")
         state = request.app.state
         run = await get_run(state.db, run_id)
@@ -98,7 +79,7 @@ def create_router(limiter: Limiter, settings: Settings) -> APIRouter:
             return _busy()
         state.audio_active.add(run_id)  # no await since the check: one analysis per run
         try:
-            data = await _read_file(request, settings)
+            data = await read_audio_file(request, settings)
             if isinstance(data, JSONResponse):
                 return data
             if state.audio_lock.locked():  # someone else started while the body was read
@@ -113,8 +94,8 @@ def create_router(limiter: Limiter, settings: Settings) -> APIRouter:
                 raise HTTPException(status.HTTP_409_CONFLICT, "audio_already_analysed")
             return result
         except AudioValidationError as exc:
-            return _error(exc.code, exc.message)
-        except ModuleNotFoundError:  # AUDIO_ENABLED, but the `audio` extra is missing
+            return audio_error(exc.code, exc.message)
+        except ModuleNotFoundError:  # AUDIO_MODE=full, but the `audio` extra is missing
             return _unavailable("audio_unavailable", "Audio similarity is not installed.")
         finally:
             state.audio_active.discard(run_id)

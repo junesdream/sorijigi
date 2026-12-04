@@ -67,8 +67,8 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   (`MODEL_REVISION`); `from_pretrained` always gets `revision=`. Changing the revision is a
   reviewed code change that also needs rebuilt reference embeddings (the manifest records the
   revision and a test fails on a mismatch). Never load weights from user input, another repo or
-  `main`. The feature is off by default (`AUDIO_ENABLED=false`) and `torch` is only imported when
-  the first embedding is made.
+  `main`. The feature is off by default (`AUDIO_MODE=off`; the weights are only used in `full`) and
+  `torch` is only imported when the first embedding is made.
 - **No redistribution of reference audio.** The reference songs (FMA commercial-only pack) are used
   to compute embeddings and then discarded: audio files and the dataset shard stay in a git-ignored
   cache and are never committed, served or logged. Only the manifest (title, artist, license, url)
@@ -84,9 +84,10 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 
 ## Audio upload
 
-`POST /runs/{run_id}/audio` (multipart, field `file`) is off unless `AUDIO_ENABLED=true` (404
+`POST /runs/{run_id}/audio` (multipart, field `file`) is off unless `AUDIO_MODE=full` (404
 `audio_disabled`). Same access code as the other `/runs` routes and its own rate limit per IP
-(`RATE_LIMIT_AUDIO`, default `10/hour`).
+(`RATE_LIMIT_AUDIO`, default `10/hour`). `AUDIO_MODE` is `off`, `light` or `full`; anything else
+stops the service at start.
 
 - **Size limit while reading.** FastAPI would parse an `UploadFile` (and spool it to disk) before
   the route runs, so the route reads the body itself: it rejects by `Content-Length` before
@@ -106,6 +107,26 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   (`runs.audio_json`).
 - **Hint, not evidence.** Responses carry a fixed note that the result is a style hint and not
   legal advice; there is no threshold and no verdict.
+
+### Light mode
+
+`POST /runs/{run_id}/audio-info` is on only with `AUDIO_MODE=light` (404 `audio_disabled`
+otherwise, and the full route is 404 in light mode). It shares the access code, the per-IP limit
+(`RATE_LIMIT_AUDIO`), the size limits while reading, the one-upload-per-run rule (409) and the
+finished-run rule (409) with the route above.
+
+- **Type from the content.** mutagen reads the bytes and only WAV, FLAC and MP3 are accepted (415
+  otherwise, 422 `unreadable` for a damaged or cut-off file); name and Content-Type are never
+  used. mutagen is a core dependency, pure Python, with no torch or soundfile. No duration limit
+  applies in light mode.
+- **No file on disk.** The bytes are parsed in memory in a worker thread and dropped with the
+  request, so there is nothing to delete. Only the properties are stored (`runs.audio_info_json`:
+  format, duration, sample rate, channels, size, bitrate and the title, artist and album tags).
+- **Tags are untrusted text.** Whoever made the file wrote them: control characters are removed,
+  each is cut to 200 characters, the frontend shows them as plain text, and they are **never given
+  to a model** (the checks do not see the audio at all).
+- **No similarity.** The result carries the note "Similarity check needs full mode." and nothing
+  is compared with the references.
 
 ## Prompt injection
 

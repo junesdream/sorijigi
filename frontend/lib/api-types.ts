@@ -44,6 +44,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/runs/{run_id}/audio-info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Audio Info */
+        post: operations["post_audio_info_runs__run_id__audio_info_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/runs/{run_id}": {
         parameters: {
             query?: never;
@@ -299,6 +316,34 @@ export interface components {
             code: "too_large" | "unsupported_format" | "too_short" | "too_long" | "unreadable" | "audio_busy" | "audio_unavailable";
         };
         /**
+         * AudioFileInfo
+         * @description AUDIO_MODE=light: what mutagen read from the uploaded file. No similarity, no verdict.
+         */
+        AudioFileInfo: {
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "WAV" | "FLAC" | "MP3";
+            /** Duration S */
+            duration_s: number;
+            /** Sample Rate */
+            sample_rate: number;
+            /** Channels */
+            channels: number;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Bitrate Kbps */
+            bitrate_kbps?: number | null;
+            tags?: components["schemas"]["AudioTags"];
+            /**
+             * Note
+             * @default Similarity check needs full mode.
+             * @constant
+             */
+            note: "Similarity check needs full mode.";
+        };
+        /**
          * AudioSimilarity
          * @description Result for an uploaded track: the most similar references, best first.
          *
@@ -320,6 +365,19 @@ export interface components {
              * @constant
              */
             note: "Sounds similar to the listed licensed references – a style hint, not evidence of copying. Not legal advice.";
+        };
+        /**
+         * AudioTags
+         * @description Title, artist and album from the file's own tags. Text written by whoever made the
+         *     file: shown to people, never given to the model.
+         */
+        AudioTags: {
+            /** Title */
+            title?: string | null;
+            /** Artist */
+            artist?: string | null;
+            /** Album */
+            album?: string | null;
         };
         /** CatalogCreated */
         CatalogCreated: {
@@ -578,8 +636,11 @@ export interface components {
         Health: {
             /** Status */
             status: string;
-            /** Audio Enabled */
-            audio_enabled: boolean;
+            /**
+             * Audio Mode
+             * @enum {string}
+             */
+            audio_mode: "off" | "light" | "full";
         };
         /** NodeFinished */
         NodeFinished: {
@@ -933,6 +994,7 @@ export interface components {
             /** Review Error */
             review_error?: string | null;
             audio?: components["schemas"]["AudioSimilarity"] | null;
+            audio_file?: components["schemas"]["AudioFileInfo"] | null;
             /**
              * Needs Recheck
              * @default false
@@ -1300,7 +1362,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Unknown run, or audio similarity is off (detail `audio_disabled`). */
+            /** @description Unknown run, or AUDIO_MODE is not `full` (detail `audio_disabled`). */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -1363,6 +1425,98 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AudioError"];
+                };
+            };
+        };
+    };
+    post_audio_info_runs__run_id__audio_info_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioFileInfo"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run, or AUDIO_MODE is not `light` (detail `audio_disabled`). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The run is finished (done or error) or already has an audio file (detail `audio_already_analysed`). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The upload is larger than AUDIO_MAX_BYTES. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Not a WAV, FLAC or MP3 file (read from the header). */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Damaged, cut off or without audio, or not a multipart upload with a `file` field. `code` is `unreadable`. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Too many runs from this IP, or the daily budget is used up. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
         };

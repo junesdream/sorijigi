@@ -15,11 +15,14 @@ async def init_runs_table(db: aiosqlite.Connection) -> None:
         "CREATE TABLE IF NOT EXISTS runs ("
         "run_id TEXT PRIMARY KEY, input_json TEXT NOT NULL, "
         "status TEXT NOT NULL, created_at TEXT NOT NULL, total_cost_usd REAL, audio_json TEXT, "
-        "catalog_id TEXT)"
+        "catalog_id TEXT, audio_info_json TEXT)"
     )
     async with db.execute("PRAGMA table_info(runs)") as cursor:
         columns = {row[1] for row in await cursor.fetchall()}
-    new_columns = (("total_cost_usd", "REAL"), ("audio_json", "TEXT"), ("catalog_id", "TEXT"))
+    new_columns = (
+        ("total_cost_usd", "REAL"), ("audio_json", "TEXT"), ("catalog_id", "TEXT"),
+        ("audio_info_json", "TEXT"),
+    )
     for column, kind in new_columns:
         if column not in columns:  # table from an older version
             await db.execute(f"ALTER TABLE runs ADD COLUMN {column} {kind}")
@@ -45,7 +48,9 @@ async def create_run(
         await db.commit()
 
 
-_RUN_KEYS = ("run_id", "input_json", "status", "created_at", "audio_json", "catalog_id")
+_RUN_KEYS = (
+    "run_id", "input_json", "status", "created_at", "audio_json", "catalog_id", "audio_info_json"
+)
 _RUN_COLUMNS = ", ".join(_RUN_KEYS)  # fixed names, never user input
 
 
@@ -95,6 +100,18 @@ async def set_audio(db: aiosqlite.Connection, run_id: str, audio_json: str) -> b
     cursor = await db.execute(
         "UPDATE runs SET audio_json = ? WHERE run_id = ? AND audio_json IS NULL",
         (audio_json, run_id),
+    )
+    await db.commit()
+    return cursor.rowcount == 1
+
+
+async def set_audio_info(db: aiosqlite.Connection, run_id: str, info_json: str) -> bool:
+    """Store what AUDIO_MODE=light read from the run's audio file; False if it already has it.
+
+    Only these properties are stored, never the audio itself."""
+    cursor = await db.execute(
+        "UPDATE runs SET audio_info_json = ? WHERE run_id = ? AND audio_info_json IS NULL",
+        (info_json, run_id),
     )
     await db.commit()
     return cursor.rowcount == 1

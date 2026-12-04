@@ -30,10 +30,13 @@ class Settings(BaseSettings):
     # catalog's runs cost this much (on top of MAX_COST_USD per run and the daily budget).
     catalog_budget_usd: float = 1.0
     policy_fetch_timeout_s: float = 10  # per request of the policy watcher
-    audio_enabled: bool = False  # audio similarity (needs the `audio` extra); off = never loaded
-    audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit, checked before decoding
-    audio_min_seconds: float = 10  # shorter uploads are rejected
-    audio_max_seconds: float = 600  # longer uploads are rejected
+    # off: no audio. light: optional upload; duration, format and tags are read with mutagen
+    # (core install), no similarity. full: CLAP similarity against the licensed references
+    # (needs the `audio` extra, local use only). off and light never load torch.
+    audio_mode: Literal["off", "light", "full"] = "off"
+    audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit (light and full)
+    audio_min_seconds: float = 10  # full mode: shorter uploads are rejected
+    audio_max_seconds: float = 600  # full mode: longer uploads are rejected
     # Score bands of the audio hint (top-1 score shown with two decimals): high >= audio_band_high,
     # low < audio_band_low, medium in between. Measured in docs/evaluation/audio_eval.md.
     audio_band_high: float = 0.90

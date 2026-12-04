@@ -92,6 +92,26 @@ class ValidatedAudio(BaseModel):
     size_bytes: int
 
 
+AUDIO_LIGHT_NOTE = "Similarity check needs full mode."
+
+
+class AudioTags(BaseModel):
+    """Title, artist and album from the file's own tags. Text written by whoever made the
+    file: shown to people, never given to the model."""
+
+    title: str | None = None
+    artist: str | None = None
+    album: str | None = None
+
+
+class AudioFileInfo(ValidatedAudio):
+    """AUDIO_MODE=light: what mutagen read from the uploaded file. No similarity, no verdict."""
+
+    bitrate_kbps: int | None = None  # None when the file does not say
+    tags: AudioTags = Field(default_factory=AudioTags)
+    note: Literal["Similarity check needs full mode."] = AUDIO_LIGHT_NOTE
+
+
 Band = Literal["high", "medium", "low"]  # how close the score is to the altered-copy range
 
 

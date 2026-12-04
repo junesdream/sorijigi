@@ -1,2 +1,3 @@
-"""Audio similarity hint. Importing this package does not import torch: only `embed` loads the
-model, lazily, on the first embedding. Nothing here is imported unless AUDIO_ENABLED is true."""
+"""Audio features. Importing this package does not import torch: only `embed` loads the model,
+lazily, on the first embedding. AUDIO_MODE=light uses only `metadata` (mutagen, core install);
+everything else here is imported only in AUDIO_MODE=full."""

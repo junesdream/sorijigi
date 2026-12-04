@@ -2,31 +2,56 @@ import { api } from "@/lib/api";
 import { audioErrorMessage } from "@/lib/audio-errors";
 
 export type AudioResult =
-  | { kind: "done" } // the run now has an audio analysis: reload it
+  | { kind: "done" } // the run now has an audio result: reload it
   | { kind: "error"; message: string; reload: boolean };
+
+type Failure = Extract<AudioResult, { kind: "error" }>;
 
 // Multipart upload through the typed client. The generated body type says `file: string`
 // (OpenAPI "binary"); the serializer turns the File into real form data.
+const asBody = (file: File) => ({
+  body: { file: file as unknown as string },
+  bodySerializer: (body: { file: string }) => {
+    const form = new FormData();
+    form.append("file", body.file as unknown as Blob, file.name);
+    return form;
+  },
+});
+
+function failure(response: Response, error: unknown): Failure {
+  const message = audioErrorMessage(
+    response.status,
+    error as { detail?: string; code?: string } | undefined,
+    response.headers.get("retry-after"),
+  );
+  // 409: the run changed under us (finished, or analysed elsewhere): show its real state.
+  return { kind: "error", message, reload: response.status === 409 };
+}
+
+const UNREACHABLE: Failure = { kind: "error", message: "API unreachable", reload: false };
+
+// AUDIO_MODE=full: similarity with the licensed reference songs.
 export async function submitAudio(runId: string, file: File): Promise<AudioResult> {
   try {
     const { data, error, response } = await api.POST("/runs/{run_id}/audio", {
       params: { path: { run_id: runId } },
-      body: { file: file as unknown as string },
-      bodySerializer: (body) => {
-        const form = new FormData();
-        form.append("file", body.file as unknown as Blob, file.name);
-        return form;
-      },
+      ...asBody(file),
     });
-    if (data) return { kind: "done" };
-    const message = audioErrorMessage(
-      response.status,
-      error as { detail?: string; code?: string } | undefined,
-      response.headers.get("retry-after"),
-    );
-    // 409: the run changed under us (finished, or analysed elsewhere): show its real state.
-    return { kind: "error", message, reload: response.status === 409 };
+    return data ? { kind: "done" } : failure(response, error);
   } catch {
-    return { kind: "error", message: "API unreachable", reload: false };
+    return UNREACHABLE;
+  }
+}
+
+// AUDIO_MODE=light: duration, format and tags of the file.
+export async function submitAudioInfo(runId: string, file: File): Promise<AudioResult> {
+  try {
+    const { data, error, response } = await api.POST("/runs/{run_id}/audio-info", {
+      params: { path: { run_id: runId } },
+      ...asBody(file),
+    });
+    return data ? { kind: "done" } : failure(response, error);
+  } catch {
+    return UNREACHABLE;
   }
 }

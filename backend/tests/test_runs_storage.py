@@ -14,6 +14,7 @@ from music_rights_agent.storage.runs import (
     init_runs_table,
     list_runs,
     set_audio,
+    set_audio_info,
 )
 
 
@@ -34,6 +35,28 @@ async def test_an_old_table_without_audio_json_still_works_and_gets_the_column(t
         assert await set_audio(db, "r1", '{"hits": []}') is True
         assert await set_audio(db, "r1", '{"hits": [1]}') is False  # only the first result
         assert (await get_run(db, "r1"))["audio_json"] == '{"hits": []}'
+
+
+async def test_the_light_audio_result_is_stored_once_in_its_own_column(tmp_path):
+    async with aiosqlite.connect(tmp_path / "old.db") as db:
+        await db.execute(  # an app.db from before audio_info_json existed
+            "CREATE TABLE runs (run_id TEXT PRIMARY KEY, input_json TEXT NOT NULL, "
+            "status TEXT NOT NULL, created_at TEXT NOT NULL, total_cost_usd REAL, "
+            "audio_json TEXT, catalog_id TEXT)"
+        )
+        await db.execute(
+            "INSERT INTO runs VALUES ('r1', '{}', 'created', '2026-11-27', 0, NULL, NULL)"
+        )
+        await db.commit()
+
+        await init_runs_table(db)
+
+        assert (await get_run(db, "r1"))["audio_info_json"] is None
+        assert await set_audio_info(db, "r1", '{"format": "WAV"}') is True
+        assert await set_audio_info(db, "r1", '{"format": "MP3"}') is False  # only the first
+        assert await set_audio_info(db, "nope", "{}") is False
+        run = await get_run(db, "r1")
+        assert run["audio_info_json"] == '{"format": "WAV"}' and run["audio_json"] is None
 
 
 async def _insert(db, run_id: str, created_at: str, status: str = "created") -> None:

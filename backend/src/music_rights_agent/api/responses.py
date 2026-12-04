@@ -123,7 +123,7 @@ SSE_STREAM = {
 
 # POST /runs/{run_id}/audio
 AUDIO_NOT_FOUND = {
-    404: _error("Unknown run, or audio similarity is off (detail `audio_disabled`).")
+    404: _error("Unknown run, or AUDIO_MODE is not `full` (detail `audio_disabled`).")
 }
 AUDIO_CONFLICT = {
     409: _error(
@@ -142,6 +142,24 @@ AUDIO_UNPROCESSABLE = {
         "model": AudioError,
         "description": "Too short, too long, unreadable, or not a multipart upload with a `file` "
         "field. `code` is too_short, too_long or unreadable.",
+    }
+}
+
+# POST /runs/{run_id}/audio-info (AUDIO_MODE=light); 413 and 415 are the ones above
+AUDIO_INFO_NOT_FOUND = {
+    404: _error("Unknown run, or AUDIO_MODE is not `light` (detail `audio_disabled`).")
+}
+AUDIO_INFO_CONFLICT = {
+    409: _error(
+        "The run is finished (done or error) or already has an audio file (detail "
+        "`audio_already_analysed`)."
+    )
+}
+AUDIO_INFO_UNPROCESSABLE = {
+    422: {
+        "model": AudioError,
+        "description": "Damaged, cut off or without audio, or not a multipart upload with a "
+        "`file` field. `code` is `unreadable`.",
     }
 }
 AUDIO_UNAVAILABLE = {
