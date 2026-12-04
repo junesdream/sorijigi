@@ -1,20 +1,34 @@
 import { PrintControls } from "@/components/report/print-controls";
 import { CheckCard } from "@/components/report/check-card";
+import { TodoChart } from "@/components/report/charts/todo-chart";
+import { UsageCharts } from "@/components/report/charts/usage-charts";
+import { ResultGlance } from "@/components/report/result-glance";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { components } from "@/lib/api-types";
+import { checkMetrics } from "@/lib/check-metrics";
 import { REPORT_STATUS_LABELS } from "@/lib/labels";
 
 type Report = components["schemas"]["Report"];
+type NodeUsage = components["schemas"]["NodeUsage"];
 
 function formatReviewedAt(value: string): string {
   return `${value.slice(0, 16).replace("T", " ")} UTC`;
 }
 
-// Read-only report, used for the draft (while the review is pending) and the final report.
-export function ReportView({ report }: { report: Report }) {
+// Read-only report (summary, charts, links to the check pages), used for the draft (while the
+// review is pending) and the final report.
+export function ReportView({
+  runId, report, usage = [],
+}: {
+  runId: string;
+  report: Report;
+  usage?: NodeUsage[];
+}) {
   const final = report.status !== "draft";
+  const checks = report.checks ?? [];
+  const metrics = checkMetrics(report, usage);
   const snapshots = Object.entries(report.policy_as_of ?? {});
   return (
     <Card className="w-full" data-testid="report">
@@ -52,9 +66,19 @@ export function ReportView({ report }: { report: Report }) {
             </AlertDescription>
           </Alert>
         )}
-        {(report.checks ?? []).map((result) => (
-          <CheckCard key={result.check} result={result} sourcesOpen={!final} />
-        ))}
+        {checks.length > 0 && (
+          <div className="flex flex-col gap-4 print:hidden">
+            <ResultGlance runId={runId} checks={checks} />
+            <TodoChart metrics={metrics} />
+            <UsageCharts metrics={metrics} />
+          </div>
+        )}
+        {/* Print: the full text of every check (on screen each check has its own page) */}
+        <div className="hidden flex-col gap-4 print:flex">
+          {checks.map((result) => (
+            <CheckCard key={result.check} result={result} sourcesOpen />
+          ))}
+        </div>
         {snapshots.length > 0 && (
           <p className="text-xs text-muted-foreground">
             Policy snapshots used: {snapshots.map(([file, asOf]) => `${file} (${asOf})`).join(", ")}

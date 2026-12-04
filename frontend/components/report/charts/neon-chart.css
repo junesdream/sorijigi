@@ -1,0 +1,22 @@
+/*
+ * Colours of the report charts. The stacked to-do chart uses violet + orange, which pass the
+ * dataviz palette validator on the card surface (dark mode: lightness band, colour-blind
+ * separation); time and cost are single series. Bars glow like the rest of the theme.
+ */
+.neon-chart {
+  --chart-actions: oklch(0.68 0.24 300);
+  --chart-conditions: oklch(0.68 0.17 60);
+  --chart-time: oklch(0.7 0.12 205);
+  --chart-cost: oklch(0.68 0.24 350);
+}
+
+.neon-chart .recharts-bar-rectangle path {
+  filter: drop-shadow(0 0 4px color-mix(in oklch, currentColor 60%, transparent));
+}
+.neon-chart .bar-actions { color: var(--chart-actions); }
+.neon-chart .bar-conditions { color: var(--chart-conditions); }
+.neon-chart .bar-time { color: var(--chart-time); }
+.neon-chart .bar-cost { color: var(--chart-cost); }
+
+/* The hovered bar lifts a little */
+.neon-chart .recharts-bar-rectangle:hover path { filter: brightness(1.25) drop-shadow(0 0 7px currentColor); }

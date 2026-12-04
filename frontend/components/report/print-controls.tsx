@@ -4,11 +4,11 @@ import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 
-// Opens every "Sources" section while printing (also for Ctrl/Cmd+P) and restores them after.
+// Opens every "details" and "Sources" fold while printing (also Ctrl/Cmd+P), restores them after.
 export function PrintControls() {
   useEffect(() => {
     let before: boolean[] = [];
-    const sources = () => [...document.querySelectorAll<HTMLDetailsElement>("details[data-sources]")];
+    const sources = () => [...document.querySelectorAll<HTMLDetailsElement>("details[data-print-open]")];
     const expand = () => {
       before = sources().map((details) => details.open);
       sources().forEach((details) => (details.open = true));

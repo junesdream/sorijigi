@@ -1,5 +1,8 @@
+import type { ReactNode } from "react";
+
 import { SafeMarkdown } from "@/components/safe-markdown";
 import { EvidenceItem } from "@/components/report/evidence-item";
+import { MonetizationIcon } from "@/components/report/monetization-icon";
 import { Badge } from "@/components/ui/badge";
 import { VerdictBadge } from "@/components/verdict-badge";
 import type { components } from "@/lib/api-types";
@@ -7,10 +10,43 @@ import { checkLabel, MONETIZATION_LABELS, VERDICT_LABELS } from "@/lib/labels";
 
 type CheckResult = components["schemas"]["CheckResult"];
 
-// One check of the report (the AI tool license or one platform). Sources are collapsed; the
-// draft shows them open because the reviewer needs them.
-export function CheckCard({ result, sourcesOpen }: { result: CheckResult; sourcesOpen: boolean }) {
+function Bullets({ title, items, testId }: { title: string; items: string[]; testId?: string }) {
+  return (
+    <div data-testid={testId}>
+      <p className="text-sm font-medium">{title}</p>
+      <ul className="list-disc pl-5 text-sm">
+        {items.map((item) => (
+          <li key={item}>
+            <SafeMarkdown>{item}</SafeMarkdown>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// The full text of one check (the AI tool license or one platform): verdict, reasoning,
+// monetization, to-dos and sources. The check page passes its checklist as `todos`, which then
+// replaces the two bullet lists and comes first; the print copy of the report shows the bullets.
+// Sources sit in a fold that printing opens (PrintControls, details[data-print-open]).
+export function CheckCard({
+  result, todos, sourcesOpen = false,
+}: {
+  result: CheckResult;
+  todos?: ReactNode;
+  sourcesOpen?: boolean;
+}) {
   const overridden = result.overridden_by_human && result.original_verdict;
+  const conditions = result.monetization_conditions ?? [];
+  const obligations = result.obligations ?? [];
+  const bullets = (
+    <>
+      {conditions.length > 0 && (
+        <Bullets title="Conditions for earning money" items={conditions} testId="monetization-conditions" />
+      )}
+      {obligations.length > 0 && <Bullets title="Required actions" items={obligations} />}
+    </>
+  );
   return (
     <section className="neon-box flex flex-col gap-3 rounded-lg p-4" data-check={result.check}>
       <div className="flex flex-wrap items-center gap-2">
@@ -31,32 +67,24 @@ export function CheckCard({ result, sourcesOpen }: { result: CheckResult; source
           adjusted automatically because required actions are listed.
         </p>
       )}
+      <p className="flex items-start gap-2 text-sm">
+        <MonetizationIcon monetization={result.monetization} />
+        <span>
+          <span className="text-muted-foreground">Monetization: </span>
+          {MONETIZATION_LABELS[result.monetization]}
+          <span className="text-muted-foreground">
+            {" "}
+            (you {result.intended_monetization ? "plan" : "do not plan"} to monetize)
+          </span>
+        </span>
+      </p>
+      {todos}
       <div className="text-sm">
         <SafeMarkdown>{result.reasoning}</SafeMarkdown>
       </div>
-      <p className="text-sm">
-        <span className="text-muted-foreground">Monetization: </span>
-        {MONETIZATION_LABELS[result.monetization]}
-        <span className="text-muted-foreground">
-          {" "}
-          (you {result.intended_monetization ? "plan" : "do not plan"} to monetize)
-        </span>
-      </p>
       {result.monetization_note && (
         <div className="text-sm text-muted-foreground">
           <SafeMarkdown>{result.monetization_note}</SafeMarkdown>
-        </div>
-      )}
-      {result.monetization_conditions && result.monetization_conditions.length > 0 && (
-        <div data-testid="monetization-conditions">
-          <p className="text-sm font-medium">Conditions for earning money</p>
-          <ul className="list-disc pl-5 text-sm">
-            {result.monetization_conditions.map((condition) => (
-              <li key={condition}>
-                <SafeMarkdown>{condition}</SafeMarkdown>
-              </li>
-            ))}
-          </ul>
         </div>
       )}
       {result.original_monetization && (
@@ -65,20 +93,9 @@ export function CheckCard({ result, sourcesOpen }: { result: CheckResult; source
           was adjusted automatically (see the note above).
         </p>
       )}
-      {result.obligations && result.obligations.length > 0 && (
-        <div>
-          <p className="text-sm font-medium">Required actions</p>
-          <ul className="list-disc pl-5 text-sm">
-            {result.obligations.map((obligation) => (
-              <li key={obligation}>
-                <SafeMarkdown>{obligation}</SafeMarkdown>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {!todos && bullets}
       {result.evidence && result.evidence.length > 0 ? (
-        <details open={sourcesOpen} data-sources className="group">
+        <details open={sourcesOpen} data-print-open data-sources>
           <summary className="cursor-pointer rounded text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             Sources ({result.evidence.length})
           </summary>

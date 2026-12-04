@@ -43,6 +43,16 @@ export const PLATFORM_LABELS: Record<Schemas["Platform"], string> = {
   soundcloud: "SoundCloud",
 };
 
+// Short names for chart axes, where the long ones would not fit under a bar.
+export const PLATFORM_SHORT_LABELS: Record<Schemas["Platform"], string> = {
+  youtube_channel: "YT channel",
+  youtube_music_cid: "YT Music",
+  spotify: "Spotify",
+  apple_music: "Apple",
+  deezer: "Deezer",
+  soundcloud: "SoundCloud",
+};
+
 // The order in which the backend runs the platform checks (PLATFORM_ORDER in
 // backend/src/music_rights_agent/graph/routing.py). A TypeScript union cannot be iterated, so the
 // order is the key order of PLATFORM_LABELS above, which matches the Platform enum there.
@@ -64,6 +74,10 @@ type CheckResult = Schemas["CheckResult"];
 // "license" is the AI tool's terms; every other check is one platform.
 export function checkLabel(check: CheckResult["check"]): string {
   return check === "license" ? "AI tool license" : PLATFORM_LABELS[check];
+}
+
+export function checkShortLabel(check: CheckResult["check"]): string {
+  return check === "license" ? "AI license" : PLATFORM_SHORT_LABELS[check];
 }
 
 export const MONETIZATION_LABELS: Record<CheckResult["monetization"], string> = {

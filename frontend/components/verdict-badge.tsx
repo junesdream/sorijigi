@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import type { components } from "@/lib/api-types";
 import { VERDICT_LABELS } from "@/lib/labels";
+import { VERDICT_TONES } from "@/lib/verdict-tones";
 
 type Verdict = components["schemas"]["Verdict"];
 
@@ -11,10 +12,11 @@ const VARIANTS: Record<Verdict, "default" | "secondary" | "destructive" | "outli
   unclear: "outline",
 };
 
-// Verdicts use the status colours: green = allowed, yellow = conditions, red = not allowed.
+// Green and yellow come from the shared verdict tones; red is the destructive badge, unclear
+// stays the plain outline.
 const TONES: Partial<Record<Verdict, string>> = {
-  allowed: "border-neon-green/60 bg-neon-green/15 text-neon-green",
-  allowed_with_conditions: "border-neon-yellow/60 bg-neon-yellow/15 text-neon-yellow",
+  allowed: VERDICT_TONES.allowed,
+  allowed_with_conditions: VERDICT_TONES.allowed_with_conditions,
 };
 
 export function VerdictBadge({ verdict }: { verdict: Verdict }) {

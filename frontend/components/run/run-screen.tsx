@@ -79,7 +79,7 @@ export function RunScreen({ runId }: { runId: string }) {
         />
         <RunBanner status={status} streaming={streaming} error={error} onReload={reload} />
       </div>
-      {view.report && <ReportView report={view.report} />}
+      {view.report && <ReportView runId={runId} report={view.report} usage={view.usage ?? []} />}
       {canPack && (
         <div className="w-full print:hidden">
           <UploadPackSection runId={runId} title={view.input.title} onRefused={reload} />
