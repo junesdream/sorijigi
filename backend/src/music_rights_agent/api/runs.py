@@ -1,17 +1,20 @@
 """Routes of an existing run (POST /runs is in run_create.py). Thin: logic lives in services."""
 
-from fastapi import APIRouter, HTTPException, Request, status
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Query, Request, status
 from sse_starlette import EventSourceResponse
 
 from music_rights_agent.api import responses
 from music_rights_agent.api.budget import ensure_catalog_budget
 from music_rights_agent.api.review import submit_review
+from music_rights_agent.api.run_list import build_run_list
 from music_rights_agent.api.run_view import build_run_view
 from music_rights_agent.api.streaming import run_events
 from music_rights_agent.api.upload_pack import get_upload_pack
 from music_rights_agent.schemas.report import Report
 from music_rights_agent.schemas.review import ReviewDecision
-from music_rights_agent.schemas.run import RunView
+from music_rights_agent.schemas.run import RunList, RunStatus, RunView
 from music_rights_agent.schemas.upload_pack import UploadPack
 from music_rights_agent.storage.rechecks import list_rechecks
 from music_rights_agent.storage.runs import get_run
@@ -24,6 +27,22 @@ async def _existing_run(request: Request, run_id: str) -> dict:
     if run is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "unknown run")
     return run
+
+
+@router.get("", response_model=RunList, responses={**responses.UNAUTHORIZED})
+async def list_run_history(
+    request: Request,
+    limit: Annotated[int, Query(ge=1, le=100, description="Runs per page.")] = 20,
+    offset: Annotated[int, Query(ge=0, description="Runs to skip (newest first).")] = 0,
+    run_status: Annotated[
+        RunStatus | None, Query(alias="status", description="Only this status.")
+    ] = None,
+) -> RunList:
+    """The run history, newest first: title, artist, status, a verdict per check and the cost.
+
+    Everyone with the shared access code sees every run (docs/design/security.md)."""
+    state = request.app.state
+    return await build_run_list(state.graph, state.db, state.settings, limit, offset, run_status)
 
 
 @router.get(

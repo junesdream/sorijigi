@@ -65,3 +65,29 @@ class RunView(BaseModel):
     # report is not changed: start a new run to check the track against the current policy.
     needs_recheck: bool = False
     recheck_reasons: list[RecheckReason] = Field(default_factory=list)
+
+
+class RunSummary(BaseModel):
+    """One line of the run history: who and what, how far, and the verdict per check."""
+
+    run_id: str
+    title: str
+    artist: str
+    status: RunStatus
+    # The report's checks once there is a report (they carry the reviewer's changes), otherwise
+    # the checks finished so far: one entry for the license and one per target platform.
+    verdicts: list[FindingSummary] = Field(default_factory=list)
+    total_cost_usd: float = 0.0
+    cost_complete: bool = True  # False: the total is a lower bound
+    needs_recheck: bool = False  # a cited policy changed after the report (see RunView)
+    catalog_id: str | None = None  # set when the run belongs to an uploaded catalog
+    created_at: datetime
+
+
+class RunList(BaseModel):
+    """A page of the run history, newest first. `total` counts all runs that match the filter."""
+
+    runs: list[RunSummary]
+    total: int
+    limit: int
+    offset: int

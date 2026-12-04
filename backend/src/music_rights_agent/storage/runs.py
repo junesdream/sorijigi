@@ -45,17 +45,34 @@ async def create_run(
         await db.commit()
 
 
+_RUN_KEYS = ("run_id", "input_json", "status", "created_at", "audio_json", "catalog_id")
+_RUN_COLUMNS = ", ".join(_RUN_KEYS)  # fixed names, never user input
+
+
 async def get_run(db: aiosqlite.Connection, run_id: str) -> dict | None:
     async with db.execute(
-        "SELECT run_id, input_json, status, created_at, audio_json, catalog_id "
-        "FROM runs WHERE run_id = ?",
-        (run_id,),
+        f"SELECT {_RUN_COLUMNS} FROM runs WHERE run_id = ?", (run_id,)
     ) as cursor:
         row = await cursor.fetchone()
-    if row is None:
-        return None
-    keys = ("run_id", "input_json", "status", "created_at", "audio_json", "catalog_id")
-    return dict(zip(keys, row, strict=True))
+    return None if row is None else dict(zip(_RUN_KEYS, row, strict=True))
+
+
+async def list_runs(
+    db: aiosqlite.Connection, limit: int, offset: int, status: RunStatus | None = None
+) -> tuple[list[dict], int]:
+    """A page of runs, newest first (run_id breaks ties), and how many runs match in all.
+
+    Same keys as get_run. `status` keeps only the runs in that status."""
+    where, args = ("WHERE status = ?", (status.value,)) if status else ("", ())
+    async with db.execute(f"SELECT COUNT(*) FROM runs {where}", args) as cursor:
+        total = (await cursor.fetchone())[0]
+    async with db.execute(
+        f"SELECT {_RUN_COLUMNS} FROM runs {where} "
+        "ORDER BY created_at DESC, run_id DESC LIMIT ? OFFSET ?",
+        (*args, limit, offset),
+    ) as cursor:
+        rows = await cursor.fetchall()
+    return [dict(zip(_RUN_KEYS, row, strict=True)) for row in rows], total
 
 
 async def done_run_ids(db: aiosqlite.Connection) -> list[str]:

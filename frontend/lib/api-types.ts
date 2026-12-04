@@ -11,7 +11,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * List Run History
+         * @description The run history, newest first: title, artist, status, a verdict per check and the cost.
+         *
+         *     Everyone with the shared access code sees every run (docs/design/security.md).
+         */
+        get: operations["list_run_history_runs_get"];
         put?: never;
         /** Post Run */
         post: operations["post_run_runs_post"];
@@ -827,6 +833,20 @@ export interface components {
             status: components["schemas"]["RunStatus"];
         };
         /**
+         * RunList
+         * @description A page of the run history, newest first. `total` counts all runs that match the filter.
+         */
+        RunList: {
+            /** Runs */
+            runs: components["schemas"]["RunSummary"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /**
          * RunStatus
          * @enum {string}
          */
@@ -841,6 +861,43 @@ export interface components {
             review_required: components["schemas"]["ReviewRequired"];
             done: components["schemas"]["Done"];
             error: components["schemas"]["ErrorEvent"];
+        };
+        /**
+         * RunSummary
+         * @description One line of the run history: who and what, how far, and the verdict per check.
+         */
+        RunSummary: {
+            /** Run Id */
+            run_id: string;
+            /** Title */
+            title: string;
+            /** Artist */
+            artist: string;
+            status: components["schemas"]["RunStatus"];
+            /** Verdicts */
+            verdicts?: components["schemas"]["FindingSummary"][];
+            /**
+             * Total Cost Usd
+             * @default 0
+             */
+            total_cost_usd: number;
+            /**
+             * Cost Complete
+             * @default true
+             */
+            cost_complete: boolean;
+            /**
+             * Needs Recheck
+             * @default false
+             */
+            needs_recheck: boolean;
+            /** Catalog Id */
+            catalog_id?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /**
          * RunView
@@ -1104,6 +1161,60 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_run_history_runs_get: {
+        parameters: {
+            query?: {
+                /** @description Runs per page. */
+                limit?: number;
+                /** @description Runs to skip (newest first). */
+                offset?: number;
+                /** @description Only this status. */
+                status?: components["schemas"]["RunStatus"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunList"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too many requests from this IP. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
     post_run_runs_post: {
         parameters: {
             query?: never;

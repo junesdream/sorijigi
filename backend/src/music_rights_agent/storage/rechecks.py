@@ -46,3 +46,14 @@ async def list_rechecks(db: aiosqlite.Connection, run_id: str) -> list[RecheckRe
         rows = await cursor.fetchall()
     keys = ("file", "source", "title", "check_id", "summary", "marked_at")
     return [RecheckReason(**dict(zip(keys, row, strict=True))) for row in rows]
+
+
+async def rechecked_run_ids(db: aiosqlite.Connection, run_ids: list[str]) -> set[str]:
+    """Which of these runs carry at least one mark (one query for a whole page of runs)."""
+    if not run_ids:
+        return set()
+    marks = ", ".join("?" * len(run_ids))  # placeholders only, the ids are bound
+    async with db.execute(
+        f"SELECT DISTINCT run_id FROM run_rechecks WHERE run_id IN ({marks})", run_ids
+    ) as cursor:
+        return {row[0] for row in await cursor.fetchall()}

@@ -9,6 +9,17 @@ from music_rights_agent.schemas.run import FindingSummary, RecheckReason, RunVie
 from music_rights_agent.schemas.track import TrackInput
 
 
+def check_verdicts(view: RunView) -> list[FindingSummary]:
+    """The report's checks once there is a report (they carry the reviewer's changes),
+    otherwise the checks finished so far."""
+    if view.report is not None:
+        return [
+            FindingSummary(check=c.check, verdict=c.verdict, monetization=c.monetization)
+            for c in view.report.checks
+        ]
+    return view.findings
+
+
 async def build_run_view(
     graph: Any, run: dict, settings: Settings, rechecks: list[RecheckReason] | None = None
 ) -> RunView:

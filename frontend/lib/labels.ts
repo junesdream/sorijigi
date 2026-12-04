@@ -92,6 +92,9 @@ const RUN_STATUS_BADGES: Record<RunStatus, { label: string; variant: BadgeVarian
   error: { label: "Error", variant: "destructive" },
 };
 
+// Every status, in the order of a run's life (the key order above), e.g. for a filter.
+export const RUN_STATUS_ORDER = Object.keys(RUN_STATUS_BADGES) as RunStatus[];
+
 // A finished run whose report the reviewer rejected shows as "Rejected".
 export function runStatusBadge(status: RunStatus, reportStatus?: Schemas["ReportStatus"]) {
   if (status === "done" && reportStatus === "rejected") {

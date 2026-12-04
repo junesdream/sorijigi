@@ -131,6 +131,7 @@ def test_every_runs_route_needs_the_code(make_client) -> None:
     runs = {(m, p) for m, p in _operations(client) if p.startswith(GUARDED_PREFIXES)}
     assert runs >= {
         ("POST", "/runs"),
+        ("GET", "/runs"),
         ("GET", "/runs/{run_id}"),
         ("GET", "/runs/{run_id}/stream"),
         ("POST", "/runs/{run_id}/review"),

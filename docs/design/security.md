@@ -173,7 +173,11 @@ Tracing is **on in the live service** (Railway sets `LANGSMITH_*`, project
 
 - **One shared access code.** Everyone who has it has the same access and can read every run
   (run ids are random but not secret per user). It cannot be revoked for a single person; rotate
-  `ACCESS_CODE` for all. It is sent in a header, so use HTTPS, and a browser `EventSource` cannot
+  `ACCESS_CODE` for all. `GET /runs` (the history page) makes this plain: it lists **all** runs of
+  the service, newest first, with title, artist, verdicts and cost, so everyone who has the code
+  sees what everybody else checked, including unreleased track titles. There is no per-user
+  history; treat the code like a team password and share it only with people who may see all
+  runs. It is sent in a header, so use HTTPS, and a browser `EventSource` cannot
   set it (the frontend must stream with `fetch`).
 - **The IP limits can be bypassed** with many IPs, and users behind one NAT share a limit (30
   requests a minute is generous for one person but not for a large group). The counters are per

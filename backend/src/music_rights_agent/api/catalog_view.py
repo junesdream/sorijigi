@@ -2,23 +2,11 @@
 
 from typing import Any
 
-from music_rights_agent.api.run_view import build_run_view
+from music_rights_agent.api.run_view import build_run_view, check_verdicts
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.catalog import CatalogTrack, CatalogView
-from music_rights_agent.schemas.run import FindingSummary, RunView
 from music_rights_agent.storage.catalogs import catalog_run_ids
 from music_rights_agent.storage.runs import get_run
-
-
-def _verdicts(view: RunView) -> list[FindingSummary]:
-    """The report's checks once there is a report (they carry the reviewer's changes),
-    otherwise the checks finished so far."""
-    if view.report is not None:
-        return [
-            FindingSummary(check=c.check, verdict=c.verdict, monetization=c.monetization)
-            for c in view.report.checks
-        ]
-    return view.findings
 
 
 async def build_catalog_view(graph: Any, db: Any, settings: Settings, catalog: dict) -> CatalogView:
@@ -36,7 +24,7 @@ async def build_catalog_view(graph: Any, db: Any, settings: Settings, catalog: d
                 artist=view.input.artist,
                 target_platforms=view.input.target_platforms,
                 status=view.status,
-                verdicts=_verdicts(view),
+                verdicts=check_verdicts(view),
                 total_cost_usd=view.total_cost_usd,
                 cost_complete=view.cost_complete,
             )

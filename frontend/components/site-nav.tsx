@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/catalog", label: "Catalog" },
+  { href: "/history", label: "History" },
   { href: "/policies", label: "Policy watcher" },
 ] as const;
 
@@ -26,14 +27,14 @@ function NavLinks({ isCurrent }: { isCurrent: (href: string) => boolean }) {
   );
 }
 
-// Same three links on every page; the current section is marked (a run page belongs to Home).
+// Same links on every page; the current section is marked (a run page belongs to Home).
 // usePathname() is only known at request time on a dynamic route (/runs/[id]), so the caller
 // wraps this in <Suspense fallback={<SiteNavFallback />}> (Cache Components).
 export function SiteNav() {
   const pathname = usePathname();
   const isCurrent = (href: string) =>
     href === "/"
-      ? !pathname.startsWith("/catalog") && !pathname.startsWith("/policies")
+      ? !LINKS.some((link) => link.href !== "/" && pathname.startsWith(link.href))
       : pathname === href || pathname.startsWith(`${href}/`);
   return <NavLinks isCurrent={isCurrent} />;
 }
