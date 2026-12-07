@@ -1,0 +1,108 @@
+import type { Page, Route } from "@playwright/test";
+
+// A small in-memory stand-in for the backend, enough for the pages under test. Every run it
+// creates is "done" (no stream, so nothing would call a model). It records what was sent, so a
+// test can say "one run was created", "the file was read once".
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "*",
+  "access-control-allow-methods": "*",
+};
+
+// A 2 second mono 16-bit WAV: the header is real, the samples are silence.
+export const WAV_SECONDS = 2;
+export function wavFile(seconds = WAV_SECONDS): Buffer {
+  const data = Buffer.alloc(22050 * 2 * seconds);
+  const header = Buffer.alloc(44);
+  header.write("RIFF", 0);
+  header.writeUInt32LE(36 + data.length, 4);
+  header.write("WAVEfmt ", 8);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20); // PCM
+  header.writeUInt16LE(1, 22); // mono
+  header.writeUInt32LE(22050, 24);
+  header.writeUInt32LE(22050 * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write("data", 36);
+  header.writeUInt32LE(data.length, 40);
+  return Buffer.concat([header, data]);
+}
+
+type Run = { run_id: string; input: Record<string, unknown>; audio_file: object | null };
+
+export type FakeApi = {
+  runsCreated: () => number;
+  audioReads: () => number;
+  catalogsCreated: () => number;
+};
+
+export async function useFakeApi(page: Page): Promise<FakeApi> {
+  const runs = new Map<string, Run>();
+  let catalogs = 0;
+  let audioReads = 0;
+
+  const json = (route: Route, body: unknown, status = 200) =>
+    route.fulfill({ status, headers: CORS, contentType: "application/json", body: JSON.stringify(body) });
+
+  await page.route(`${API}/**`, async (route) => {
+    const request = route.request();
+    const { pathname } = new URL(request.url());
+    const method = request.method();
+    if (method === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
+
+    if (pathname === "/health") return json(route, { status: "ok", audio_mode: "light" });
+    if (pathname === "/auth/check") return json(route, { ok: true });
+    if (pathname === "/runs" && method === "GET") {
+      return json(route, { runs: [], total: 0, limit: 20, offset: 0 });
+    }
+    if (pathname === "/runs" && method === "POST") {
+      const run_id = `run${runs.size + 1}`;
+      runs.set(run_id, { run_id, input: request.postDataJSON(), audio_file: null });
+      return json(route, { run_id, status: "created" }, 201);
+    }
+    const audio = pathname.match(/^\/runs\/([^/]+)\/audio-info$/);
+    if (audio && method === "POST") {
+      const run = runs.get(audio[1]);
+      if (!run) return json(route, { detail: "unknown run" }, 404);
+      audioReads += 1;
+      run.audio_file = {
+        format: "WAV", duration_s: WAV_SECONDS, sample_rate: 22050, channels: 1,
+        size_bytes: wavFile().length, tags: {}, note: "Similarity check needs full mode.",
+      };
+      return json(route, run.audio_file);
+    }
+    const one = pathname.match(/^\/runs\/([^/]+)$/);
+    if (one && method === "GET") {
+      const run = runs.get(one[1]);
+      if (!run) return json(route, { detail: "unknown run" }, 404);
+      return json(route, {
+        run_id: run.run_id, status: "done", created_at: "2026-12-05T10:00:00Z", input: run.input,
+        total_cost_usd: 0, cost_complete: true, needs_recheck: false, audio_file: run.audio_file,
+      });
+    }
+    if (pathname === "/catalogs" && method === "POST") {
+      catalogs += 1;
+      return json(route, { catalog_id: "cat1", budget_usd: 1, runs: [] }, 201);
+    }
+    if (pathname === "/catalogs/cat1") {
+      return json(route, {
+        catalog_id: "cat1", created_at: "2026-12-05T10:00:00Z", budget_usd: 1, total_cost_usd: 0,
+        cost_complete: true,
+        tracks: [{
+          row: 1, run_id: "run1", title: "Draft Song", artist: "Test Artist",
+          target_platforms: ["spotify"], status: "created", total_cost_usd: 0, cost_complete: true,
+        }],
+      });
+    }
+    return json(route, { detail: "not found" }, 404);
+  });
+
+  return {
+    runsCreated: () => runs.size,
+    audioReads: () => audioReads,
+    catalogsCreated: () => catalogs,
+  };
+}

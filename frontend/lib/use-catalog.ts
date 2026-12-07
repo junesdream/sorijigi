@@ -1,7 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { forgetCatalog, recallCatalog, rememberCatalog } from "@/lib/catalog-draft";
 import { fetchCatalog, type CatalogViewData } from "@/lib/fetch-catalog";
 import { openRunStream, type StreamOutcome } from "@/lib/run-stream";
 
@@ -26,8 +28,14 @@ function failureNote(outcome: Extract<StreamOutcome, { kind: "failed" }>): strin
 // its human review (the run is "waiting for review"), then the next one starts; reviewing is
 // done afterwards on the run page. At most one stream is open, and leaving the page stops it
 // (finished steps stay saved, the track is resumable).
+//
+// The catalog on show is remembered for the tab (sessionStorage): the "Catalog" link of the menu
+// has no `?id=`, and without this the upload form would come back and the CSV would have to be
+// uploaded again. The id of the URL wins over the remembered one. The page is only rendered in
+// the browser (access gate), so reading it in the initial state is safe.
 export function useCatalog(initialId: string | null) {
-  const [catalogId, setCatalogId] = useState(initialId);
+  const router = useRouter();
+  const [catalogId, setCatalogId] = useState(() => initialId ?? recallCatalog());
   const [view, setView] = useState<CatalogViewData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
@@ -66,6 +74,10 @@ export function useCatalog(initialId: string | null) {
 
   useEffect(() => {
     if (!catalogId) return;
+    rememberCatalog(catalogId);
+    // Restored without an id in the URL: put it there (replace, no new history entry), so a
+    // reload or a shared link shows the same catalog.
+    if (!initialId) router.replace(`/catalog?id=${catalogId}`, { scroll: false });
     let cancelled = false;
     void fetchCatalog(catalogId).then((result) => {
       if (cancelled) return;
@@ -75,7 +87,7 @@ export function useCatalog(initialId: string | null) {
     return () => {
       cancelled = true;
     };
-  }, [catalogId]);
+  }, [catalogId, initialId, router]);
 
   useEffect(
     () => () => {
@@ -95,6 +107,7 @@ export function useCatalog(initialId: string | null) {
 
   const reset = useCallback(() => {
     if (busy.current) return;
+    forgetCatalog();
     setCatalogId(null);
     setView(null);
     setLoadError(null);

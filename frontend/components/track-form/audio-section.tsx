@@ -5,15 +5,21 @@ import { useState, type ChangeEvent } from "react";
 import { AudioPlayer } from "@/components/audio/audio-player";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { formatBytes } from "@/lib/format";
+import type { AudioMeta } from "@/lib/track-draft";
 
 export const AUDIO_MAX_BYTES = 20 * 1024 * 1024; // only to save a round trip: the server decides
 
 // AUDIO_MODE=light: an optional audio file. It is played here from the browser (nothing is
 // uploaded for that); the form sends it right after the run is created.
+//
+// `previous`: the file of a restored draft. The draft keeps no file (only its name and size), so
+// the section says so and asks for the file again.
 export function AudioSection({
-  file, onChange, disabled,
+  file, previous, onChange, disabled,
 }: {
   file: File | null;
+  previous: AudioMeta | null;
   onChange: (file: File | null) => void;
   disabled: boolean;
 }) {
@@ -44,6 +50,12 @@ export function AudioSection({
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
+        </p>
+      )}
+      {!file && previous && (
+        <p className="text-sm text-muted-foreground" data-testid="audio-draft-note">
+          Your saved draft had “{previous.name}” ({formatBytes(previous.size)}). A draft does not
+          keep the file: pick it again to include it.
         </p>
       )}
       {file && <AudioPlayer file={file} />}

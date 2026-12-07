@@ -8,6 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { EXAMPLE_CSV_FILENAME, EXAMPLE_CSV_HREF } from "@/lib/catalog-example";
+import {
+  clearCsvDraft, csvDraftToFile, loadCsvDraft, saveCsvDraft,
+} from "@/lib/catalog-draft";
+import { formatBytes } from "@/lib/format";
 import { submitCatalog, type CatalogRowIssue } from "@/lib/submit-catalog";
 import { Equalizer } from "@/components/equalizer";
 
@@ -21,19 +25,31 @@ function issueText({ row, field, message }: CatalogRowIssue): string {
 }
 
 // Step 1 of a catalog: a CSV with one row per track (max 20), checked as a whole by the server.
+// The picked file is kept as a draft (its text, in sessionStorage) until the catalog exists, so
+// leaving the page does not lose it. The gate renders this only in the browser.
 export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string) => void }) {
-  const [file, setFile] = useState<File | null>(null);
+  const [file, setFile] = useState<File | null>(() => {
+    const draft = loadCsvDraft();
+    return draft ? csvDraftToFile(draft) : null;
+  });
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
 
-  function pick(event: ChangeEvent<HTMLInputElement>) {
+  async function pick(event: ChangeEvent<HTMLInputElement>) {
     const picked = event.target.files?.[0] ?? null;
+    const tooLarge = picked !== null && picked.size > MAX_BYTES;
     setFile(picked);
     setProblem(
-      picked && picked.size > MAX_BYTES
-        ? { message: "The file is too large. The limit is 128 KiB.", issues: [] }
-        : null,
+      tooLarge ? { message: "The file is too large. The limit is 128 KiB.", issues: [] } : null,
     );
+    if (picked && !tooLarge) saveCsvDraft({ name: picked.name, text: await picked.text() });
+    else clearCsvDraft();
+  }
+
+  function remove() {
+    setFile(null);
+    setProblem(null);
+    clearCsvDraft();
   }
 
   async function submit(event: FormEvent) {
@@ -43,6 +59,7 @@ export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string
     setBusy(true);
     const result = await submitCatalog(file);
     if (result.kind === "created") {
+      clearCsvDraft();
       onCreated(result.catalogId); // this card is replaced by the overview
       return;
     }
@@ -91,6 +108,16 @@ export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string
               onChange={pick}
               disabled={busy}
             />
+            {file && (
+              <p className="flex flex-wrap items-center gap-2 text-sm" data-testid="catalog-selected">
+                <span>
+                  Selected: {file.name} ({formatBytes(file.size)})
+                </span>
+                <Button type="button" variant="ghost" size="sm" onClick={remove} disabled={busy}>
+                  Remove
+                </Button>
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" disabled={!file || busy || file.size > MAX_BYTES}>

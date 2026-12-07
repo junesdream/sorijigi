@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { AiToolSection } from "@/components/track-form/ai-tool-section";
@@ -18,24 +18,62 @@ import { Separator } from "@/components/ui/separator";
 import { rememberAudio } from "@/lib/audio-preview";
 import { submitAudioInfo } from "@/lib/submit-audio";
 import { submitTrack } from "@/lib/submit-track";
+import {
+  clearTrackDraft, loadTrackDraft, saveTrackDraft, type AudioMeta,
+} from "@/lib/track-draft";
 import { EMPTY_VALUES, EXAMPLE_VALUES, type FormValues } from "@/lib/track-form-values";
 import { useAudioMode } from "@/lib/use-audio-mode";
 import { Equalizer } from "@/components/equalizer";
 
+// The form is a draft until it is sent: every change is kept in sessionStorage, so leaving the
+// page (or a reload) does not lose it, and it is cleared once the run exists. The audio file
+// cannot be kept, only its name and size, so the form asks for the file again.
 export function TrackForm() {
   const router = useRouter();
-  const form = useForm<FormValues>({ defaultValues: EMPTY_VALUES });
+  // The gate renders this only in the browser, so reading the draft here cannot mismatch the
+  // server HTML.
+  const [draft] = useState(loadTrackDraft);
+  const form = useForm<FormValues>({ defaultValues: draft?.values ?? EMPTY_VALUES });
   const [alerts, setAlerts] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
   const audioMode = useAudioMode();
   const [audio, setAudio] = useState<File | null>(null);
-  const { handleSubmit, reset, setError, clearErrors } = form;
+  const [audioMeta, setAudioMeta] = useState<AudioMeta | null>(draft?.audio ?? null);
+  const { handleSubmit, reset, setError, clearErrors, subscribe, getValues } = form;
+
+  useEffect(() => {
+    // subscribe (not watch) keeps the draft up to date without re-rendering the form
+    return subscribe({
+      formState: { values: true },
+      callback: ({ values }) => saveTrackDraft(values, audioMeta),
+    });
+  }, [subscribe, audioMeta]);
+  useEffect(() => saveTrackDraft(getValues(), audioMeta), [getValues, audioMeta]);
+
+  // Next keeps this page mounted (hidden) while the run page is shown and runs the cleanup of
+  // its effects when it is hidden. "redirecting" must end then, so that coming back shows a
+  // usable form. (Comparing usePathname() during render was racy: a hidden page may not render
+  // the new path before the person is back.)
+  useEffect(() => () => setRedirecting(false), []);
+
+  function pickAudio(file: File | null) {
+    setAudio(file);
+    setAudioMeta(file ? { name: file.name, size: file.size } : null);
+  }
+
+  function clearForm() {
+    reset(EMPTY_VALUES);
+    pickAudio(null);
+    setAlerts([]);
+    clearTrackDraft();
+  }
 
   async function onSubmit(values: FormValues) {
     setAlerts([]);
     clearErrors();
     const result = await submitTrack(values);
     if (result.kind === "created") {
+      clearTrackDraft(); // the run exists: sending the same form again would make a second one
       setRedirecting(true); // stay disabled until the next page has taken over
       if (audio && audioMode === "light") {
         // The run exists either way. If reading the file fails, the run page shows why and
@@ -43,6 +81,9 @@ export function TrackForm() {
         const sent = await submitAudioInfo(result.runId, audio);
         rememberAudio(result.runId, audio, sent.kind === "error" ? sent.message : undefined);
       }
+      reset(EMPTY_VALUES);
+      pickAudio(null);
+      clearTrackDraft();
       router.push(`/runs/${result.runId}`);
     } else if (result.kind === "invalid") {
       for (const [name, message] of Object.entries(result.fieldErrors)) {
@@ -82,7 +123,7 @@ export function TrackForm() {
             <Separator />
             <NotesSection />
             {audioMode === "light" && (
-              <AudioSection file={audio} onChange={setAudio} disabled={busy} />
+              <AudioSection file={audio} previous={audioMeta} onChange={pickAudio} disabled={busy} />
             )}
             <div className="flex gap-3">
               <Button type="submit" disabled={busy}>
@@ -98,6 +139,9 @@ export function TrackForm() {
                 }}
               >
                 Load example
+              </Button>
+              <Button type="button" variant="ghost" disabled={busy} onClick={clearForm}>
+                Clear form
               </Button>
             </div>
           </form>

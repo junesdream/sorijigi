@@ -52,6 +52,12 @@ docs/             # design, evaluation, images
   clears the stored code). Streaming uses `@microsoft/fetch-event-source`, not `EventSource`
   (it cannot send headers).
 - Keep files under ~300 lines (generated `lib/api-types.ts` and `components/ui/` excepted).
+- What the person typed survives leaving a page: forms keep a draft in sessionStorage
+  (`lib/session-draft.ts`) until they are sent. Files cannot be kept: say so and ask again.
+- Internal links are Next `Link`s in the same tab (the access code lives in sessionStorage, which
+  a new tab does not share); only external links use `target="_blank"`.
+- Browser behaviour is tested in `frontend/e2e/` (Playwright, `e2e/fake-api.ts` stands in for the
+  backend: no LLM, no cost).
 
 ## Audio references (optional)
 
@@ -81,4 +87,5 @@ cd backend && uv run uvicorn music_rights_agent.api.main:app --reload
 cd frontend && npm run dev
 cd frontend && npm run lint
 cd frontend && npm run build
+cd frontend && npm run test:e2e   # Playwright, fake API: needs only `npm run dev`
 ```
