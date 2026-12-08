@@ -36,21 +36,43 @@ test("the example notice stays after a reload and is gone once the form was sent
   await expect(page.getByTestId("example-notice")).toHaveCount(0);
 });
 
-test("the footer name RainbowDev is in rainbow colours like SORIJIGI", async ({ page }) => {
+test("the footer shows 소리지기 like the header title, and RainbowDev in rainbow, not bold", async ({ page }) => {
   await setupFakeApi(page);
   await signIn(page);
   const footer = page.locator("footer");
   const style = (name: string) =>
     footer.getByText(name, { exact: true }).evaluate((el) => {
       const css = getComputedStyle(el);
-      return { image: css.backgroundImage, clip: css.backgroundClip, colour: css.color };
+      return {
+        image: css.backgroundImage, clip: css.backgroundClip, colour: css.color,
+        font: css.fontFamily, weight: css.fontWeight,
+      };
     });
-  const wordmark = await style("SORIJIGI");
+  // the footer name is the Hangul title of the header: same font, same rainbow
+  const title = await page
+    .getByRole("heading", { name: "소리지기" })
+    .evaluate((el) => {
+      const css = getComputedStyle(el);
+      return { image: css.backgroundImage, clip: css.backgroundClip, colour: css.color,
+        font: css.fontFamily, weight: css.fontWeight };
+    });
+  const wordmark = await style("소리지기");
+  expect(wordmark.font).toBe(title.font);
+  expect(wordmark.image).toContain("linear-gradient");
+  expect(wordmark.image).toBe(title.image);
+  expect(wordmark.clip).toBe("text");
+  expect(wordmark.colour).toBe(title.colour);
+  expect(wordmark.weight).toBe(title.weight);
+  await expect(footer).not.toContainText("SORIJIGI"); // the Latin wordmark is gone from the footer
+
+  // RainbowDev: the same rainbow, but the weight of the text beside it (not bold)
   const author = await style("RainbowDev");
-  expect(author.image).toContain("linear-gradient");
+  const plain = await style("Not legal advice");
   expect(author.image).toBe(wordmark.image); // the same gradient
   expect(author.clip).toBe("text");
   expect(author.colour).toBe(wordmark.colour); // transparent: the gradient is the text colour
+  expect(author.weight).toBe(plain.weight);
+  expect(Number(author.weight)).toBeLessThan(600);
   // still a link to the author's page, opened in a new tab (external)
   await expect(footer.getByRole("link", { name: "RainbowDev" })).toHaveAttribute("target", "_blank");
 });

@@ -3,17 +3,18 @@
 import { BulkApprove } from "@/components/catalog/bulk-approve";
 import { CatalogControls } from "@/components/catalog/catalog-controls";
 import { CatalogTable } from "@/components/catalog/catalog-table";
-import { CatalogUploadCard } from "@/components/catalog/catalog-upload-card";
+import { CatalogStart } from "@/components/catalog/catalog-start";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useCatalog } from "@/lib/use-catalog";
 import { Loading } from "@/components/equalizer";
 
-// The catalog page: upload first, then the overview with the queue that checks every track.
+// The catalog page: the album form first (the CSV upload is folded away), then the overview with
+// the queue that checks every track.
 export function CatalogScreen({ initialId }: { initialId: string | null }) {
   const catalog = useCatalog(initialId);
 
-  if (!catalog.catalogId) return <CatalogUploadCard onCreated={catalog.open} />;
+  if (!catalog.catalogId) return <CatalogStart onCreated={catalog.open} />;
 
   if (!catalog.view) {
     return catalog.loadError ? (
@@ -21,7 +22,7 @@ export function CatalogScreen({ initialId }: { initialId: string | null }) {
         <AlertDescription className="flex flex-col items-start gap-3">
           <p>{catalog.loadError}</p>
           <Button variant="outline" size="sm" onClick={catalog.reset}>
-            Upload a catalog
+            Start a new catalog
           </Button>
         </AlertDescription>
       </Alert>

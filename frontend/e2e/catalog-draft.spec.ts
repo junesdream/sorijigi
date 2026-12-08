@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { setupFakeApi } from "./fake-api";
-import { menu, signIn, visitOtherPages } from "./helpers";
+import { menu, openCsvUpload, signIn, visitOtherPages } from "./helpers";
 
 const CSV = {
   name: "tracks.csv",
@@ -15,6 +15,7 @@ const CSV = {
 
 async function createCatalog(page: import("@playwright/test").Page) {
   await signIn(page, "/catalog");
+  await openCsvUpload(page);
   await page.locator("#catalog-file").setInputFiles(CSV);
   await page.getByRole("button", { name: "Create catalog" }).click();
   await expect(page.getByTestId("catalog-table")).toBeVisible();
@@ -26,7 +27,7 @@ test("the catalog is still there after visiting other pages and using the Catalo
   await visitOtherPages(page);
   await menu(page, "Catalog");
   await expect(page.getByTestId("catalog-table")).toBeVisible();
-  await expect(page.getByTestId("catalog-upload")).toHaveCount(0);
+  await expect(page.getByTestId("album-form")).toHaveCount(0);
   expect(api.catalogsCreated()).toBe(1);
 });
 
@@ -49,34 +50,37 @@ test("the Catalog link after a full page load puts the id back into the URL", as
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("Upload another file leaves the old catalog behind", async ({ page }) => {
+test("New catalog leaves the old catalog behind", async ({ page }) => {
   await setupFakeApi(page);
   await createCatalog(page);
-  await page.getByRole("button", { name: "Upload another file" }).click();
-  await expect(page.getByTestId("catalog-upload")).toBeVisible();
+  await page.getByRole("button", { name: "New catalog" }).click();
+  await expect(page.getByTestId("album-form")).toBeVisible();
   await page.goto("/catalog");
-  await expect(page.getByTestId("catalog-upload")).toBeVisible();
+  await expect(page.getByTestId("album-form")).toBeVisible();
 });
 
 test("a picked CSV is kept as a draft until the catalog is created", async ({ page }) => {
   const api = await setupFakeApi(page);
   await signIn(page, "/catalog");
+  await openCsvUpload(page);
   await page.locator("#catalog-file").setInputFiles(CSV);
   await expect(page.getByTestId("catalog-selected")).toContainText("tracks.csv");
   await page.reload();
+  // the fold is open again because a CSV was picked
   await expect(page.getByTestId("catalog-selected")).toContainText("tracks.csv");
   await page.getByRole("button", { name: "Create catalog" }).click(); // sends the restored file
   await expect(page.getByTestId("catalog-table")).toBeVisible();
   expect(api.catalogsCreated()).toBe(1);
-  await page.getByRole("button", { name: "Upload another file" }).click();
+  await page.getByRole("button", { name: "New catalog" }).click();
   await expect(page.getByTestId("catalog-selected")).toHaveCount(0); // the draft was cleared
 });
 
 test("Remove drops the picked CSV and its draft", async ({ page }) => {
   await setupFakeApi(page);
   await signIn(page, "/catalog");
+  await openCsvUpload(page);
   await page.locator("#catalog-file").setInputFiles(CSV);
-  await page.getByRole("button", { name: "Remove" }).click();
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
   await page.reload();
   await expect(page.getByTestId("catalog-selected")).toHaveCount(0);
 });

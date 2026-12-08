@@ -33,6 +33,13 @@ export function wavFile(seconds = WAV_SECONDS): Buffer {
   return Buffer.concat([header, data]);
 }
 
+// The file part of a multipart upload: what lies between the blank line after the part headers
+// and the next boundary.
+function csvOf(body: Buffer | null): string | null {
+  const match = body?.toString("utf8").match(/\r\n\r\n([\s\S]*?)\r\n--/);
+  return match ? match[1] : null;
+}
+
 type Run = { run_id: string; input: Record<string, unknown>; audio_file: object | null };
 
 export type FakeApi = {
@@ -40,6 +47,7 @@ export type FakeApi = {
   runsCreated: () => number;
   audioReads: () => number;
   catalogsCreated: () => number;
+  catalogCsv: () => string | null; // the CSV of the last POST /catalogs
 };
 
 // `report`: every run the fake API serves has this report (a finished run), else no report.
@@ -49,6 +57,7 @@ export async function setupFakeApi(
 ): Promise<FakeApi> {
   const runs = new Map<string, Run>();
   let catalogs = 0;
+  let lastCsv: string | null = null;
   let audioReads = 0;
 
   const json = (route: Route, body: unknown, status = 200) =>
@@ -96,6 +105,7 @@ export async function setupFakeApi(
     }
     if (pathname === "/catalogs" && method === "POST") {
       catalogs += 1;
+      lastCsv = csvOf(request.postDataBuffer());
       return json(route, { catalog_id: "cat1", budget_usd: 1, runs: [] }, 201);
     }
     if (pathname === "/catalogs/cat1") {
@@ -116,5 +126,6 @@ export async function setupFakeApi(
     runsCreated: () => runs.size,
     audioReads: () => audioReads,
     catalogsCreated: () => catalogs,
+    catalogCsv: () => lastCsv,
   };
 }

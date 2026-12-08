@@ -42,7 +42,7 @@ export function CatalogControls({
           ) : (
             <>
               <Button variant="outline" onClick={onNew}>
-                Upload another file
+                New catalog
               </Button>
               {queued > 0 && (
                 <Button onClick={onRun}>

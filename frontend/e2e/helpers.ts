@@ -32,6 +32,15 @@ export async function menu(page: Page, name: string) {
   await expect(link).toHaveAttribute("aria-current", "page");
 }
 
+// The CSV upload of the catalog page is folded away ("Advanced"): open it if it is closed.
+export async function openCsvUpload(page: Page) {
+  const advanced = page.getByTestId("catalog-advanced");
+  if ((await advanced.getAttribute("open")) === null) {
+    await advanced.getByText("Advanced: upload a CSV").click();
+  }
+  await expect(page.getByTestId("catalog-upload")).toBeVisible();
+}
+
 // Visit enough other pages that Next drops the home page from its cache of kept pages (a plain
 // "away and back" keeps it, so that alone would not show the bug).
 export async function visitOtherPages(page: Page) {

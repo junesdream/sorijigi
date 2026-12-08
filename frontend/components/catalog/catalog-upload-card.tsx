@@ -2,7 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { CatalogProblem, problemOf, type Problem } from "@/components/catalog/catalog-problem";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -12,19 +12,13 @@ import {
   clearCsvDraft, csvDraftToFile, loadCsvDraft, saveCsvDraft,
 } from "@/lib/catalog-draft";
 import { formatBytes } from "@/lib/format";
-import { submitCatalog, type CatalogRowIssue } from "@/lib/submit-catalog";
+import { submitCatalog } from "@/lib/submit-catalog";
 import { Equalizer } from "@/components/equalizer";
 
 const MAX_BYTES = 128 * 1024; // only to save a round trip: the server decides
 
-type Problem = { message: string; issues: CatalogRowIssue[] };
-
-function issueText({ row, field, message }: CatalogRowIssue): string {
-  const where = row === 0 ? "File" : `Row ${row}`;
-  return `${where}${field ? ` · ${field}` : ""}: ${message}`;
-}
-
-// Step 1 of a catalog: a CSV with one row per track (max 20), checked as a whole by the server.
+// The advanced way to start a catalog: a CSV with one row per track (max 20), checked as a whole
+// by the server. The album form builds the same kind of file.
 // The picked file is kept as a draft (its text, in sessionStorage) until the catalog exists, so
 // leaving the page does not lose it. The gate renders this only in the browser.
 export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string) => void }) {
@@ -38,11 +32,14 @@ export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string
   async function pick(event: ChangeEvent<HTMLInputElement>) {
     const picked = event.target.files?.[0] ?? null;
     const tooLarge = picked !== null && picked.size > MAX_BYTES;
+    // Read the file first and show it as selected only once its draft is saved: a reload right
+    // after "Selected: ..." appears must find the draft (the Advanced fold opens for it).
+    const text = picked && !tooLarge ? await picked.text() : null;
     setFile(picked);
     setProblem(
       tooLarge ? { message: "The file is too large. The limit is 128 KiB.", issues: [] } : null,
     );
-    if (picked && !tooLarge) saveCsvDraft({ name: picked.name, text: await picked.text() });
+    if (picked && text !== null) saveCsvDraft({ name: picked.name, text });
     else clearCsvDraft();
   }
 
@@ -64,17 +61,13 @@ export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string
       return;
     }
     setBusy(false);
-    setProblem(
-      result.kind === "rejected"
-        ? { message: result.detail, issues: result.errors }
-        : { message: result.message, issues: [] },
-    );
+    setProblem(problemOf(result));
   }
 
   return (
     <Card className="w-full" data-testid="catalog-upload">
       <CardHeader>
-        <CardTitle>Upload a catalog</CardTitle>
+        <CardTitle>Upload a CSV</CardTitle>
         <CardDescription>
           Check a whole release at once: a CSV with one row per track, up to 20 tracks. The columns
           are the fields of the single-track form. Separate several values in one cell with{" "}
@@ -85,20 +78,7 @@ export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="flex flex-col gap-4">
-          {problem && (
-            <Alert variant="destructive" data-testid="catalog-problem">
-              <AlertTitle>{problem.message}</AlertTitle>
-              {problem.issues.length > 0 && (
-                <AlertDescription>
-                  <ul className="list-disc pl-5">
-                    {problem.issues.map((issue, index) => (
-                      <li key={index}>{issueText(issue)}</li>
-                    ))}
-                  </ul>
-                </AlertDescription>
-              )}
-            </Alert>
-          )}
+          {problem && <CatalogProblem problem={problem} />}
           <div className="flex flex-col gap-2">
             <Label htmlFor="catalog-file">CSV file</Label>
             <Input
