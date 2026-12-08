@@ -52,3 +52,32 @@ export function makeReport(licenseMonetization: Monetization) {
     status: "approved",
   };
 }
+
+type Verdict = "allowed" | "allowed_with_conditions" | "not_allowed" | "unclear";
+
+// A draft report (waiting for its review) for the bulk approval: the license, Spotify and
+// YouTube with the verdicts given. `error` puts a failed-check message on one check.
+export function makeDraftReport(spec: {
+  license?: Monetization;
+  verdicts?: Partial<Record<"license" | "spotify" | "youtube_channel", Verdict>>;
+  platformMonetization?: Partial<Record<"spotify" | "youtube_channel", Monetization>>;
+  monetize?: boolean; // does the person want to earn money (default yes)
+  error?: "license" | "spotify" | "youtube_channel";
+}) {
+  const report = makeReport(spec.license ?? "allowed");
+  const checks = report.checks.map((result) => {
+    const name = result.check as "license" | "spotify" | "youtube_channel";
+    return {
+      ...result,
+      verdict: spec.verdicts?.[name] ?? "allowed",
+      monetization:
+        name === "license" ? (spec.license ?? "allowed") : (spec.platformMonetization?.[name] ?? "allowed"),
+      monetization_conditions: [],
+      obligations: [],
+      original_monetization: undefined,
+      error: spec.error === name ? "The check stopped: a fixed error text." : undefined,
+    };
+  });
+  const track = { ...report.track, monetize: spec.monetize ?? true };
+  return { ...report, track, checks, status: "draft" };
+}

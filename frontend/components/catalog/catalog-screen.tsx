@@ -1,5 +1,6 @@
 "use client";
 
+import { BulkApprove } from "@/components/catalog/bulk-approve";
 import { CatalogControls } from "@/components/catalog/catalog-controls";
 import { CatalogTable } from "@/components/catalog/catalog-table";
 import { CatalogUploadCard } from "@/components/catalog/catalog-upload-card";
@@ -42,6 +43,7 @@ export function CatalogScreen({ initialId }: { initialId: string | null }) {
         onStop={catalog.stop}
         onNew={catalog.reset}
       />
+      <BulkApprove view={catalog.view} running={catalog.running} onDone={catalog.reload} />
       <CatalogTable view={catalog.view} currentRunId={catalog.currentRunId} />
       {catalog.loadError && (
         <Alert variant="destructive">

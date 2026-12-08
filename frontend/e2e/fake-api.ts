@@ -1,5 +1,7 @@
 import type { Page, Route } from "@playwright/test";
 
+import type { RecordedReview, ReviewCatalog } from "./review-catalog";
+
 // A small in-memory stand-in for the backend, enough for the pages under test. Every run it
 // creates is "done" (no stream, so nothing would call a model). It records what was sent, so a
 // test can say "one run was created", "the file was read once".
@@ -34,13 +36,17 @@ export function wavFile(seconds = WAV_SECONDS): Buffer {
 type Run = { run_id: string; input: Record<string, unknown>; audio_file: object | null };
 
 export type FakeApi = {
+  reviews: () => RecordedReview[]; // POST /runs/{id}/review calls, when a review catalog is served
   runsCreated: () => number;
   audioReads: () => number;
   catalogsCreated: () => number;
 };
 
 // `report`: every run the fake API serves has this report (a finished run), else no report.
-export async function setupFakeApi(page: Page, report?: object): Promise<FakeApi> {
+// `review`: a catalog whose tracks wait for their review (see review-catalog.ts).
+export async function setupFakeApi(
+  page: Page, report?: object, review?: ReviewCatalog,
+): Promise<FakeApi> {
   const runs = new Map<string, Run>();
   let catalogs = 0;
   let audioReads = 0;
@@ -53,6 +59,8 @@ export async function setupFakeApi(page: Page, report?: object): Promise<FakeApi
     const { pathname } = new URL(request.url());
     const method = request.method();
     if (method === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
+    const reviewed = review?.handle(pathname, method, method === "POST" ? request.postDataJSON() : null);
+    if (reviewed) return json(route, reviewed.body, reviewed.status);
 
     if (pathname === "/health") return json(route, { status: "ok", audio_mode: "light" });
     if (pathname === "/auth/check") return json(route, { ok: true });
@@ -104,6 +112,7 @@ export async function setupFakeApi(page: Page, report?: object): Promise<FakeApi
   });
 
   return {
+    reviews: () => review?.reviews() ?? [],
     runsCreated: () => runs.size,
     audioReads: () => audioReads,
     catalogsCreated: () => catalogs,

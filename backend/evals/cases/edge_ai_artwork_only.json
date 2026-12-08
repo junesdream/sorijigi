@@ -1,0 +1,62 @@
+{
+  "id": "edge_ai_artwork_only",
+  "description": "Only the artwork is AI (Midjourney), all audio parts are human: edge case for over-flagging, on YouTube, Spotify and Apple Music",
+  "input": {
+    "title": "Artwork Only Song",
+    "artist": "Test Artist",
+    "ai_tool": "other",
+    "ai_tool_other_name": "Midjourney",
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "is_remix": false,
+    "ai_parts": [
+      "artwork"
+    ],
+    "human_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental",
+      "mixing_mastering"
+    ],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "youtube_channel",
+      "spotify",
+      "apple_music"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "unclear",
+      "key_action": "Check Midjourney's own terms for commercial rights (not in corpus)",
+      "evidence_file": null,
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
+    },
+    "youtube_channel": {
+      "verdict": "allowed",
+      "key_action": "No AI disclosure needed for AI artwork alone (production assistance, not music)",
+      "evidence_file": "youtube_altered_content.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
+    },
+    "spotify": {
+      "verdict": "allowed",
+      "key_action": "No action needed: AI credits cover audio only, not artwork",
+      "evidence_file": "spotify_ai_credits_provider.md",
+      "expected_monetization": "allowed",
+      "monetization_label_status": "confirmed"
+    },
+    "apple_music": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Deliver the ai_transparency tag Artwork",
+      "evidence_file": "apple_music_spec.md",
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
+    }
+  }
+}

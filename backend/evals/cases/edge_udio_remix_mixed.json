@@ -1,0 +1,53 @@
+{
+  "id": "edge_udio_remix_mixed",
+  "description": "Udio remix with mixed AI and human parts (composition in both lists), on SoundCloud and Deezer; the remix aspect has no snapshot evidence",
+  "input": {
+    "title": "Udio Remix Mix",
+    "artist": "Test Artist",
+    "ai_tool": "udio",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "is_remix": true,
+    "ai_parts": [
+      "composition",
+      "vocals"
+    ],
+    "human_parts": [
+      "composition",
+      "lyrics",
+      "mixing_mastering"
+    ],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "soundcloud",
+      "deezer"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "not_allowed",
+      "key_action": "Do not download or distribute Udio output; no commercial use",
+      "evidence_file": "udio_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
+    },
+    "soundcloud": {
+      "verdict": "allowed",
+      "key_action": "Do not present the track as human-made; a 100% GenAI track would not be eligible for monetization",
+      "evidence_file": "soundcloud_community_guidelines.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
+    },
+    "deezer": {
+      "verdict": "allowed",
+      "key_action": "No action needed; expect an AI tag and no recommendations, avoid fraudulent streams",
+      "evidence_file": "deezer_ai_labelling.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
+    }
+  }
+}
