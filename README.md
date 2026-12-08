@@ -1,13 +1,14 @@
 # SORIJIGI 소리지기
 
-*keeper of sound* · AI Music Rights & Compliance Agent
+*keeper of sound* · AI Music Rights & Release Compliance Agent
 
-Creators and small labels who make music with AI tools such as Suno or Udio have to read the
-terms of the tool and of every platform to know whether a track may be released and monetized,
-and those terms change. SORIJIGI takes a description of one track and checks the license of the
-AI tool and each selected platform (YouTube, YouTube Music/Content ID, Spotify, Apple Music,
-Deezer, SoundCloud) against dated policy snapshots. Every answer comes with verbatim quotes from
-the policy, and a human reviews the draft before the report is final.
+Creators and small labels who release music made with AI tools face rules that differ by
+platform and change often: whether AI content must be labelled, whether a track may earn money,
+and how Content ID treats it (YouTube, YouTube Music, Spotify, Apple Music, Deezer, SoundCloud).
+On top of that comes the license of the AI tool itself, such as Suno or Udio. SORIJIGI takes a
+description of one track and checks each selected platform and the tool's license against dated
+policy snapshots. Every answer comes with verbatim quotes from the policy, and a human reviews
+the draft before the report is final.
 
 - **Live:** https://music-rights-agent.vercel.app (the access code is available on request)
 - **Showcase:** _link follows (placeholder)_

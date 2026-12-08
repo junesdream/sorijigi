@@ -2,7 +2,7 @@
 export const APP_NAME = "소리지기"; // the title in the header (Hangul, in the Dokdo brush font)
 export const APP_WORDMARK = "SORIJIGI"; // the same name in Latin letters
 export const APP_FULL_NAME = `${APP_WORDMARK} ${APP_NAME}`; // browser tab titles
-export const APP_SUBTITLE = "AI Music Rights & Compliance Agent";
+export const APP_SUBTITLE = "AI Music Rights & Release Compliance Agent";
 
 export const AUTHOR_NAME = "RainbowDev";
 export const AUTHOR_URL = "https://github.com/junesdream";

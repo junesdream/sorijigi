@@ -67,7 +67,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
 
-    app = FastAPI(title="AI Music Rights & Compliance Agent", lifespan=lifespan)
+    app = FastAPI(title="AI Music Rights & Release Compliance Agent", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,

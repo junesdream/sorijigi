@@ -54,3 +54,9 @@ test("the footer name RainbowDev is in rainbow colours like SORIJIGI", async ({ 
   // still a link to the author's page, opened in a new tab (external)
   await expect(footer.getByRole("link", { name: "RainbowDev" })).toHaveAttribute("target", "_blank");
 });
+
+test("the header names the app as the release compliance agent", async ({ page }) => {
+  await setupFakeApi(page);
+  await signIn(page);
+  await expect(page.locator("header")).toContainText("AI Music Rights & Release Compliance Agent");
+});

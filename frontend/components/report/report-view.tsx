@@ -44,6 +44,9 @@ export function ReportView({
         <p className="hidden text-sm print:block">
           {report.track.title} — {report.track.artist}
         </p>
+        <p className="text-sm text-muted-foreground" data-testid="report-basis">
+          Based on your description – the audio itself is not analysed.
+        </p>
         {final && (
           <Alert
             variant={report.status === "rejected" ? "destructive" : "default"}

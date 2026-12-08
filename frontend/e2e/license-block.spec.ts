@@ -81,3 +81,10 @@ test("\"with conditions\" is the wording everywhere, never \"under conditions\""
   await expect(card).toContainText("Monetization: Allowed with conditions");
   await expect(page.locator("body")).not.toContainText("under conditions");
 });
+
+test("the report says what it is based on: the description, not the audio", async ({ page }) => {
+  await openReport(page, "allowed");
+  await expect(page.getByTestId("report-basis")).toHaveText(
+    "Based on your description – the audio itself is not analysed.",
+  );
+});
