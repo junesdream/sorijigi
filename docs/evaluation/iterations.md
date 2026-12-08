@@ -54,6 +54,9 @@ setup and limits are in the linked files.
 | P8.7 | Graph (checkpoints, retries) against a simple loop under simulated faults | Crash: harness 37 % cheaper and faster; crash plus tool error: 7/7 against 0/7 complete (by design of the fault plan) | [baseline_eval.md](baseline_eval.md) |
 | P8.9 | Regression of Iteration 9 on today's code | Verdict 90 % (94 % before), monetization 86 % (84 %); see the section at the end | [Regression check (P8.9)](#regression-check-p89) |
 
+The user test T1 of the live service ([user_test.md](user_test.md): 2 cases, 5 findings, one
+tester) is not an eval with numbers.
+
 The resume test of P4.5 ([resume.md](resume.md)) is not a P8 eval; the baseline eval of P8.7 reuses
 its crash method.
 

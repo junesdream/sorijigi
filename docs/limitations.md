@@ -1,68 +1,69 @@
-# Known limits and next steps
+# Known limits, risks and next steps
 
-One line per limit, gathered from the design and evaluation docs and the code review. Each row
-links to the place with the detail; nothing here is new. The product output is informational and
-not legal advice.
+The product output is informational and **not legal advice**. The first three sections are the
+summary; the tables under "Detail by area" keep every single limit with a link to the place with
+the evidence.
 
-## Security and privacy
+## Limitations & Risks
 
-| Limit | Source |
+- **Self-reported input.** Every check starts from what the person typed. The agent does not
+  verify it, and it does not listen to the track; `AUDIO_MODE=light` only reads file properties and
+  tags, `full` (similarity) runs locally only.
+- **Legal ambiguity.** Platform and tool policies leave gaps and change without notice. A check
+  can end `unclear`, and that is a valid result.
+- **Source interpretation is not legal certainty.** The verdict is the model's reading of cited
+  policy text. Two eval checks stay as misses: the model over-flags (asks for a disclosure or
+  for rights evidence that the label does not require). That is the safer direction, but it was
+  only seen in those 6 runs ([Step 71](decisions.md)).
+- **No rights or sample verification.** Ownership, sample clearance, composition rights and
+  claims by third parties are out of scope.
+- **Source coverage.** 21 policy snapshots (YouTube, Spotify, Apple Music, Deezer, SoundCloud,
+  Suno, Udio, one distributor: Amuse). No other distributors, no regional rules. The policy
+  watcher cannot compare the Deezer newsroom pages on the live server (HTTP 403, cause unknown;
+  see [Policy watcher](#policy-watcher)).
+- **Human-in-the-loop effort.** A person reviews each report (approve, override or reject); a
+  catalog of many tracks means many reviews (clean tracks can be approved in bulk, everything
+  else needs a look).
+- **Evaluation limits.** 18 cases (15 + 3 edge cases), labelled by the developer, 3 runs, one
+  model; one run cannot separate noise from change (see [Evaluation](#evaluation)).
+- **Tuned for `gpt-5-mini`.** Prompt, rules and limits were tuned on it; the two other models
+  tried scored far lower (68 % and 71 % verdict against 94 %), but that measures fit to the
+  tuned prompt, not the models in general.
+- **Slow.** The checks run one after another: 2-4 minutes for a typical track (developer's
+  figure), 377 s for six platforms in the one traced run (see [Run time](#run-time)).
+- **Shared history, no login.** One access code for everyone; every run is readable by every
+  holder of the code (see [Security and privacy](#security-and-privacy)).
+
+## Risk → Mitigation
+
+| Risk | Mitigation |
 |---|---|
-| One shared access code: same access for everyone, every run readable, revoked only for all at once | [security.md](design/security.md#known-limits) |
-| Per-IP limits can be bypassed with many IPs and are shared behind one NAT; counters are in memory and reset on restart | [security.md](design/security.md#known-limits) |
-| The daily budget is approximate (runs count when their stream ends; concurrent starts can overshoot) | [security.md](design/security.md#known-limits) |
-| The unmasked track data (including `notes`) stays in checkpoints, the report and the human-review payload | [security.md](design/security.md#known-limits) |
-| PII masking covers only email, credit card and IP; phone numbers, names and addresses reach the model; output is not scanned | [security.md](design/security.md#known-limits) |
-| LangSmith traces (on in the live service) hold the unmasked track input for 14 days | [security.md](design/security.md#langsmith-traces) |
-| The 12-character minimum for `ACCESS_CODE` checks length, not randomness | [Step 50](decisions.md) |
-| Prompt-injection eval is small and not adaptive; index poisoning was not tested | [injection_eval.md](evaluation/injection_eval.md) |
+| Wrong or incomplete input | The report states its basis ("Based on your description - the audio itself is not analysed"); the notes field is treated as untrusted (prompt-injection eval: 0 of 24 attacks succeeded); optional audio info in `light` mode |
+| Over-confident legal reading | "Not legal advice" note; every finding has verbatim quotes with a source link; a verdict whose quote is not found in the policy text is set to `unclear`; `unclear` is allowed (abstention held in the regression run, [R2](evaluation/iterations.md#regression-check-with-edge-cases-and-abstention-r2)) |
+| A duty missed because the text is old | Dated snapshots; the policy watcher compares live pages and a person accepts or dismisses changes, which marks affected runs `needs_recheck` |
+| No rights or sample check | Stated as out of scope; the report only compares the description with policies; a human approves, edits or rejects |
+| Narrow coverage (distributors, regions) | `distributor` is a field the model may rely on; `unclear` where the text is silent |
+| Review burden | Bulk approval for clean tracks only ([Step 70](decisions.md)); approving a report with a failed check needs a reason ([Step 44](decisions.md)) |
+| Eval too small or fitted | Three runs per number, ranges reported, edge cases added; labels are not changed to match a run ([Step 71](decisions.md)); results files are kept in `backend/evals/results/` |
+| Model-specific tuning | Model and tool ablations documented; `AGENT_MODEL` is a setting; a regression run after changes to prompt, schemas or agent |
+| Long runs | Progress streamed per check; 120 s limit per check attempt; cost cap per run and per catalog; daily budget |
+| Shared access, no accounts | Access code (12+ characters), per-IP rate limits, daily budget; treat the code like a team password ([security.md](design/security.md#known-limits)) |
 
-## Deployment and operations
+## What's next
 
-| Limit | Source |
-|---|---|
-| One instance and one volume (SQLite, Chroma), so no scaling; downtime at every deploy | [deployment.md](design/deployment.md#limits) |
-| No volume backup, no staging, manual release order | [deployment.md](design/deployment.md#limits) |
-| Free-plan resources were not measured; the client IP depends on Railway's proxy header | [deployment.md](design/deployment.md#limits) |
-| Rollback steps and the failure table are design, not a record of incidents | [deployment.md](design/deployment.md#limits) |
-| Logs have no run id on every line and no central collection; traces exist only for runs made with tracing on | [observability.md](design/observability.md#limits) |
-| Audio similarity is off in the live service (the Free plan does not fit it) | [deployment.md](design/deployment.md) |
+Directions (none is scheduled):
 
-## Run time
+- **More distributors.** Only Amuse has a snapshot (`distributor_amuse_ugc.md`).
+- **Regions.** Territory-specific rules and collecting societies.
+- **Login.** Accounts with a history per person instead of one shared code.
+- **Parallel checks.** Run the platform checks at the same time to cut the 2-4 minutes; this
+  interacts with the rate limit, the cost cap and the rule that evals do not run in parallel.
+- **Market validation.** Test with creators and small labels whether there is demand, and for
+  which tier (Free / Pro / Label / API); no tier is defined yet.
+- **File-tag check.** Compare the title and artist read from the audio file with the form
+  ([Step 67](decisions.md), "P4"; [user test](evaluation/user_test.md#findings)).
 
-| Limit | Source |
-|---|---|
-| A check takes 23-90 s (license plus 6 platforms: 377 s in the one trace). The time is the model's structured answer (reasoning tokens), not retrieval or prompt size; the checks run one after another. A rejected answer is repeated (25-60 s) and `NODE_TIMEOUT_S` (120 s) can still be reached; the prompt fix was tried in one run only | [observability.md](design/observability.md#why-a-check-takes-so-long) |
-
-## Policy watcher
-
-| Limit | Source |
-|---|---|
-| On the live server the Deezer newsroom pages (`newsroom-deezer.com` snapshots) answer HTTP 403, so a check reports them as `error` ("not checked: the server answered HTTP 403") instead of comparing them; the same fetch works locally. Seen by the developer, not investigated (the cause is not known) | [policy_watch.md](design/policy_watch.md#known-limits) |
-
-## Evaluation
-
-| Limit | Source |
-|---|---|
-| Verdict and monetization numbers: 15 cases, 3 runs, one model; one run cannot separate noise from change | [iterations.md](evaluation/iterations.md#limits-of-the-regression-check) |
-| Retrieval sets are small and hand-made; the filtered mode is an oracle; retrieval only | [retrieval_eval.md](evaluation/retrieval_eval.md#limits) |
-| Model and tool ablations measure fit to a prompt tuned for gpt-5-mini | [model_ablation.md](evaluation/model_ablation.md), [tool_ablation.md](evaluation/tool_ablation.md) |
-| LLM judge checked on N = 10, rubric adapted after the result, labels not independent of an LLM | [judge_eval.md](evaluation/judge_eval.md#limits) |
-| Baseline faults are simulated at fixed points; cost is a lower bound; evals must not run in parallel | [baseline_eval.md](evaluation/baseline_eval.md#limits) |
-| Audio scores: small correlated set, "same recording, altered" only, style is not identity | [audio_eval.md](evaluation/audio_eval.md#limits) |
-
-## Code review (2026-12-01)
-
-| Limit | Source |
-|---|---|
-| Usage and cost after a node-level retry is untested (the failed attempt may be missing from the budget) | [core review](reviews/2026-12-01-core-review.md#disposition) |
-| Routes hidden from OpenAPI are not covered by the route-guard test | [core review](reviews/2026-12-01-core-review.md#disposition) |
-| Deferred: failed codes not logged, code encoding and whitespace, no `WWW-Authenticate`, builtin `TimeoutError` wording, search thread after a timeout, readability points | [core review](reviews/2026-12-01-core-review.md#disposition) |
-| Live checks: the 429 of the request limit and the startup refusal are covered by tests only | [Step 50](decisions.md) |
-
-## Next steps (candidates)
-
-All are named in the linked docs as open, deferred or "to consider"; none is planned or scheduled.
+Candidates named as open or deferred in the linked docs:
 
 | Candidate | Where it comes from |
 |---|---|
@@ -74,3 +75,61 @@ All are named in the linked docs as open, deferred or "to consider"; none is pla
 | Per-platform queries or a larger k for fixed search; per-model tuning in the ablations | [tool_ablation.md](evaluation/tool_ablation.md), [model_ablation.md](evaluation/model_ablation.md) |
 | Volume backup, staging, a check of the client IP behind the proxy | [deployment.md](design/deployment.md#limits) |
 | Open YouTube channel questions: retrieval and the YPP labels | [Step 37](decisions.md) |
+
+## Detail by area
+
+### Security and privacy
+
+| Limit | Source |
+|---|---|
+| One shared access code: same access for everyone, every run readable (the history page lists all runs), revoked only for all at once | [security.md](design/security.md#known-limits) |
+| Per-IP limits can be bypassed with many IPs and are shared behind one NAT; counters are in memory and reset on restart | [security.md](design/security.md#known-limits) |
+| The daily budget is approximate (runs count when their stream ends; concurrent starts can overshoot) | [security.md](design/security.md#known-limits) |
+| The unmasked track data (including `notes`) stays in checkpoints, the report and the human-review payload | [security.md](design/security.md#known-limits) |
+| PII masking covers only email, credit card and IP; phone numbers, names and addresses reach the model; output is not scanned | [security.md](design/security.md#known-limits) |
+| LangSmith traces (on in the live service) hold the unmasked track input for 14 days | [security.md](design/security.md#langsmith-traces) |
+| The 12-character minimum for `ACCESS_CODE` checks length, not randomness | [Step 50](decisions.md) |
+| Prompt-injection eval is small and not adaptive; index poisoning was not tested | [injection_eval.md](evaluation/injection_eval.md) |
+
+### Deployment and operations
+
+| Limit | Source |
+|---|---|
+| One instance and one volume (SQLite, Chroma), so no scaling; downtime at every deploy | [deployment.md](design/deployment.md#limits) |
+| No volume backup, no staging, manual release order | [deployment.md](design/deployment.md#limits) |
+| Free-plan resources were not measured; the client IP depends on Railway's proxy header | [deployment.md](design/deployment.md#limits) |
+| Rollback steps and the failure table are design, not a record of incidents | [deployment.md](design/deployment.md#limits) |
+| Logs have no run id on every line and no central collection; traces exist only for runs made with tracing on | [observability.md](design/observability.md#limits) |
+| Audio similarity is off in the live service (the Free plan does not fit it) | [deployment.md](design/deployment.md) |
+
+### Run time
+
+| Limit | Source |
+|---|---|
+| A check takes 23-90 s (license plus 6 platforms: 377 s in the one trace). The time is the model's structured answer (reasoning tokens), not retrieval or prompt size; the checks run one after another. A rejected answer is repeated (25-60 s) and `NODE_TIMEOUT_S` (120 s) can still be reached (one check timed out in the regression run R2); the prompt fix was tried in one run only | [observability.md](design/observability.md#why-a-check-takes-so-long) |
+
+### Policy watcher
+
+| Limit | Source |
+|---|---|
+| On the live server the Deezer newsroom pages (`newsroom-deezer.com` snapshots) answer HTTP 403, so a check reports them as `error` ("not checked: the server answered HTTP 403") instead of comparing them; the same fetch works locally. Seen by the developer, not investigated (the cause is not known) | [policy_watch.md](design/policy_watch.md#known-limits) |
+
+### Evaluation
+
+| Limit | Source |
+|---|---|
+| Verdict and monetization numbers: 18 cases (15 + 3 edge cases), labelled by the developer, 3 runs, one model; one run cannot separate noise from change. The two edge misses (over-flagging on AI artwork, duties placed in the verdict) stay as misses: labels are not adapted to a run | [iterations.md](evaluation/iterations.md#regression-check-with-edge-cases-and-abstention-r2), [Step 71](decisions.md) |
+| Retrieval sets are small and hand-made; the filtered mode is an oracle; retrieval only | [retrieval_eval.md](evaluation/retrieval_eval.md#limits) |
+| Model and tool ablations measure fit to a prompt tuned for gpt-5-mini | [model_ablation.md](evaluation/model_ablation.md), [tool_ablation.md](evaluation/tool_ablation.md) |
+| LLM judge checked on N = 10, rubric adapted after the result, labels not independent of an LLM | [judge_eval.md](evaluation/judge_eval.md#limits) |
+| Baseline faults are simulated at fixed points; cost is a lower bound; evals must not run in parallel | [baseline_eval.md](evaluation/baseline_eval.md#limits) |
+| Audio scores: small correlated set, "same recording, altered" only, style is not identity | [audio_eval.md](evaluation/audio_eval.md#limits) |
+
+### Code review (2026-12-01)
+
+| Limit | Source |
+|---|---|
+| Usage and cost after a node-level retry is untested (the failed attempt may be missing from the budget) | [core review](reviews/2026-12-01-core-review.md#disposition) |
+| Routes hidden from OpenAPI are not covered by the route-guard test | [core review](reviews/2026-12-01-core-review.md#disposition) |
+| Deferred: failed codes not logged, code encoding and whitespace, no `WWW-Authenticate`, builtin `TimeoutError` wording, search thread after a timeout, readability points | [core review](reviews/2026-12-01-core-review.md#disposition) |
+| Live checks: the 429 of the request limit and the startup refusal are covered by tests only | [Step 50](decisions.md) |
