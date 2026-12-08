@@ -1,24 +1,36 @@
 # User test T1
 
-A first test of the live service by a person who is not the model: Daon, a musician
-with a label, on 7 December 2026. This is a usability and plausibility test, not an eval with
-numbers; the evals are in [iterations.md](iterations.md).
+A first test of the live service by the developer (a musician and label owner), on 7 December
+2026. This is a usability and plausibility test, not an eval with numbers; the evals are in
+[iterations.md](iterations.md).
 
 ## Setup
 
-- The live service and a 13-point checklist. All 13 points were ok. The checklist itself is not
-  kept in the repo.
-- Two cases (A and B below).
+- The live service and a 13-point checklist. All 13 points were ok:
+  1. home
+  2. check
+  3. run
+  4. review / override
+  5. report and sources
+  6. upload pack
+  7. PDF
+  8. own track (cases A and B below)
+  9. catalog
+  10. history
+  11. policy watcher
+  12. navigation / footer
+  13. mobile, 390 px
+- Two cases of the own track (A and B below).
 
 ## Cases
 
 | Case | Input | Result | Verdict of the tester |
 |---|---|---|---|
 | A | Suno Free plan, wants to earn money | License and monetization `not_allowed` | Correct |
-| B | Only the mastering is AI (LANDR) | The report found YouTube's "No Gen AI" declaration | Right source; the duties it listed were more than needed (over-flagging, Nr. 44) |
+| B | Only the mastering is AI (LANDR) | The report found YouTube's "No Gen AI" declaration | Right source; the duties it listed were more than needed (over-flagging) |
 
 Case B is the pattern of the edge eval: the model asks for more than the policy requires
-([Step 71](../decisions.md)). It is the safe direction, and it is listed as a known limit in
+(over-flagging, [Step 71](../decisions.md)). It is the safe direction, and it is listed as a known limit in
 [limitations.md](../limitations.md).
 
 ## Findings
@@ -41,5 +53,5 @@ this test; it answers the same worry, that the output is only as good as the sel
   it confused one person who knows the product; it does not show how a stranger would fare.
 - Two cases; no times, no error counts, no repeat of the test after the fixes. The fixes of
   Step 67 are covered by Playwright tests with a fake API, not by a second person.
-- The checklist and the tester's notes are not in the repo; the findings above are as reported by
-  the developer.
+- The tester's notes are not in the repo; the findings above are as the developer reported them.
+  The artist name in the form ("Daon") was test input, not a second person.
