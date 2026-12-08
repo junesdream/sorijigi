@@ -82,7 +82,7 @@ export function checkShortLabel(check: CheckResult["check"]): string {
 
 export const MONETIZATION_LABELS: Record<CheckResult["monetization"], string> = {
   allowed: "Allowed",
-  conditional: "Allowed under conditions",
+  conditional: "Allowed with conditions",
   not_allowed: "Not allowed",
   unclear: "Unclear",
 };

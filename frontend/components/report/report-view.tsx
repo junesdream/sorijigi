@@ -2,12 +2,14 @@ import { PrintControls } from "@/components/report/print-controls";
 import { CheckCard } from "@/components/report/check-card";
 import { TodoChart } from "@/components/report/charts/todo-chart";
 import { UsageCharts } from "@/components/report/charts/usage-charts";
+import { LicenseBanner } from "@/components/report/license-banner";
 import { ResultGlance } from "@/components/report/result-glance";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { components } from "@/lib/api-types";
 import { checkMetrics } from "@/lib/check-metrics";
+import { blockingLicense } from "@/lib/license-block";
 import { REPORT_STATUS_LABELS } from "@/lib/labels";
 
 type Report = components["schemas"]["Report"];
@@ -29,6 +31,7 @@ export function ReportView({
   const final = report.status !== "draft";
   const checks = report.checks ?? [];
   const metrics = checkMetrics(report, usage);
+  const blocked = blockingLicense(checks) !== null;
   const snapshots = Object.entries(report.policy_as_of ?? {});
   return (
     <Card className="w-full" data-testid="report">
@@ -68,7 +71,8 @@ export function ReportView({
         )}
         {checks.length > 0 && (
           <div className="flex flex-col gap-4 print:hidden">
-            <ResultGlance runId={runId} checks={checks} />
+            {blocked && <LicenseBanner runId={runId} />}
+            <ResultGlance runId={runId} checks={checks} blocked={blocked} />
             <TodoChart metrics={metrics} />
             <UsageCharts metrics={metrics} />
           </div>

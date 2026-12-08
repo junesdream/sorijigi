@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-import { useFakeApi, wavFile, type FakeApi } from "./fake-api";
+import { setupFakeApi, wavFile, type FakeApi } from "./fake-api";
 import { audioFile, menu, signIn, visitOtherPages } from "./helpers";
 
 let api: FakeApi;
 test.beforeEach(async ({ page }) => {
-  api = await useFakeApi(page);
+  api = await setupFakeApi(page);
 });
 
 async function fillDraft(page: import("@playwright/test").Page) {

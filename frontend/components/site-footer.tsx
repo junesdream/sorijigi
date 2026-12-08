@@ -19,7 +19,7 @@ export function SiteFooter() {
             href={AUTHOR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="neon-title-rainbow rounded font-bold tracking-widest decoration-neon-violet underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {AUTHOR_NAME}
           </a>

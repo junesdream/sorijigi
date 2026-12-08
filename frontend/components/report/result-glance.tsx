@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
 import { InlineMarkdown } from "@/components/inline-markdown";
-import { MonetizationIcon } from "@/components/report/monetization-icon";
+import { BLOCKED_BY_LICENSE, MonetizationIcon } from "@/components/report/monetization-icon";
 import type { components } from "@/lib/api-types";
 import { checkLabel, VERDICT_LABELS } from "@/lib/labels";
 import { VERDICT_TONES } from "@/lib/verdict-tones";
@@ -37,19 +37,29 @@ function FirstAction({ result }: { result: CheckResult }) {
   );
 }
 
-function CheckTile({ result, runId }: { result: CheckResult; runId: string }) {
+function CheckTile({
+  result, runId, blocked,
+}: {
+  result: CheckResult;
+  runId: string;
+  blocked: boolean;
+}) {
+  const lock = blocked && result.check !== "license";
   return (
     <li className="min-w-0" data-glance={result.check}>
       <Link
         href={`/runs/${runId}/checks/${result.check}`}
         className={`flex h-full min-w-0 flex-col gap-1 rounded-lg border p-3 transition-shadow hover:shadow-[0_0_14px_currentColor] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${VERDICT_TONES[result.verdict]}`}
-        aria-label={`${checkLabel(result.check)}: ${VERDICT_LABELS[result.verdict]}. Open the check`}
+        aria-label={`${checkLabel(result.check)}: ${VERDICT_LABELS[result.verdict]}.${lock ? ` ${BLOCKED_BY_LICENSE}.` : ""} Open the check`}
       >
         <div className="flex items-center gap-2">
           <span className="min-w-0 flex-1 truncate text-sm font-medium">
             {checkLabel(result.check)}
           </span>
-          <MonetizationIcon monetization={result.monetization} />
+          <MonetizationIcon
+            monetization={result.monetization}
+            blockedByLicense={lock}
+          />
           <ChevronRight className="size-4 shrink-0" aria-hidden />
         </div>
         <span className="text-xs font-semibold uppercase tracking-wide">
@@ -65,7 +75,14 @@ function CheckTile({ result, runId }: { result: CheckResult; runId: string }) {
 
 // "Result at a glance": how many checks ended in each verdict, then one tile per check (the AI
 // tool license and each platform), each linking to its own page. Only existing report fields.
-export function ResultGlance({ runId, checks }: { runId: string; checks: CheckResult[] }) {
+// `blocked`: the license does not allow earning money, so platform tiles show a lock.
+export function ResultGlance({
+  runId, checks, blocked = false,
+}: {
+  runId: string;
+  checks: CheckResult[];
+  blocked?: boolean;
+}) {
   return (
     <section aria-labelledby="glance-title" className="flex flex-col gap-3" data-testid="glance">
       <h3 id="glance-title" className="font-medium">
@@ -82,7 +99,7 @@ export function ResultGlance({ runId, checks }: { runId: string; checks: CheckRe
       </ul>
       <ul className="grid gap-2 sm:grid-cols-2">
         {checks.map((result) => (
-          <CheckTile key={result.check} result={result} runId={runId} />
+          <CheckTile key={result.check} result={result} runId={runId} blocked={blocked} />
         ))}
       </ul>
     </section>

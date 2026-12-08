@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-import { useFakeApi, wavFile } from "./fake-api";
+import { setupFakeApi, wavFile } from "./fake-api";
 import { audioFile, signIn, visitOtherPages } from "./helpers";
 
 // The backend stores what it read from the file (not the file) with the run, so the run page
 // shows it on every visit. Only the player needs the file again.
 test("the run page shows the stored audio info again and asks for the file to play it", async ({ page }) => {
-  const api = await useFakeApi(page);
+  const api = await setupFakeApi(page);
   await signIn(page);
   await page.getByRole("button", { name: "Load example" }).click();
   await page.locator("#track-audio").setInputFiles(audioFile(wavFile()));
@@ -33,7 +33,7 @@ test("the run page shows the stored audio info again and asks for the file to pl
 });
 
 test("a different file is played but flagged as a different size", async ({ page }) => {
-  await useFakeApi(page);
+  await setupFakeApi(page);
   await signIn(page);
   await page.getByRole("button", { name: "Load example" }).click();
   await page.locator("#track-audio").setInputFiles(audioFile(wavFile()));
@@ -46,7 +46,7 @@ test("a different file is played but flagged as a different size", async ({ page
 });
 
 test("leaving the run page and coming back keeps the audio info", async ({ page }) => {
-  await useFakeApi(page);
+  await setupFakeApi(page);
   await signIn(page);
   await page.getByRole("button", { name: "Load example" }).click();
   await page.locator("#track-audio").setInputFiles(audioFile(wavFile()));

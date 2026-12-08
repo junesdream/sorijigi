@@ -6,6 +6,7 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { AiToolSection } from "@/components/track-form/ai-tool-section";
 import { AudioSection } from "@/components/track-form/audio-section";
+import { ExampleNotice } from "@/components/track-form/example-notice";
 import { NotesSection } from "@/components/track-form/notes-section";
 import { PartsSection } from "@/components/track-form/parts-section";
 import { PersonaSection } from "@/components/track-form/persona-section";
@@ -35,6 +36,11 @@ export function TrackForm() {
   const [draft] = useState(loadTrackDraft);
   const form = useForm<FormValues>({ defaultValues: draft?.values ?? EMPTY_VALUES });
   const [alerts, setAlerts] = useState<string[]>([]);
+  // "Load example" puts made-up data in the form: say so until it is cleared or sent. A draft
+  // that is still exactly the example (after a reload or coming back) keeps the notice.
+  const [example, setExample] = useState(
+    () => !!draft && JSON.stringify(draft.values) === JSON.stringify(EXAMPLE_VALUES),
+  );
   const [redirecting, setRedirecting] = useState(false);
   const audioMode = useAudioMode();
   const [audio, setAudio] = useState<File | null>(null);
@@ -65,6 +71,7 @@ export function TrackForm() {
     reset(EMPTY_VALUES);
     pickAudio(null);
     setAlerts([]);
+    setExample(false);
     clearTrackDraft();
   }
 
@@ -83,6 +90,7 @@ export function TrackForm() {
       }
       reset(EMPTY_VALUES);
       pickAudio(null);
+      setExample(false);
       clearTrackDraft();
       router.push(`/runs/${result.runId}`);
     } else if (result.kind === "invalid") {
@@ -125,6 +133,7 @@ export function TrackForm() {
             {audioMode === "light" && (
               <AudioSection file={audio} previous={audioMeta} onChange={pickAudio} disabled={busy} />
             )}
+            {example && <ExampleNotice onClear={clearForm} disabled={busy} />}
             <div className="flex gap-3">
               <Button type="submit" disabled={busy}>
                 {busy ? <><Equalizer size="xs" />Submitting…</> : "Check track"}
@@ -135,14 +144,18 @@ export function TrackForm() {
                 disabled={busy}
                 onClick={() => {
                   reset(EXAMPLE_VALUES);
+                  setExample(true);
                   setAlerts([]);
                 }}
               >
                 Load example
               </Button>
-              <Button type="button" variant="ghost" disabled={busy} onClick={clearForm}>
-                Clear form
-              </Button>
+              {/* while the example notice is shown, its button is the one "Clear form" */}
+              {!example && (
+                <Button type="button" variant="ghost" disabled={busy} onClick={clearForm}>
+                  Clear form
+                </Button>
+              )}
             </div>
           </form>
         </FormProvider>

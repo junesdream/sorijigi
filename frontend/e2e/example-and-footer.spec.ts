@@ -1,0 +1,56 @@
+import { expect, test } from "@playwright/test";
+
+import { setupFakeApi } from "./fake-api";
+import { signIn } from "./helpers";
+
+test("after Load example a yellow notice says it is example data; Clear form empties the form", async ({ page }) => {
+  await setupFakeApi(page);
+  await signIn(page);
+  await expect(page.getByTestId("example-notice")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Load example" }).click();
+  const notice = page.getByTestId("example-notice");
+  await expect(notice).toContainText("This is example data");
+  await expect(page.locator("#title")).toHaveValue("Midnight Drive");
+  // yellow, the status colour for "be careful" (a computed oklch value is not worth parsing)
+  await expect(notice).toHaveClass(/neon-yellow/);
+
+  // one "Clear form" while the notice is shown (the one in the notice)
+  await expect(page.getByRole("button", { name: "Clear form" })).toHaveCount(1);
+  await notice.getByRole("button", { name: "Clear form" }).click();
+  await expect(notice).toHaveCount(0);
+  await expect(page.locator("#title")).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Clear form" })).toHaveCount(1); // the normal one is back
+});
+
+test("the example notice stays after a reload and is gone once the form was sent", async ({ page }) => {
+  await setupFakeApi(page);
+  await signIn(page);
+  await page.getByRole("button", { name: "Load example" }).click();
+  await page.reload();
+  await expect(page.getByTestId("example-notice")).toBeVisible();
+
+  await page.getByRole("button", { name: "Check track" }).click();
+  await page.waitForURL(/\/runs\/run1$/);
+  await page.goto("/");
+  await expect(page.getByTestId("example-notice")).toHaveCount(0);
+});
+
+test("the footer name RainbowDev is in rainbow colours like SORIJIGI", async ({ page }) => {
+  await setupFakeApi(page);
+  await signIn(page);
+  const footer = page.locator("footer");
+  const style = (name: string) =>
+    footer.getByText(name, { exact: true }).evaluate((el) => {
+      const css = getComputedStyle(el);
+      return { image: css.backgroundImage, clip: css.backgroundClip, colour: css.color };
+    });
+  const wordmark = await style("SORIJIGI");
+  const author = await style("RainbowDev");
+  expect(author.image).toContain("linear-gradient");
+  expect(author.image).toBe(wordmark.image); // the same gradient
+  expect(author.clip).toBe("text");
+  expect(author.colour).toBe(wordmark.colour); // transparent: the gradient is the text colour
+  // still a link to the author's page, opened in a new tab (external)
+  await expect(footer.getByRole("link", { name: "RainbowDev" })).toHaveAttribute("target", "_blank");
+});

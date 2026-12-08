@@ -39,7 +39,8 @@ export type FakeApi = {
   catalogsCreated: () => number;
 };
 
-export async function useFakeApi(page: Page): Promise<FakeApi> {
+// `report`: every run the fake API serves has this report (a finished run), else no report.
+export async function setupFakeApi(page: Page, report?: object): Promise<FakeApi> {
   const runs = new Map<string, Run>();
   let catalogs = 0;
   let audioReads = 0;
@@ -81,6 +82,7 @@ export async function useFakeApi(page: Page): Promise<FakeApi> {
       return json(route, {
         run_id: run.run_id, status: "done", created_at: "2026-12-05T10:00:00Z", input: run.input,
         total_cost_usd: 0, cost_complete: true, needs_recheck: false, audio_file: run.audio_file,
+        report: report ?? null,
       });
     }
     if (pathname === "/catalogs" && method === "POST") {

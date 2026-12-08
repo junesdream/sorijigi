@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 
 import { SafeMarkdown } from "@/components/safe-markdown";
 import { EvidenceItem } from "@/components/report/evidence-item";
+import { LicenseReason } from "@/components/report/license-reason";
 import { MonetizationIcon } from "@/components/report/monetization-icon";
 import { Badge } from "@/components/ui/badge";
 import { VerdictBadge } from "@/components/verdict-badge";
 import type { components } from "@/lib/api-types";
 import { checkLabel, MONETIZATION_LABELS, VERDICT_LABELS } from "@/lib/labels";
+import { blocksMonetization } from "@/lib/license-block";
 
 type CheckResult = components["schemas"]["CheckResult"];
 
@@ -37,6 +39,7 @@ export function CheckCard({
   sourcesOpen?: boolean;
 }) {
   const overridden = result.overridden_by_human && result.original_verdict;
+  const blocked = blocksMonetization(result); // the license page then has one reason box
   const conditions = result.monetization_conditions ?? [];
   const obligations = result.obligations ?? [];
   const bullets = (
@@ -61,33 +64,37 @@ export function CheckCard({
           {result.reviewer_note && <> — reason: {result.reviewer_note}</>}
         </p>
       )}
-      {result.model_verdict && (
+      {!blocked && result.model_verdict && (
         <p className="text-xs text-muted-foreground" data-testid="verdict-adjusted">
           The model first answered “{VERDICT_LABELS[result.model_verdict]}”. The verdict was
           adjusted automatically because required actions are listed.
         </p>
       )}
-      <p className="flex items-start gap-2 text-sm">
-        <MonetizationIcon monetization={result.monetization} />
-        <span>
-          <span className="text-muted-foreground">Monetization: </span>
-          {MONETIZATION_LABELS[result.monetization]}
-          <span className="text-muted-foreground">
-            {" "}
-            (you {result.intended_monetization ? "plan" : "do not plan"} to monetize)
+      {blocked ? (
+        <LicenseReason result={result} />
+      ) : (
+        <p className="flex items-start gap-2 text-sm">
+          <MonetizationIcon monetization={result.monetization} />
+          <span>
+            <span className="text-muted-foreground">Monetization: </span>
+            {MONETIZATION_LABELS[result.monetization]}
+            <span className="text-muted-foreground">
+              {" "}
+              (you {result.intended_monetization ? "plan" : "do not plan"} to monetize)
+            </span>
           </span>
-        </span>
-      </p>
+        </p>
+      )}
       {todos}
       <div className="text-sm">
         <SafeMarkdown>{result.reasoning}</SafeMarkdown>
       </div>
-      {result.monetization_note && (
+      {!blocked && result.monetization_note && (
         <div className="text-sm text-muted-foreground">
           <SafeMarkdown>{result.monetization_note}</SafeMarkdown>
         </div>
       )}
-      {result.original_monetization && (
+      {!blocked && result.original_monetization && (
         <p className="text-xs text-muted-foreground" data-testid="monetization-adjusted">
           The model first answered “{MONETIZATION_LABELS[result.original_monetization]}”. The result
           was adjusted automatically (see the note above).

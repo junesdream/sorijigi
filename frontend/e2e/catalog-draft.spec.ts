@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { useFakeApi } from "./fake-api";
+import { setupFakeApi } from "./fake-api";
 import { menu, signIn, visitOtherPages } from "./helpers";
 
 const CSV = {
@@ -21,7 +21,7 @@ async function createCatalog(page: import("@playwright/test").Page) {
 }
 
 test("the catalog is still there after visiting other pages and using the Catalog link", async ({ page }) => {
-  const api = await useFakeApi(page);
+  const api = await setupFakeApi(page);
   await createCatalog(page);
   await visitOtherPages(page);
   await menu(page, "Catalog");
@@ -31,7 +31,7 @@ test("the catalog is still there after visiting other pages and using the Catalo
 });
 
 test("/catalog without an id shows the catalog of this tab, also after a reload", async ({ page }) => {
-  await useFakeApi(page);
+  await setupFakeApi(page);
   await createCatalog(page);
   await page.goto("/catalog");
   await expect(page.getByTestId("catalog-table")).toBeVisible();
@@ -39,7 +39,7 @@ test("/catalog without an id shows the catalog of this tab, also after a reload"
 });
 
 test("the Catalog link after a full page load puts the id back into the URL", async ({ page }) => {
-  await useFakeApi(page);
+  await setupFakeApi(page);
   await createCatalog(page);
   await page.goto("/"); // a full load: no page is kept in memory
   await menu(page, "Catalog");
@@ -50,7 +50,7 @@ test("the Catalog link after a full page load puts the id back into the URL", as
 });
 
 test("Upload another file leaves the old catalog behind", async ({ page }) => {
-  await useFakeApi(page);
+  await setupFakeApi(page);
   await createCatalog(page);
   await page.getByRole("button", { name: "Upload another file" }).click();
   await expect(page.getByTestId("catalog-upload")).toBeVisible();
@@ -59,7 +59,7 @@ test("Upload another file leaves the old catalog behind", async ({ page }) => {
 });
 
 test("a picked CSV is kept as a draft until the catalog is created", async ({ page }) => {
-  const api = await useFakeApi(page);
+  const api = await setupFakeApi(page);
   await signIn(page, "/catalog");
   await page.locator("#catalog-file").setInputFiles(CSV);
   await expect(page.getByTestId("catalog-selected")).toContainText("tracks.csv");
@@ -73,7 +73,7 @@ test("a picked CSV is kept as a draft until the catalog is created", async ({ pa
 });
 
 test("Remove drops the picked CSV and its draft", async ({ page }) => {
-  await useFakeApi(page);
+  await setupFakeApi(page);
   await signIn(page, "/catalog");
   await page.locator("#catalog-file").setInputFiles(CSV);
   await page.getByRole("button", { name: "Remove" }).click();
