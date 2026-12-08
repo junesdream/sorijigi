@@ -84,7 +84,7 @@ npm run dev
 ```
 
 Checks: `cd backend && uvx ruff check . && uv run pytest`, `cd frontend && npm run lint`, and
-`npm run test:e2e` (Playwright with a fake API; needs only `npm run dev`). After a backend schema
+`npm run test:e2e` (Playwright with a fake API; it builds and starts the app itself). After a backend schema
 change run `npm run gen:api` and commit `lib/api-types.ts`. Without the frontend, the same flow
 runs in the terminal: `uv run python -m music_rights_agent.cli evals/cases/ai_persona_multi.json`.
 

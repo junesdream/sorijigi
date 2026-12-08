@@ -87,5 +87,5 @@ cd backend && uv run uvicorn music_rights_agent.api.main:app --reload
 cd frontend && npm run dev
 cd frontend && npm run lint
 cd frontend && npm run build
-cd frontend && npm run test:e2e   # Playwright, fake API: needs only `npm run dev`
+cd frontend && npm run test:e2e   # Playwright, fake API: builds and starts the app itself (port 3000 must be free)
 ```
