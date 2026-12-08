@@ -83,6 +83,7 @@ export async function setupFakeApi(page: Page, report?: object): Promise<FakeApi
         run_id: run.run_id, status: "done", created_at: "2026-12-05T10:00:00Z", input: run.input,
         total_cost_usd: 0, cost_complete: true, needs_recheck: false, audio_file: run.audio_file,
         report: report ?? null,
+        usage: (report as { usage?: unknown[] } | undefined)?.usage ?? [],
       });
     }
     if (pathname === "/catalogs" && method === "POST") {
