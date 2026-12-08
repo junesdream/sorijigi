@@ -26,6 +26,10 @@ with 3 runs (mean, min-max). Details are in the sections below.
 | 8 | Duties in the verdict, two searches, named distributor | 3 x 40 | 89 % (88-92) | 87 % (82-90) | $0.82 |
 | 9 | Distributor as a field; two labels changed | 3 x 40 | 94 % (92-95) | 84 % (82-88) | $0.88 |
 | P8.9 | Regression: Iteration 9 on today's code | 3 x 40 | 90 % (85-92.5) | 86 % (82.5-87.5) | $0.80 |
+| R2 | Regression with 3 new edge cases (8 Dec) | 3 x 50 | 90.7 % (88-94) | 91.3 % (90-92) | $0.92 |
+
+R2 has 18 cases; on the 15 cases of Iteration 9 alone it reaches 93.3 % and 90.8 %, see
+[Regression check with edge cases and abstention (R2)](#regression-check-with-edge-cases-and-abstention-r2).
 
 Not comparable without a look at the labels: the verdict labels changed in Iteration 8 and 9, so the
 verdict column is scored with the labels of its own time. Re-scored with the same labels, Iterations
@@ -524,3 +528,167 @@ single-case run), not stable. It is the open point of this check.
   be noise or an effect of the changes listed above; one run cannot tell.
 - **Pooling the single-case run** with the full eval treats two different setups (one case, many
   cases at once) as one sample, and the single-case run has no file behind it.
+
+## Regression check with edge cases and abstention (R2)
+
+The full eval again on today's code (8 December 2026), `gpt-5-mini`, agent mode, 3 runs, no flag
+changed (`confirmed_only` off, same as P8.9). New against P8.9: the 3 `edge_*` cases (10 checks), so
+18 cases and 50 checks per run, and two measures that the earlier runs did not report: the
+abstention rate and the false-unclear rate. Rows and finding text:
+`backend/evals/results/regression_20261208.json`; the figures below were computed from that file
+and from `regression_p89.json` with [`compare_regression.py`](../../backend/evals/compare_regression.py)
+(no LLM, no cost; `uv run python evals/compare_regression.py OLD.json NEW.json` from `backend/`).
+The script in the repo was written after the figures were computed, from the same code with a
+Pydantic reading of the file and the case split taken from the two files; it was not run in this
+form for this entry (the figures come from the first version).
+
+Definitions, per run and per metric (verdict, monetization), summed over the 3 runs:
+
+- **Abstention rate:** of the checks whose label is `unclear`, the share where the result is
+  `unclear`. High is good: the model admits that the policy text does not decide the case.
+- **False-unclear rate:** of the checks whose label is not `unclear`, the share where the result is
+  `unclear`. Low is good. It counts every `unclear`, also the placeholder of a stopped check and
+  the one that quote verification sets: those are not a choice of the model.
+
+Iteration 9 has no results file, so its two rates come from the "Misses of Iteration 9" table
+above (a check that is not listed matched in all 3 runs). They are derived, not computed from rows.
+
+What changed in the code since P8.9 (`git log 9b4b61e..HEAD -- backend/src`), as far as it can touch
+a check: `bd013ab` (4 December: the prompt asks for monetization conditions of at most 200
+characters in the model's own words, `node_timeout_s` 90 -> 120 s, `CheckResult.error` is cut to 300
+characters), plus changes in `graph/agent.py` (+29/-12 lines) and `graph/nodes/report.py` that were
+not read for this entry. The rest is outside the graph (catalog, upload pack, policy watcher, audio,
+history).
+
+**The 15 cases of Iteration 9 (same labels in all three columns):**
+
+| Metric | Iteration 9 | P8.9 | R2 |
+|---|---|---|---|
+| Verdict accuracy | 94 % (92-95) | 90.0 % (108/120); 92.5 / 85.0 / 92.5 | 93.3 % (112/120); 92.5 / 90.0 / 97.5 |
+| Monetization accuracy | 84 % (82-88) | 85.8 % (103/120); 87.5 / 87.5 / 82.5 | 90.8 % (109/120); 92.5 / 87.5 / 92.5 |
+| Unstable checks (verdict + monetization) | 14 (4 + 10) | 17 (8 + 9) | 12 (5 + 7) |
+| Abstention, verdict (label `unclear`: 2 checks, 6 runs) | 6/6 (derived) | 6/6 | 6/6 |
+| Abstention, monetization (5 checks, 15 runs) | 14/15 (derived) | 15/15 | 15/15 |
+| False-unclear, verdict (114 runs) | 0 (derived) | 5 (4.4 %) | 1 (0.9 %) |
+| False-unclear, monetization (105 runs) | 7 (6.7 %, derived) | 5 (4.8 %) | 1 (1.0 %) |
+| Checks stopped | 0 | 2 (search limit) | 1 (timeout, 120 s) |
+
+**All 18 cases (R2 only):** verdict 90.7 % (136/150; runs 90.0 / 88.0 / 94.0), monetization 91.3 %
+(137/150; 92.0 / 90.0 / 92.0), 14 unstable checks, abstention 9/9 (verdict) and 20/21
+(monetization), false-unclear 1/141 and 1/129. Cost $0.9168 for 54 case runs, a lower bound: one
+node reported no cost (`nodes_without_cost` is 1); time 1233.5 s. P8.9 was $0.7981 and 1370.5 s for
+45 case runs, so the totals are not like for like (3 more cases); per case run it is about $0.017
+against $0.018.
+
+**Abstention did not move and false-unclear fell, but the stops explain most of it.** The only
+false-unclear of R2 is the placeholder of the one stopped check (`udio_any_platform` /
+youtube_channel, run 1, `error`: "Check stopped: timed out after 120 s."), once in the verdict and
+once in the monetization. In P8.9, 4 of the 10 false-unclear rows came from the 2 stopped checks;
+the other 6 (3 of them quote verifications in run 2) are not split here. In Iteration 9 all 7 were
+the model's own answer, all in monetization and 6 of them on `youtube_channel` (the YPP chunk was
+retrieved in 5 of 15 runs). In R2 no model-chosen `unclear` is left on a check with another label.
+The monetization of `youtube_channel` now goes the other way: `suno_free_monetize` 0 -> 2 of 3 and
+`udio_any_platform` has `conditional` once, but `suno_pro_remix` 2 -> 1 and `no_monetize_youtube_only`
+still has `allowed` twice. Why `unclear` disappeared there was not examined; the retrieved chunks
+are not stored.
+
+**Checks that changed on the 15 cases (correct runs of 3, P8.9 -> R2):**
+
+| Metric | Check | P8.9 -> R2 | Expected | Actual in R2 (3 runs) |
+|---|---|---|---|---|
+| verdict | `ai_persona_multi` / apple_music | 2 -> 3 | allowed_with_conditions | all right |
+| verdict | `ai_persona_multi` / spotify | 2 -> 3 | allowed | all right |
+| verdict | `fully_ai_youtube_cid` / youtube_music_cid | 1 -> 2 | not_allowed | not_allowed x2, allowed_with_conditions x1 |
+| verdict | `human_ai_mastering_only` / youtube_music_cid | 3 -> 2 | allowed_with_conditions | allowed_with_conditions x2, allowed x1 |
+| verdict | `partly_ai_bassline` / apple_music | 1 -> 2 | allowed_with_conditions | allowed_with_conditions x2, allowed x1 |
+| verdict | `partly_ai_bassline` / youtube_channel | 2 -> 3 | allowed_with_conditions | all right |
+| verdict | `suno_pro_official_download` / apple_music | 3 -> 2 | allowed_with_conditions | allowed_with_conditions x2, allowed x1 |
+| verdict | `suno_pro_official_download` / spotify | 2 -> 3 | allowed | all right |
+| verdict | `udio_any_platform` / soundcloud | 1 -> 0 | allowed | allowed_with_conditions x3 |
+| verdict | `udio_any_platform` / youtube_channel | 3 -> 2 | allowed_with_conditions | allowed_with_conditions x2, unclear x1 (the stop) |
+| verdict | `voice_clone_other_artist` / license | 1 -> 3 | not_allowed | all right |
+| monetization | `ai_persona_multi` / spotify | 2 -> 3 | allowed | all right |
+| monetization | `fully_ai_deezer` / deezer | 2 -> 3 | conditional | all right |
+| monetization | `fully_ai_youtube_cid` / youtube_music_cid | 1 -> 2 | not_allowed | not_allowed x2, conditional x1 |
+| monetization | `human_ai_mastering_only` / youtube_music_cid | 3 -> 2 | conditional | conditional x2, allowed x1 |
+| monetization | `suno_free_monetize` / youtube_channel | 0 -> 2 | conditional | conditional x2, allowed x1 |
+| monetization | `suno_pro_official_download` / spotify | 2 -> 3 | allowed | all right |
+| monetization | `suno_pro_remix` / youtube_channel | 2 -> 1 | conditional | allowed x2, conditional x1 |
+| monetization | `voice_clone_other_artist` / license | 1 -> 3 | not_allowed | all right |
+
+Of the 19 changes at the check level, 13 are better and 6 are worse; each worse one is a single run
+fewer out of 3. The run-level swing is small: 4 more verdict runs (112 against 108) and 6 more
+monetization runs (109 against 103) right than in P8.9, with 3 runs on one model. `fully_ai_youtube_cid` is 2/3 here (P8.9: 1/3, Iteration
+9: 3/3, single-case run: 3/3), so the open point of P8.9 stays open: the model sometimes weighs the
+generic YouTube text above the distributor's rule.
+
+**The 3 new edge cases (labels in `backend/evals/cases/edge_*.json`, 3 runs):**
+
+| Case | Check | Verdict (expected -> actual x3) | Monetization (expected -> actual x3) |
+|---|---|---|---|
+| `edge_ai_artwork_only` | license | unclear: 3/3 | unclear: 3/3 |
+| | youtube_channel | allowed -> allowed_with_conditions x3: **0/3** | conditional -> conditional x2, allowed x1: 2/3 |
+| | spotify | allowed: 3/3 | allowed: 3/3 |
+| | apple_music | allowed_with_conditions: 3/3 | unclear -> unclear x2, allowed x1: 2/3 |
+| `edge_pro_no_official_download` | license | not_allowed: 3/3 | not_allowed: 3/3 |
+| | spotify | allowed: 3/3 | allowed: 3/3 |
+| | youtube_music_cid | allowed_with_conditions: 3/3 | conditional: 3/3 |
+| `edge_udio_remix_mixed` | license | not_allowed: 3/3 | not_allowed: 3/3 |
+| | soundcloud | allowed -> allowed_with_conditions x3: **0/3** | conditional: 3/3 |
+| | deezer | allowed: 3/3 | conditional: 3/3 |
+
+Edge only: verdict 24/30 (80 %, 80 / 80 / 80 per run), monetization 28/30 (93.3 %), abstention 3/3
+(verdict) and 5/6 (monetization), false-unclear 0 of 27 and 0 of 24. `edge_pro_no_official_download`
+is right in every run on every check, and the license of `edge_ai_artwork_only` is `unclear` in all
+runs, as labelled (Midjourney is not in the corpus).
+
+- **All 6 edge verdict misses are the same direction:** `allowed_with_conditions` where the label
+  says `allowed`; none is a wrong `allowed`, `not_allowed` or `unclear`. They are two checks at 0/3.
+- **`edge_ai_artwork_only` / youtube_channel** is the over-flagging case it was written to be, and
+  it over-flags in 3 of 3 runs: each run asks the person to set the YouTube "AI use" attribute to Yes
+  for AI cover art (run 2 adds "if the artwork appears realistic"). The policy file lists thumbnails
+  under content that creators do not need to disclose ("Production assistance, like using generative
+  AI tools to create or improve a video outline, script, thumbnail, ...",
+  `data/policies_raw/youtube_altered_content.md`), which supports the label. Whether that passage
+  was retrieved is unknown (chunks are not stored); the cited chunks are `youtube_altered_content::0`
+  and `::4`. Cause: hypothesis, not examined.
+- **`edge_udio_remix_mixed` / soundcloud** repeats a known pattern: the model lists rights evidence
+  and required metadata as required actions and so returns `allowed_with_conditions`, the label says
+  `allowed` with the monetization carrying the condition. `udio_any_platform` / soundcloud is also
+  0/3 in R2 (P8.9: 1/3; Iteration 9: 2/3), the same wording of the label question that Iteration 9
+  settled for `fully_ai_deezer` and `udio_any_platform`. The duties the model turns into required
+  actions are in the snapshot (`soundcloud_monetization_terms.md`: the exclusion of recordings that
+  are exclusively 100 % GenAI, and the metadata that may be required, e.g. ISRC); the label puts
+  them into the monetization (`conditional`, 3/3 right), not into the verdict.
+- **Decision: both labels stay.** The snapshot supports them (Nr. 40/44, as given by the developer;
+  not linked to a file here), and changing a label to the model's answer after a run would be
+  teaching to the test. The model's reading is the safer error: it over-flags, asking for a
+  disclosure or for rights evidence that the label does not require, and in these 6 runs it did
+  not wave a duty through. That is a known limit of the agent (over-flagging on AI parts that are only artwork,
+  and duties placed in the verdict instead of the monetization), not a defect to tune away here.
+  The two checks stay at 0/3 in the verdict score of R2 and will be reported as misses in later
+  runs.
+
+**Limits of R2:**
+
+- 3 runs on one model; one case-level change of one run is not a regression, and the monetization
+  gain (R2 87.5-92.5 against Iteration 9 82-88) touches at 87.5 / 88, so it is suggestive, not
+  clear. The cause of the gain is not known: the prompt change of `bd013ab` is one candidate, the
+  timeout and the `agent.py` change are others, and noise is one more; none was tested.
+- The comparison with Iteration 9 rests on its documentation, not on rows; both Iteration 9 rates and
+  the "Abstention" row are derived from the miss table.
+- Abstention is measured on 7 checks with the label `unclear` for the 15 cases (10 with the edge
+  cases): a very small base. 20 of 21 and 5 of 6 are counts, not rates one can compare to a decimal.
+- The false-unclear rate includes the placeholder of a stopped check; the stop (timeout, 120 s) is
+  one check in one run. The rule counts of R2 (`reconcile_*`, quote verification) were not
+  computed for this entry.
+- The edge labels were set in the commit that added the cases (`320cc05`) and are marked
+  `confirmed`; they were not checked by a second person. The two edge misses stay as misses (see
+  the decision above), so the verdict figure of the edge cases is 80 % by design of the labels.
+- "The model over-flags, so the error is safe" is a statement about the direction of these 6 runs
+  (`allowed_with_conditions` for `allowed`); it was not measured whether a person who follows the
+  extra action loses anything (time, a needless disclosure).
+- `compare_regression.py` was not executed after it was copied into the repo, and ruff was not run
+  on it (CLAUDE.md); line lengths were checked by hand.
+- The cost is a lower bound (one node without a reported cost); time and cost include 3 more cases
+  than P8.9.
