@@ -7,6 +7,7 @@ import type { RunViewData } from "@/lib/run-steps";
 import { submitReview } from "@/lib/submit-review";
 
 type Report = components["schemas"]["Report"];
+type CheckResult = components["schemas"]["CheckResult"];
 
 export const BULK_COMMENT = "Bulk approved: all checks allowed";
 
@@ -35,7 +36,7 @@ export function looksClean(track: CatalogTrackData): boolean {
 export function isCleanReport(report: Report | null | undefined): boolean {
   const checks = report?.checks ?? [];
   const monetize = report?.track.monetize ?? false;
-  const platformBlocksMoney = (result: Report["checks"][number]) =>
+  const platformBlocksMoney = (result: CheckResult) =>
     monetize &&
     result.check !== "license" &&
     (result.monetization === "not_allowed" || result.monetization === "unclear");

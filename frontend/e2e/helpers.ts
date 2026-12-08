@@ -23,13 +23,13 @@ export async function menu(page: Page, name: string) {
   await link.click();
   const path = MENU_PATHS[name];
   // Polling the URL, not waitForURL: that waits for a "load" event, which a client-side
-  // navigation (or the router.replace of a restored catalog) does not always give. The dev
-  // server compiles pages on demand: measured, a navigation takes up to ~16 s on a slow machine,
-  // so this is the deadline of the navigation itself (not a pause), not of the whole test.
+  // navigation (or the router.replace of a restored catalog) does not always give. The default
+  // expect deadline (5 s) is enough on the production build: the slowest of 138 navigations took
+  // 0.4 s (the dev server needed up to 16 s, which is why a 30 s deadline was set before).
   await expect
-    .poll(() => new URL(page.url()).pathname, { message: `URL after "${name}"`, timeout: 30_000 })
+    .poll(() => new URL(page.url()).pathname, { message: `URL after "${name}"` })
     .toMatch(path === "/" ? /^\/$/ : new RegExp(`^${path}`));
-  await expect(link).toHaveAttribute("aria-current", "page", { timeout: 30_000 });
+  await expect(link).toHaveAttribute("aria-current", "page");
 }
 
 // Visit enough other pages that Next drops the home page from its cache of kept pages (a plain

@@ -121,8 +121,8 @@ def test_report_default_disclaimer():
         Report(track=TrackInput.model_validate(VALID), disclaimer="Legal advice.")
 
 
-def test_there_are_15_cases():
-    assert len(CASE_FILES) == 15
+def test_there_are_18_cases():
+    assert len(CASE_FILES) == 18
 
 
 @pytest.mark.parametrize("path", CASE_FILES, ids=lambda p: p.stem)
