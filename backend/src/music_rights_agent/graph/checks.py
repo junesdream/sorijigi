@@ -1,4 +1,4 @@
-"""Code-side validation of LLM findings. It only checks; it never decides a verdict itself."""
+"""Code-side checks of LLM findings. Code may only downgrade (e.g. to unclear), never invent."""
 
 from music_rights_agent.rag.store import get_chunk_texts
 from music_rights_agent.schemas.report import Finding, Verdict
@@ -51,7 +51,7 @@ def verify_citations(finding: Finding) -> Finding:
 
 
 def reconcile_verdict(finding: Finding) -> Finding:
-    """Make `verdict` consistent with the required actions the model listed. It only checks:
+    """Make `verdict` consistent with the required actions the model listed. It may only downgrade:
     allowed + required actions -> allowed_with_conditions. Every other combination stays (a
     not_allowed verdict may list what would have to change). The model's own verdict is kept in
     `original_verdict`."""
@@ -65,7 +65,7 @@ def reconcile_verdict(finding: Finding) -> Finding:
 
 
 def reconcile_monetization(finding: Finding) -> Finding:
-    """Make `monetization` consistent with the conditions the model listed. It only checks:
+    """Make `monetization` consistent with the conditions the model listed. It may only downgrade:
     allowed + conditions -> conditional; conditional without a condition -> unclear. Every other
     combination stays. The model's own value is kept in `original_monetization`."""
     conditions = bool(finding.monetization_conditions)

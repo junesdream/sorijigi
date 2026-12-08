@@ -31,7 +31,8 @@ docs/             # design, evaluation, images
 
 - All LLM calls go through `llm.py` only.
 - Use Pydantic schemas for every input and output.
-- The LLM decides via structured output; code only validates.
+- The LLM decides via structured output. Code checks it and may only downgrade a result
+  (for example to `unclear`); it never invents a verdict.
 - No growing keyword lists or hard-coded decision rules.
 - Check existing libraries (LangGraph, LangChain middleware) before writing custom logic.
 - One responsibility per module. Warn if a file exceeds ~300 lines.

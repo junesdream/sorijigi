@@ -12,6 +12,14 @@ the draft before the report is final.
 
 - **Live:** https://music-rights-agent.vercel.app (the access code is available on request)
 - **Showcase:** _link follows (placeholder)_
+- **Case 5 – agent harness:** the check graph is a harness around the model: checkpoints and
+  resume, execution limits, human approval, traces; measured against a simple loop.
+  - Resume: 7 of 7 interrupted runs resumed, only the interrupted node ran twice
+    ([resume.md](docs/evaluation/resume.md)).
+  - Under a crash the harness cost 37 % less than a simple loop
+    ([baseline_eval.md](docs/evaluation/baseline_eval.md)).
+  - Regression run R2 on the 15 core cases: verdict 93 %, monetization 91 %
+    ([iterations.md](docs/evaluation/iterations.md#regression-check-with-edge-cases-and-abstention-r2)).
 
 > **Not legal advice.** The output is informational only and based on policy snapshots with a date.
 

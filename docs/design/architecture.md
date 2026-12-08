@@ -89,7 +89,7 @@ All `/runs`, `/catalogs` and `/policy-checks` routes need `X-Access-Code`; `/hea
 | Choice | Why in one line | Step |
 |---|---|---|
 | One check per node, routing by selected platform | A platform that is not selected never runs and leaves no checkpoint | [4](../decisions.md), [12](../decisions.md) |
-| The LLM judges with structured output, code only validates | No keyword lists or decision rules; quotes are verified verbatim | [10](../decisions.md), [11](../decisions.md), [14](../decisions.md) |
+| The LLM judges with structured output; code checks and may only downgrade (e.g. to `unclear`), never invents a verdict | No keyword lists or decision rules; quotes are verified verbatim; the downgrades are the consistency rules of `graph/checks.py` | [10](../decisions.md), [11](../decisions.md), [14](../decisions.md) |
 | The agent searches the policies itself | A fixed search was measured and did not win | [40](../decisions.md) |
 | Human review before a report is final | The output is informational; a person decides | [13](../decisions.md), [28](../decisions.md), [44](../decisions.md) |
 | Limits, cost tracking, retries, PII masking | A check stops cleanly; the cost is OpenRouter's, never estimated | [16](../decisions.md), [17](../decisions.md) |

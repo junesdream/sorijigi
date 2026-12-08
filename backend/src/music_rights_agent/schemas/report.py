@@ -56,7 +56,7 @@ class Finding(BaseModel):
     monetization: Monetization
     monetization_note: str = Field(min_length=1, max_length=500)
     # Ongoing duties the text attaches to earning, each based on a quote in `citations`.
-    # The code only checks the consistency with `monetization` (graph/checks.py).
+    # The code checks the consistency with `monetization` and may only downgrade (graph/checks.py).
     monetization_conditions: list[Condition] = Field(default_factory=list)
     citations: list[Citation] = Field(default_factory=list)
     # Set by code, never by the model (hidden from its schema): what the model said before the
