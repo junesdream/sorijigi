@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "AI Music Rights & Release Compliance Agent: checks a track against platform and AI-tool policies (LangGraph, RAG, FastAPI)"
 readme = "README.md"
 authors = [
-    { name = "junesdream", email = "82574964+junesdream@users.noreply.github.com" }
+    { name = "junesdream" }
 ]
 requires-python = ">=3.12"
 dependencies = [
