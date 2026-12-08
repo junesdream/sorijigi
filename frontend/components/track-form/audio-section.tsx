@@ -44,8 +44,8 @@ export function AudioSection({
         disabled={disabled}
       />
       <p className="text-xs text-muted-foreground">
-        WAV, FLAC or MP3, up to 20 MB. Its length, format and tags are shown in the report. It is
-        read in memory, not stored and not compared with other songs (that needs full mode).
+        Optional. This does not change the result. We show the file&apos;s length, format and tags in
+        the report and let you play it. The file is not saved. WAV, FLAC or MP3, up to 20 MB.
       </p>
       {error && (
         <p role="alert" className="text-sm text-destructive">

@@ -77,7 +77,7 @@ export function StepTimeline({
           ))}
         </ol>
         {runStatus === "running" && (
-          <p className="mt-3 text-xs text-muted-foreground">Each check takes about 10–45 s.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Each check takes about 23–90 s.</p>
         )}
       </CardContent>
     </Card>

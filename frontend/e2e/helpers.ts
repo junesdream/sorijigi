@@ -12,6 +12,7 @@ const MENU_PATHS: Record<string, string> = {
   Catalog: "/catalog",
   History: "/history",
   "Policy watcher": "/policies",
+  Help: "/help",
 };
 
 // Click a menu link and wait until the navigation is done: the URL changed and the link of the

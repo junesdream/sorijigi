@@ -2,36 +2,31 @@
 
 import { useEffect, useState } from "react";
 
-import { Equalizer } from "@/components/equalizer";
-import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { api } from "@/lib/api";
 
-type Status = "checking" | "ok" | "unreachable";
-
-const LABEL: Record<Status, string> = {
-  checking: "API: checking…",
-  ok: "API: ok",
-  unreachable: "API: unreachable",
-};
-
+// Says something only when the service cannot be reached: a working service needs no badge, and
+// "API: ok" is a developer's word.
 export function ApiStatus() {
-  const [status, setStatus] = useState<Status>("checking");
+  const [unreachable, setUnreachable] = useState(false);
 
   useEffect(() => {
     let active = true;
     api
       .GET("/health")
-      .then(({ data }) => active && setStatus(data?.status === "ok" ? "ok" : "unreachable"))
-      .catch(() => active && setStatus("unreachable"));
+      .then(({ data }) => active && setUnreachable(data?.status !== "ok"))
+      .catch(() => active && setUnreachable(true));
     return () => {
       active = false;
     };
   }, []);
 
+  if (!unreachable) return null;
   return (
-    <Badge variant={status === "unreachable" ? "destructive" : "secondary"} data-status={status}>
-      {status === "checking" && <Equalizer size="xs" />}
-      {LABEL[status]}
-    </Badge>
+    <Alert variant="destructive" data-testid="api-unreachable">
+      <AlertDescription>
+        The service is not reachable right now. Try again in a moment.
+      </AlertDescription>
+    </Alert>
   );
 }

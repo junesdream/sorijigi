@@ -97,6 +97,11 @@ export function ResultGlance({
           />
         ))}
       </ul>
+      {checks.some((result) => result.verdict === "unclear") && (
+        <p className="text-sm text-muted-foreground" data-testid="unclear-what-now">
+          Unclear means the rules do not say. What now: ask the platform or your distributor.
+        </p>
+      )}
       <ul className="grid gap-2 sm:grid-cols-2">
         {checks.map((result) => (
           <CheckTile key={result.check} result={result} runId={runId} blocked={blocked} />

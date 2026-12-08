@@ -30,6 +30,10 @@ export function CatalogControls({
             {formatCost(view.budget_usd)} budget
             {!view.cost_complete && <span className="text-muted-foreground"> (incomplete)</span>}
           </p>
+          <p className="text-xs text-muted-foreground">
+            Cost is what the AI answers cost. The budget is the most this catalog may spend: when it
+            is used up, the remaining tracks are not checked.
+          </p>
           <p className="text-muted-foreground" data-testid="catalog-counts">
             {view.tracks.length} tracks · {queued} to check · {waiting} waiting for review
           </p>

@@ -15,6 +15,10 @@ export function LicenseBanner({ runId }: { runId: string }) {
           The license does not allow earning money with this track, so the platform results below
           do not change that.
         </p>
+        <p data-testid="license-what-now">
+          What now: check the tool&apos;s plan and terms, use another tool, or release without earning
+          money.
+        </p>
         <Link
           href={`/runs/${runId}/checks/license`}
           className="rounded font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

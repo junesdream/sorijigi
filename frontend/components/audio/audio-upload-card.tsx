@@ -19,9 +19,9 @@ const TEXT = {
   full: {
     title: "Compare with licensed songs (optional)",
     description:
-      "Upload the track (WAV, FLAC or MP3, up to 20 MB) to see which licensed reference songs " +
-      "sound similar. This is only a hint for the reviewer. The audio is analysed in memory and " +
-      "not stored.",
+      "Optional. This does not change the verdicts. It shows which licensed reference songs " +
+      "sound similar, as a hint for you. WAV, FLAC or MP3, up to 20 MB. The audio is analysed in " +
+      "memory and not saved.",
     action: "Analyse audio",
     working: "Analysing…",
     busy: "Analysing audio… (first upload can take ~5 s)",
@@ -29,9 +29,8 @@ const TEXT = {
   light: {
     title: "Add the audio file (optional)",
     description:
-      "Upload the track (WAV, FLAC or MP3, up to 20 MB) to see its length, format and tags in " +
-      "the report and to play it here. The file is read in memory and not stored. It is not " +
-      "compared with other songs: that needs full mode.",
+      "Optional. This does not change the result. We show the file's length, format and tags in " +
+      "the report and let you play it here. The file is not saved. WAV, FLAC or MP3, up to 20 MB.",
     action: "Read audio",
     working: "Reading…",
     busy: "Reading audio…",

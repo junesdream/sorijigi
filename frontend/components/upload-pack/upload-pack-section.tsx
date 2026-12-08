@@ -81,6 +81,9 @@ function PackView({ pack, title }: { pack: UploadPack; title: string }) {
         </Button>
         <CopyButton text={pack.markdown} label="Copy all as Markdown" />
       </div>
+      <p className="text-sm text-muted-foreground" data-testid="pack-what-now">
+        What now: use each text when you upload to that platform, and go through its checklist.
+      </p>
       {platforms.map((entry) => (
         <PlatformPackCard key={entry.platform} pack={entry} />
       ))}

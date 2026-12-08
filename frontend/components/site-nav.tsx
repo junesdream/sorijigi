@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/catalog", label: "Catalog" },
   { href: "/history", label: "History" },
   { href: "/policies", label: "Policy watcher" },
+  { href: "/help", label: "Help" },
 ] as const;
 
 function NavLinks({ isCurrent }: { isCurrent: (href: string) => boolean }) {

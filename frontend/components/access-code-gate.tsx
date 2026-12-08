@@ -54,7 +54,10 @@ export function AccessCodeGate({ children }: { children: ReactNode }) {
     <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Access code</CardTitle>
-        <CardDescription>Enter the access code to use the agent.</CardDescription>
+        <CardDescription>
+          Enter the access code to use the agent. Don&apos;t have one? Ask the developer for an access
+          code.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="flex flex-col gap-4">

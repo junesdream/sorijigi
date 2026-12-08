@@ -66,12 +66,25 @@ export function ReviewForm({
   const platformChecks = (report.checks ?? []).filter((result) => result.check !== "license");
   const failed = failedChecks(report);
   return (
-    <Card className="w-full" data-testid="review-form">
+    <Card id="review" className="w-full scroll-mt-6" data-testid="review-form">
       <CardHeader>
         <CardTitle>Your review</CardTitle>
-        <CardDescription>
-          Approve (accept each platform verdict or override it with a note per platform and a
-          comment) or reject the whole report with a reason. The AI tool license cannot be overridden.
+        <CardDescription className="flex flex-col gap-2">
+          <span>You are the reviewer: the agent only drafts, you decide.</span>
+          <ul className="list-disc pl-5">
+            <li>
+              <strong className="font-medium text-foreground">Approve</strong>: you accept the
+              report. It becomes final and you can prepare the upload pack.
+            </li>
+            <li>
+              <strong className="font-medium text-foreground">Override</strong>: change one
+              platform&apos;s answer, with a reason. The AI tool license cannot be changed.
+            </li>
+            <li>
+              <strong className="font-medium text-foreground">Reject</strong>: you do not accept
+              the report. It is marked rejected and has no upload pack.
+            </li>
+          </ul>
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">

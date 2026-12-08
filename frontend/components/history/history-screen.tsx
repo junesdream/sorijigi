@@ -25,6 +25,10 @@ export function HistoryScreen() {
 
   return (
     <div className="flex w-full flex-col gap-6">
+      <p className="text-backdrop w-fit max-w-full px-3 py-1 text-sm text-muted-foreground" data-testid="history-note">
+        Everyone who has the access code sees these runs. Cost is what the AI answers for a run
+        cost.
+      </p>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="status-filter">Status</Label>
