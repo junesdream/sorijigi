@@ -64,6 +64,48 @@
 }
 
 /*
+ * The name line of the header: the normal weight of the line under it, a little lighter in
+ * colour, with one quiet cyan glow (a single text-shadow, small and faint).
+ */
+.neon-sign {
+  color: oklch(0.88 0.02 240);
+  text-shadow: 0 0 6px color-mix(in oklch, var(--sw-cyan) 35%, transparent);
+}
+
+/*
+ * Sound waves around the 소리 seal: three fine rings grow from the seal and fade out, one after
+ * the other, slowly. They fade in from nothing, so there is never a frame around the seal at
+ * rest. They sit behind the seal (it is opaque), never take clicks, and are not drawn with reduced
+ * motion.
+ */
+.sound-waves {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.sound-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklch, var(--destructive) 70%, white 10%);
+  border-radius: 12%; /* the corners of the seal */
+  opacity: 0;
+  pointer-events: none;
+  animation: sw-wave 4.5s ease-out infinite;
+}
+.sound-ring:nth-child(2) { animation-delay: 1.5s; }
+.sound-ring:nth-child(3) { animation-delay: 3s; }
+@keyframes sw-wave {
+  0% { transform: scale(1); opacity: 0; }
+  15% { opacity: 0.3; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-ring {
+    display: none;
+  }
+}
+
+/*
  * Neon border with a soft glow on every card (the shadcn Card carries the class) and on the
  * boxes that are cards in all but name (check results, tables, "how it works" steps). The glow
  * colour is --glow: pink, cyan and violet in turn for the cards of one column, never green,
@@ -178,5 +220,12 @@ ol > .neon-box:nth-child(6n + 3) { --glow: var(--sw-yellow); }
     background: none;
     color: black;
     filter: none;
+  }
+  .neon-sign {
+    color: black;
+    text-shadow: none;
+  }
+  .sound-ring {
+    display: none;
   }
 }

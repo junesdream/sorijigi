@@ -10,4 +10,3 @@ export const AUTHOR_NAME = "RainbowDev";
 export const AUTHOR_URL = "https://github.com/junesdream";
 
 export const APP_MEANING = "keeper of sound"; // the subtitle, in brackets after SORIJIGI
-export const APP_NAME_HINT = "소리 sori = sound, 지기 jigi = keeper"; // tooltip on seal and title

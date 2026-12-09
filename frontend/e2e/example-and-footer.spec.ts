@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { setupFakeApi } from "./fake-api";
-import { signIn } from "./helpers";
+import { menu, signIn } from "./helpers";
 
 test("after Load example a yellow notice says it is example data; Clear form empties the form", async ({ page }) => {
   await setupFakeApi(page);
@@ -77,8 +77,30 @@ test("the footer shows 소리지기 like the header title, and RainbowDev in rai
   await expect(footer.getByRole("link", { name: "RainbowDev" })).toHaveAttribute("target", "_blank");
 });
 
-test("the header names the app as the release compliance agent", async ({ page }) => {
+test("the header names the app in two lines, also on a phone", async ({ page }) => {
   await setupFakeApi(page);
   await signIn(page);
-  await expect(page.locator("header")).toContainText("AI Music Rights & Release Compliance Agent");
+  const lines = page.getByTestId("header-subtitle").locator("span");
+  await expect(lines).toHaveText([
+    "SORIJIGI (keeper of sound)", "AI Music Rights & Release Compliance Agent",
+  ]);
+  await expect(page.getByTestId("header-subtitle")).not.toContainText("·"); // no dot between them
+  const [first, second] = await lines.evaluateAll(
+    (spans) => spans.map((span) => span.getBoundingClientRect().toJSON()),
+  );
+  expect(second.y).toBeGreaterThanOrEqual(first.y + first.height - 1); // the second is below
+  // both lines are inside the screen, and nothing makes the page scroll sideways
+  const width = page.viewportSize()!.width;
+  for (const line of [first, second]) {
+    expect(line.x).toBeGreaterThanOrEqual(0);
+    expect(line.x + line.width).toBeLessThanOrEqual(width);
+  }
+  const [scroll, client] = await page.evaluate(() => [
+    document.documentElement.scrollWidth, document.documentElement.clientWidth,
+  ]);
+  expect(scroll).toBeLessThanOrEqual(client);
+  // the same header on another page
+  await menu(page, "Help");
+  // (Next keeps the hidden home page in the DOM, so only the visible header counts)
+  await expect(page.locator('[data-testid="header-subtitle"]:visible span')).toHaveCount(2);
 });

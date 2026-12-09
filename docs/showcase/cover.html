@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SORIJIGI 소리지기 – showcase cover</title>
+<meta name="viewport" content="width=1600">
+<!--
+  The cover image of the showcase (1600 x 900), in the style of the app: the tokens of
+  frontend/app/theme.css, the fonts of the app (Orbitron for headings, Dokdo for 소리지기, Geist for
+  text), the matrix rain of components/matrix-rain.tsx (one still frame here) and the pair of seals.
+  Everything that matters sits in the middle (inside 1100 x 560 px), because the showcase list
+  crops the edges. The four badges are the verdict badges of the app (components/verdict-badge.tsx,
+  lib/verdict-tones.ts), made bigger.
+  Render:  node render-cover.mjs   (see docs/showcase/README.md)  ->  cover.png
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dokdo&family=Geist:wght@400;500;600&family=Orbitron:wght@400;500;700&display=swap">
+<style>
+  :root {
+    /* frontend/app/theme.css */
+    --sw-pink: oklch(0.72 0.27 350);
+    --sw-cyan: oklch(0.86 0.14 205);
+    --sw-green: oklch(0.88 0.25 145);
+    --sw-yellow: oklch(0.92 0.18 100);
+    --sw-violet: oklch(0.68 0.24 300);
+    --sw-orange: oklch(0.78 0.17 60);
+    --sw-rainbow: linear-gradient(90deg, var(--sw-pink), var(--sw-orange), var(--sw-yellow),
+      var(--sw-green), var(--sw-cyan), var(--sw-violet), var(--sw-pink));
+    --foreground: oklch(0.86 0.008 280);
+    --muted-foreground: oklch(0.75 0.02 285);
+    --destructive: oklch(0.68 0.24 25);
+    --border: color-mix(in oklch, var(--sw-violet) 55%, transparent);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; background: #000; }
+  body {
+    position: relative;
+    font-family: "Geist", system-ui, sans-serif;
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* opacity as in the app (components/matrix-rain.tsx): the rain is faint */
+  #rain { position: absolute; inset: 0; width: 1600px; height: 900px; opacity: 0.32; }
+
+  /* the middle: a column, centered both ways */
+  main {
+    position: relative;
+    z-index: 1;
+    width: 1600px;
+    height: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* as in the app (.text-backdrop): a soft dark panel behind loose text, the rain stays around it */
+  .backdrop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 44px 72px 50px;
+    border-radius: 28px;
+    background: oklch(0 0 0 / 0.62);
+    box-shadow: 0 0 44px 34px oklch(0 0 0 / 0.62);
+    text-align: center;
+  }
+
+  .brand { display: flex; align-items: center; gap: 30px; }
+  .seal {
+    width: 104px; height: 104px; display: block;
+    filter: drop-shadow(0 0 14px color-mix(in oklch, var(--destructive) 70%, transparent));
+  }
+  .name {
+    font-family: "Dokdo", cursive;
+    font-weight: 400;
+    font-size: 160px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    background: var(--sw-rainbow);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px color-mix(in oklch, var(--sw-violet) 55%, transparent));
+  }
+  /* the sound waves of the 소리 seal (synthwave.css, .sound-ring), here as one still frame:
+     fine and faint */
+  .sound-waves { position: relative; display: inline-flex; }
+  .ring {
+    position: absolute; inset: 0; border-radius: 12%;
+    border: 1px solid color-mix(in oklch, var(--destructive) 70%, white 10%);
+  }
+  .r1 { transform: scale(1.2); opacity: 0.26; }
+  .r2 { transform: scale(1.42); opacity: 0.16; }
+  .r3 { transform: scale(1.65); opacity: 0.08; }
+  .brand { gap: 40px; }
+
+  /* the name line of the header (synthwave.css, .neon-sign): normal weight, a little lighter than
+     the line under it, one quiet cyan glow; a little bigger */
+  .sign {
+    align-self: center;
+    font-size: 30px; font-weight: 400; letter-spacing: 0.02em;
+    color: oklch(0.88 0.02 240);
+    text-shadow: 0 0 8px color-mix(in oklch, var(--sw-cyan) 35%, transparent);
+  }
+  /* the two lines of the header of the app, directly under the logo */
+  .tagline {
+    display: flex; flex-direction: column; gap: 2px; margin-top: -12px;
+    font-size: 24px; color: var(--muted-foreground);
+  }
+  .rainbow {
+    position: relative; width: 100%; height: 4px; border-radius: 9999px;
+    background: var(--sw-rainbow);
+  }
+  .rainbow::after {
+    content: ""; position: absolute; inset: -3px 0; border-radius: inherit;
+    background: inherit; filter: blur(12px); opacity: 0.75;
+  }
+
+  h1 {
+    font-family: "Orbitron", sans-serif;
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    color: #fff;
+    text-shadow: 0 0 22px color-mix(in oklch, var(--sw-cyan) 55%, transparent);
+  }
+  .sub {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+  }
+  .sub b { font-weight: 500; color: var(--sw-cyan); padding: 0 6px; }
+
+  /* the verdict badges of the app: components/ui/badge.tsx + verdict-badge.tsx, 2.6 times bigger */
+  .badges { display: flex; gap: 18px; margin-top: 4px; }
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 48px; padding: 0 22px;
+    border-radius: 9999px; border: 1px solid transparent;
+    font-size: 22px; font-weight: 500; white-space: nowrap;
+  }
+  .allowed {              /* variant outline + VERDICT_TONES.allowed */
+    border-color: color-mix(in oklch, var(--sw-green) 60%, transparent);
+    background: color-mix(in oklch, var(--sw-green) 15%, transparent);
+    color: var(--sw-green);
+  }
+  .conditions {           /* variant outline + VERDICT_TONES.allowed_with_conditions */
+    border-color: color-mix(in oklch, var(--sw-yellow) 60%, transparent);
+    background: color-mix(in oklch, var(--sw-yellow) 15%, transparent);
+    color: var(--sw-yellow);
+  }
+  .not-allowed {          /* variant destructive (dark): no border, red tint */
+    background: color-mix(in oklch, var(--destructive) 20%, transparent);
+    color: var(--destructive);
+  }
+  .unclear {              /* variant outline, no tone */
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+</style>
+</head>
+<body>
+  <canvas id="rain" width="1600" height="900" aria-hidden="true"></canvas>
+  <main>
+    <div class="backdrop">
+      <div class="brand">
+        <span class="sound-waves">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <img class="seal" src="../../frontend/app/icon.svg" alt="">
+        </span>
+        <span class="name">소리지기</span>
+        <img class="seal" src="../../frontend/components/seals/jigi.svg" alt="">
+      </div>
+      <p class="tagline">
+        <span class="sign">SORIJIGI (keeper of sound)</span>
+        <span>AI Music Rights &amp; Release Compliance Agent</span>
+      </p>
+      <div class="rainbow" aria-hidden="true"></div>
+      <h1>Release AI music with confidence</h1>
+      <p class="sub">AI tool license + 6 platforms <b>·</b> verbatim quotes <b>·</b> you decide</p>
+      <div class="badges">
+        <span class="badge allowed">Allowed</span>
+        <span class="badge conditions">Allowed with conditions</span>
+        <span class="badge not-allowed">Not allowed</span>
+        <span class="badge unclear">Unclear</span>
+      </div>
+    </div>
+  </main>
+
+<script>
+  // components/matrix-rain.tsx, run for a fixed number of frames with a seeded random, so the
+  // picture is the same every time: Hangul glyphs, faint neon green, a white head per column.
+  const FONT_SIZE = 18, TRAIL_FADE = 0.09, FRAMES = 150;
+  const GREEN = "#5cff7a", HEAD = "#eafff0";
+  const GLYPHS = [
+    ...Array.from({ length: 0x3163 - 0x3131 + 1 }, (_, i) => String.fromCharCode(0x3131 + i)),
+    ..."소리지기",
+  ];
+  let seed = 20261209;
+  const random = () => { // mulberry32
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const glyph = () => GLYPHS[Math.floor(random() * GLYPHS.length)];
+  const canvas = document.getElementById("rain");
+  const ctx = canvas.getContext("2d");
+  const width = canvas.width, height = canvas.height;
+  ctx.fillStyle = "black"; ctx.fillRect(0, 0, width, height);
+  const columns = Math.ceil(width / FONT_SIZE);
+  const drops = Array.from({ length: columns }, () => Math.floor(random() * (height / FONT_SIZE)));
+  const heads = Array.from({ length: columns }, glyph);
+  for (let frame = 0; frame < FRAMES; frame++) {
+    ctx.fillStyle = `rgba(0, 0, 0, ${TRAIL_FADE})`; ctx.fillRect(0, 0, width, height);
+    ctx.font = `${FONT_SIZE}px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace`;
+    drops.forEach((row, column) => {
+      const x = column * FONT_SIZE;
+      if (row > 0) {
+        ctx.fillStyle = "black";
+        ctx.fillRect(x, (row - 1.9) * FONT_SIZE, FONT_SIZE, FONT_SIZE * 1.15);
+        ctx.fillStyle = GREEN;
+        ctx.fillText(heads[column], x, row * FONT_SIZE - FONT_SIZE);
+      }
+      heads[column] = glyph();
+      ctx.fillStyle = HEAD;
+      ctx.fillText(heads[column], x, row * FONT_SIZE);
+      drops[column] = row * FONT_SIZE > height && random() > 0.975 ? 0 : row + 1;
+    });
+  }
+</script>
+</body>
+</html>

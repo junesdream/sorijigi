@@ -2,8 +2,7 @@ import { Suspense, type ReactNode } from "react";
 
 import { Logo } from "@/components/logo";
 import { SiteNav, SiteNavFallback } from "@/components/site-nav";
-import { BrandTooltip } from "@/components/brand-tooltip";
-import { APP_MEANING, APP_NAME, APP_NAME_HINT, APP_SUBTITLE, APP_WORDMARK } from "@/lib/brand";
+import { APP_MEANING, APP_NAME, APP_SUBTITLE, APP_WORDMARK } from "@/lib/brand";
 
 // Both seals have the same size; it shrinks with the screen so seals and title fit at 390 px.
 const SEAL_SIZE = "size-[clamp(2rem,10vw,3.25rem)] shrink-0";
@@ -33,15 +32,19 @@ export function PageShell({
         {/* The text of the header sits on a soft dark backdrop; the rainbow line does not. */}
         <div className="text-backdrop mx-auto flex w-fit max-w-full flex-col gap-3 px-6 py-3">
           <div className="flex flex-col gap-1">
-            <BrandTooltip hint={APP_NAME_HINT}>
-              <Logo seal="sori" className={SEAL_SIZE} />
+            <div className="flex items-center justify-center gap-3">
+              <Logo seal="sori" waves className={SEAL_SIZE} />
               <h1 className="neon-title-rainbow font-[family-name:var(--font-dokdo)] text-[clamp(3.25rem,16vw,5rem)] leading-none font-normal">
                 {APP_NAME}
               </h1>
               <Logo seal="jigi" className={SEAL_SIZE} />
-            </BrandTooltip>
-            <p className="text-sm text-muted-foreground">
-              {APP_WORDMARK} ({APP_MEANING}) · {APP_SUBTITLE}
+            </div>
+            {/* Two lines, not one with a dot: the name and its meaning, then what the app is. */}
+            <p className="flex flex-col text-sm text-muted-foreground" data-testid="header-subtitle">
+              <span className="neon-sign mx-auto text-base tracking-wide">
+                {APP_WORDMARK} ({APP_MEANING})
+              </span>
+              <span>{APP_SUBTITLE}</span>
             </p>
           </div>
           <Suspense fallback={<SiteNavFallback />}>
