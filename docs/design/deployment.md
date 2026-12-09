@@ -77,14 +77,16 @@ The frontend folder is linked to a Vercel project (`frontend/.vercel`, not in gi
 3. The access code is not a Vercel variable. Visitors type it in the page; the browser keeps it
    and sends it as `X-Access-Code` (`lib/access-code.ts`).
 
-Live address: https://music-rights-agent.vercel.app
+Live address: https://sorijigi.vercel.app (the old address, https://music-rights-agent.vercel.app,
+stays as an alias)
 
 ## CORS
 
 The browser sends the request from the Vercel origin to Railway, so the backend must allow it:
 
-- `CORS_ORIGINS` holds the exact origin, `https://music-rights-agent.vercel.app`: no path, no
-  trailing slash. Several origins are comma-separated.
+- `CORS_ORIGINS` holds both exact origins, comma-separated:
+  `https://sorijigi.vercel.app,https://music-rights-agent.vercel.app`. No path, no trailing slash;
+  the alias needs its own entry because the origin is matched exactly.
 - No wildcard: the app answers with credentials allowed, and the list is matched exactly.
   **Preview deployments of Vercel have other addresses** and fail with a CORS error until their
   origin is added (the redeploy of the backend that follows is the price).

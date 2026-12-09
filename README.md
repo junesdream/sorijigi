@@ -10,7 +10,7 @@ description of one track and checks each selected platform and the tool's licens
 policy snapshots. Every answer comes with verbatim quotes from the policy, and a human reviews
 the draft before the report is final.
 
-- **Live:** https://music-rights-agent.vercel.app (the access code is available on request)
+- **Live:** https://sorijigi.vercel.app (the access code is available on request)
 - **Showcase:** https://showcase.turingcollege.com/project/0e4c2b21-e9cf-4ba7-ace0-ba0cd50a6358
 - **Case 5 – agent harness:** the check graph is a harness around the model: checkpoints and
   resume, execution limits, human approval, traces; measured against a simple loop.
