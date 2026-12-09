@@ -5,8 +5,8 @@ import { PageShell } from "@/components/page-shell";
 import { RunScreen } from "@/components/run/run-screen";
 
 // The track title is only known after loading the run (the access code is client-side), so the
-// run screen sets `Run · <title>` itself; this is the title until then.
-export const metadata = { title: "Run" };
+// run screen sets `Report · <title>` itself; this is the title until then.
+export const metadata = { title: "Report" };
 
 async function RunContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -20,7 +20,7 @@ async function RunContent({ params }: { params: Promise<{ id: string }> }) {
 export default function RunPage({ params }: { params: Promise<{ id: string }> }) {
   // Reading the dynamic route param happens inside Suspense (cacheComponents).
   return (
-    <PageShell>
+    <PageShell width="wide">
       <Suspense fallback={null}>
         <RunContent params={params} />
       </Suspense>

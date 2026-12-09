@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import { MatrixRain } from "@/components/matrix-rain";
 import { SiteFooter } from "@/components/site-footer";
-import { APP_FULL_NAME, APP_SUBTITLE } from "@/lib/brand";
+import { APP_FULL_NAME, APP_TAB_TITLE } from "@/lib/brand";
 import { dokdo, orbitron } from "@/lib/synthwave-font";
 import "./globals.css";
 import "./theme.css";
@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: `${APP_FULL_NAME} · ${APP_SUBTITLE}`, template: `%s · ${APP_FULL_NAME}` },
+  title: { default: APP_TAB_TITLE, template: `%s · ${APP_FULL_NAME}` },
   description:
     "Check music usage scenarios against curated policy documents. Informational only.",
 };

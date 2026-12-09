@@ -6,7 +6,7 @@ export const metadata = { title: "Policy watcher" };
 
 export default function PoliciesPage() {
   return (
-    <PageShell wide>
+    <PageShell width="wide">
       <AccessCodeGate>
         <PoliciesScreen />
       </AccessCodeGate>

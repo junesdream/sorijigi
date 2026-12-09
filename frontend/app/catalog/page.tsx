@@ -27,7 +27,7 @@ export default function CatalogPage({
 }) {
   // Reading the search params happens inside Suspense (cacheComponents).
   return (
-    <PageShell wide>
+    <PageShell width="wide">
       <Suspense fallback={null}>
         <CatalogContent searchParams={searchParams} />
       </Suspense>

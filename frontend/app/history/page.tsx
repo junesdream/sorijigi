@@ -6,7 +6,7 @@ export const metadata = { title: "History" };
 
 export default function HistoryPage() {
   return (
-    <PageShell wide>
+    <PageShell width="wide">
       <AccessCodeGate>
         <HistoryScreen />
       </AccessCodeGate>

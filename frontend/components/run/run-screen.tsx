@@ -17,6 +17,7 @@ import { StepTimeline } from "@/components/run/step-timeline";
 import { UploadPackSection } from "@/components/upload-pack/upload-pack-section";
 import { Badge } from "@/components/ui/badge";
 import { APP_FULL_NAME } from "@/lib/brand";
+import { NARROW } from "@/lib/layout";
 import { runStatusBadge } from "@/lib/labels";
 import { totalCost } from "@/lib/run-steps";
 import { recallAudio } from "@/lib/audio-preview";
@@ -24,13 +25,16 @@ import { useAudioMode } from "@/lib/use-audio-mode";
 import { useRun } from "@/lib/use-run";
 import { Equalizer, Loading } from "@/components/equalizer";
 
+// Progress left (5 parts), report right (7 parts); `items-start` keeps the left cards their height.
+const WIDE_GRID = "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start";
+
 export function RunScreen({ runId }: { runId: string }) {
   const { view, steps, streaming, error, stop, resume, reload, retry } = useRun(runId);
   const audioMode = useAudioMode(); // only the upload card depends on it
 
   const title = view?.input.title;
   useEffect(() => {
-    if (title) document.title = `Run · ${title} · ${APP_FULL_NAME}`;
+    if (title) document.title = `Report · ${title} · ${APP_FULL_NAME}`;
   }, [title]);
 
   if (!view) {
@@ -41,6 +45,7 @@ export function RunScreen({ runId }: { runId: string }) {
     );
   }
 
+  const hasReport = !!view.report;
   const status = streaming ? "running" : view.status;
   // Resume after a stop, a failed run, or a stream that broke before the run could continue.
   const badge = runStatusBadge(status, view.report?.status);
@@ -67,39 +72,54 @@ export function RunScreen({ runId }: { runId: string }) {
         </Link>
       </div>
       {view.needs_recheck && <RecheckBanner reasons={view.recheck_reasons ?? []} />}
-      <div className="flex w-full flex-col items-center gap-6 print:hidden">
-        <InputSummary input={view.input} />
-        <StepTimeline input={view.input} steps={steps} runStatus={status} />
-        <RunControls
-          streaming={streaming}
-          canResume={canResume}
-          cost={totalCost(steps)}
-          onStop={stop}
-          onResume={resume}
-        />
-        <RunBanner
-          status={status}
-          streaming={streaming}
-          error={error}
-          reportStatus={view.report?.status}
-          onReload={reload}
-        />
+      {/* From 1024 px the progress sits left and the report right; below that (and on a phone)
+          everything is one column in the same order. Without a report the progress stays a
+          readable column on its own. */}
+      <div className={`grid w-full gap-6 print:block ${hasReport ? WIDE_GRID : ""}`}>
+        <div
+          className={`flex w-full flex-col items-center gap-6 print:hidden ${hasReport ? "" : NARROW}`}
+        >
+          <InputSummary input={view.input} />
+          <StepTimeline input={view.input} steps={steps} runStatus={status} />
+          <RunControls
+            streaming={streaming}
+            canResume={canResume}
+            cost={totalCost(steps)}
+            onStop={stop}
+            onResume={resume}
+          />
+          <RunBanner
+            status={status}
+            streaming={streaming}
+            error={error}
+            reportStatus={view.report?.status}
+            onReload={reload}
+          />
+        </div>
+        {view.report && <ReportView runId={runId} report={view.report} usage={view.usage ?? []} />}
       </div>
-      {view.report && <ReportView runId={runId} report={view.report} usage={view.usage ?? []} />}
       {canPack && (
-        <div className="w-full print:hidden">
+        <div className={`${NARROW} print:hidden`}>
           <UploadPackSection runId={runId} title={view.input.title} onRefused={reload} />
         </div>
       )}
-      {view.audio && <AudioHintCard audio={view.audio} />}
-      {view.audio_file && <AudioFileCard info={view.audio_file} file={recallAudio(runId)?.file} />}
+      {view.audio && (
+        <div className={NARROW}>
+          <AudioHintCard audio={view.audio} />
+        </div>
+      )}
+      {view.audio_file && (
+        <div className={NARROW}>
+          <AudioFileCard info={view.audio_file} file={recallAudio(runId)?.file} />
+        </div>
+      )}
       {canAddAudio && audioMode !== "off" && (
-        <div className="w-full print:hidden">
+        <div className={`${NARROW} print:hidden`}>
           <AudioUploadCard runId={runId} mode={audioMode} onAnalysed={reload} />
         </div>
       )}
       {status === "review_required" && view.report && (
-        <div className="w-full print:hidden">
+        <div className={`${NARROW} print:hidden`}>
           <ReviewForm
             runId={runId}
             report={view.report}

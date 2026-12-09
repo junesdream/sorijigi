@@ -37,7 +37,7 @@ export function CheckScreen({ runId, check }: { runId: string; check: string }) 
 
   const title = result ? checkLabel(result.check) : null;
   useEffect(() => {
-    if (title) document.title = `${title} · Run · ${APP_FULL_NAME}`;
+    if (title) document.title = `${title} · Report · ${APP_FULL_NAME}`;
   }, [title]);
 
   if (!view) return error ? <RunLoadError error={error} onRetry={retry} /> : <Loading />;
