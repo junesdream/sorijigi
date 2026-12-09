@@ -11,7 +11,7 @@ policy snapshots. Every answer comes with verbatim quotes from the policy, and a
 the draft before the report is final.
 
 - **Live:** https://music-rights-agent.vercel.app (the access code is available on request)
-- **Showcase:** _link follows (placeholder)_
+- **Showcase:** https://showcase.turingcollege.com/project/0e4c2b21-e9cf-4ba7-ace0-ba0cd50a6358
 - **Case 5 – agent harness:** the check graph is a harness around the model: checkpoints and
   resume, execution limits, human approval, traces; measured against a simple loop.
   - Resume: 7 of 7 interrupted runs resumed, only the interrupted node ran twice
