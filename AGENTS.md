@@ -2,11 +2,12 @@
 
 ## Project goal
 
-AI Music Rights & Release Compliance Agent: an agent that helps creators and small labels check
-music usage scenarios (licensing, sampling, sync, distribution) against curated policy documents. A
-LangGraph workflow retrieves relevant policies (RAG over ChromaDB), lets the LLM assess the case
-via structured output, and returns a transparent, sourced answer through a FastAPI backend and a
-Next.js frontend. The output is informational only and **not legal advice**.
+AI Music Rights & Release Compliance Agent: an agent that checks a track or an album made with AI
+tools against platform policies (AI disclosure, monetization, Content ID) and the AI tool's
+license. A LangGraph workflow runs one check per selected platform; each check retrieves dated
+policy snapshots (RAG over ChromaDB), the LLM assesses the case via structured output with
+verbatim quotes, and a human reviews the draft. FastAPI backend, Next.js frontend. The output is
+informational only and **not legal advice**.
 
 ## Folder map
 
