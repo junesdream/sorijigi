@@ -9,6 +9,11 @@ the evidence.
 - **Self-reported input.** Every check starts from what the person typed. The agent does not
   verify it, and it does not listen to the track; `AUDIO_MODE=light` only reads file properties and
   tags, `full` (similarity) runs locally only.
+- **Audio similarity is a proof of concept.** It runs locally only (`AUDIO_MODE=full`, about
+  2 GB RAM, more than the free Railway plan). The reference collection holds 28 openly licensed
+  songs (CC0 or CC-BY, each checked against its source page), so it tests whether audio
+  embeddings find an altered copy of a known song; it is not a copyright database. A score is a
+  style hint and never changes a verdict ([audio_eval.md](evaluation/audio_eval.md)). 
 - **Legal ambiguity.** Platform and tool policies leave gaps and change without notice. A check
   can end `unclear`, and that is a valid result.
 - **Source interpretation is not legal certainty.** The verdict is the model's reading of cited

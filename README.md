@@ -1,14 +1,31 @@
-# SORIJIGI 소리지기
+# 🎛️ SORIJIGI 소리지기
 
 *keeper of sound* · AI Music Rights & Release Compliance Agent
 
-Creators and small labels who release music made with AI tools face rules that differ by
-platform and change often: whether AI content must be labelled, whether a track may earn money,
-and how Content ID treats it (YouTube, YouTube Music, Spotify, Apple Music, Deezer, SoundCloud).
-On top of that comes the license of the AI tool itself, such as Suno or Udio. SORIJIGI takes a
-description of one track and checks each selected platform and the tool's license against dated
-policy snapshots. Every answer comes with verbatim quotes from the policy, and a human reviews
-the draft before the report is final.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![uv](https://img.shields.io/badge/uv-package_manager-DE5FE9)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-agent_harness-1C3C3C)
+![LangChain](https://img.shields.io/badge/LangChain-agents_%26_middleware-1C3C3C)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-gpt--5--mini-6566F1)
+![Chroma](https://img.shields.io/badge/Chroma-vector_DB-FF6446)
+![SQLite](https://img.shields.io/badge/SQLite-checkpoints-003B57?logo=sqlite&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![LangSmith](https://img.shields.io/badge/LangSmith-tracing-2F6FEB)
+![Railway](https://img.shields.io/badge/Railway-backend-0B0D0E?logo=railway&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-frontend-000000?logo=vercel&logoColor=white)
+
+<p align="justify">
+Musicians, producers, YouTube creators and labels who release music made with AI tools, on their own or through a label,
+often don't know before the upload whether a platform wants an AI label and whether the track may
+earn money. That holds for a fully generated song as much as for a track where AI only did the
+mastering. The rules differ by platform (YouTube, YouTube Music and Content ID, Spotify, Apple
+Music, Deezer, SoundCloud), change often, and come on top of the AI tool's own license (Suno, Udio
+and others). SORIJIGI checks one track or a whole album against dated policy snapshots: one
+verdict per platform, verbatim quotes as evidence, and a human approves before the report is
+final. Run locally, it can also compare the sound of a track with reference songs through audio
+embeddings.
+</p>
 
 - **Live:** https://sorijigi.vercel.app (the access code is available on request)
 - **Showcase:** https://showcase.turingcollege.com/project/0e4c2b21-e9cf-4ba7-ace0-ba0cd50a6358
@@ -30,20 +47,37 @@ the draft before the report is final.
 
 _Screenshots use example data from a fake API, not real model output._
 
-## What it does
+---
 
-- **Check:** one track, one verdict per platform (`allowed`, `allowed_with_conditions`,
-  `not_allowed`, `unclear`) with monetization, to-dos and sources; approve, override or reject
-  the draft; a report with a summary, charts and one page per check.
-- **Catalog:** upload a CSV and check a whole release, one run per track, one shared budget.
-- **Upload pack:** after approval, a disclosure text and a checklist per platform.
-- **Policy watcher:** compares the live policy pages with the snapshots and flags changes that
-  matter; it only reports and marks affected runs for a re-check.
-- **History:** the list of earlier runs.
-- **Audio (light):** an optional WAV, FLAC or MP3 shows length, format and tags and plays in the
-  browser (`AUDIO_MODE=light`; the file is not stored).
+## ✨ What it does
 
-## Architecture
+| Feature | What it does |
+|---|---|
+| ✅ Check | One track, one verdict per platform (`allowed`, `allowed_with_conditions`, `not_allowed`, `unclear`) with monetization, to-dos and quotes; approve, override or reject the draft; a report with a summary, charts and one page per check |
+| 💿 Album | Shared facts once, one row per track (or a CSV upload); one run per track, one shared budget; approve all clean tracks at once |
+| 📦 Upload pack | After approval: a disclosure text and a checklist per platform; the checklist items are copied from the approved report |
+| 👀 Policy watcher | Compares the live policy pages with the snapshots (difflib), the model judges which changes matter; marks affected runs for a re-check |
+| 🕘 History · ❓ Help | Earlier runs; a help page with FAQ and glossary |
+| 🎧 Audio | **Live (light):** an optional WAV, FLAC or MP3 shows length, format and tags and plays in the browser. **Local (full):** similarity search with audio embeddings (below); it needs about 2 GB RAM, more than the free Railway plan, so it is off in the live service |
+
+---
+
+## 🔎 How it works
+
+- **Policy RAG.** 21 policy snapshots (dated copies of platform and AI tool terms) are split into
+  one chunk per section, embedded with `text-embedding-3-small` and stored in ChromaDB. Each check
+  is an agent that writes its own search queries, retrieves only the sources of its platform, and
+  answers with structured output; code keeps only quotes that appear word for word in the policy.
+- **Audio embeddings.** CLAP turns 10-second windows of audio into vectors. An uploaded track is
+  compared with openly licensed reference songs in a second Chroma collection, and the most similar
+  songs are shown with a score: a style hint, never a verdict
+  ([audio_eval.md](docs/evaluation/audio_eval.md)).
+- **Harness.** One graph node per check, a checkpoint after every step, limits on calls, time and
+  cost, and a human review before the report is final.
+
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
@@ -67,12 +101,26 @@ flowchart LR
 ```
 
 Catalog, Upload pack, Policy watcher and History are API routes around this graph, not part of it;
-details in [architecture](docs/design/architecture.md).
+details in [architecture](docs/design/architecture.md). `backend/` holds the API, the graph, the
+RAG code and the checks; `frontend/` is a Next.js app with a typed API client generated from the
+OpenAPI schema.
 
-`backend/` holds the API, the graph, the RAG code and the checks; `frontend/` is a Next.js app
-with a typed API client generated from the OpenAPI schema.
+---
 
-## Quick start
+## 🧰 Tech stack
+
+| Layer | Tools |
+|---|---|
+| Agent and API | Python 3.12, FastAPI, LangGraph (graph, checkpoints, interrupt), LangChain (`create_agent`, limit, retry and PII middleware), Pydantic |
+| Models | OpenRouter: `openai/gpt-5-mini` (agent), `anthropic/claude-sonnet-5.5` (eval judge), `openai/text-embedding-3-small` (text embeddings); CLAP `laion/clap-htsat-unfused` (audio embeddings, local) |
+| Data and storage | ChromaDB (policy chunks, audio references), SQLite (checkpoints and runs) |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/ui |
+| Quality | pytest, Playwright, ruff, GitHub Actions, LangSmith |
+| Deployment | Railway (Docker), Vercel |
+
+---
+
+## 🚀 Quick start
 
 Needs Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 22 and an OpenRouter API key.
 
@@ -84,7 +132,7 @@ cp .env.example .env        # set OPENROUTER_API_KEY and ACCESS_CODE (12+ chars;
 uv run python -m music_rights_agent.rag.ingest      # builds the policy index (skips if current)
 uv run uvicorn music_rights_agent.api.main:app --reload
 
-# Frontend (http://localhost:3000)
+# Frontend (http://localhost:3000), in a second terminal from the repo root
 cd frontend
 npm install
 cp .env.example .env.local  # NEXT_PUBLIC_API_URL must point to the backend
@@ -92,11 +140,14 @@ npm run dev
 ```
 
 Checks: `cd backend && uvx ruff check . && uv run pytest`, `cd frontend && npm run lint`, and
-`npm run test:e2e` (Playwright with a fake API; it builds and starts the app itself). After a backend schema
-change run `npm run gen:api` and commit `lib/api-types.ts`. Without the frontend, the same flow
-runs in the terminal: `uv run python -m music_rights_agent.cli evals/cases/ai_persona_multi.json`.
+`npm run test:e2e` (Playwright with a fake API; it builds and starts the app itself). After a
+backend schema change run `npm run gen:api` and commit `lib/api-types.ts`. Without the frontend,
+the same flow runs in the terminal: `uv run python -m music_rights_agent.cli evals/cases/ai_persona_multi.json`.
+Audio embeddings (local): `uv sync --extra audio` and `AUDIO_MODE=full` in `.env`; see `AGENTS.md`.
 
-## Docs
+---
+
+## 📂 Docs
 
 | File | Content |
 |---|---|
@@ -110,3 +161,7 @@ runs in the terminal: `uv run python -m music_rights_agent.cli evals/cases/ai_pe
 | [docs/evaluation/iterations.md](docs/evaluation/iterations.md) | Prompt iterations and an overview of all evals: [retrieval](docs/evaluation/retrieval_eval.md), [models](docs/evaluation/model_ablation.md), [tool](docs/evaluation/tool_ablation.md), [judge](docs/evaluation/judge_eval.md), [injection](docs/evaluation/injection_eval.md), [baseline](docs/evaluation/baseline_eval.md), [resume](docs/evaluation/resume.md), [audio](docs/evaluation/audio_eval.md), [user test](docs/evaluation/user_test.md) |
 | [docs/reviews/](docs/reviews/2026-12-01-core-review.md), [docs/limitations.md](docs/limitations.md) | Code reviews, known limits and candidate next steps |
 | [AGENTS.md](AGENTS.md) | Folder map, rules and commands for contributors and coding agents |
+
+---
+
+**Jun** ([@junesdream](https://github.com/junesdream)) – AI Engineering • Software & Full-Stack Development • Electronic Music
