@@ -40,8 +40,8 @@ export function PageShell({
               <Logo seal="jigi" className={SEAL_SIZE} />
             </div>
             {/* Two lines, not one with a dot: the name and its meaning, then what the app is. */}
-            <p className="flex flex-col text-sm text-muted-foreground" data-testid="header-subtitle">
-              <span className="neon-sign mx-auto text-base tracking-wide">
+            <p className="flex flex-col text-base text-muted-foreground" data-testid="header-subtitle">
+              <span className="neon-sign mx-auto text-xl tracking-wide">
                 {APP_WORDMARK} ({APP_MEANING})
               </span>
               <span>{APP_SUBTITLE}</span>

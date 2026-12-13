@@ -13,7 +13,7 @@ const LINKS = [
 
 function NavLinks({ isCurrent }: { isCurrent: (href: string) => boolean }) {
   return (
-    <nav aria-label="Main" className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm">
+    <nav aria-label="Main" className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-base">
       {LINKS.map(({ href, label }) => (
         <Link
           key={href}
