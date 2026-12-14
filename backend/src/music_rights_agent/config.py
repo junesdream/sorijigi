@@ -44,6 +44,11 @@ class Settings(BaseSettings):
     data_dir: Path = Path("./data")
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"
+    # openrouter: the agent model is an OpenRouter id (the live app always uses this).
+    # anthropic: evals only; the agent model is then an Anthropic id (e.g. claude-sonnet-5-5) and
+    # the calls go straight to the Anthropic API. Embeddings and the judge stay on OpenRouter.
+    agent_provider: Literal["openrouter", "anthropic"] = "openrouter"
+    anthropic_api_key: str = ""
     # Judge of evals/judge.py (not the agent's model family, so it does not grade its own style).
     judge_model: str = "anthropic/claude-sonnet-5.5"
     # agent: the model writes its own search queries (search_policy tool). fixed: code runs two
@@ -64,6 +69,19 @@ class Settings(BaseSettings):
         if self.audio_band_low > self.audio_band_high:
             raise ValueError("AUDIO_BAND_LOW must not be greater than AUDIO_BAND_HIGH")
         return self
+
+    @model_validator(mode="after")
+    def _provider_has_its_key(self) -> "Settings":
+        self.require_provider_key()
+        return self
+
+    def require_provider_key(self) -> None:
+        """Fail early and clearly: AGENT_PROVIDER=anthropic needs ANTHROPIC_API_KEY.
+
+        Also called by llm.get_llm(), because an eval script may switch the provider after the
+        settings were built (assignment does not run the validators)."""
+        if self.agent_provider == "anthropic" and not self.anthropic_api_key:
+            raise ValueError("AGENT_PROVIDER=anthropic needs ANTHROPIC_API_KEY to be set")
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -88,14 +88,23 @@ def format_verbose(result: CaseResult) -> str:
 
 
 def cost_line(results: list[CaseResult]) -> str:
-    """Total cost as reported by OpenRouter. Nodes without a cost are counted, never guessed."""
+    """Total cost as the provider reported it (OpenRouter does, the Anthropic API does not).
+
+    Nodes without a cost are counted, never guessed."""
     usage = [u for r in results for u in r.usage]
     priced = [u.cost_usd for u in usage if u.cost_usd is not None]
     if usage and not priced:
-        return "total cost: n/a (OpenRouter reported no cost)"
+        return "total cost: n/a (the provider reported no cost; not estimated)"
     missing = len(usage) - len(priced)
     note = f" (lower bound: {missing} node(s) without reported cost)" if missing else ""
     return f"total cost: ${sum(priced):.4f}{note}"
+
+
+def token_line(results: list[CaseResult]) -> str:
+    """Total tokens of all nodes, as reported by the provider (known for every provider)."""
+    usage = [u for r in results for u in r.usage]
+    tokens_in, tokens_out = sum(u.tokens_in for u in usage), sum(u.tokens_out for u in usage)
+    return f"total tokens: {tokens_in} in / {tokens_out} out"
 
 
 def _accuracy_line(name: str, matches: list[bool], note: str = "") -> str:
@@ -156,6 +165,7 @@ def print_summary(
     scope = " (confirmed labels only)" if confirmed_only else " (draft + confirmed labels)"
     print(_accuracy_line("monetization_accuracy", [r[4] == "yes" for r in money_rows], scope))
     print(cost_line(results))
+    print(token_line(results))
     print(f"total time: {total_seconds:.1f}s")
 
 
@@ -214,6 +224,7 @@ def print_multi_summary(
     for line in unstable:
         print(f"  {line}")
     print(cost_line(results))
+    print(token_line(results))
     print(f"total time: {total_seconds:.1f}s")
 
 
@@ -267,6 +278,8 @@ def write_json(
         "confirmed_only": confirmed_only,
         "total_seconds": round(total_seconds, 1),
         "total_cost_usd": round(sum(costs), 6),
+        "total_tokens_in": sum(u.tokens_in for r in results for u in r.usage),
+        "total_tokens_out": sum(u.tokens_out for r in results for u in r.usage),
         "nodes_without_cost": sum(1 for r in results for u in r.usage if u.cost_usd is None),
         "per_run": per_run,
         # Read by evals/judge.py: the case inputs once, every finding with its full text.

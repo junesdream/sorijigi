@@ -2,9 +2,14 @@
 
 from functools import lru_cache
 
+from langchain_anthropic import ChatAnthropic
+from langchain_core.language_models import BaseChatModel
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from pydantic import SecretStr
 
 from music_rights_agent.config import get_settings
+
+MAX_OUTPUT_TOKENS = 8192  # Anthropic requires an explicit limit per answer
 
 
 @lru_cache
@@ -20,8 +25,21 @@ def get_embeddings() -> OpenAIEmbeddings:
 
 
 @lru_cache
-def get_llm() -> ChatOpenAI:
+def get_llm() -> BaseChatModel:
+    """The agent model. OpenRouter by default; AGENT_PROVIDER=anthropic (evals) calls the
+    Anthropic API directly. Anthropic reports tokens but no cost, so the cost stays unknown."""
     settings = get_settings()
+    if settings.agent_provider == "anthropic":
+        settings.require_provider_key()
+        return ChatAnthropic(
+            model=settings.agent_model,
+            api_key=SecretStr(settings.anthropic_api_key),
+            temperature=0,
+            # No hidden SDK retries: retries are done once, by the middleware in graph/agent.py.
+            max_retries=0,
+            # Room for a structured finding with verbatim quotes.
+            max_tokens=MAX_OUTPUT_TOKENS,
+        )
     return ChatOpenAI(
         model=settings.agent_model,
         base_url=settings.openrouter_base_url,

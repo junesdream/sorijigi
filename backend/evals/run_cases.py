@@ -6,7 +6,7 @@ the run is not resumed.
 Run from backend/:
   uv run python evals/run_cases.py [--case <id>] [--confirmed-only] [--verbose] [--runs N]
                                    [--model <openrouter id>] [--output <file.json>]
-                                   [--retrieval agent|fixed]
+                                   [--retrieval agent|fixed] [--provider openrouter|anthropic]
 
 Verdict accuracy and monetization_accuracy are reported separately. Draft monetization labels
 are scored too, unless --confirmed-only is set.
@@ -19,6 +19,10 @@ full text of every finding (verdict, notes, quotes, required actions), which eva
 --retrieval overrides RETRIEVAL_MODE: agent (default) = the model writes its own search queries;
 fixed = two fixed queries per check, chunks in the prompt, one call without a tool. The mode is
 reported next to the model.
+--provider anthropic calls the Anthropic API directly (needs ANTHROPIC_API_KEY; --model is then an
+Anthropic id such as claude-sonnet-5-5, not an OpenRouter id). The embeddings stay on OpenRouter.
+The Anthropic API reports tokens but no cost: the summary shows the token totals and the cost as
+n/a (never estimated). The live app is not affected; the provider is set for this run only.
 """
 
 import argparse
@@ -169,13 +173,29 @@ async def main(
     model: str | None = None,
     output: Path | None = None,
     retrieval: str | None = None,
+    provider: str | None = None,
 ) -> None:
     settings = get_settings()
+    if provider:
+        settings.agent_provider = provider  # before the first get_llm() call builds the client
     if model:
         settings.agent_model = model  # before the first get_llm() call builds the client
+    try:
+        settings.require_provider_key()
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    if settings.agent_provider == "anthropic" and "/" in settings.agent_model:
+        raise SystemExit(
+            f"{settings.agent_model!r} is an OpenRouter id; pass an Anthropic id with --model "
+            "(for example claude-sonnet-5-5)"
+        )
     if retrieval:
         settings.retrieval_mode = retrieval  # read per check, so this is in time
-    print(f"model: {settings.agent_model} | retrieval: {settings.retrieval_mode}", flush=True)
+    print(
+        f"model: {settings.agent_model} | provider: {settings.agent_provider} | "
+        f"retrieval: {settings.retrieval_mode}",
+        flush=True,
+    )
     cases = load_cases(case_id)
     if not cases:
         raise SystemExit(f"no case with id {case_id!r} in {CASES_DIR}")
@@ -232,7 +252,13 @@ if __name__ == "__main__":
         "--runs", type=int, default=1, help="run every case N times (mean/min/max, agreement)"
     )
     parser.add_argument(
-        "--model", help="OpenRouter model id; overrides AGENT_MODEL (default: from settings)"
+        "--model",
+        help="model id of the provider (OpenRouter or Anthropic id); overrides AGENT_MODEL",
+    )
+    parser.add_argument(
+        "--provider",
+        choices=["openrouter", "anthropic"],
+        help="overrides AGENT_PROVIDER: anthropic = direct Anthropic API (tokens, no cost)",
     )
     parser.add_argument("--output", type=Path, help="also write the result as JSON to this file")
     parser.add_argument(
@@ -246,6 +272,6 @@ if __name__ == "__main__":
     asyncio.run(
         main(
             args.case, args.confirmed_only, args.verbose, args.runs, args.model, args.output,
-            args.retrieval,
+            args.retrieval, args.provider,
         )
     )
