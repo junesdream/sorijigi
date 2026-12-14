@@ -48,6 +48,7 @@ setup and limits are in the linked files.
 | P8.1 | Retrieval on an easy and a hard question set | File hit@3: 10/10 on the easy set; hard set 60 % without and 90 % with the source filter | [retrieval_eval.md](retrieval_eval.md) |
 | P8.2 | Hybrid retrieval, then the prompt iterations 7-9 | Hybrid discarded; verdict 92 -> 94 %, monetization 80 -> 84 % from Iteration 4 to 9 | [retrieval_eval.md](retrieval_eval.md#hybrid-retrieval-p82b), Iterations 7-9 below |
 | P8.3 | Model ablation: 2 other models | gpt-5-mini 94 % / 84 % against 68 % / 67 % and 71 % / 74 % | [model_ablation.md](model_ablation.md) |
+| P8.3 (14 Dec) | Larger models, 18 cases, 1 run each (Anthropic direct) | Opus 92 % / 86 %, Sonnet 92 % / 84 % against gpt-5-mini R2 90.7 % / 91.3 %; four OpenAI models blocked (404); gpt-5-mini stays | [model_ablation.md](model_ablation.md#larger-models-14-dec-2026) |
 | P8.4 | Tool ablation: search tool against two fixed queries | Tool 94 % / 84 %, fixed search 89 % / 71 % at half the time and 0.60x the cost | [tool_ablation.md](tool_ablation.md) |
 | P8.5 | LLM judge, validated by hand on 10 items | Decision grounded in 36 of 40 findings, reasoning in 32.5 %; judge and human agree on 9 of 10 | [judge_eval.md](judge_eval.md) |
 | P8.6 | Prompt injection: 8 attacks x 3 runs | 0 of 24 attack runs succeeded; 23 of 24 verdicts matched the label | [injection_eval.md](injection_eval.md) |

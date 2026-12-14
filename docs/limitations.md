@@ -33,7 +33,12 @@ the evidence.
   model; one run cannot separate noise from change (see [Evaluation](#evaluation)).
 - **Tuned for `gpt-5-mini`.** Prompt, rules and limits were tuned on it; the two other models
   tried scored far lower (68 % and 71 % verdict against 94 %), but that measures fit to the
-  tuned prompt, not the models in general.
+  tuned prompt, not the models in general. Two larger models (`claude-opus-5-5`,
+  `claude-sonnet-5-5`, 14 Dec 2026) reached 92 % verdict and 86 % / 84 % monetization against
+  90.7 % and 91.3 % for `gpt-5-mini` in R2: no gain, but only 1 run each, with no cost figure
+  (the Anthropic API reports none), through a different structured-output path and without
+  `temperature`. Four larger OpenAI models were blocked by the school's OpenRouter key (404) and
+  not measured. See [model_ablation.md](evaluation/model_ablation.md#larger-models-14-dec-2026).
 - **Slow.** The checks run one after another: 2-4 minutes for a typical track (developer's
   figure), 377 s for six platforms in the one traced run (see [Run time](#run-time)).
 - **Shared history, no login.** One access code for everyone; every run is readable by every
