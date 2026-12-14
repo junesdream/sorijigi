@@ -26,7 +26,7 @@ from langchain.agents.middleware import (
 )
 from langchain.agents.middleware.model_call_limit import ModelCallLimitExceededError
 from langchain.agents.middleware.tool_call_limit import ToolCallLimitExceededError
-from langchain.agents.structured_output import ToolStrategy
+from langchain.agents.structured_output import ProviderStrategy, ToolStrategy
 from langchain_core.messages import HumanMessage
 from langgraph.runtime import get_runtime
 
@@ -95,34 +95,60 @@ def check_middleware(with_tools: bool) -> list:
     ]
 
 
+def finding_format(provider: str) -> ToolStrategy | ProviderStrategy:
+    """How the model returns its Finding.
+
+    anthropic: the API's native structured output (ProviderStrategy). ToolStrategy forces a tool
+    call (tool_choice "any"), which some Claude models reject with a 400.
+    openrouter: ToolStrategy, so an invalid Finding is sent back to the model to fix. With the
+    native format an invalid answer is an error instead (nothing is sent back)."""
+    if provider == "anthropic":
+        return ProviderStrategy(Finding)
+    return ToolStrategy(Finding)
+
+
+# The provider is part of the cache key of the builders: an agent holds the model and the
+# response format. _check_agent and _fixed_agent keep their old signatures (tests replace them).
 @lru_cache
-def _check_agent(sources: tuple[str, ...]):
+def _build_check_agent(sources: tuple[str, ...], provider: str):
     return create_agent(
         model=get_llm(),
         tools=[make_search_tool(list(sources))],
         system_prompt=CHECK_SYSTEM_PROMPT,
-        # Tool-based structured output: invalid Findings are sent back to the model to fix.
-        response_format=ToolStrategy(Finding),
+        response_format=finding_format(provider),
         middleware=check_middleware(with_tools=True),
     )
 
 
 @lru_cache
-def _fixed_agent():
-    """No search tool: the first model call is the structured answer. Same ToolStrategy settings
-    as in agent mode, so an invalid Finding goes back to the model for a correction (bounded by
-    the model call limit) in both modes."""
+def _build_fixed_agent(provider: str):
+    """No search tool: the first model call is the structured answer. Same response format as in
+    agent mode (see finding_format)."""
     return create_agent(
         model=get_llm(),
         tools=[],
         system_prompt=FIXED_SYSTEM_PROMPT,
-        response_format=ToolStrategy(Finding),
+        response_format=finding_format(provider),
         middleware=check_middleware(with_tools=False),
     )
 
 
+def _check_agent(sources: tuple[str, ...]):
+    return _build_check_agent(sources, get_settings().agent_provider)
+
+
+def _fixed_agent():
+    return _build_fixed_agent(get_settings().agent_provider)
+
+
+# The cache lives in the builders; clearing it (tests do) goes through the same names.
+_check_agent.cache_clear = _build_check_agent.cache_clear  # type: ignore[attr-defined]
+_fixed_agent.cache_clear = _build_fixed_agent.cache_clear  # type: ignore[attr-defined]
+
+
 async def _invoke(check: Check, sources: list[str], track: TrackInput) -> dict:
-    if get_settings().retrieval_mode == "fixed":
+    settings = get_settings()
+    if settings.retrieval_mode == "fixed":
         messages = await fixed_search.build_messages(check, sources, track)
         return await _fixed_agent().ainvoke({"messages": messages})
     message = HumanMessage(build_check_message(check, track))

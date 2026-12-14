@@ -1,6 +1,7 @@
 """AGENT_PROVIDER: the agent model may call the Anthropic API directly (evals only). No network."""
 
 import pytest
+from langchain.agents.structured_output import ProviderStrategy, ToolStrategy
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, LLMResult
@@ -9,6 +10,7 @@ from pydantic import ValidationError
 
 from music_rights_agent import llm
 from music_rights_agent.config import Settings
+from music_rights_agent.graph import agent
 from music_rights_agent.graph.usage import UsageRecorder
 
 
@@ -31,6 +33,8 @@ def fresh_clients():
     yield
     llm.get_llm.cache_clear()
     llm.get_embeddings.cache_clear()
+    agent._check_agent.cache_clear()
+    agent._fixed_agent.cache_clear()
 
 
 # --- settings ------------------------------------------------------------------------------
@@ -112,3 +116,48 @@ def test_an_anthropic_answer_has_tokens_but_no_cost() -> None:
     usage = recorder.snapshot("spotify", 0.5)
     assert (usage.tokens_in, usage.tokens_out) == (120, 30)
     assert usage.cost_usd is None  # unknown, never estimated
+
+
+# --- the structured answer: ProviderStrategy for Anthropic, ToolStrategy otherwise --------------
+
+
+def test_anthropic_answers_with_the_native_format_and_openrouter_with_a_tool() -> None:
+    assert isinstance(agent.finding_format("anthropic"), ProviderStrategy)
+    assert isinstance(agent.finding_format("openrouter"), ToolStrategy)
+
+
+def test_the_agents_are_cached_per_provider(monkeypatch) -> None:
+    use_settings(monkeypatch, agent_provider="anthropic", anthropic_api_key="a-key",
+                 agent_model="claude-sonnet-4-5")
+    build = agent._build_check_agent
+    assert build(("a.md",), "anthropic") is build(("a.md",), "anthropic")
+    assert build(("a.md",), "anthropic") is not build(("a.md",), "x")
+    assert agent._build_fixed_agent("anthropic") is not agent._build_fixed_agent("x")
+
+
+@pytest.mark.parametrize("retrieval", ["agent", "fixed"])
+async def test_the_anthropic_request_has_no_forced_tool_choice(monkeypatch, retrieval) -> None:
+    """The bug: ToolStrategy sent tool_choice "any", which some Claude models reject (400)."""
+    settings = use_settings(monkeypatch, agent_provider="anthropic", anthropic_api_key="a-key",
+                            agent_model="claude-sonnet-4-5", retrieval_mode=retrieval)
+    monkeypatch.setattr(agent, "get_settings", lambda: settings)
+    sent: list[dict] = []
+    build = ChatAnthropic._get_request_payload
+
+    def record(self, *args, **kwargs):
+        sent.append(build(self, *args, **kwargs))
+        raise RuntimeError("stop before any network call")
+
+    monkeypatch.setattr(ChatAnthropic, "_get_request_payload", record)
+    if retrieval == "agent":
+        built = agent._build_check_agent(("spotify.md",), "anthropic")
+    else:
+        built = agent._build_fixed_agent("anthropic")
+    with pytest.raises(RuntimeError, match="stop before"):
+        await built.ainvoke({"messages": [("user", "check")]})
+    payload = sent[0]
+    assert "tool_choice" not in payload
+    assert payload["output_config"]["format"]["type"] == "json_schema"
+    assert [t["name"] for t in payload.get("tools", [])] == (
+        ["search_policy"] if retrieval == "agent" else []
+    )
