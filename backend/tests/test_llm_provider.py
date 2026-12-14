@@ -80,7 +80,7 @@ def test_anthropic_builds_a_chat_anthropic_client(monkeypatch) -> None:
     client = llm.get_llm()
     assert isinstance(client, ChatAnthropic)
     assert client.model == "claude-sonnet-5-5"
-    assert client.temperature == 0
+    assert client.temperature is None
     assert client.max_retries == 0  # retries are done by the middleware only
     assert client.max_tokens == llm.MAX_OUTPUT_TOKENS
     assert client.anthropic_api_key.get_secret_value() == "a-key"

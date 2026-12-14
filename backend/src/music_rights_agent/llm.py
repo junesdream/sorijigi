@@ -34,7 +34,6 @@ def get_llm() -> BaseChatModel:
         return ChatAnthropic(
             model=settings.agent_model,
             api_key=SecretStr(settings.anthropic_api_key),
-            temperature=0,
             # No hidden SDK retries: retries are done once, by the middleware in graph/agent.py.
             max_retries=0,
             # Room for a structured finding with verbatim quotes.
