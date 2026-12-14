@@ -143,3 +143,9 @@ Candidates named as open or deferred in the linked docs:
 | Routes hidden from OpenAPI are not covered by the route-guard test | [core review](reviews/2026-12-01-core-review.md#disposition) |
 | Deferred: failed codes not logged, code encoding and whitespace, no `WWW-Authenticate`, builtin `TimeoutError` wording, search thread after a timeout, readability points | [core review](reviews/2026-12-01-core-review.md#disposition) |
 | Live checks: the 429 of the request limit and the startup refusal are covered by tests only | [Step 50](decisions.md) |
+
+### User interface
+
+| Limit | Source |
+|---|---|
+| In the catalog table a track without an AI tool shows "Pending" in the AI tool license column, although no license check runs for it; the label should say that no check is needed. Display only: bulk approval treats the track correctly (seen in a live run on 2026-12-14) | Live catalog run, 2026-12-14 |
