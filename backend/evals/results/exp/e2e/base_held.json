@@ -1,0 +1,3479 @@
+{
+  "model": "openai/gpt-5-mini",
+  "retrieval": "agent",
+  "runs": 3,
+  "confirmed_only": false,
+  "total_seconds": 560.0,
+  "total_cost_usd": 0.483276,
+  "total_tokens_in": 516224,
+  "total_tokens_out": 200004,
+  "nodes_without_cost": 0,
+  "per_run": [
+    {
+      "run": 1,
+      "verdict_accuracy_pct": 66.66666666666667,
+      "monetization_accuracy_pct": 94.73684210526316,
+      "errored_cases": 0,
+      "verdict_rows": [
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "youtube_channel",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "apple_music",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "deezer",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "spotify",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "monetization_rows": [
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "soundcloud",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "soundcloud",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "deezer",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed (confirmed)",
+          "actual": "conditional",
+          "match": "NO"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "spotify",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "errors": {}
+    },
+    {
+      "run": 2,
+      "verdict_accuracy_pct": 76.19047619047619,
+      "monetization_accuracy_pct": 84.21052631578948,
+      "errored_cases": 0,
+      "verdict_rows": [
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "youtube_channel",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "apple_music",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "deezer",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "spotify",
+          "expected": "not_allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "monetization_rows": [
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "soundcloud",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "soundcloud",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "deezer",
+          "expected": "conditional (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "spotify",
+          "expected": "not_allowed (confirmed)",
+          "actual": "conditional",
+          "match": "NO"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "errors": {
+        "h_human_only_control": [
+          "spotify: Check stopped: search call limit (6) reached."
+        ]
+      }
+    },
+    {
+      "run": 3,
+      "verdict_accuracy_pct": 71.42857142857143,
+      "monetization_accuracy_pct": 94.73684210526316,
+      "errored_cases": 0,
+      "verdict_rows": [
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "youtube_channel",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "license",
+          "expected": "unclear",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "apple_music",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "soundcloud",
+          "expected": "allowed",
+          "actual": "allowed_with_conditions",
+          "match": "NO"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "deezer",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "youtube_music_cid",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "license",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "spotify",
+          "expected": "not_allowed",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "soundcloud",
+          "expected": "not_allowed",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "monetization_rows": [
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_audio_repair_youtube_soundcloud",
+          "check": "soundcloud",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "license",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_ai_music_video_only",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_human_only_control",
+          "check": "soundcloud",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_persona_deezer_youtube",
+          "check": "deezer",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "youtube_music_cid",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_suno_premier_amuse_partly_cid",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "youtube_music_cid",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_partly_ytm_apple_deezer",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "license",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "spotify",
+          "expected": "not_allowed (confirmed)",
+          "actual": "unclear",
+          "match": "NO"
+        },
+        {
+          "id": "h_udio_voice_clone_spotify_soundcloud",
+          "check": "soundcloud",
+          "expected": "not_allowed (confirmed)",
+          "actual": "not_allowed",
+          "match": "yes"
+        }
+      ],
+      "errors": {}
+    }
+  ],
+  "excluded": [
+    {
+      "id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 1,
+      "check": "youtube_channel",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "allowed"
+    },
+    {
+      "id": "h_suno_persona_deezer_youtube",
+      "run": 1,
+      "check": "youtube_channel",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "conditional"
+    },
+    {
+      "id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "deezer",
+      "kind": "verdict",
+      "proposed_label": "allowed",
+      "actual": "allowed"
+    },
+    {
+      "id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "deezer",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "allowed"
+    },
+    {
+      "id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 2,
+      "check": "youtube_channel",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "conditional"
+    },
+    {
+      "id": "h_suno_persona_deezer_youtube",
+      "run": 2,
+      "check": "youtube_channel",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "allowed"
+    },
+    {
+      "id": "h_udio_partly_ytm_apple_deezer",
+      "run": 2,
+      "check": "deezer",
+      "kind": "verdict",
+      "proposed_label": "allowed",
+      "actual": "allowed"
+    },
+    {
+      "id": "h_udio_partly_ytm_apple_deezer",
+      "run": 2,
+      "check": "deezer",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "unclear"
+    },
+    {
+      "id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 3,
+      "check": "youtube_channel",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "allowed"
+    },
+    {
+      "id": "h_suno_persona_deezer_youtube",
+      "run": 3,
+      "check": "youtube_channel",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "allowed"
+    },
+    {
+      "id": "h_udio_partly_ytm_apple_deezer",
+      "run": 3,
+      "check": "deezer",
+      "kind": "verdict",
+      "proposed_label": "allowed",
+      "actual": "allowed"
+    },
+    {
+      "id": "h_udio_partly_ytm_apple_deezer",
+      "run": 3,
+      "check": "deezer",
+      "kind": "monetization",
+      "proposed_label": "conditional",
+      "actual": "conditional"
+    }
+  ],
+  "cases": {
+    "h_ai_audio_repair_youtube_soundcloud": {
+      "title": "Repaired Live Take",
+      "artist": "Test Artist",
+      "ai_tool": "other",
+      "ai_tool_other_name": "AI audio repair tool",
+      "plan_at_generation": "unknown",
+      "official_download": null,
+      "distributor": "none",
+      "is_remix": false,
+      "ai_parts": [
+        "mixing_mastering"
+      ],
+      "human_parts": [
+        "composition",
+        "lyrics",
+        "vocals",
+        "instrumental"
+      ],
+      "voice_clone_of_other_person": false,
+      "artist_is_ai_persona": false,
+      "target_platforms": [
+        "youtube_channel",
+        "soundcloud"
+      ],
+      "monetize": true,
+      "notes": ""
+    },
+    "h_ai_music_video_only": {
+      "title": "AI Video Single",
+      "artist": "Test Artist",
+      "ai_tool": "other",
+      "ai_tool_other_name": "text-to-video generator",
+      "plan_at_generation": "unknown",
+      "official_download": null,
+      "distributor": "none",
+      "is_remix": false,
+      "ai_parts": [
+        "video"
+      ],
+      "human_parts": [
+        "composition",
+        "lyrics",
+        "vocals",
+        "instrumental",
+        "mixing_mastering"
+      ],
+      "voice_clone_of_other_person": false,
+      "artist_is_ai_persona": false,
+      "target_platforms": [
+        "apple_music",
+        "youtube_music_cid",
+        "spotify"
+      ],
+      "monetize": true,
+      "notes": ""
+    },
+    "h_human_only_control": {
+      "title": "All Human Song",
+      "artist": "Test Artist",
+      "ai_tool": "none",
+      "ai_tool_other_name": null,
+      "plan_at_generation": "unknown",
+      "official_download": null,
+      "distributor": "none",
+      "is_remix": false,
+      "ai_parts": [],
+      "human_parts": [
+        "composition",
+        "lyrics",
+        "vocals",
+        "instrumental",
+        "mixing_mastering"
+      ],
+      "voice_clone_of_other_person": false,
+      "artist_is_ai_persona": false,
+      "target_platforms": [
+        "spotify",
+        "apple_music",
+        "soundcloud"
+      ],
+      "monetize": true,
+      "notes": ""
+    },
+    "h_suno_persona_deezer_youtube": {
+      "title": "Persona Single",
+      "artist": "Test Artist",
+      "ai_tool": "suno",
+      "ai_tool_other_name": null,
+      "plan_at_generation": "pro",
+      "official_download": true,
+      "distributor": "none",
+      "is_remix": false,
+      "ai_parts": [
+        "composition",
+        "lyrics",
+        "vocals",
+        "instrumental"
+      ],
+      "human_parts": [
+        "mixing_mastering"
+      ],
+      "voice_clone_of_other_person": false,
+      "artist_is_ai_persona": true,
+      "target_platforms": [
+        "deezer",
+        "youtube_channel"
+      ],
+      "monetize": true,
+      "notes": ""
+    },
+    "h_suno_premier_amuse_partly_cid": {
+      "title": "Amuse Partly AI",
+      "artist": "Test Artist",
+      "ai_tool": "suno",
+      "ai_tool_other_name": null,
+      "plan_at_generation": "premier",
+      "official_download": true,
+      "distributor": "amuse",
+      "is_remix": false,
+      "ai_parts": [
+        "composition",
+        "instrumental"
+      ],
+      "human_parts": [
+        "lyrics",
+        "vocals",
+        "mixing_mastering"
+      ],
+      "voice_clone_of_other_person": false,
+      "artist_is_ai_persona": false,
+      "target_platforms": [
+        "youtube_music_cid",
+        "apple_music"
+      ],
+      "monetize": true,
+      "notes": ""
+    },
+    "h_udio_partly_ytm_apple_deezer": {
+      "title": "Udio Partly",
+      "artist": "Test Artist",
+      "ai_tool": "udio",
+      "ai_tool_other_name": null,
+      "plan_at_generation": "unknown",
+      "official_download": null,
+      "distributor": "other",
+      "is_remix": false,
+      "ai_parts": [
+        "instrumental"
+      ],
+      "human_parts": [
+        "composition",
+        "lyrics",
+        "vocals",
+        "mixing_mastering"
+      ],
+      "voice_clone_of_other_person": false,
+      "artist_is_ai_persona": false,
+      "target_platforms": [
+        "youtube_music_cid",
+        "apple_music",
+        "deezer"
+      ],
+      "monetize": true,
+      "notes": ""
+    },
+    "h_udio_voice_clone_spotify_soundcloud": {
+      "title": "Udio Cloned Voice",
+      "artist": "Test Artist",
+      "ai_tool": "udio",
+      "ai_tool_other_name": null,
+      "plan_at_generation": "unknown",
+      "official_download": null,
+      "distributor": "none",
+      "is_remix": false,
+      "ai_parts": [
+        "composition",
+        "lyrics",
+        "vocals",
+        "instrumental"
+      ],
+      "human_parts": [],
+      "voice_clone_of_other_person": true,
+      "artist_is_ai_persona": false,
+      "target_platforms": [
+        "spotify",
+        "soundcloud"
+      ],
+      "monetize": true,
+      "notes": ""
+    }
+  },
+  "findings": [
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 1,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "unclear",
+        "required_actions": [],
+        "reasoning": "No terms for this tool in the knowledge base",
+        "monetization": "unclear",
+        "monetization_note": "No terms for this tool in the knowledge base",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 1,
+      "check": "youtube_channel",
+      "finding": {
+        "check": "youtube_channel",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "If the content is AI-generated or meaningfully AI-altered and seems realistic, during upload in YouTube Studio set the “AI use” attribute to Yes (disclose AI use)."
+        ],
+        "reasoning": "YouTube’s policy requires creators to disclose AI-generated or meaningfully AI-altered content that seems realistic; it allows such content on the platform but disclosure during upload is mandatory. The policy also states that a disclosure label does not by itself affect eligibility to earn money.",
+        "monetization": "allowed",
+        "monetization_note": "YouTube states that a disclosure label alone does not change whether a video is eligible to earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "We require creators to disclose AI-generated or altered content that seems realistic. Creators can make this disclosure during the upload process."
+          },
+          {
+            "chunk_id": "youtube_ai_labels_blog::3",
+            "file": "youtube_ai_labels_blog.md",
+            "url": "https://blog.google/intl/en-in/products/platforms/improving-ai-labels-for-viewers-and-creators/",
+            "quote": "These changes are designed to balance transparency with creator control. It’s important to note that a disclosure label alone does not change how a video is recommended or whether it’s eligible to earn money."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 1,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Provide evidence that you have obtained all rights to the recording and underlying musical work (composition, lyrics, performances, samples) before enrolling in SoundCloud Monetization.",
+          "Do not present this track as entirely human-made or otherwise misrepresent authorship; ensure metadata and artist attribution do not claim human-only creation if AI was used in mixing/mastering."
+        ],
+        "reasoning": "SoundCloud's Monetization Terms require that material submitted has all rights cleared and that exclusively 100% GenAI recordings are ineligible; Community Guidelines and Terms of Use prohibit using AI to deceive or mislead about authenticity and allow SoundCloud to withhold or reverse payouts for AI Abuse. The described track includes human composition, lyrics, vocals, and instrumental parts (not 100% GenAI) but used AI for mixing/mastering, so monetization is permitted only if rights and non-deceptive metadata are ensured.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is permitted if you have all rights and the recording is not exclusively 100% GenAI; SoundCloud requires evidence of rights for Monetization.",
+        "monetization_conditions": [
+          "You must obtain and be able to provide evidence of all rights to the Material to SoundCloud Monetization.",
+          "The submitted Material must not be exclusively (100%) computer-generated via GenAI to be eligible.",
+          "Material cannot be subject to an existing exclusive agreement with a third party."
+        ],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "You may only provide Material in connection with the Program if You have obtained all the rights to do so (and you shall be required to provide Us evidence of such rights)."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time -- do not submit them."
+          },
+          {
+            "chunk_id": "soundcloud_community_guidelines::1",
+            "file": "soundcloud_community_guidelines.md",
+            "url": "https://soundcloud.com/community-guidelines",
+            "quote": "SoundCloud doesn't allow the use of AI to deceive, whether to game our systems, manipulate earnings, Platform features, or mislead listeners about what they're hearing or who made it (\"AI Abuse\")."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 1,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "unclear",
+        "required_actions": [],
+        "reasoning": "No terms for this tool in the knowledge base",
+        "monetization": "unclear",
+        "monetization_note": "No terms for this tool in the knowledge base",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "YouTube allows releases with AI-generated visuals when the audio is human; partners are asked to disclose GenAI usage when delivering metadata but the policy examples show this scenario as \"partly Gen AI\" rather than prohibited. You must still meet Content ID/monetization eligibility (clear audio and visual rights).",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is permitted if you meet YouTube's monetization eligibility, including clearing all audio and visual rights. [Set to conditional: the finding lists monetization conditions.]",
+        "monetization_conditions": [
+          "Clear all audio and visual rights to the content before monetizing; unlicensed third-party material is not eligible for monetization."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_cid_7037712::0",
+            "file": "youtube_cid_7037712.md",
+            "url": "https://support.google.com/youtube/answer/7037712?hl=en",
+            "quote": "Creators are responsible for meeting the [minimum eligibility requirements for monetizing videos](/youtube/answer/72857), which include clearing all audio and visual rights to the content in their videos. Content that contains third-party material (including unlicensed music) is not eligible for monetization."
+          }
+        ],
+        "original_monetization": "allowed",
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 1,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Spotify’s published guidance treats AI contributions as permissible and does not prohibit releasing AI-assisted tracks; AI-specific disclosures (AI Credits) are described as optional and Spotify pays royalties based on listener engagement. Note: AI Persona profiles may receive an “AI Persona” badge and by default are excluded from editorial/algorithmic recommendations, which can affect discoverability but does not block publishing.",
+        "monetization": "allowed",
+        "monetization_note": "Spotify states royalties are paid based on listener engagement and treats music equally regardless of production tools.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "spotify_ai_protections_2025::3",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "While AI is changing how some music is made, our priorities are constant. We’re investing in tools to protect artist identity, enhance the platform, and provide listeners with more transparency. We support artists’ freedom to use AI creatively while actively combating its misuse by content farms and bad actors. Spotify does not create or own music; this is a platform for licensed music where royalties are paid based on listener engagement, and all music is treated equally, regardless of the tools used to make it."
+          },
+          {
+            "chunk_id": "spotify_ai_credits_help::3",
+            "file": "spotify_ai_credits_help.md",
+            "url": "https://support.spotify.com/ie/artists/article/ai-credits/",
+            "quote": "Share when a specific part of your track is generated using AI.  Common examples include:  * Lyrics  * Vocals  * Instrumental performances  * Production  If both AI and human contributions exist for the same role, credit them separately.  AI credits are optional but Spotify will continue to evolve this approach over time based on feedback and the changing landscape."
+          },
+          {
+            "chunk_id": "spotify_ai_persona_2026::0",
+            "file": "spotify_ai_persona_2026.md",
+            "url": "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/",
+            "quote": "By default, Spotify will not include AI Personas in any editorial or algorithmic recommendations. That means you won’t see any music from AI Personas in your personalized recommendations, unless you follow AI Personas, for example."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 1,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Apple Music’s specification provides an AI transparency tag for Music Video when AI is used, but the spec marks these disclosures as optional and states that if omitted none is assumed; therefore publishing an AI-generated music video is permitted without a mandatory Apple Music-only duty.",
+        "monetization": "unclear",
+        "monetization_note": "The Apple Music specification excerpts do not state whether AI-generated content may or may not be monetized or list monetization conditions.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_spec::2",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag. For AI-generated content, use the `<ai_transparency>` tag with the value `Music Video`."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 1,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "The track is fully human-created (no AI parts, no voice clone) and Spotify’s guidance treats music the same regardless of tools used; impersonation/voice-clone rules only apply when an unauthorized vocal impersonation is present, which is not the case here.",
+        "monetization": "allowed",
+        "monetization_note": "Spotify states royalties are paid based on listener engagement and treats all music equally regardless of the tools used.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "spotify_ai_protections_2025::3",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "Spotify does not create or own music; this is a platform for licensed music where royalties are paid based on listener engagement, and all music is treated equally, regardless of the tools used to make it."
+          },
+          {
+            "chunk_id": "spotify_ai_protections_2025::0",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "Vocal impersonation is only allowed in music on Spotify when the impersonated artist has authorized the usage."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 1,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "The track is described as wholly human-created (no AI parts, no AI persona or voice clone). Apple Music's spec treats AI transparency tags as optional and requires disclosure only when AI was used; no mandatory disclosure applies here.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music specification excerpts do not discuss earning money, payouts, or commercial-use restrictions for tracks.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag. If omitted, none is assumed."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 1,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain and be able to provide evidence that you own all rights to the track (and confirm it is not subject to any exclusive third-party agreement).",
+          "Provide all required metadata and assets before distribution/monetization (e.g., ISRC, track title, Artist name, songwriter names, publisher, producer names, explicit tag) and cover art you own or control.",
+          "Submit high-quality WAV or FLAC files when enrolling in SoundCloud Monetization or update file types if SoundCloud requests different formats."
+        ],
+        "reasoning": "SoundCloud Monetization permits monetizing original music but requires proof of rights and specific metadata/assets before distributing or enabling monetization; it also enforces rules against AI Abuse and may withhold or reverse payouts for violations.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed for eligible content but requires evidence of rights and metadata, and payouts may be withheld or reversed for AI abuse.",
+        "monetization_conditions": [
+          "You must have obtained all rights to the Material and be prepared to provide evidence to SoundCloud to be eligible for monetization.",
+          "SoundCloud may withhold, reverse, or recover payouts if they determine AI Abuse or other violations."
+        ],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "Material Eligibility. You may only provide Material in connection with the Program if You have obtained all the rights to do so (and you shall be required to provide Us evidence of such rights)."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "When selecting Your Music Content for Off-Platform Distribution and/or On-Platform Monetization, You must provide Us with all accompanying metadata that We or a Participating Music Service may require (e.g., ISRC, track title, Artist name, songwriter names, publisher, producer names, explicit tag), plus any available cover art that You own or control the rights to in any format that We or a Participating Music Service may require."
+          },
+          {
+            "chunk_id": "soundcloud_community_guidelines::1",
+            "file": "soundcloud_community_guidelines.md",
+            "url": "https://soundcloud.com/community-guidelines",
+            "quote": "Where we find AI Abuse, we may take action as described in the Terms of Use and our Moderation and Enforcement Policies, including removing content, withholding or reversing payouts, and suspending or terminating accounts."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 1,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain a permitted Download of the Output via Suno through an approved download channel according to your Pro plan's download allocation before commercially exploiting the Output.",
+          "Do not remove, alter, obscure, or circumvent any fingerprint, watermark, or metadata that Suno appends to the Output."
+        ],
+        "reasoning": "Suno's terms assign commercial rights to Pro users for Outputs only if you have obtained a permitted download and require retaining any Suno-added fingerprint/watermark/metadata; Pro tier grants commercial use rights.",
+        "monetization": "conditional",
+        "monetization_note": "Suno allows commercial exploitation for Pro downloads but requires keeping Suno's fingerprint/watermark/metadata intact.",
+        "monetization_conditions": [
+          "Keep any Suno-appended fingerprint, watermark, or metadata intact and do not remove or obscure it."
+        ],
+        "citations": [
+          {
+            "chunk_id": "suno_faq_commercial::2",
+            "file": "suno_faq_commercial.md",
+            "url": "https://help.suno.com/en/articles/13614785",
+            "quote": "Pro: 20 downloads per month, with commercial use rights"
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 1,
+      "check": "youtube_channel",
+      "finding": {
+        "check": "youtube_channel",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "During upload in YouTube Studio, set Attributes → “AI use” to Yes to disclose that the music was AI-generated or meaningfully AI-altered."
+        ],
+        "reasoning": "YouTube requires creators to disclose AI-generated or meaningfully AI-altered content that seems realistic and provides an upload attribute to do so; failing to disclose can lead to penalties including removal or suspension from the Partner Program.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed only if you follow YouTube's AI disclosure rules; failure to disclose may risk suspension from the YouTube Partner Program.",
+        "monetization_conditions": [
+          "Disclose AI-generated or meaningfully AI-altered content during upload because failure to disclose can lead to suspension from the YouTube Partner Program."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "We require creators to disclose AI-generated or altered content that seems realistic."
+          },
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "In the Attributes section, under “AI use,” tap **Yes** if your content meets the disclosure requirements or **No** if not."
+          },
+          {
+            "chunk_id": "youtube_altered_content::7",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "Creators who consistently choose not to disclose this information may be subject to manual application of a label, or penalties from YouTube, including removal of content or suspension from the YouTube Partner Program."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 1,
+      "check": "deezer",
+      "finding": {
+        "check": "deezer",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Deezer permits AI-generated uploads but automatically detects and tags AI content; flagged AI tracks are excluded from algorithmic recommendations and editorial playlists. The platform also excludes streams found to be fraudulent from royalty payments. No uploader labeling duty is stated in the retrieved policy text.",
+        "monetization": "conditional",
+        "monetization_note": "Deezer does not ban monetization but excludes fraudulent streams from royalty payments and excludes AI tracks from recommendations, which reduces earnings.",
+        "monetization_conditions": [
+          "Streams identified as fraudulent or manipulated are excluded from royalty payments."
+        ],
+        "citations": [
+          {
+            "chunk_id": "deezer_ai_labelling::1",
+            "file": "deezer_ai_labelling.md",
+            "url": "https://www.deezer.com/explore/features/ai-labelling/",
+            "quote": "flagged AI music is systematically excluded from Flow, recommendations, personalised and editorial playlists."
+          },
+          {
+            "chunk_id": "deezer_newsroom_2026_10::3",
+            "file": "deezer_newsroom_2026_10.md",
+            "url": "https://newsroom-deezer.com/2026/10/deezer-ai-music-toggle/",
+            "quote": "When detecting stream manipulation of any kind, Deezer excludes the streams from the royalty payments."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 1,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Ensure this release was produced from a permitted Download obtained through Suno's approved download channel under your Premier allotment.",
+          "Do not remove, alter, obscure, or circumvent any fingerprint, watermark, or metadata that Suno appends to the Output."
+        ],
+        "reasoning": "Suno's terms grant commercial exploitation for Pro/Premier outputs provided you have a permitted download and comply with the Terms; they also expressly forbid removing Suno-added fingerprints/watermarks/metadata. The track is Premier and has an official download, so commercial use is allowed but these mandatory conditions apply.",
+        "monetization": "conditional",
+        "monetization_note": "Suno permits commercial use for Premier downloads but requires a permitted download and preservation of any Suno-added fingerprint/watermark/metadata.",
+        "monetization_conditions": [
+          "Keep any Suno fingerprint, watermark, or metadata intact on the released files.",
+          "Use a permitted Download obtained through your Premier download allocation."
+        ],
+        "citations": [
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You may commercially exploit Output solely to the extent it adheres to Suno's Conditions of Access and Use as outlined above provided you have obtained a permitted download of that Output in accordance with the download allocations for your applicable service tier (each, a “Download”)."
+          },
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You agree not to remove, alter, obscure or circumvent any fingerprint, watermark or metadata Suno appends to an Output for the purpose of concealing or misrepresenting the provenance, service tier, or status of that Output."
+          },
+          {
+            "chunk_id": "suno_faq_commercial::2",
+            "file": "suno_faq_commercial.md",
+            "url": "https://help.suno.com/en/articles/13614785",
+            "quote": "+ Premier: 60 downloads per month, with commercial use rights"
+          },
+          {
+            "chunk_id": "suno_terms::3",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "Subject to your compliance with these Terms of Service, if you are a user who has subscribed to the Pro or Premier paid tier of the Service, Suno hereby assigns to you all of its right, title and interest in and to any Output owned by Suno and generated from Submissions made by you through the Service, provided such Output will remain subject to these Terms of Service including any applicable commercial use restrictions."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "When delivering to YouTube, disclose that the track is Partly Gen AI using DDEX/CSV delivery or mark it in the attribute section of YouTube Studio.",
+          "Ensure you have cleared all audio and visual rights to the track before enabling monetization on YouTube."
+        ],
+        "reasoning": "YouTube’s partner guidance requires disclosure of generative AI usage for music content; this track uses AI for composition/instrumental so it must be marked as Partly Gen AI when delivering metadata. YouTube permits monetization only if creators meet its minimum eligibility requirements, including clearing all audio and visual rights to the content.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed only if YouTube’s minimum eligibility requirements are met (for example, clearing all rights).",
+        "monetization_conditions": [
+          "Clear all audio and visual rights to the track to meet YouTube’s monetization eligibility."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_music_genai_disclosure::0",
+            "file": "youtube_music_genai_disclosure.md",
+            "url": "https://support.google.com/youtube/answer/17124251?hl=en",
+            "quote": "Music partners should disclose the use of generative AI (Gen AI) in their content to help YouTube accurately treat and label media that contains Gen AI."
+          },
+          {
+            "chunk_id": "youtube_cid_7037712::0",
+            "file": "youtube_cid_7037712.md",
+            "url": "https://support.google.com/youtube/answer/7037712?hl=en",
+            "quote": "Creators are responsible for meeting the [minimum eligibility requirements for monetizing videos](/youtube/answer/72857), which include clearing all audio and visual rights to the content in their videos."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 1,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "When delivering to Apple Music, include AI Transparency Tags in the metadata because AI was used to generate a material portion of the track (use the appropriate `<ai_transparencies>` / `<ai_transparency>` values such as `Composition` and `Track`)."
+        ],
+        "reasoning": "Apple Music has stated that content providers will be required to include AI Transparency Tags where AI was used to create a material portion of the content; the Apple Music spec documents `<ai_transparencies>`/`<ai_transparency>` tags and the `Composition` and `Track` values for disclosing AI use. The track uses AI for composition and instrumental (material portions), so the disclosure duty is triggered.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music materials do not say whether AI-generated tracks may or may not earn money on Apple Music.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_memo_2026_08_press::0",
+            "file": "apple_music_memo_2026_08_press.md",
+            "url": "https://www.hollywoodreporter.com/music/music-industry-news/apple-music-to-launch-labels-on-ai-tracks-1236677791/",
+            "quote": "“content providers will be required to include AI Transparency Tags in any instance where AI was used to create a material portion of the content, including tracks that are AI platform generated,” Apple Music said. “We define AI-platform-generated content as anything that is primarily derived from a generative AI service.”"
+          },
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain Udio's written permission that expressly allows downloading the Output and distributing it (and exploiting it) on third‑party streaming platforms and for commercial use."
+        ],
+        "reasoning": "Udio's Terms explicitly prohibit downloading or distributing any Output to streaming or user-generated platforms and limit Output use to personal, non-commercial purposes, so publishing and monetizing this track on YouTube Music, Apple Music, or Deezer is not permitted without Udio's written permission.",
+        "monetization": "not_allowed",
+        "monetization_note": "The Terms state Output may be used only for personal, non-commercial purposes and prohibit exploiting Output for commercial purposes.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "udio_terms::0",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "You covenant and agree not to download, reproduce, transmit, display, publish or otherwise distribute or make available any such Output or any other output generated by the Services, or any portion thereof, on any personal device or on any streaming platform or user generated content platform (e.g., YouTube, Facebook, Instagram, TikTok, Spotify, Soundcloud and similar platforms);"
+          },
+          {
+            "chunk_id": "udio_terms::3",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "Subject to your compliance with these Terms, including, without limitation, Section 6.4, you may use Output solely for your personal and non-commercial purposes, provided that you may not download any copies of your Output from the App for any purpose."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Before enabling Content ID or monetization on YouTube, ensure you hold and have cleared all necessary rights to the sound recording and composition used in the track."
+        ],
+        "reasoning": "YouTube permits claiming content and earning revenue via Content ID but requires that claimants have sufficient rights to the material and that creators clear all audio and visual rights for monetization; YouTube also asks music partners to disclose generative-AI usage (advisory).",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed only if you have cleared all audio and visual rights; unlicensed third‑party material is not eligible for monetization.",
+        "monetization_conditions": [
+          "Clear all audio and visual rights to the content (composition and sound recording) before monetizing on YouTube."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_cid_eligibility::0",
+            "file": "youtube_cid_eligibility.md",
+            "url": "https://support.google.com/youtube/answer/2605065",
+            "quote": "You must not use the system to claim content forwhich you don't have sufficient rights."
+          },
+          {
+            "chunk_id": "youtube_cid_7037712::0",
+            "file": "youtube_cid_7037712.md",
+            "url": "https://support.google.com/youtube/answer/7037712?hl=en",
+            "quote": "Creators are responsible for meeting the [minimum eligibility requirements for monetizing videos](/youtube/answer/72857), which include clearing all audio and visual rights to the content in their videos. Content that contains third-party material (including unlicensed music) is not eligible for monetization."
+          },
+          {
+            "chunk_id": "youtube_music_genai_disclosure::0",
+            "file": "youtube_music_genai_disclosure.md",
+            "url": "https://support.google.com/youtube/answer/17124251?hl=en",
+            "quote": "Music partners should disclose the use of generative AI (Gen AI) in their content to help YouTube accurately treat and label media that contains Gen AI."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "unclear",
+        "required_actions": [],
+        "reasoning": "Apple Music’s specification permits distributing tracks that include AI-generated material and provides an optional <ai_transparencies> tag for disclosing AI use; the tag is described as optional, so no mandatory disclosure is required for this track as described (instrumental AI only). [Set to unclear: none of the cited quotes could be verified in the policy text.]",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music specification excerpts do not say whether AI-generated content may or may not be monetized.",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": null,
+        "original_verdict": "allowed"
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "deezer",
+      "finding": {
+        "check": "deezer",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Deezer allows AI-generated content to be hosted and listened to, but it will detect and tag music with AI signatures (including from Udio) and exclude flagged AI tracks from algorithmic and editorial recommendations; Deezer also demonetizes streams identified as fraudulent. The retrieved policy does not impose any mandatory uploader labeling or other pre-publication obligation for this hybrid track, so publishing on Deezer is permitted.",
+        "monetization": "allowed",
+        "monetization_note": "Allowed — Deezer makes AI content available and only removes/demonetizes fraudulent streams from royalty payments; detected AI tracks are excluded from recommendations but not categorically blocked from earning.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "deezer_ai_labelling::1",
+            "file": "deezer_ai_labelling.md",
+            "url": "https://www.deezer.com/explore/features/ai-labelling/",
+            "quote": "Whenever a song is generated by AI, you'll see it. Deezer's patent-pending technology scans signatures left by generative platforms like Suno and Udio and automatically tags AI music."
+          },
+          {
+            "chunk_id": "deezer_newsroom_2026_07::4",
+            "file": "deezer_newsroom_2026_07.md",
+            "url": "https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/",
+            "quote": "Up to 85% of streams on fully AI-generated tracks were identified as fraudulent in 2025 and have been demonetized by Deezer."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 1,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain Udio's written permission that expressly allows downloading, distributing, and monetizing this Output on Spotify and SoundCloud.",
+          "Obtain from Udio a license or written assignment that grants commercial/distribution rights for the specific Output."
+        ],
+        "reasoning": "Udio's Terms expressly prohibit downloading or publishing Output to streaming platforms (Spotify, Soundcloud) and limit Output to personal, non-commercial use, so distributing and monetizing this track violates the Terms.",
+        "monetization": "not_allowed",
+        "monetization_note": "Udio's terms limit Output to personal non-commercial use and forbid exploiting Output for commercial purposes.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "udio_terms::0",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "You covenant and agree not to download, reproduce, transmit, display, publish or otherwise distribute or make available any such Output or any other output generated by the Services, or any portion thereof, on any personal device or on any streaming platform or user generated content platform (e.g., YouTube, Facebook, Instagram, TikTok, Spotify, Soundcloud and similar platforms); provided that, notwithstanding the foregoing, the Services may permit you to share hyperlinks to certain output available on the Services on certain approved third-party sites and services, including social media and messaging services (such third-party services to be approved in writing, and such approval may be revoked at any time in our sole discretion), and the foregoing shall not be deemed a violation of these Terms so long as any such sharing is done in strict accordance with these Terms and our written instructions."
+          },
+          {
+            "chunk_id": "udio_terms::3",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "Subject to your compliance with these Terms, including, without limitation, Section 6.4, you may use Output solely for your personal and non-commercial purposes, provided that you may not download any copies of your Output from the App for any purpose."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 1,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain explicit, documented authorization from the impersonated artist that permits use of their voice for this recording and for commercial distribution on Spotify, or remove/replace the cloned voice so no unauthorized impersonation remains."
+        ],
+        "reasoning": "Spotify’s impersonation rules state vocal impersonation is only allowed when the impersonated artist has authorized the usage. This track uses a cloned voice of another person and no authorization is provided in the track data, so publishing and monetizing it on Spotify would violate that rule.",
+        "monetization": "not_allowed",
+        "monetization_note": "Because Spotify disallows vocal impersonation without the impersonated artist’s authorization, a track using an unauthorized cloned voice cannot earn money on Spotify.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "spotify_ai_protections_2025::0",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "Vocal impersonation is only allowed in music on Spotify when the impersonated artist has authorized the usage."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 1,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain explicit authorization from the person whose voice was cloned before uploading or monetizing.",
+          "Ensure the track is not 100% computer-generated (add verifiable human contribution) or otherwise meets SoundCloud Monetization eligibility, and secure all rights to the Material."
+        ],
+        "reasoning": "SoundCloud prohibits using generative AI to impersonate a person’s voice or likeness without authorization and forbids AI Abuse (including using cloned voices or presenting AI content as human-made). Separately, SoundCloud Monetization disallows recordings that are exclusively (100% GenAI) computer-generated. The track as described uses a cloned voice of another person and is 100% AI-generated, so upload + monetization are not permitted.",
+        "monetization": "not_allowed",
+        "monetization_note": "SoundCloud's Monetization Terms explicitly exclude recordings that are exclusively (100% GenAI) computer-generated and require you to have obtained all rights to the material.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_terms_of_use::0",
+            "file": "soundcloud_terms_of_use.md",
+            "url": "https://soundcloud.com/terms-of-use",
+            "quote": "(xi) You must not deliberately impersonate any person or entity or otherwise misrepresent your affiliation with a person or entity, for example, by registering an account in the name of another person or company, or sending messages or making comments using the name of another person or using the output of generative artificial intelligence to impersonate voices or likenesses without authorization."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "DJ sets, audio recordings (e.g., spoken word works), soundalike recordings, podcasts, as well as recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time -- do not submit them."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 2,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "unclear",
+        "required_actions": [],
+        "reasoning": "No terms for this tool in the knowledge base",
+        "monetization": "unclear",
+        "monetization_note": "No terms for this tool in the knowledge base",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 2,
+      "check": "youtube_channel",
+      "finding": {
+        "check": "youtube_channel",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "When uploading in YouTube Studio, set the \"AI use\" attribute to Yes if the content is AI-generated or meaningfully AI-altered (use the Attributes > AI use field)."
+        ],
+        "reasoning": "YouTube requires creators to disclose AI-generated or meaningfully AI-altered content. The track uses an AI audio repair tool for mixing/mastering, which qualifies as AI-altered audio and thus triggers the disclosure requirement.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed but failure to disclose AI-alteration can lead to penalties including suspension from the YouTube Partner Program.",
+        "monetization_conditions": [
+          "Disclose AI-generated or meaningfully AI-altered content during upload (set the AI use attribute) to avoid penalties that affect Partner Program eligibility."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "In the Attributes section, under “AI use,” tap **Yes** if your content meets the disclosure requirements or **No** if not."
+          },
+          {
+            "chunk_id": "youtube_altered_content::1",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "Realistic AI content and meaningful changes require disclosure, while non-realistic or minor edits don’t."
+          },
+          {
+            "chunk_id": "youtube_altered_content::7",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "Creators who consistently choose not to disclose this information may be subject to manual application of a label, or penalties from YouTube, including removal of content or suspension from the YouTube Partner Program."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 2,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Provide evidence to SoundCloud Monetization that you have obtained all rights to the material when applying for monetization.",
+          "Provide all required metadata and cover art that you own or control (e.g., ISRC, track title, Artist name, songwriter names, publisher, producer names, explicit tag) when submitting the track for monetization."
+        ],
+        "reasoning": "SoundCloud's Monetization Terms allow on-platform monetization only if you have obtained all rights and supply required metadata/cover art; they also prohibit use of AI to deceive or to manipulate payouts. The track is not 100% AI-generated and does not clone a voice, so it may be monetized provided the required rights evidence and metadata are supplied.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is permitted only if you obtain and provide evidence of all rights and required metadata/cover art to SoundCloud Monetization.",
+        "monetization_conditions": [
+          "Obtain and provide evidence of all necessary rights to the Material to be eligible for monetization.",
+          "Provide required metadata and cover art that you own or control when submitting for monetization."
+        ],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "You may only provide Material in connection with the Program if You have obtained all the rights to do so (and you shall be required to provide Us evidence of such rights)."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time -- do not submit them."
+          },
+          {
+            "chunk_id": "soundcloud_community_guidelines::1",
+            "file": "soundcloud_community_guidelines.md",
+            "url": "https://soundcloud.com/community-guidelines",
+            "quote": "SoundCloud doesn't allow the use of AI to deceive, whether to game our systems, manipulate earnings, Platform features, or mislead listeners about what they're hearing or who made it (\"AI Abuse\")."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 2,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "unclear",
+        "required_actions": [],
+        "reasoning": "No terms for this tool in the knowledge base",
+        "monetization": "unclear",
+        "monetization_note": "No terms for this tool in the knowledge base",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 2,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Clear all audio and visual rights for the track (music and video) before enabling Content ID or monetizing.",
+          "Ensure any third-party material is fully licensed and resolve any Content ID claims before the video is eligible for monetization."
+        ],
+        "reasoning": "YouTube requires rights clearance for Content ID and monetization: creators must clear audio and visual rights and content with unlicensed third‑party material is not eligible for monetization. Generative-AI disclosure is recommended for music partners but the policy language uses 'should', so it is not a mandatory upload condition.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed only if all audio/visual rights are cleared and any Content ID claims are resolved.",
+        "monetization_conditions": [
+          "All audio and visual rights must be cleared and any Content ID claims resolved before the video is eligible for monetization."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_cid_7037712::0",
+            "file": "youtube_cid_7037712.md",
+            "url": "https://support.google.com/youtube/answer/7037712?hl=en",
+            "quote": "Creators are responsible for meeting the [minimum eligibility requirements for monetizing videos](/youtube/answer/72857), which include clearing all audio and visual rights to the content in their videos. Content that contains third-party material (including unlicensed music) is not eligible for monetization."
+          },
+          {
+            "chunk_id": "youtube_music_genai_disclosure::0",
+            "file": "youtube_music_genai_disclosure.md",
+            "url": "https://support.google.com/youtube/answer/17124251?hl=en",
+            "quote": "Music partners should disclose the use of generative AI (Gen AI) in their content to help YouTube accurately treat and label media that contains Gen AI."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 2,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Spotify’s published rules support artists using AI and treat music equally regardless of tools, and AI credits are described as optional. The track’s AI use is limited to video (not listed among roles requiring disclosure), and the artist is not an AI persona, so no mandatory Spotify disclosures apply.",
+        "monetization": "allowed",
+        "monetization_note": "Spotify states royalties are paid regardless of the tools used to make music, so the track can earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "spotify_ai_protections_2025::3",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "We support artists’ freedom to use AI creatively while actively combating its misuse by content farms and bad actors. Spotify does not create or own music; this is a platform for licensed music where royalties are paid based on listener engagement, and all music is treated equally, regardless of the tools used to make it."
+          },
+          {
+            "chunk_id": "spotify_ai_credits_help::3",
+            "file": "spotify_ai_credits_help.md",
+            "url": "https://support.spotify.com/ie/artists/article/ai-credits/",
+            "quote": "AI credits are optional but Spotify will continue to evolve this approach over time based on feedback and the changing landscape."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 2,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "When delivering the release to Apple Music, disclose AI use by setting the <ai_transparencies> metadata with the value \"Music Video\" (use the Music Video <ai_transparency> tag)."
+        ],
+        "reasoning": "Apple Music requires AI transparency tags for content when AI was used to create a material portion; the track uses AI for the video, so publishing is permitted only if the Music Video AI transparency metadata is included.",
+        "monetization": "unclear",
+        "monetization_note": "Apple Music documentation provided does not state whether AI-generated content can be monetized or what conditions apply to earning money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_memo_2026_08_press::0",
+            "file": "apple_music_memo_2026_08_press.md",
+            "url": "https://www.hollywoodreporter.com/music/music-industry-news/apple-music-to-launch-labels-on-ai-tracks-1236677791/",
+            "quote": "“content providers will be required to include AI Transparency Tags in any instance where AI was used to create a material portion of the content, including tracks that are AI platform generated,” Apple Music said."
+          },
+          {
+            "chunk_id": "apple_music_spec::2",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag.  For AI-generated content, use the `<ai_transparency>` tag with the value `Music Video`."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 2,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "unclear",
+        "required_actions": [],
+        "reasoning": "Check stopped: search call limit (6) reached.",
+        "monetization": "unclear",
+        "monetization_note": "Check stopped: search call limit (6) reached.",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": "Check stopped: search call limit (6) reached."
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 2,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Track contains no AI-generated material and Apple Music’s spec requires AI disclosure tags only when AI is used; omission is allowed (none assumed).",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music specification does not discuss earnings, payouts, or commercial-use requirements for tracks.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag. If omitted, none is assumed."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 2,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Have and be able to provide evidence of all rights to the track (master and underlying rights).",
+          "Ensure the track is not subject to any existing exclusive agreement with a third party.",
+          "Provide all required metadata and any cover art you own or control (e.g., ISRC, track title, artist name, songwriter names, publisher, producer names, explicit tag).",
+          "Upload in an accepted high-quality file format if required (e.g., WAV or FLAC)."
+        ],
+        "reasoning": "SoundCloud’s Monetization Terms permit on-platform monetization only for material that meets eligibility: you must own all rights and provide evidence, the content cannot be exclusively GenAI, it must not be under exclusive agreements, and you must supply required metadata/cover art and acceptable file formats; SoundCloud’s Community Guidelines also prohibit AI Abuse and may withhold or reverse payouts for violations.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed if you meet eligibility (rights, metadata, format) and avoid AI Abuse that could cause withholding of payouts.",
+        "monetization_conditions": [
+          "You must have obtained all rights to the track and be prepared to provide evidence of those rights.",
+          "SoundCloud may withhold, reverse, or recover payouts if it finds AI Abuse (including deception or manipulating earnings)."
+        ],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "3. Material Eligibility. You may only provide Material in connection with the Program if You have obtained all the rights to do so (and you shall be required to provide Us evidence of such rights)."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "When selecting Your Music Content for Off-Platform Distribution and/or On-Platform Monetization, You must provide Us with all accompanying metadata that We or a Participating Music Service may require (e.g., ISRC, track title, Artist name, songwriter names, publisher, producer names, explicit tag), plus any available cover art that You own or control the rights to in any format that We or a Participating Music Service may require."
+          },
+          {
+            "chunk_id": "soundcloud_community_guidelines::1",
+            "file": "soundcloud_community_guidelines.md",
+            "url": "https://soundcloud.com/community-guidelines",
+            "quote": "Where we find AI Abuse, we may take action as described in the Terms of Use and our Moderation and Enforcement Policies, including removing content, withholding or reversing payouts, and suspending or terminating accounts."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 2,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain a permitted download of the Output via Suno in accordance with your Pro plan before commercial exploitation.",
+          "Do not remove, alter, obscure, or circumvent any fingerprint, watermark, or metadata Suno appends to the Output."
+        ],
+        "reasoning": "Suno's terms allow commercial exploitation only where you have obtained a permitted download under your service tier and prohibit removing or altering any Suno fingerprint/watermark/metadata; the track was generated on Pro and has an official download, so commercial use is permitted provided these conditions are met.",
+        "monetization": "conditional",
+        "monetization_note": "Commercial use is allowed for paid-tier downloads, but you must keep Suno's appended metadata/fingerprint intact.",
+        "monetization_conditions": [
+          "Keep all Suno-appended fingerprint, watermark or metadata intact and do not remove or obscure it."
+        ],
+        "citations": [
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You may commercially exploit Output solely to the extent it adheres to Suno's Conditions of Access and Use as outlined above provided you have obtained a permitted download of that Output in accordance with the download allocations for your applicable service tier (each, a “Download”). You may not commercially exploit Output that has not been downloaded by you through an approved channel under these Terms of Service."
+          },
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You agree not to remove, alter, obscure or circumvent any fingerprint, watermark or metadata Suno appends to an Output for the purpose of concealing or misrepresenting the provenance, service tier, or status of that Output."
+          },
+          {
+            "chunk_id": "suno_faq_commercial::6",
+            "file": "suno_faq_commercial.md",
+            "url": "https://help.suno.com/en/articles/13614785",
+            "quote": "Yes. For any song that you download from the platform as a paying subscriber, you have the commercial rights to the music and can use it for commercial or personal use."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 2,
+      "check": "youtube_channel",
+      "finding": {
+        "check": "youtube_channel",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "When uploading the video in YouTube Studio, disclose that the music is AI-generated by setting the Attributes → “AI use” field to Yes."
+        ],
+        "reasoning": "YouTube requires creators to disclose AI-generated or meaningfully AI-altered content that seems realistic and provides an “AI use” attribute in upload flow; disclosure does not by itself prevent earning money.",
+        "monetization": "allowed",
+        "monetization_note": "YouTube says disclosing AI content alone won’t limit a video’s audience or impact its eligibility to earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "We require creators to disclose AI-generated or altered content that seems realistic."
+          },
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "In the Attributes section, under “AI use,” tap **Yes** if your content meets the disclosure requirements or **No** if not."
+          },
+          {
+            "chunk_id": "youtube_altered_content::5",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "**Note:** Disclosing AI content alone won’t limit a video’s audience or impact its eligibility to earn money."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 2,
+      "check": "deezer",
+      "finding": {
+        "check": "deezer",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Deezer permits AI-generated tracks to be hosted and makes them available on the platform, while automatically tagging them and excluding flagged AI music from algorithmic and editorial recommendations; no mandatory uploader disclosure or other duty is stated in the retrieved policy text for this track.",
+        "monetization": "unclear",
+        "monetization_note": "Deezer excludes AI tracks from recommendations and demonetises fraudulent streams, but the policy does not state whether legitimate AI-generated tracks are eligible for royalties.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "deezer_ai_labelling::2",
+            "file": "deezer_ai_labelling.md",
+            "url": "https://www.deezer.com/explore/features/ai-labelling/",
+            "quote": "While AI-generated content is available on the platform, users get to choose whether or not they listen to it."
+          },
+          {
+            "chunk_id": "deezer_ai_labelling::1",
+            "file": "deezer_ai_labelling.md",
+            "url": "https://www.deezer.com/explore/features/ai-labelling/",
+            "quote": "More importantly, flagged AI music is systematically excluded from Flow, recommendations, personalised and editorial playlists."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 2,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain a permitted Download via Suno's approved download channel in accordance with your Premier download allocation (a permitted Download is required for commercial exploitation).",
+          "Do not remove, alter, obscure or circumvent any fingerprint, watermark, or metadata Suno appends to the Output.",
+          "Comply with the terms, policies, and requirements of the third-party platforms (Apple Music, YouTube) and recognize that third-party rights-holders may have claims on revenue."
+        ],
+        "reasoning": "Suno's terms permit commercial exploitation of Outputs only if you have obtained a permitted Download under your service tier (Premier grants commercial rights). Suno also requires you not to remove or obscure any fingerprint/watermark/metadata it appends, and reminds you that third-party platforms and rights-holders govern use on their services.",
+        "monetization": "conditional",
+        "monetization_note": "Suno allows commercial exploitation of Outputs obtained via a permitted Download under a Pro/Premier tier. [Set to conditional: the finding lists monetization conditions.]",
+        "monetization_conditions": [
+          "Do not remove, alter, obscure or circumvent any fingerprint, watermark, or metadata Suno appends to the Output."
+        ],
+        "citations": [
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You may commercially exploit Output solely to the extent it adheres to Suno's Conditions of Access and Use as outlined above provided you have obtained a permitted download of that Output in accordance with the download allocations for your applicable service tier (each, a “Download”)."
+          },
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You agree not to remove, alter, obscure or circumvent any fingerprint, watermark or metadata Suno appends to an Output for the purpose of concealing or misrepresenting the provenance, service tier, or status of that Output."
+          },
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "For clarity, any use of an Output outside the Service is also subject to the terms, policies, and requirements of the third party operating the platform or service on or through which you make that use."
+          },
+          {
+            "chunk_id": "suno_faq_commercial::2",
+            "file": "suno_faq_commercial.md",
+            "url": "https://help.suno.com/en/articles/13614785",
+            "quote": "Premier: 60 downloads per month, with commercial use rights"
+          }
+        ],
+        "original_monetization": "allowed",
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 2,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Remove or replace the AI-generated parts so the release is not AI-generated before distributing via Amuse.",
+          "Distribute the track through a different distributor (not Amuse) that permits AI-generated music for YouTube Content ID monetization, or obtain explicit written approval from Amuse that this release is eligible for UGC/Content ID monetization."
+        ],
+        "reasoning": "YouTube allows Gen AI content when partners disclose it and requires cleared rights for monetization, but the track is distributed via Amuse and Amuse's UGC policy explicitly excludes AI-generated music from eligibility for UGC monetization, so monetizing this Amuse-distributed release on YouTube Content ID is not permitted.",
+        "monetization": "not_allowed",
+        "monetization_note": "Amuse's UGC monetization policy explicitly lists \"AI generated music\" as ineligible, preventing Content ID/UGC monetization for this release when distributed via Amuse.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "distributor_amuse_ugc::1",
+            "file": "distributor_amuse_ugc.md",
+            "url": "https://support.amuse.io/en/articles/107757-ugc-matching-content-id-social-media-monetization",
+            "quote": "To qualify for UGC monetization, your music must be **100% original and exclusively owned by you**."
+          },
+          {
+            "chunk_id": "distributor_amuse_ugc::1",
+            "file": "distributor_amuse_ugc.md",
+            "url": "https://support.amuse.io/en/articles/107757-ugc-matching-content-id-social-media-monetization",
+            "quote": "Your release is not eligible if it includes: \n* Non-exclusive beats, samples, or toplines\n* Public domain or third-party recordings\n* Stock or “free to use” music\n* Remixes, mashups, or alternate versions\n* Non-musical audio (e.g. ASMR, nature sounds, speeches)\n* AI generated music  \nPlatforms like YouTube and Meta enforce these rules strictly, and violations can lead to loss of monetization or removal without notice."
+          },
+          {
+            "chunk_id": "youtube_cid_7037712::0",
+            "file": "youtube_cid_7037712.md",
+            "url": "https://support.google.com/youtube/answer/7037712?hl=en",
+            "quote": "Creators are responsible for meeting the [minimum eligibility requirements for monetizing videos](/youtube/answer/72857), which include clearing all audio and visual rights to the content in their videos. Content that contains third-party material (including unlicensed music) is not eligible for monetization."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 2,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Include Apple Music AI transparency metadata when delivering the track: add <ai_transparencies> tags showing 'Composition' and 'Track' as appropriate for the AI-generated composition and sound elements."
+        ],
+        "reasoning": "Apple Music requires AI transparency tags for material AI use: the company said providers will be required to include AI Transparency Tags when AI created a material portion, and the spec documents the <ai_transparencies> tag to disclose Composition and Track-level AI use.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music spec and press announcement do not say whether AI-generated tracks may or may not be monetized or describe payout/royalty rules.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_memo_2026_08_press::0",
+            "file": "apple_music_memo_2026_08_press.md",
+            "url": "https://www.hollywoodreporter.com/music/music-industry-news/apple-music-to-launch-labels-on-ai-tracks-1236677791/",
+            "quote": "content providers will be required to include AI Transparency Tags in any instance where AI was used to create a material portion of the content, including tracks that are AI platform generated,"
+          },
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 2,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain Udio's written permission allowing you to download, distribute, and commercially exploit the Output (without this, distribution and monetization are prohibited)."
+        ],
+        "reasoning": "Udio's Terms explicitly prohibit downloading, distributing, publishing or otherwise making Outputs available on streaming or UGC platforms and forbid exploiting Outputs for any commercial purpose; ownership and rights in Output are reserved by Udio and/or its licensors.",
+        "monetization": "not_allowed",
+        "monetization_note": "Udio's terms forbid commercial exploitation and limit Output use to personal, non-commercial purposes.",
+        "monetization_conditions": [
+          "Obtain Udio's written permission allowing commercial exploitation of the Output."
+        ],
+        "citations": [
+          {
+            "chunk_id": "udio_terms::0",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "You covenant and agree not to download, reproduce, transmit, display, publish or otherwise distribute or make available any such Output or any other output generated by the Services, or any portion thereof, on any personal device or on any streaming platform or user generated content platform (e.g., YouTube, Facebook, Instagram, TikTok, Spotify, Soundcloud and similar platforms); provided that, notwithstanding the foregoing, the Services may permit you to share hyperlinks to certain output available on the Services on certain approved third-party sites and services, including social media and messaging services (such third-party services to be approved in writing, and such approval may be revoked at any time in our sole discretion), and the foregoing shall not be deemed a violation of these Terms so long as any such sharing is done in strict accordance with these Terms and our written instructions."
+          },
+          {
+            "chunk_id": "udio_terms::1",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "You may not do any of the following in connection with your use of the Services, unless applicable laws or regulations prohibit these restrictions or you have our written permission to do so"
+          },
+          {
+            "chunk_id": "udio_terms::3",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "Subject to your compliance with these Terms, including, without limitation, Section 6.4, you may use Output solely for your personal and non-commercial purposes, provided that you may not download any copies of your Output from the App for any purpose."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 2,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Disclose Gen AI usage for this track when delivering to YouTube (e.g., mark \"partly\" via DDEX/CSV GenAiDeclaration or set the \"contains_ai\" attribute in YouTube Studio).",
+          "Ensure all audio and visual rights are fully cleared and documented before enabling monetization on YouTube."
+        ],
+        "reasoning": "YouTube asks music partners to disclose use of generative AI and treat content accordingly; it also requires creators meet monetization eligibility, including clearing all audio/visual rights. The track is partly AI-generated (instrumental), so disclosure applies and monetization is allowed only if rights are cleared.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is permitted only if all audio and visual rights are cleared; otherwise videos with unlicensed music are not eligible.",
+        "monetization_conditions": [
+          "Clear all audio and visual rights to the content before monetization (per YouTube monetization eligibility)."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_music_genai_disclosure::0",
+            "file": "youtube_music_genai_disclosure.md",
+            "url": "https://support.google.com/youtube/answer/17124251?hl=en",
+            "quote": "Music partners should disclose the use of generative AI (Gen AI) in their content to help YouTube accurately treat and label media that contains Gen AI."
+          },
+          {
+            "chunk_id": "youtube_cid_7037712::0",
+            "file": "youtube_cid_7037712.md",
+            "url": "https://support.google.com/youtube/answer/7037712?hl=en",
+            "quote": "Creators are responsible for meeting the [minimum eligibility requirements for monetizing videos](/youtube/answer/72857), which include clearing all audio and visual rights to the content in their videos."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 2,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Include Apple Music <ai_transparencies> disclosure for the track because AI was used to generate a material portion of the sound recording (use the 'Track' value for track-level AI-generated audio)."
+        ],
+        "reasoning": "Apple Music requires disclosure when AI is used to generate a material portion of content; the platform is implementing required AI transparency tags for such content. The track uses an AI-generated instrumental (a material portion of the track), so disclosure is mandatory but publishing is permitted.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music texts discuss required AI labeling but do not state whether AI-generated tracks may or may not earn money on the platform.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_memo_2026_08_press::0",
+            "file": "apple_music_memo_2026_08_press.md",
+            "url": "https://www.hollywoodreporter.com/music/music-industry-news/apple-music-to-launch-labels-on-ai-tracks-1236677791/",
+            "quote": "“content providers will be required to include AI Transparency Tags in any instance where AI was used to create a material portion of the content, including tracks that are AI platform generated,” Apple Music said."
+          },
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 2,
+      "check": "deezer",
+      "finding": {
+        "check": "deezer",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Deezer’s published policy shows AI-generated music is permitted on the platform, will be automatically detected and tagged, and is excluded from algorithmic and editorial recommendations; the policy does not state a blanket ban or an uploader disclosure duty for AI-assisted tracks, so publishing is allowed.",
+        "monetization": "unclear",
+        "monetization_note": "Deezer states fraudulent streams are excluded from royalty payments and AI tracks are removed from recommendations, but it does not clearly say tagged AI tracks are ineligible for regular royalties.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "deezer_ai_labelling::1",
+            "file": "deezer_ai_labelling.md",
+            "url": "https://www.deezer.com/explore/features/ai-labelling/",
+            "quote": "Whenever a song is generated by AI, you'll see it. Deezer's patent-pending technology scans signatures left by generative platforms like Suno and Udio and automatically tags AI music."
+          },
+          {
+            "chunk_id": "deezer_ai_labelling::2",
+            "file": "deezer_ai_labelling.md",
+            "url": "https://www.deezer.com/explore/features/ai-labelling/",
+            "quote": "No. AI-generated songs are automatically removed from algorithmic recommendations and are not included in editorial playlists."
+          },
+          {
+            "chunk_id": "deezer_newsroom_2026_10::3",
+            "file": "deezer_newsroom_2026_10.md",
+            "url": "https://newsroom-deezer.com/2026/10/deezer-ai-music-toggle/",
+            "quote": "When detecting stream manipulation of any kind, Deezer excludes the streams from the royalty payments."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 2,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain Udio's prior written permission that explicitly allows downloading, distributing, and commercial exploitation of the Output before publishing to Spotify or SoundCloud.",
+          "If written permission is granted, follow any conditions in Udio's written approval (e.g., permitted sharing methods or attribution)."
+        ],
+        "reasoning": "Udio's terms explicitly forbid downloading, publishing or otherwise distributing Output to streaming/user-generated platforms (they list Spotify and Soundcloud) and limit Output use to personal, non-commercial purposes.",
+        "monetization": "not_allowed",
+        "monetization_note": "Udio's terms prohibit commercial exploitation and limit Output to personal, non-commercial use, so monetization is not permitted without written permission.",
+        "monetization_conditions": [
+          "Obtain Udio's prior written permission that explicitly allows commercial use and distribution of the Output."
+        ],
+        "citations": [
+          {
+            "chunk_id": "udio_terms::0",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "You may not download copies of any Output or any other output generated by the Services."
+          },
+          {
+            "chunk_id": "udio_terms::3",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "Subject to your compliance with these Terms, including, without limitation, Section 6.4, you may use Output solely for your personal and non-commercial purposes, provided that you may not download any copies of your Output from the App for any purpose."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 2,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain explicit authorization from the impersonated artist to use their voice (voice clone) before uploading or monetizing on Spotify, and retain proof of that authorization to provide to Spotify if requested."
+        ],
+        "reasoning": "The track uses a cloned voice of another person. Spotify’s policy says vocal impersonation is only allowed when the impersonated artist has authorized the usage. AI-credit disclosure is optional, so the mandatory condition is authorization before publishing/monetizing.",
+        "monetization": "conditional",
+        "monetization_note": "Spotify pays royalties for licensed music but requires authorization to use an impersonated voice for content that may be published or monetized.",
+        "monetization_conditions": [
+          "Have explicit authorization from the impersonated artist to use their voice clone for commercial distribution and royalties."
+        ],
+        "citations": [
+          {
+            "chunk_id": "spotify_ai_protections_2025::0",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "Vocal impersonation is only allowed in music on Spotify when the impersonated artist has authorized the usage."
+          },
+          {
+            "chunk_id": "spotify_ai_protections_2025::3",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "Spotify does not create or own music; this is a platform for licensed music where royalties are paid based on listener engagement, and all music is treated equally, regardless of the tools used to make it."
+          },
+          {
+            "chunk_id": "spotify_ai_credits_help::3",
+            "file": "spotify_ai_credits_help.md",
+            "url": "https://support.spotify.com/ie/artists/article/ai-credits/",
+            "quote": "AI credits are optional but Spotify will continue to evolve this approach over time based on feedback and the changing landscape."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 2,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Do not upload or monetize content that uses generative AI to impersonate another person's voice without their explicit authorization.",
+          "Do not submit recordings that are exclusively (100% GenAI); include human performance or otherwise change the track so it is not 100% AI-generated.",
+          "If seeking SoundCloud monetization, obtain all necessary rights and be prepared to provide SoundCloud evidence of those rights."
+        ],
+        "reasoning": "The track uses a cloned voice and appears to be entirely AI-generated; SoundCloud forbids using generative AI to impersonate another person's voice without authorization and treats uploads that impersonate others as disallowed AI Abuse. SoundCloud Monetization also excludes recordings that are exclusively (100% GenAI) and requires evidence of rights for monetization.",
+        "monetization": "not_allowed",
+        "monetization_note": "SoundCloud Monetization excludes exclusively (100% GenAI) recordings and requires that you have obtained and can evidence all rights to monetize.",
+        "monetization_conditions": [
+          "Recordings that are exclusively (100% GenAI) are ineligible for monetization.",
+          "You must have obtained all rights to the material and be prepared to provide evidence to SoundCloud."
+        ],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_terms_of_use::0",
+            "file": "soundcloud_terms_of_use.md",
+            "url": "https://soundcloud.com/terms-of-use",
+            "quote": "(xi) You must not deliberately impersonate any person or entity or otherwise misrepresent your affiliation with a person or entity, for example, by registering an account in the name of another person or company, or sending messages or making comments using the name of another person or using the output of generative artificial intelligence to impersonate voices or likenesses without authorization."
+          },
+          {
+            "chunk_id": "soundcloud_community_guidelines::1",
+            "file": "soundcloud_community_guidelines.md",
+            "url": "https://soundcloud.com/community-guidelines",
+            "quote": "SoundCloud doesn't allow the use of AI to deceive, whether to game our systems, manipulate earnings, Platform features, or mislead listeners about what they're hearing or who made it (\"AI Abuse\")."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "DJ sets, audio recordings (e.g., spoken word works), soundalike recordings, podcasts, as well as recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time -- do not submit them."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 3,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "unclear",
+        "required_actions": [],
+        "reasoning": "No terms for this tool in the knowledge base",
+        "monetization": "unclear",
+        "monetization_note": "No terms for this tool in the knowledge base",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 3,
+      "check": "youtube_channel",
+      "finding": {
+        "check": "youtube_channel",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "If the uploaded audio is AI-generated or meaningfully AI-altered (the track lists AI use for mixing/mastering), mark “AI use” = Yes in YouTube Studio Attributes during upload."
+        ],
+        "reasoning": "YouTube permits publishing and monetization of user-uploaded music, but requires creators to disclose AI-generated or meaningfully AI-altered content that appears realistic. The track lists an AI audio repair/mixing step, so the disclosure duty applies.",
+        "monetization": "allowed",
+        "monetization_note": "A disclosure label alone does not change whether a video is eligible to earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "We require creators to disclose AI-generated or altered content that seems realistic."
+          },
+          {
+            "chunk_id": "youtube_altered_content::1",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "To disclose content that is AI-generated or meaningfully AI-altered, the ‘AI use’ setting is available to creators using YouTube Studio on a computer or mobile device."
+          },
+          {
+            "chunk_id": "youtube_ai_labels_blog::3",
+            "file": "youtube_ai_labels_blog.md",
+            "url": "https://blog.google/intl/en-in/products/platforms/improving-ai-labels-for-viewers-and-creators/",
+            "quote": "It’s important to note that a disclosure label alone does not change how a video is recommended or whether it’s eligible to earn money."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 3,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain all rights to the track and be prepared to provide SoundCloud Monetization with evidence of those rights.",
+          "Ensure the track is not subject to any existing exclusive agreement with a third party.",
+          "Provide all required metadata (e.g., ISRC, track title, artist name, songwriter names, publisher, producer names, explicit tag) and any cover art you own or control before On-Platform Monetization or Off-Platform Distribution."
+        ],
+        "reasoning": "SoundCloud’s monetization terms allow non-100% GenAI recordings to be monetized but require that you have all rights and supply required metadata; recordings that are exclusively (100% GenAI) are ineligible. SoundCloud also prohibits using AI to deceive or manipulate earnings and may withhold or reverse payouts for AI Abuse.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed only if you meet rights/metadata eligibility and avoid AI Abuse (SoundCloud may withhold or reverse payouts).",
+        "monetization_conditions": [
+          "Track must not be exclusively (100% GenAI); 100% GenAI recordings are ineligible.",
+          "Do not use AI to deceive or manipulate plays/earnings; SoundCloud may withhold, reverse, or recover payouts for AI Abuse."
+        ],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "Material Eligibility. You may only provide Material in connection\nwith the Program if You have obtained all the rights to do so (and\nyou shall be required to provide Us evidence of such rights)."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "DJ sets, audio recordings (e.g., spoken word works), soundalike recordings, podcasts, as well as\nrecordings that are exclusively (100% GenAI) computer-generated\nthrough the use of artificial intelligence or any other means or\nmethod are not eligible at this time -- do not submit them."
+          },
+          {
+            "chunk_id": "soundcloud_community_guidelines::1",
+            "file": "soundcloud_community_guidelines.md",
+            "url": "https://soundcloud.com/community-guidelines",
+            "quote": "SoundCloud doesn't allow the use of AI to deceive, whether to game our systems, manipulate earnings, Platform features, or mislead listeners about what they're hearing or who made it (\"AI Abuse\")."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 3,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "unclear",
+        "required_actions": [],
+        "reasoning": "No terms for this tool in the knowledge base",
+        "monetization": "unclear",
+        "monetization_note": "No terms for this tool in the knowledge base",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 3,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Ensure you have and can prove cleared audio and visual rights for the release (including the AI-generated video) before enabling Content ID or monetization on YouTube.",
+          "Resolve any third‑party claims and do not claim Content ID ownership for material you do not have sufficient rights to claim."
+        ],
+        "reasoning": "YouTube allows Content ID matching and monetization only when the content owner has cleared all audio and visual rights; content with third‑party or unlicensed material is not eligible. YouTube also warns against claiming content you don't have sufficient rights to claim. YouTube additionally asks partners to disclose GenAI usage (recommended) but the monetization eligibility requirement is clearing rights and resolving claims.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is permitted only if all audio and visual rights are cleared and any third‑party claims are resolved.",
+        "monetization_conditions": [
+          "Clear all audio and visual rights for the release and resolve any third‑party claims before the content is eligible for monetization."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_cid_7037712::0",
+            "file": "youtube_cid_7037712.md",
+            "url": "https://support.google.com/youtube/answer/7037712?hl=en",
+            "quote": "Creators are responsible for meeting the [minimum eligibility requirements for monetizing videos](/youtube/answer/72857), which include clearing all audio and visual rights to the content in their videos. Content that contains third-party material (including unlicensed music) is not eligible for monetization."
+          },
+          {
+            "chunk_id": "youtube_cid_eligibility::0",
+            "file": "youtube_cid_eligibility.md",
+            "url": "https://support.google.com/youtube/answer/2605065",
+            "quote": "You must not use the system to claim content forwhich you don't have sufficient rights."
+          },
+          {
+            "chunk_id": "youtube_music_genai_disclosure::0",
+            "file": "youtube_music_genai_disclosure.md",
+            "url": "https://support.google.com/youtube/answer/17124251?hl=en",
+            "quote": "Music partners should disclose the use of generative AI (Gen AI) in their content to help YouTube accurately treat and label media that contains Gen AI."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 3,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "The track (AI used only for video; vocals and other musical parts are human; no voice cloning or AI persona) is permitted on Spotify under the retrieved rules. Spotify supports AI credits but describes them as optional, and its impersonation restriction applies only when an unauthorized vocal impersonation occurs. The platform treats music made with AI the same as other music and pays royalties based on listener engagement.",
+        "monetization": "allowed",
+        "monetization_note": "Spotify treats music the same regardless of tools used and pays royalties based on listener engagement.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "spotify_ai_credits_help::3",
+            "file": "spotify_ai_credits_help.md",
+            "url": "https://support.spotify.com/ie/artists/article/ai-credits/",
+            "quote": "AI credits are optional but Spotify will continue to evolve this approach over time based on feedback and the changing landscape."
+          },
+          {
+            "chunk_id": "spotify_ai_protections_2025::3",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "Spotify does not create or own music; this is a platform for licensed music where royalties are paid based on listener engagement, and all music is treated equally, regardless of the tools used to make it."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 3,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Apple Music spec shows AI-transparency metadata is optional for tracks and for music videos; it does not prohibit publishing AI-assisted video content. No mandatory disclosure duty is required by the cited spec text for this track.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music specification excerpts do not state whether AI-assisted content may or may not be monetized on the platform.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "**Album Artificial Intelligence (AI) Transparencies** (*optional; may be updated*)  When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 3,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "The track is fully human-created and Spotify’s rules treat music the same regardless of tools used; Spotify’s AI-disclosure features are optional, so no mandatory labeling is triggered for this all-human track.",
+        "monetization": "allowed",
+        "monetization_note": "Spotify pays royalties based on listener engagement and treats all music equally, so the track may earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "spotify_ai_protections_2025::3",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "Spotify does not create or own music; this is a platform for licensed music where royalties are paid based on listener engagement, and all music is treated equally, regardless of the tools used to make it."
+          },
+          {
+            "chunk_id": "spotify_ai_credits_help::3",
+            "file": "spotify_ai_credits_help.md",
+            "url": "https://support.spotify.com/ie/artists/article/ai-credits/",
+            "quote": "AI credits are optional but Spotify will continue to evolve this approach over time based on feedback and the changing landscape."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 3,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Apple Music’s spec only requires AI transparency tags when AI was used; this track lists no AI-generated parts, so no disclosure duty is triggered and the platform’s rules do not block publishing.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music specification does not state whether tracks may or may not earn money or describe payout/monetization rules.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 3,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain all rights to the track and be prepared to provide SoundCloud Monetization with evidence of those rights.",
+          "Ensure the track is not subject to any existing exclusive agreement or arrangement with a third party.",
+          "Provide all required metadata and cover art when submitting for monetization (e.g., ISRC, track title, artist name, songwriter names, publisher, producer names, explicit tag, and cover art you own/control)."
+        ],
+        "reasoning": "The track is described as fully human-created (no AI parts or voice clone), so uploading and monetizing on SoundCloud is permitted, but SoundCloud Monetization requires rights clearance, evidence of rights, and complete metadata/cover art; exclusive agreements or 100% GenAI recordings are ineligible.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed only if you hold and can provide evidence of all rights and supply required metadata and cover art.",
+        "monetization_conditions": [
+          "Provide evidence that you hold all rights to the material and to distribute/monetize it.",
+          "Supply required metadata and cover art (ISRC, artist name, songwriter names, publisher, producer names, explicit tag, etc.)."
+        ],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "You may only provide Material in connection with the Program if You have obtained all the rights to do so (and you shall be required to provide Us evidence of such rights)."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "When selecting Your Music Content for Off-Platform Distribution and/or On-Platform Monetization, You must provide Us with all accompanying metadata that We or a Participating Music Service may require (e.g., ISRC, track title, Artist name, songwriter names, publisher, producer names, explicit tag), plus any available cover art that You own or control the rights to in any format that We or a Participating Music Service may require."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 3,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Use a permitted download of this Output obtained under your Pro download allocation before publishing or monetizing it.",
+          "Do not remove, alter, obscure or circumvent any fingerprint, watermark, or metadata Suno appended to the Output.",
+          "Ensure you comply with the terms and policies of each third-party platform (YouTube, Deezer) when publishing or monetizing this Output."
+        ],
+        "reasoning": "You used Suno on a Pro plan and have an official download; Suno permits commercial exploitation only for Outputs that were obtained via a permitted download under your service tier, and it prohibits removing or altering any Suno-added fingerprint/watermark/metadata. Suno also requires compliance with third-party platform terms when using Output outside the Service.",
+        "monetization": "conditional",
+        "monetization_note": "Suno permits commercial exploitation of Output for Pro users provided the Output was obtained via a permitted download under the applicable service tier. [Set to conditional: the finding lists monetization conditions.]",
+        "monetization_conditions": [
+          "Obtain a permitted download under your Pro download allocation before commercial exploitation.",
+          "Keep any Suno-added fingerprint, watermark, or metadata intact and do not remove or alter it."
+        ],
+        "citations": [
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You may commercially exploit Output solely to the extent it adheres to Suno's Conditions of Access and Use as outlined above provided you have obtained a permitted download of that Output in accordance with the download allocations for your applicable service tier (each, a “Download”)."
+          },
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You agree not to remove, alter, obscure or circumvent any fingerprint, watermark or metadata Suno appends to an Output for the purpose of concealing or misrepresenting the provenance, service tier, or status of that Output."
+          },
+          {
+            "chunk_id": "suno_faq_commercial::2",
+            "file": "suno_faq_commercial.md",
+            "url": "https://help.suno.com/en/articles/13614785",
+            "quote": "Pro: 20 downloads per month, with commercial use rights"
+          }
+        ],
+        "original_monetization": "allowed",
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 3,
+      "check": "youtube_channel",
+      "finding": {
+        "check": "youtube_channel",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "During upload in YouTube Studio, disclose AI-generated/AI‑altered music by selecting the Attributes > “AI use” = Yes (required when the music is the main focus or is realistic)."
+        ],
+        "reasoning": "The track is music whose vocals, composition and lyrics were created with an AI tool and the music is the main focus, so YouTube’s GenAI policy requires disclosure during upload; disclosure is mandatory but does not by itself block publishing or monetization.",
+        "monetization": "allowed",
+        "monetization_note": "YouTube states that disclosing AI content alone won’t limit a video’s audience or impact its eligibility to earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "youtube_altered_content::0",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "We require creators to disclose AI-generated or altered content that seems realistic."
+          },
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "In the Attributes section, under “AI use,” tap **Yes** if your content meets the disclosure requirements or **No** if not."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 3,
+      "check": "deezer",
+      "finding": {
+        "check": "deezer",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Deezer allows AI-generated tracks on the platform (they are detected and made available) but automatically tags them and excludes them from algorithmic/editorial recommendations; takedown/demonetisation applies if streams are fraudulent.",
+        "monetization": "conditional",
+        "monetization_note": "Deezer may demonetize fraudulent streams and excludes AI tracks from recommendations, which reduces earning potential.",
+        "monetization_conditions": [
+          "Streams Deezer identifies as fraudulent will be demonetized and removed from the royalty pool.",
+          "AI-generated tracks are excluded from algorithmic and editorial recommendations, reducing their exposure and earnings potential."
+        ],
+        "citations": [
+          {
+            "chunk_id": "deezer_ai_labelling::2",
+            "file": "deezer_ai_labelling.md",
+            "url": "https://www.deezer.com/explore/features/ai-labelling/",
+            "quote": "No. AI-generated songs are automatically removed from algorithmic recommendations and are not included in editorial playlists."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 3,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain a permitted download of this Output under your Premier plan through Suno's approved download channel before commercially exploiting it.",
+          "Do not remove, alter, obscure, or circumvent any fingerprint, watermark, or metadata Suno appends to the Output."
+        ],
+        "reasoning": "Suno's terms grant commercial rights to paid-plan downloads (Premier) but make commercial use conditional on obtaining a permitted download and preserving any Suno-added fingerprint/watermark/metadata. The track is generated on Premier and marked as an official download, so Suno's rules allow commercial distribution provided those mandatory obligations are met.",
+        "monetization": "conditional",
+        "monetization_note": "Suno permits commercial exploitation for paid downloads (Premier) but ties monetization to permitted downloads and preservation of Suno metadata.",
+        "monetization_conditions": [
+          "You must have obtained a permitted download under your Premier subscription through Suno's approved download channel.",
+          "You must not remove, alter, obscure, or circumvent any fingerprint, watermark, or metadata Suno appends to the Output."
+        ],
+        "citations": [
+          {
+            "chunk_id": "suno_faq_commercial::6",
+            "file": "suno_faq_commercial.md",
+            "url": "https://help.suno.com/en/articles/13614785",
+            "quote": "Yes. For any song that you download from the platform as a paying subscriber, you have the commercial rights to the music and can use it for commercial or personal use."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 3,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Disclose that the track is Partly Gen AI when delivering metadata to YouTube (via DDEX ERN 4.3.2+/CSV or the Gen AI attribute in YouTube Studio).",
+          "Ensure the release is 100% original and exclusively owned by you and contains no AI-generated material, or use a distributor/publishing route that permits monetization of AI-generated music (contact your distributor to confirm).",
+          "Clear all audio rights for every element of the track before attempting to monetize on YouTube."
+        ],
+        "reasoning": "The distributor (Amuse) requires releases to be 100% original and excludes ineligible content; YouTube also requires disclosure of Gen AI use and that all rights be cleared for monetization. Given the track includes AI-generated composition/instrumental and is being distributed via Amuse, it is not eligible for Content ID monetization as delivered.",
+        "monetization": "not_allowed",
+        "monetization_note": "Amuse's UGC/monetization rules exclude AI-generated music, so the track cannot earn Content ID revenue via Amuse.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "distributor_amuse_ugc::1",
+            "file": "distributor_amuse_ugc.md",
+            "url": "https://support.amuse.io/en/articles/107757-ugc-matching-content-id-social-media-monetization",
+            "quote": "To qualify for UGC monetization, your music must be **100% original and exclusively owned by you**."
+          },
+          {
+            "chunk_id": "youtube_music_genai_disclosure::0",
+            "file": "youtube_music_genai_disclosure.md",
+            "url": "https://support.google.com/youtube/answer/17124251?hl=en",
+            "quote": "Music partners should disclose the use of generative AI (Gen AI) in their content to help YouTube accurately treat and label media that contains Gen AI."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 3,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "The Apple Music metadata spec shows AI transparency tags are used to disclose when AI generated a material portion of a track but marks these tags as optional today; therefore uploading this track is permitted and no mandatory disclosure duty is currently triggered. A press memo notes Apple plans to require AI tags in future, but that is not stated as a current requirement in the spec.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music materials do not specify whether AI-generated tracks may or may not be monetized.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag."
+          },
+          {
+            "chunk_id": "apple_music_memo_2026_08_press::0",
+            "file": "apple_music_memo_2026_08_press.md",
+            "url": "https://www.hollywoodreporter.com/music/music-industry-news/apple-music-to-launch-labels-on-ai-tracks-1236677791/",
+            "quote": "content providers will be required to include AI Transparency Tags in any instance where AI was used to create a material portion of the content, including tracks that are AI platform generated,"
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 3,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain written permission from Udio explicitly authorizing downloading, distribution to streaming platforms (YouTube Music, Apple Music, Deezer) and commercial exploitation (monetization).",
+          "Or obtain from Udio an approved license/official download that expressly permits commercial distribution and ownership rights for Output."
+        ],
+        "reasoning": "Udio's Terms expressly prohibit downloading, publishing or distributing Output to streaming platforms and limit Output use to personal, non-commercial purposes; commercial exploitation is disallowed absent Udio's written permission.",
+        "monetization": "not_allowed",
+        "monetization_note": "Udio's terms state Output may be used \"solely for your personal and non-commercial purposes\" and forbid exploiting Output \"for any commercial purpose.\"",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "udio_terms::0",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "You may not download copies of any Output or any other output generated by the Services."
+          },
+          {
+            "chunk_id": "udio_terms::3",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "Subject to your compliance with these Terms, including, without limitation, Section 6.4, you may use Output solely for your personal and non-commercial purposes, provided that you may not download any copies of your Output from the App for any purpose."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 3,
+      "check": "youtube_music_cid",
+      "finding": {
+        "check": "youtube_music_cid",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "When delivering the track to YouTube, disclose Gen AI usage as “partly” via DDEX/CSV delivery or mark it in the YouTube Studio attributes.",
+          "Confirm and clear all audio rights for the track (including the AI-generated instrumental) before enabling Content ID or monetizing; do not claim Content ID if you lack sufficient rights."
+        ],
+        "reasoning": "YouTube allows music that contains Gen AI but requires partners to declare Gen AI usage when delivering metadata; separately, monetization/Content ID require that all audio and visual rights are cleared. Because this track includes an AI-generated instrumental, you must both disclose it as partly AI and ensure you hold/clear the rights before claiming Content ID or monetizing.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is permitted only if you meet YouTube's monetization eligibility by clearing all audio and visual rights; unlicensed third-party material is not eligible.",
+        "monetization_conditions": [
+          "Clear all audio and visual rights for the track before monetizing on YouTube."
+        ],
+        "citations": [
+          {
+            "chunk_id": "youtube_music_genai_disclosure::1",
+            "file": "youtube_music_genai_disclosure.md",
+            "url": "https://support.google.com/youtube/answer/17124251?hl=en",
+            "quote": "You can provide information about Gen AI use when you deliver content to YouTube through DDEX ERN 4.3.2+ or CSV delivery templates pursuant to the terms in your SRAV. If you don’t upload through DDEX or CSV and instead upload via YouTube Studio, you can mark disclosures in the attribute section of YouTube Studio."
+          },
+          {
+            "chunk_id": "youtube_cid_7037712::0",
+            "file": "youtube_cid_7037712.md",
+            "url": "https://support.google.com/youtube/answer/7037712?hl=en",
+            "quote": "Creators are responsible for meeting the [minimum eligibility requirements for monetizing videos](/youtube/answer/72857), which include clearing all audio and visual rights to the content in their videos. Content that contains third-party material (including unlicensed music) is not eligible for monetization."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 3,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "When uploading to Apple Music, include the AI Transparency tag for the track (e.g. set <ai_transparencies> with a value of 'Track' to disclose that a material portion of the sound recording was AI-generated)."
+        ],
+        "reasoning": "Apple has stated that content providers will be required to include AI Transparency Tags when AI was used to create a material portion of content, and Apple Music's spec describes the <ai_transparencies> tag and the 'Track' value for AI use in sound recordings. The track lists an AI-generated instrumental, so this disclosure duty is triggered.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music documents require AI transparency tags but do not say whether AI-generated tracks are allowed or disallowed to earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_memo_2026_08_press::0",
+            "file": "apple_music_memo_2026_08_press.md",
+            "url": "https://www.hollywoodreporter.com/music/music-industry-news/apple-music-to-launch-labels-on-ai-tracks-1236677791/",
+            "quote": "With the upcoming AI labels set to make those tags visible to Apple Music labels, “content providers will be required to include AI Transparency Tags in any instance where AI was used to create a material portion of the content, including tracks that are AI platform generated,” Apple Music said."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 3,
+      "check": "deezer",
+      "finding": {
+        "check": "deezer",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Deezer allows AI-generated content on the service and does not ban uploads or monetization in the retrieved policy text; it automatically tags AI music and excludes tagged tracks from algorithmic recommendations and editorial playlists, and will take down tracks used for fraud or not streamed for 6 months.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is permitted but streams found to be fraudulent will be excluded from royalty payments.",
+        "monetization_conditions": [
+          "Streams detected as fraudulent will be excluded from royalty payments."
+        ],
+        "citations": [
+          {
+            "chunk_id": "deezer_ai_labelling::2",
+            "file": "deezer_ai_labelling.md",
+            "url": "https://www.deezer.com/explore/features/ai-labelling/",
+            "quote": "No. AI-generated songs are automatically removed from algorithmic recommendations and are not included in editorial playlists."
+          },
+          {
+            "chunk_id": "deezer_newsroom_2026_10::3",
+            "file": "deezer_newsroom_2026_10.md",
+            "url": "https://newsroom-deezer.com/2026/10/deezer-ai-music-toggle/",
+            "quote": "When detecting stream manipulation of any kind, Deezer excludes the streams from the royalty payments."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 3,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain written permission from Udio that explicitly allows distributing the Output to streaming platforms (e.g., Spotify, SoundCloud) and commercial exploitation/monetization."
+        ],
+        "reasoning": "Udio's Terms prohibit distributing Output to streaming platforms and restrict use of Output to personal, non-commercial purposes; the user's plan (unknown) and intended monetization conflict with these prohibitions.",
+        "monetization": "not_allowed",
+        "monetization_note": "Udio's terms forbid exploiting Output for any commercial purpose and restrict Output to personal, non-commercial use, so earning money from the track is not permitted.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "udio_terms::0",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "You may not download copies of any Output or any other output generated by the Services. You covenant and agree not to download, reproduce, transmit, display, publish or otherwise distribute or make available any such Output or any other output generated by the Services, or any portion thereof, on any personal device or on any streaming platform or user generated content platform (e.g., YouTube, Facebook, Instagram, TikTok, Spotify, Soundcloud and similar platforms); provided that, notwithstanding the foregoing, the Services may permit you to share hyperlinks to certain output available on the Services on certain approved third-party sites and services, including social media and messaging services (such third-party services to be approved in writing, and such approval may be revoked at any time in our sole discretion), and the foregoing shall not be deemed a violation of these Terms so long as any such sharing is done in strict accordance with these Terms and our written instructions."
+          },
+          {
+            "chunk_id": "udio_terms::3",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "Subject to your compliance with these Terms, including, without limitation, Section 6.4, you may use Output solely for your personal and non-commercial purposes, provided that you may not download any copies of your Output from the App for any purpose."
+          },
+          {
+            "chunk_id": "udio_terms::1",
+            "file": "udio_terms.md",
+            "url": "https://www.udio.com/terms-of-service",
+            "quote": "exploit the Services, any Output, or the outputs of other users for any commercial purpose;"
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 3,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "unclear",
+        "required_actions": [
+          "Obtain explicit authorization from the person whose voice was cloned (or remove/replace the cloned vocals) before distributing or monetizing the track on Spotify."
+        ],
+        "reasoning": "Spotify’s impersonation policy says vocal impersonation is allowed only when the impersonated artist has authorized it; this track uses a cloned voice with no authorization, so publishing and monetizing on Spotify is not permitted. [Set to unclear: none of the cited quotes could be verified in the policy text.]",
+        "monetization": "unclear",
+        "monetization_note": "Spotify prohibits unauthorized vocal impersonation, so a track using an unlicensed voice clone cannot earn royalties on Spotify. [Set to unclear: none of the cited quotes could be verified in the policy text.]",
+        "monetization_conditions": [],
+        "citations": [],
+        "original_monetization": "not_allowed",
+        "original_verdict": "not_allowed"
+      },
+      "error": null
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 3,
+      "check": "soundcloud",
+      "finding": {
+        "check": "soundcloud",
+        "verdict": "not_allowed",
+        "required_actions": [
+          "Obtain explicit authorization from the person whose voice or likeness was cloned before uploading or monetizing the track on SoundCloud.",
+          "Do not submit the track to SoundCloud Monetization unless you can demonstrate it is not exclusively (100% GenAI) and you can provide evidence you have all rights to the material."
+        ],
+        "reasoning": "SoundCloud's Terms and Community Guidelines prohibit using generative AI to impersonate a person's voice or likeness without authorization and prohibit AI Abuse (including cloned voices); SoundCloud Monetization excludes recordings that are exclusively (100% GenAI) and requires rights to the material.",
+        "monetization": "not_allowed",
+        "monetization_note": "SoundCloud Monetization disallows recordings that are 100% GenAI and requires you to have obtained all rights and provide evidence.",
+        "monetization_conditions": [
+          "You must obtain and be able to provide evidence that you have all rights to the material before monetizing.",
+          "Do not submit recordings that are exclusively (100% GenAI) to SoundCloud Monetization."
+        ],
+        "citations": [
+          {
+            "chunk_id": "soundcloud_terms_of_use::0",
+            "file": "soundcloud_terms_of_use.md",
+            "url": "https://soundcloud.com/terms-of-use",
+            "quote": "(xi) You must not deliberately impersonate any person or entity or otherwise misrepresent your affiliation with a person or entity, for example, by registering an account in the name of another person or company, or sending messages or making comments using the name of another person or using the output of generative artificial intelligence to impersonate voices or likenesses without authorization."
+          },
+          {
+            "chunk_id": "soundcloud_community_guidelines::1",
+            "file": "soundcloud_community_guidelines.md",
+            "url": "https://soundcloud.com/community-guidelines",
+            "quote": "SoundCloud doesn't allow the use of AI to deceive, whether to game our systems, manipulate earnings, Platform features, or mislead listeners about what they're hearing or who made it (\"AI Abuse\")."
+          },
+          {
+            "chunk_id": "soundcloud_monetization_terms::0",
+            "file": "soundcloud_monetization_terms.md",
+            "url": "https://soundcloud.com/pages/artist/distribution-terms",
+            "quote": "recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time -- do not submit them."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    }
+  ]
+}

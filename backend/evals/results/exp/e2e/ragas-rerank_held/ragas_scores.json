@@ -1,0 +1,211 @@
+{
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "temperature": null,
+    "ragas_version": "0.4.4",
+    "metrics": [
+      "context_precision",
+      "context_recall",
+      "faithfulness"
+    ],
+    "samples": 22,
+    "scores_missing": 0,
+    "calls": 182,
+    "tokens_in": 467046,
+    "tokens_out": 210419,
+    "price_per_mtok_in": 0.1,
+    "price_per_mtok_out": 0.5,
+    "cost_usd": 0.151914,
+    "cost_note": "computed from the prices given on the command line, not reported"
+  },
+  "n": 22,
+  "skipped": {
+    "stopped_or_error": 1,
+    "no_label": 2,
+    "no_chunks": 4
+  },
+  "means": {
+    "context_precision": 0.7244,
+    "context_recall": 0.5379,
+    "faithfulness": 0.55
+  },
+  "rows": [
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 1,
+      "check": "soundcloud",
+      "context_precision": 0.9999999999666667,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.7428571428571429
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 1,
+      "check": "youtube_channel",
+      "context_precision": 0.499999999975,
+      "context_recall": 0.0,
+      "faithfulness": 0.5384615384615384
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.9166666666361111,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.4375
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.4428571428423809,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.25
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "context_precision": 0.6666666666444444,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.72
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.99999999995,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.6153846153846154
+    },
+    {
+      "case_id": "h_human_only_control",
+      "run": 1,
+      "check": "soundcloud",
+      "context_precision": 0.5888888888692593,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.8571428571428571
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 1,
+      "check": "deezer",
+      "context_precision": 0.999999999975,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.6470588235294118
+    },
+    {
+      "case_id": "h_suno_persona_deezer_youtube",
+      "run": 1,
+      "check": "youtube_channel",
+      "context_precision": 0.8055555555287036,
+      "context_recall": 0.5,
+      "faithfulness": 0.6363636363636364
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.99999999995,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.3333333333333333
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.5888888888692593,
+      "context_recall": 1.0,
+      "faithfulness": 0.5555555555555556
+    },
+    {
+      "case_id": "h_suno_premier_amuse_partly_cid",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "context_precision": 0.6111111110805556,
+      "context_recall": 1.0,
+      "faithfulness": 0.23809523809523808
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.8333333332916666,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.3333333333333333
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.999999999975,
+      "context_recall": 1.0,
+      "faithfulness": 0.6818181818181818
+    },
+    {
+      "case_id": "h_udio_partly_ytm_apple_deezer",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "context_precision": 0.38730158728867725,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.42857142857142855
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.999999999975,
+      "context_recall": 1.0,
+      "faithfulness": 0.6
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 1,
+      "check": "soundcloud",
+      "context_precision": 0.6388888888675925,
+      "context_recall": 1.0,
+      "faithfulness": 0.56
+    },
+    {
+      "case_id": "h_udio_voice_clone_spotify_soundcloud",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.49999999995,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.2631578947368421
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 2,
+      "check": "soundcloud",
+      "context_precision": 0.7555555555303703,
+      "context_recall": 0.75,
+      "faithfulness": 0.8846153846153846
+    },
+    {
+      "case_id": "h_ai_audio_repair_youtube_soundcloud",
+      "run": 2,
+      "check": "youtube_channel",
+      "context_precision": 0.36666666664833336,
+      "context_recall": 0.0,
+      "faithfulness": 0.6470588235294118
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 2,
+      "check": "apple_music",
+      "context_precision": 0.9999999999666667,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.5294117647058824
+    },
+    {
+      "case_id": "h_ai_music_video_only",
+      "run": 2,
+      "check": "spotify",
+      "context_precision": 0.3333333333,
+      "context_recall": 0.25,
+      "faithfulness": 0.6
+    }
+  ]
+}

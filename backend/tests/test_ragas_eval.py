@@ -88,6 +88,26 @@ def test_a_check_without_a_label_has_no_reference() -> None:
     assert reference_for(BASE, record(check="deezer")) is None
 
 
+def test_an_excluded_monetization_label_is_left_out_of_the_reference() -> None:
+    row = (BASE.id, "spotify")
+    full = reference_for(BASE, record())
+    cut = reference_for(BASE, record(), frozenset({(*row, "monetization")}))
+
+    assert "Monetization:" in full and "Monetization:" not in cut
+    assert cut.startswith("Verdict:") and cut.endswith(full.split("Key action:")[1])
+
+
+def test_an_excluded_verdict_label_leaves_no_reference_and_no_sample() -> None:
+    skip = frozenset({(BASE.id, "spotify", "verdict")})
+    log = SearchLog(variant="base", chunking="section",
+                    searches=[search(["spotify"], ["spotify::1"])])
+
+    assert reference_for(BASE, record(), skip) is None
+    samples, skipped = build_samples(output(record()), {BASE.id: BASE}, log, lookup,
+                                     exclusions=skip)
+    assert samples == [] and skipped["no_label"] == 1
+
+
 def test_samples_use_the_chunks_of_the_logged_searches_without_duplicates() -> None:
     log = SearchLog(variant="base", chunking="section", searches=[
         search(["spotify"], ["spotify::1", "spotify::2"]), search(["spotify"], ["spotify::2"])])
@@ -111,6 +131,18 @@ def test_samples_leave_out_what_cannot_be_judged_and_say_why() -> None:
 
     assert samples == []
     assert skipped == {"stopped_or_error": 1, "no_label": 1, "no_chunks": 1}
+
+
+def test_a_check_without_any_logged_search_does_not_ask_for_chunks() -> None:
+    def refuse_empty(ids: list[str]) -> dict[str, str]:
+        assert ids, "an empty id list must not reach the store"
+        return {}
+
+    log = SearchLog(variant="base", chunking="section", searches=[])
+
+    samples, skipped = build_samples(output(record()), {BASE.id: BASE}, log, refuse_empty)
+
+    assert samples == [] and skipped["no_chunks"] == 1
 
 
 def test_the_limit_takes_the_first_samples_in_a_fixed_order() -> None:

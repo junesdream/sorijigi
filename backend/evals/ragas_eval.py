@@ -26,6 +26,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
+from exclusions import NONE, Exclusion, add_exclusion_argument, load_exclusions
 from manifest import (
     code_info,
     env_info,
@@ -68,12 +69,17 @@ def render_finding(finding: Finding) -> str:
     return "\n".join(lines)
 
 
-def reference_for(case: EvalCase, record: FindingRecord) -> str | None:
+def reference_for(
+    case: EvalCase, record: FindingRecord, exclusions: frozenset[Exclusion] = NONE
+) -> str | None:
+    """The labelled answer the judge compares with. An excluded (ambiguous) monetization label
+    is left out of the text; an excluded verdict label leaves no reference at all."""
     expected = case.expected.get(record.check)
-    if expected is None:
+    row = (record.case_id, str(record.check))
+    if expected is None or (*row, "verdict") in exclusions:
         return None
     text = f"Verdict: {expected.verdict.value}."
-    if expected.expected_monetization:
+    if expected.expected_monetization and (*row, "monetization") not in exclusions:
         text += f" Monetization: {expected.expected_monetization}."
     return f"{text} Key action: {expected.key_action}"
 
@@ -81,6 +87,7 @@ def reference_for(case: EvalCase, record: FindingRecord) -> str | None:
 def build_samples(
     output: EvalOutput, labels: dict[str, EvalCase], log: SearchLog,
     chunk_texts: Callable[[list[str]], dict[str, str]], limit: int | None = None,
+    exclusions: frozenset[Exclusion] = NONE,
 ) -> tuple[list[dict], dict[str, int]]:
     """RAGAS rows for the findings that have a label and retrieved chunks, in a fixed order, and
     what was left out and why."""
@@ -95,12 +102,12 @@ def build_samples(
             skipped["stopped_or_error"] += 1
             continue
         case = labels.get(record.case_id)
-        reference = reference_for(case, record) if case else None
+        reference = reference_for(case, record, exclusions) if case else None
         if reference is None:
             skipped["no_label"] += 1
             continue
         ids = by_check.get((record.case_id, record.run, str(record.check)), [])
-        texts = chunk_texts(ids)
+        texts = chunk_texts(ids) if ids else {}  # Chroma refuses an empty id list
         contexts = [texts[i] for i in ids if i in texts]
         if not contexts:
             skipped["no_chunks"] += 1
@@ -237,6 +244,7 @@ def main() -> None:
     parser.add_argument("--price-in", type=float, help="judge USD per million input tokens")
     parser.add_argument("--price-out", type=float, help="judge USD per million output tokens")
     parser.add_argument("--note", help="free text for the manifest")
+    add_exclusion_argument(parser)
     parser.add_argument("--dry-run", action="store_true", help="build the samples, call nothing")
     args = parser.parse_args()
     if (args.price_in is None) != (args.price_out is None):
@@ -248,7 +256,8 @@ def main() -> None:
     from music_rights_agent.rag.store import get_chunk_texts
 
     labels = load_labels(args.cases_dir) if args.cases_dir else load_labels()
-    samples, skipped = build_samples(output, labels, log, get_chunk_texts, args.limit)
+    samples, skipped = build_samples(output, labels, log, get_chunk_texts, args.limit,
+                                     load_exclusions(args.exclusions))
     print(f"{len(samples)} samples (left out: {skipped}); judge {settings.ragas_judge_model} "
           "(Anthropic API)")
     if args.dry_run or not samples:

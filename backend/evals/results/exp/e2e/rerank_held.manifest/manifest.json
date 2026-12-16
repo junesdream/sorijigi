@@ -1,0 +1,165 @@
+{
+  "manifest_version": 1,
+  "run_id": "20261216T180419-rerank-e2e",
+  "started_at": "2026-12-16T17:48:07.214017Z",
+  "finished_at": "2026-12-16T18:04:19.024160Z",
+  "plan": {
+    "path": "docs/evaluation/retrieval_experiment_plan.md",
+    "sha256": "9d58510aff919dcd980c2a0d570a024875262528e06d03a8503a8149201a5fce"
+  },
+  "stage": "e2e",
+  "variant": "rerank",
+  "baseline_run_id": null,
+  "note": "EXPLORATORY, outside the gate; machine idle not verified",
+  "code": {
+    "commit": "f2d9d0f5f7b2281d89c8950d7343615f2b0b9e84",
+    "branch": "feat/retrieval-experiment",
+    "dirty": true,
+    "diff_sha256": null,
+    "uv_lock_sha256": "d8128dce7476c41c0de9e06487e1b8d1b3fa92311978368773eeab3b13f5cb82",
+    "python": "3.12.7",
+    "packages": {
+      "chromadb": "1.5.9",
+      "langchain": "1.5.2",
+      "langchain-core": "1.9.4",
+      "langchain-chroma": "1.2.0",
+      "langchain-openai": "1.8.5",
+      "langchain-text-splitters": "1.2.0",
+      "langgraph": "1.2.24",
+      "pydantic": "2.14.4",
+      "torch": "2.14.1",
+      "transformers": "5.24.1",
+      "langchain-experimental": "0.4.2",
+      "langchain-anthropic": "1.9.1",
+      "ragas": "0.4.4"
+    }
+  },
+  "datasets": [
+    {
+      "id": "cases_heldout",
+      "path": "evals/cases_heldout",
+      "sha256": "33449e173c8d7aad6d3370dc78447f491adb31d01ddbc4d5fdd802d9c97930d6",
+      "n": 7,
+      "label_status": {
+        "confirmed": 19,
+        "draft": 3
+      },
+      "frozen": true
+    }
+  ],
+  "index": {
+    "collection": "policies",
+    "chunking": "section",
+    "chunker": "",
+    "embedding_model": "openai/text-embedding-3-small",
+    "distance": "cosine",
+    "corpus_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "stored_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "chunk_count": 93,
+    "chunk_stats": {
+      "count": 93,
+      "chars_min": 125,
+      "chars_median": 598,
+      "chars_p90": 1927,
+      "chars_max": 3276,
+      "boundary_share": 0.0,
+      "sections_total": 93,
+      "sections_with_main_chunk": 93
+    },
+    "build_seconds": null
+  },
+  "retrieval": {
+    "modes": [
+      "agent"
+    ],
+    "candidate_depth": 20,
+    "k_single_source": 4,
+    "k_per_source": 2,
+    "retrieval_mode": "agent",
+    "rerank": "cross",
+    "rewrite": "off"
+  },
+  "reranker": {
+    "model_id": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "weights_format": "safetensors",
+    "trust_remote_code": false,
+    "max_length": 1024,
+    "batch_size": 16,
+    "device": "mps",
+    "dtype": "float16",
+    "device_fallback": null,
+    "cold_start_seconds": 13.521597209008178,
+    "pairs_scored": 1715,
+    "pairs_longer_than_max": 0
+  },
+  "rewriter": null,
+  "agent": {
+    "model": "openai/gpt-5-mini",
+    "provider": "openrouter",
+    "temperature": 0.0,
+    "prompt_sha256": "a551fc66c632ee2551367ccc09bfb6db01c895996c16cada40fe524176141bcb",
+    "limits": {
+      "max_cost_usd": 0.25,
+      "model_call_limit": 8,
+      "tool_call_limit": 6,
+      "node_timeout_s": 120.0,
+      "max_retries": 2
+    },
+    "concurrency": 3,
+    "runs": 3
+  },
+  "judge": null,
+  "env": {
+    "os": "macOS-14.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "ram_gb": 8.0,
+    "idle_machine": null
+  },
+  "timing": {
+    "wall_seconds": 971.8,
+    "stages": {
+      "search": {
+        "n": 145,
+        "p50_ms": 516.6,
+        "p95_ms": 1431.02
+      },
+      "rerank": {
+        "n": 145,
+        "p50_ms": 10890.87,
+        "p95_ms": 28659.63
+      }
+    },
+    "per_check_seconds": {
+      "n": 63,
+      "p50_ms": 40567.0,
+      "p95_ms": 80626.9
+    }
+  },
+  "cost": {
+    "total_usd": 0.456287,
+    "nodes_without_cost": 0,
+    "tokens_in": 527428,
+    "tokens_out": 190361,
+    "local_cpu_seconds": null,
+    "peak_rss_mb": 1478.4,
+    "note": "provider-reported per node (the rewrite calls are part of it); never estimated"
+  },
+  "outcome": {
+    "files": [
+      {
+        "path": "backend/evals/results/exp/e2e/rerank_held_searches.json",
+        "sha256": "6b2207ffacfda6e32568be8b374769ddb5b6061f0336d8272526ebf5e4f04bda"
+      },
+      {
+        "path": "backend/evals/results/exp/e2e/rerank_held.json",
+        "sha256": "7c83eb74ad8695b7c68279f29676da46bfcf25211cb3eed81fbae12d4f2ab883"
+      }
+    ],
+    "errors": 1,
+    "timeouts": 0,
+    "stopped_checks": 0
+  },
+  "decision": null
+}

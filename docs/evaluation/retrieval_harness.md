@@ -5,7 +5,9 @@ changes the live app: with the defaults the search issues the same store calls a
 (checked against the old `search_policy` on random fake stores), the live collection `policies`
 and its index hash are unchanged. A 10-question pilot of every variant (`retrieval_pilot.md`) and
 the full retrieval stage on the dev sets and the frozen H-ret have run (`retrieval_experiment_results.md`:
-no variant passed the gate; no end-to-end run). `evals/experiment_tables.py` prints the result tables.
+no variant passed the gate). `rerank` was then run end to end as an exploratory run outside the gate
+(section 11 there). `evals/experiment_tables.py` prints the retrieval tables, `evals/e2e_compare.py`
+compares two end-to-end runs.
 
 ## Switches
 
@@ -43,7 +45,9 @@ uv run python evals/run_cases.py --output r.json --search-log r_searches.json [-
 uv run python evals/safety_metrics.py r.json                     # false-permissive, evidence file
 #   held-out run: add --exclusions evals/<label sidecar>.json to both run_cases.py and
 #   safety_metrics.py: labels the sidecar marks ambiguous are not scored and are listed apart
+uv run python evals/e2e_compare.py base.json r.json [--completed-only] [--drop-case ID]
 uv run python evals/ragas_eval.py r.json r_searches.json --dry-run   # then without --dry-run
+#   ragas_eval.py also takes --exclusions (an excluded verdict label leaves no sample)
 #   add --price-in/--price-out (USD per million tokens) to get a dollar figure, see below
 
 # held-out sets (to be written): freeze once, before the first variant run

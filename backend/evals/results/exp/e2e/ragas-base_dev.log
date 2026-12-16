@@ -1,0 +1,4 @@
+50 samples (left out: {'stopped_or_error': 2, 'no_label': 0, 'no_chunks': 3}); judge claude-haiku-5-5 (Anthropic API)
+{'context_precision': 0.7992, 'context_recall': 0.7517, 'faithfulness': 0.5711}
+judge (Anthropic, separate from OpenRouter): 415 calls started, 1004692 tokens in, 453532 out; cost: $0.3272
+manifest written to evals/results/exp/e2e/ragas-base_dev/manifest.json
