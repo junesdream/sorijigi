@@ -32,3 +32,5 @@ backend/data/audio_spike/
 backend/data/audio_refs/_cache/
 # Audio eval set cache (FMA metadata, Suno files); manifest, cases, bars and freeze are committed
 backend/data/audio_eval/_cache/
+# landmark indexes (scripts/landmark_index.py): hashes derived from audio, hundreds of MB
+backend/data/audio_landmark*/

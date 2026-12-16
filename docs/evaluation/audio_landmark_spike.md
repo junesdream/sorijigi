@@ -1,13 +1,16 @@
 # Stage B, landmark fingerprints: audfprint against dejavu, and the first dev numbers
 
-Measured on 16 December 2026, **dev partition only** (no held-out run: see section 6). The
+Measured on 16 December 2026: the spike and the first numbers on the **dev partition**
+(sections 1 to 5, density 20), then the **one held-out run** at density 40 (section 7). The
 design is in [audio_check_plan.md](../design/audio_check_plan.md), stage B; the set is in
 [audio_eval_set.md](../design/audio_eval_set.md). Numbers on the synthetic classes are
 **synthetic**: re-played melodies, cut-ups, mixes made by code, not real covers or remixes.
 
 ## 1. Decision
 
-**audfprint** (Dan Ellis), vendored, density 20, as `music_rights_agent/audio/landmark.py`.
+**audfprint** (Dan Ellis), vendored, as `music_rights_agent/audio/landmark.py`. The spike ran at
+its default density 20; the developer then chose **density 40** for the stage and for the held-out
+run (below).
 dejavu's fingerprint finds more in short and partial queries, but only with 5 times the compute
 and a SQL database it cannot run without; audfprint's gap on those classes is mostly closed by
 a higher density, which costs RAM and is left as a measured option (section 4).
@@ -114,14 +117,60 @@ cases (35 references with all their copies, 177 negatives), `evals/audio_landmar
 
 ## 6. What was not done, and the limits
 
-- **No held-out run.** `audio_landmark_eval.py --partition heldout` refuses unless the freeze
-  verifies, and refuses a second run; the bar is judged once, there. The parameters used are the
-  ones above (density 20, `min_count` 5), chosen before and not tuned on held-out.
+- **The held-out run is done and cannot be repeated** (section 7). Its parameters (density 40,
+  `min_count` 5) were fixed before it; nothing was tuned on it. The dev numbers of section 5 are
+  at density 20 and are not the numbers of the stage as it now is.
 - The spike used 10 references per class on one machine at low priority (times include other
   work). It compares algorithms at equal queries, not products. dejavu without its database is
   an interpretation of how its vote works (it is the count of its `align_matches`).
-- Index size at the whole pack is extrapolated (fixed table, hashes per second), not built; the
-  query time against 8,802 tracks is not measured (audfprint's `get_hits` loops in Python over
-  the query hashes and bucket depth is up to 100): step 2 of the plan.
+- Index size and query time at the whole pack (8,802 tracks): measured on the local shards
+  (2,032 tracks) and extrapolated, see [audio_landmark_index.md](audio_landmark_index.md).
 - The 8 dev artists with references and 177 negatives make every dev interval wide.
 - "No match" is not a clearance and a match is a pointer to listen, not a finding.
+
+## 7. The held-out run (density 40, once)
+
+`evals/audio_landmark_eval.py --partition heldout --density 40`: the freeze verified, collection
+of 361 tracks (120 references and 241 distractors, 3.08 million hashes), 2,958 cases, 327
+negatives from 54 artists. The result is `data/audio_eval/heldout_runs/landmark.json` (every
+case); a second run refuses. Hit rate with 95 % bootstrap interval over artists, n = 120 per
+class unless stated:
+
+| Class | Hit rate | Offset within 1 s |
+|---|---|---|
+| exact copies (3 codecs), EQ, low-pass 4 kHz, reverb, noise 10 and 20 dB | 1.000 [1.0, 1.0] each | 120 of 120 each |
+| excerpt 30 s / 10 s | 1.000 / 1.000 | 119 of 120 / 117 of 120 |
+| excerpt 5 s | 0.950 [0.90, 0.99] | 109 of 114 |
+| 10 s sample inside another track (`splice10`) | 0.900 [0.82, 0.96] | 108 of 108 |
+| reference under another track, -6 dB / -12 dB | 0.792 [0.71, 0.87] / 0.725 [0.63, 0.81] | all hits |
+| pitch of 2 semitones, up / down | 0.058 / 0.050 | |
+| speed +-5 to 8 %, stretch +-10 % | 0.000 to 0.008 | |
+| synthetic cut-up (n = 25) / stretched and shifted / under another track | 25 of 25 / 0 of 25 / 13 of 25 | |
+| synthetic covers reported as a copy (n = 36) | 0 of 36 | |
+
+- **Thresholds** (lowest score at most 1 % of the negatives reach, negatives cut to the same
+  length for excerpts): 23 for full-length queries, 10 for 30 s, 8 for 10 s, 1 for 5 s (the
+  matcher's own minimum of 5 hashes is the limit there). At density 20 the dev threshold was 13;
+  doubling the hashes also doubles what unrelated tracks collect.
+- **False alarms:** 3 of 327 negatives reach 23 (0.9 %, inside the gate): a hip-hop track
+  (score 38, 1 of 27 hip-hop negatives), a rock track (23, 1 of 86) and an international track
+  (34, 1 of 10). The 8 negatives that are another album of a reference's artist: 0. Three more
+  hits name a *wrong reference* above the threshold: two speed +8 % copies and one mix at
+  -12 dB, so a wrong id is possible at about the rate of a false alarm.
+- **Against the bars** (`audio_set_bars.py`, stage B): copies and excerpts, 95 % on every listed
+  class: **met** (all 1.000; the per-genre false-alarm rates are not reported with an interval
+  because a genre has 10 to 86 negatives, see the three above). Time offset within 1 s in at
+  least 90 % of hits: **met** (334 of 342 over splice10, excerpt 10 s and 5 s, 97.7 %).
+  Synthetic cut-up at least 90 %: **met** (25 of 25; the tempo-changed cut-up 0 of 25 and the
+  one under another track 13 of 25 are reported, not gated). Synthetic covers at most 1 %
+  reported as a copy: **met** (0 of 36).
+- **Dev against held-out:** the held-out rates are higher where density mattered (excerpt 5 s
+  0.95 against 0.66; a reference under another track 0.79 and 0.73 against 0.51; the 10 s
+  sample 0.90 against 0.63), as the density-40 trial on dev suggested. The two runs differ in
+  more than the density: the held-out collection has 361 tracks, the dev one 135, so the
+  threshold of 23 (13 on dev) comes from both the density and the larger collection. Neither is
+  the collection of the product (up to 8,802 tracks): more distractors mean more false alarms
+  and a higher threshold, which is why the index measurements
+  ([audio_landmark_index.md](audio_landmark_index.md)) matter.
+- **Limits that remain:** a tempo or pitch change is not found (as in section 4); the synthetic
+  classes are synthetic; the negatives come from 54 artists.

@@ -113,6 +113,21 @@ class LandmarkIndex:
                 break
         return matches
 
+    def stats(self) -> dict[str, float | int]:
+        """Size and fill of the table. A bucket holds `depth` entries; once it is full, audfprint
+        keeps a random sample of what arrives (reservoir), so `dropped_share` is the part of the
+        evidence that is missing (and a build that overflows is not reproducible)."""
+        counts = self.table.counts.astype(np.int64)
+        kept = np.minimum(counts, self.table.depth)
+        return {
+            "tracks": len(self.names),
+            "hashes": int(counts.sum()),
+            "dropped_share": round(float(1 - kept.sum() / max(counts.sum(), 1)), 4),
+            "full_buckets_share": round(float((counts >= self.table.depth).mean()), 4),
+            "mean_fill": round(float(kept.mean() / self.table.depth), 4),
+            "table_mb": round(self.table.table.nbytes / 2**20),
+        }
+
     def save(self, directory: Path) -> None:
         directory.mkdir(parents=True, exist_ok=True)
         for name in ARRAYS:

@@ -158,6 +158,48 @@ class LandmarkMatch(BaseModel):
         return self
 
 
+class ReleasedRecording(BaseModel):
+    """A recording of the AcoustID database whose fingerprint agrees with the upload (stage A)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    recording_id: str = Field(min_length=1)  # MusicBrainz recording id
+    title: str | None = None
+    artist: str | None = None
+    score: float = Field(ge=0, le=1)  # the service's fingerprint similarity, 0-1
+
+    @property
+    def url(self) -> str:
+        return f"https://musicbrainz.org/recording/{self.recording_id}"
+
+
+class AcoustidResult(BaseModel):
+    """Answer of stage A: is the upload (its first 120 s) a recording AcoustID knows?
+
+    `no_match` only means the database holds no such fingerprint: it says nothing about whether
+    the track is original. `unavailable` is a failed lookup (no `fpcalc`, network, rate limit),
+    never a "no". Non-commercial service: `AUDIO_NONCOMMERCIAL` must be on.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal["match", "no_match", "unavailable"]
+    recordings: list[ReleasedRecording] = Field(default_factory=list)  # best first, >= min score
+    duration_s: float | None = None  # of the whole file, as fpcalc reports it
+    reason: str = ""  # why it is unavailable (never contains the API key)
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "AcoustidResult":
+        if (self.status == "match") != bool(self.recordings):
+            raise ValueError("recordings are set exactly when the status is match")
+        if self.status == "unavailable" and not self.reason:
+            raise ValueError("unavailable needs a reason")
+        scores = [r.score for r in self.recordings]
+        if scores != sorted(scores, reverse=True):
+            raise ValueError("recordings must be sorted by score, best first")
+        return self
+
+
 class AudioSimilarity(BaseModel):
     """Result for an uploaded track: the most similar references, best first.
 

@@ -41,6 +41,11 @@ class Settings(BaseSettings):
     # low < audio_band_low, medium in between. Measured in docs/evaluation/audio_eval.md.
     audio_band_high: float = 0.90
     audio_band_low: float = 0.50
+    # Stages that depend on a non-commercial licence or service (docs/design/audio_licences.md):
+    # off unless this is set. Stage A (AcoustID) also needs the key (the application key of the
+    # AcoustID web service, https://acoustid.org/new-application) and the `fpcalc` binary.
+    audio_noncommercial: bool = False
+    acoustid_api_key: str = ""
     data_dir: Path = Path("./data")
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"

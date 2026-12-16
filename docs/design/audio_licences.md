@@ -44,8 +44,9 @@ unclear the table says so instead of guessing.
 
 ### How the non-commercial parts are kept apart (decision, see the plan)
 
-One setting, `AUDIO_NONCOMMERCIAL` (off by default). Every stage declares a licence class,
-`clear` or `noncommercial`, in one registry (`audio/stages.py`, written with the first stage):
+One setting, `AUDIO_NONCOMMERCIAL` (off by default, `config.py`). Every stage declares a licence
+class, `clear` or `noncommercial`, in one registry, `audio/stages.py` (`allowed(stage, settings)`;
+written with stage A, the first stage that needs it):
 
 | Stage | Class | Why |
 |---|---|---|
@@ -55,7 +56,9 @@ One setting, `AUDIO_NONCOMMERCIAL` (off by default). Every stage declares a lice
 | D cover (Essentia) | `noncommercial` | AGPL framed as non-commercial, models NC; the `librosa` variant would be `clear` |
 | F SONICS | `noncommercial` | trained on an NC dataset; also owner-only (plan, section 7) |
 
-With the flag off the stage does not load, `/health` does not list it and the UI does not show
+Stage A is the first one built behind it (`audio/acoustid_lookup.py`, `from_settings` returns
+nothing while the flag or `ACOUSTID_API_KEY` is missing; the evaluation script calls the service
+on purpose). With the flag off the stage does not load, `/health` does not list it and the UI does not show
 a card. Turning it on is the developer's statement that the use is non-commercial (or that the
 licences were bought). The same table is in `docs/limitations.md` once a stage ships.
 

@@ -147,3 +147,17 @@ def test_a_match_cannot_end_before_it_starts() -> None:
     assert LandmarkMatch(query_start_s=1.0, query_end_s=2.0, **kwargs).score == 10
     with pytest.raises(ValidationError, match="query_end_s"):
         LandmarkMatch(query_start_s=2.0, query_end_s=1.0, **kwargs)
+
+
+def test_stats_count_tracks_and_hashes_and_report_what_a_full_bucket_drops():
+    index = LandmarkIndex(hashbits=8, depth=1)  # 256 slots for thousands of hashes: overflows
+    added = sum(index.add(f"s{i}", song(i, seconds=20), RATE) for i in range(3))
+    stats = index.stats()
+    assert stats["tracks"] == 3
+    assert stats["hashes"] == added
+    assert 0 < stats["dropped_share"] < 1
+    assert 0 < stats["full_buckets_share"] <= 1
+    roomy = LandmarkIndex()
+    roomy.add("a", song(1, seconds=20), RATE)
+    assert roomy.stats()["dropped_share"] == 0
+    assert roomy.stats()["table_mb"] == 400  # 2**20 buckets * 100 slots * 4 bytes

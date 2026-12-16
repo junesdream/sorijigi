@@ -246,6 +246,15 @@ Time and RAM are for one track of about 4 minutes unless stated.
   on Railway (needs the `fpcalc` binary and outbound network), so it does **not** need Modal;
   keep it in the worker only for one code path.
 - **Risk:** terms and a third party; the stage can be dropped without touching the others.
+- **Built and measured (16 December 2026):** `audio/acoustid_lookup.py`, behind
+  `AUDIO_NONCOMMERCIAL` and `ACOUSTID_API_KEY` (`audio/stages.py`), over https. On the eval set
+  it finds a released recording when AcoustID knows it, through MP3, mono 16 kHz, a 4 kHz low-pass
+  and 20 dB of noise (held-out: 55 of 55 known tracks for exact copies), with **0 wrong
+  recordings** in 2,478 cases; EQ, reverb, pitch, tempo and mixes are not found (a mix names the
+  loud partner). **Most of the set is not in the database** (46 % of held-out references, 27 % of
+  negatives are), so "not found" says nothing about originality. The frozen bar names a local set
+  of released tracks that does not exist, so the bar is not judged:
+  [audio_acoustid.md](../evaluation/audio_acoustid.md).
 
 ### B. Shazam-style landmark fingerprinting (Wang 2003)
 
@@ -276,11 +285,19 @@ Time and RAM are for one track of about 4 minutes unless stated.
   **Spike result (16 December 2026, dev partition):** audfprint, vendored, because it cannot be a
   dependency (no packaging) and runs unchanged on Python 3.12. dejavu does not install on it and
   needs SQL; its algorithm found more in 5 s excerpts and samples at 5 times the compute. Numbers:
-  [audio_landmark_spike.md](../evaluation/audio_landmark_spike.md).
-- **RAM / time:** the query side is small (a few hundred MB with the index) `[E]`. Fingerprinting
-  a track about 1-3 s CPU, the vote against 10k references under 1 s `[E]`. Index size per track
-  is tens of KB `[E]`, so 100k references is low single-digit GB: in RAM at that size it makes
-  the container expensive (section 5); then use a memory-mapped store or shards. MPS: not used.
+  [audio_landmark_spike.md](../evaluation/audio_landmark_spike.md). **Held-out run (once,
+  density 40, chosen by the developer): the B bars are met** (copies, EQ, noise, excerpts of 10 s
+  or more 1.000; offsets within 1 s in 97.7 % of hits; synthetic cut-ups 25 of 25; synthetic
+  covers 0 of 36 reported as a copy); 5 s excerpts 0.95, a reference under another track 0.73 to
+  0.79, tempo and pitch changes about 0.
+- **RAM / time `[M]`:** measured with the production index (496 tracks, 4.4 million hashes,
+  density 40): 404 MB on disk, 400 MB in RAM, loads in 0.1 s; a query takes a median 0.03 s for a
+  10 s excerpt, 0.07 s for 30 s, 0.5 s for a whole track (p95 1.1 s); building takes 0.41 s per
+  track. At 1,972 tracks the whole-track median is 0.59 s (p95 2.3 s). **The table of the whole
+  pack must be twice as big:** extrapolated, 8,540 tracks give 76 million hashes, of which a
+  `2^20 x 100` table would drop about 25 % and a `2^21` table (800 MB) about 9 %, and thresholds
+  have to be measured again there. Tracks over 761 s cannot be indexed whole (3 % of the pack).
+  [audio_landmark_index.md](../evaluation/audio_landmark_index.md). MPS: not used.
 - **Reference data:** the FMA commercial pack, grown on the scale ladder (1k, 10k, 100k).
   Reference audio is decoded once at build time and **not kept**, only the fingerprints and the
   manifest rows.
@@ -521,8 +538,9 @@ stages locally now** (the stages A to G of section 1), in this order, with the h
 |---|---|
 | 1 licences | **done**: [audio_licences.md](audio_licences.md) (every `[E]` and `[W]` licence line of this plan is now `[R]`) |
 | 0 evaluation frame | **data half done**: the set (1,425 items of which 293 **synthetic**, 496 in the collection, 5,888 cases), the bars, the freeze file and `verify` ([audio_eval_set.md](audio_eval_set.md)); the transform generators are written (`audio_set_transforms.py`). **Real classes still empty: remixes (ccMixter refuses file downloads), covers, different masters, partly-AI;** synthetic stand-ins exist for the first, the second and the last (section 4 of that file: re-played melodies, cut-ups, Suno audio mixed into human tracks; marked `_synth`, never to be called real). **Not done:** the bootstrap and scale-ladder scripts, the per-stage spike scripts |
-| 3 B landmark | **built, dev only**: audfprint chosen over dejavu ([audio_landmark_spike.md](../evaluation/audio_landmark_spike.md)), vendored (`audio/vendor/audfprint/`, MIT, 3 import patches), `audio/landmark.py` (`LandmarkIndex`: add, query with time ranges, save and load without pickle), `LandmarkMatch` schema, 13 tests, `evals/audio_landmark_eval.py` (dev result: every gated copy, EQ, noise 20 dB and excerpt of 10 s or more at 1.000, 1 of 177 negatives at the threshold; excerpts of 5 s 0.66, a 10 s sample in another track 0.63, a reference under another track 0.51, tempo and pitch changes 0). **The held-out run has not been done** (once, after your go); no API, no card, no worker yet (step 5), no production index (step 2) |
-| 2, 4 to 9 | not started |
+| 3 B landmark | **built, held-out run done (once, density 40), bars met**: audfprint chosen over dejavu ([audio_landmark_spike.md](../evaluation/audio_landmark_spike.md)), vendored (`audio/vendor/audfprint/`, MIT, 3 import patches), `audio/landmark.py` (`LandmarkIndex`: add, query with time ranges, stats, save and load without pickle), `LandmarkMatch` schema, 14 tests, `evals/audio_landmark_eval.py`; **production index of the 496-track collection built and measured** (`scripts/landmark_index.py`, [audio_landmark_index.md](../evaluation/audio_landmark_index.md): 400 MB RAM, whole-track query 0.5 s). Weak: 5 s excerpts 0.95, a reference under another track 0.73 to 0.79, tempo and pitch 0. **The whole pack needs a `2^21` table and new thresholds; tracks over 761 s cannot be indexed;** no API, card or worker yet (step 5) |
+| 4 A AcoustID | **built, held-out run done (once)**: `audio/acoustid_lookup.py`, `audio/stages.py` (the `noncommercial` flag, `AUDIO_NONCOMMERCIAL`, `ACOUSTID_API_KEY`), pyacoustid extra `audio-acoustid`, `fpcalc` via `brew install chromaprint`, 17 tests, `evals/audio_acoustid_eval.py` ([audio_acoustid.md](../evaluation/audio_acoustid.md)): known recordings found through MP3, low-pass and noise, **0 wrong recordings**, EQ and reverb partly, pitch, tempo and mixes not; **only 46 % of the held-out references are in the database**; the frozen bar names a set that does not exist, so it is not judged; no API or card yet (step 5) |
+| 2, 5 to 9 | not started |
 
 ## 7. Decisions
 

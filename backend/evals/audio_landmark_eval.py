@@ -28,21 +28,19 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "src"))
 
-import audio_set_freeze as freeze  # noqa: E402
 import audio_set_io as aio  # noqa: E402
 import audio_set_query as aq  # noqa: E402
 from audio_set_schema import Case, Manifest  # noqa: E402
 from audio_set_transforms import RATE  # noqa: E402
+from audio_stats import OUT, heldout_result, interval, refuse_heldout_unless_allowed  # noqa: E402
 
 from music_rights_agent.audio.landmark import LandmarkIndex  # noqa: E402
 
-OUT = HERE.parent / "data/audio_eval"
 POSITIVE = ("exact_copy", "altered_copy", "mixed", "splice", "remix_synth", "cover_synth")
 NEGATIVE = ("negative", "negative_same_artist")
 CUT_S = {"excerpt30": 30, "excerpt10": 10, "excerpt5": 5}  # transforms with a short query
 FALSE_ALARM = 0.01
 OFFSET_TOLERANCE_S = 1.0
-BOOTSTRAPS = 2000
 
 
 def threshold(scores: list[int]) -> int:
@@ -52,37 +50,12 @@ def threshold(scores: list[int]) -> int:
     return ranked[allowed] + 1 if len(ranked) > allowed else 1
 
 
-def interval(flags: list[tuple[str, bool]], rng: np.random.Generator) -> tuple[float, float]:
-    """95 % bootstrap interval of the hit rate, resampling artists (the unit that matters)."""
-    by_artist: dict[str, list[bool]] = defaultdict(list)
-    for artist, hit in flags:
-        by_artist[artist].append(hit)
-    groups = list(by_artist.values())
-    rates = []
-    for _ in range(BOOTSTRAPS):
-        chosen = [groups[i] for i in rng.integers(0, len(groups), len(groups))]
-        pooled = [h for g in chosen for h in g]
-        rates.append(sum(pooled) / len(pooled))
-    return float(np.percentile(rates, 2.5)), float(np.percentile(rates, 97.5))
-
-
 def offset_ok(found_s: float, spans) -> bool | None:
     steady = [s for s in spans if s.time_scale == 1.0]
     if not steady:
         return None
     return any(abs(found_s - (s.parent_start_s - s.query_start_s)) <= OFFSET_TOLERANCE_S
                for s in steady)
-
-
-def refuse_unless_allowed(partition: str) -> None:
-    if partition != "heldout":
-        return
-    old = json.loads(freeze.FREEZE.read_text(encoding="utf-8"))
-    now = freeze.describe()
-    if any(old[k] != now[k] for k in ("files", "code", "audio_digest", "items", "cases", "seed")):
-        sys.exit("refused: the freeze does not verify (run audio_set_freeze.py verify --audio)")
-    if (OUT / "heldout_runs/landmark.json").exists():
-        sys.exit("refused: the held-out partition was already run for this stage")
 
 
 def main() -> None:
@@ -94,7 +67,7 @@ def main() -> None:
                         help="dev only: the first N positive cases per class (all negatives)")
     parser.add_argument("--tag", default="", help="dev only: suffix of the result file")
     args = parser.parse_args()
-    refuse_unless_allowed(args.partition)
+    refuse_heldout_unless_allowed(args.partition, "landmark")
 
     manifest = Manifest.model_validate_json((OUT / "manifest.json").read_text(encoding="utf-8"))
     with (OUT / "cases.csv").open(encoding="utf-8", newline="") as handle:
@@ -171,7 +144,7 @@ def main() -> None:
         print(f"{key:34s} {c['tpr']:5.3f} {c['ci95']}  n={c['n']:<4d} t>={c['threshold']:<3d}"
               f" wrong={c['wrong_id']} offsets {c['offset_ok']}")
     print({k: v for k, v in summary.items() if k != "classes"})
-    target = (OUT / "heldout_runs/landmark.json" if args.partition == "heldout"
+    target = (heldout_result("landmark") if args.partition == "heldout"
               else OUT / f"_cache/landmark_dev{args.tag}.json")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({**summary, "rows": rows}, indent=1), encoding="utf-8")

@@ -181,8 +181,11 @@ What the set cannot show, in the order it matters:
    field, or the most common one among the track's genre tags when that is empty); tempo and key
    are not available for this pack. Hard negatives chosen by the models' own similarity are
    computed at evaluation time and reported as a separate row, as in `audio_eval.md`.
-10. **Stage A (AcoustID) is not tested by this set.** It needs released commercial tracks; the
-    plan keeps that as a local set of the developer's own files, never committed.
+10. **Stage A (AcoustID) is tested by this set only conditionally.** The frozen bar names a local
+    set of released tracks that is not in this repository. The FMA tracks here are mostly not in
+    AcoustID (46 % of the held-out references, 26 % on dev), so the evaluation counts a case only
+    where the clean track is known (13 artists on held-out, 2 on dev):
+    [audio_acoustid.md](../evaluation/audio_acoustid.md). The bar itself is not judged.
 
 ## 6. Rebuild and check
 
