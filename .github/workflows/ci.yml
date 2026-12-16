@@ -19,6 +19,31 @@ jobs:
       - run: uvx ruff check .
       - run: uv run pytest
 
+  # Offline checks of the evaluation material: no API key, no model call, no cost. They guard the
+  # frozen held-out sets, the safety numbers of the stored results and the retrieval metric code.
+  eval-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Held-out sets are unchanged since the freeze
+        run: uv run python evals/freeze.py check
+      - name: No severe false-permissive finding in the stored end-to-end results
+        run: |
+          uv run python evals/safety_metrics.py evals/results/regression_20261208.json \
+            --max-severe 0
+          uv run python evals/safety_metrics.py evals/results/exp/e2e/base_held.json \
+            --cases-dir evals/cases_heldout --exclusions evals/heldout_labels.json --max-severe 0
+      - name: Retrieval metrics, gate and harness tests
+        run: >
+          uv run pytest -q tests/test_retrieval_metrics.py tests/test_retrieval_eval.py
+          tests/test_experiment_gate.py tests/test_experiment_tables.py tests/test_freeze.py
+          tests/test_safety_metrics.py tests/test_exclusions.py tests/test_e2e_compare.py
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

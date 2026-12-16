@@ -27,7 +27,7 @@ from langchain.agents.middleware import (
 from langchain.agents.middleware.model_call_limit import ModelCallLimitExceededError
 from langchain.agents.middleware.tool_call_limit import ToolCallLimitExceededError
 from langchain.agents.structured_output import ProviderStrategy, ToolStrategy
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.runtime import get_runtime
 
 from music_rights_agent.config import get_settings
@@ -56,8 +56,31 @@ FAILED_NOTE = "The check could not be completed."
 logger = logging.getLogger(__name__)
 
 
+# What the provider reports when it, not the model, ended the answer: OpenAI's (and OpenRouter's)
+# `finish_reason` and Anthropic's `stop_reason`. The reply then holds only a refusal sentence.
+REFUSAL_SIGNALS = {"finish_reason": "content_filter", "stop_reason": "refusal"}
+REFUSED_NOTE = (
+    "Check refused: the model provider's content filter declined to answer, so this check was "
+    "not assessed. This is not a verdict. Reword the notes field or run the check again, and "
+    "have a person look at it."
+)
+
+
 class NoStructuredAnswerError(RuntimeError):
     """The agent ended without a structured Finding, so there is nothing to verify."""
+
+
+class ProviderRefusedError(NoStructuredAnswerError):
+    """The provider refused the request (content filter), so the model never answered."""
+
+
+def provider_refused(result: dict) -> bool:
+    """True if the last model message ended with a refusal signal of the provider."""
+    for message in reversed(result.get("messages") or []):
+        if isinstance(message, AIMessage):
+            meta = message.response_metadata or {}
+            return any(meta.get(key) == value for key, value in REFUSAL_SIGNALS.items())
+    return False
 
 
 def check_middleware(with_tools: bool) -> list:
@@ -199,6 +222,8 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
             usage.include_earlier_calls(result.get("messages") or [])
             answer = result.get("structured_response")
             if answer is None:
+                if provider_refused(result):
+                    raise ProviderRefusedError(REFUSED_NOTE)
                 raise NoStructuredAnswerError("the model returned no structured answer.")
             # The check name is fixed by the graph, not by the model.
             finding = answer.model_copy(update={"check": check})
@@ -212,6 +237,9 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
         except ToolCallLimitExceededError:
             note = error = f"Check stopped: search call limit ({settings.tool_call_limit}) reached."
             logger.warning("Check %s: %s", check, note)
+        except ProviderRefusedError as exc:
+            note = error = str(exc)  # a fixed text; the provider's own message is not shown
+            logger.warning("Check %s: refused by the provider (content filter).", check)
         except NoStructuredAnswerError as exc:
             note = error = f"Check failed: {exc}"
             logger.warning("Check %s: %s", check, note)

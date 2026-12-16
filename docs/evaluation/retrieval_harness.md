@@ -109,3 +109,14 @@ the judge in its own tasks), calls and tokens stay `null` ("not measured"), not 
 - The tests in `backend/tests/` (chunking, pipeline, index naming and hash, metrics, safety
   metrics, gate, freeze, manifest, search log, RAGAS samples) were written, not run, in this
   step; the developer runs them.
+
+## CI gate (offline)
+
+The `eval-gate` job of `.github/workflows/ci.yml` needs no API key and makes no model call. It runs
+`evals/freeze.py check` (the frozen held-out sets are unchanged), `evals/safety_metrics.py
+--max-severe 0` on the stored end-to-end results `regression_20261208.json` (dev labels) and
+`exp/e2e/base_held.json` (held-out labels and exclusions), and the retrieval metric, gate, freeze,
+exclusion and safety tests. It fails if a held-out file or a label is edited after the freeze, or
+if a label or code change turns a stored finding into a severe false-permissive one (label
+`not_allowed`, answer `allowed`). It does not re-run a model: a new run's numbers are not checked
+by CI. Locally: the same commands from `backend/`.

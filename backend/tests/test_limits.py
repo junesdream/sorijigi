@@ -163,6 +163,73 @@ async def test_an_answer_without_a_structured_response_is_a_clear_error(monkeypa
     assert "KeyError" not in update["errors"][0]
 
 
+def refused(**metadata) -> dict:
+    """What the agent returns when the provider ends the answer: a refusal sentence, no Finding."""
+    message = AIMessage(content="I'm sorry, but I cannot assist with that request.",
+                        response_metadata=metadata)
+    return {"messages": [message]}
+
+
+@pytest.mark.parametrize("metadata", [{"finish_reason": "content_filter"},
+                                      {"stop_reason": "refusal"}])
+async def test_a_provider_refusal_is_a_clear_unclear_finding_with_its_reason(
+    monkeypatch, metadata
+):
+    async def behaviour():
+        return refused(**metadata)
+
+    use_settings(monkeypatch)
+    use_agent(monkeypatch, behaviour)
+    update = await agent.run_check("spotify", ["spotify"], TRACK)
+    assert_stopped(update, "content filter")
+    (finding,) = update["findings"]
+    assert finding.reasoning == agent.REFUSED_NOTE and "not a verdict" in finding.reasoning
+    assert "no structured answer" not in update["errors"][0]
+    assert len(agent.REFUSED_NOTE) <= CHECK_ERROR_MAX_LENGTH  # fits CheckResult.error
+
+
+async def test_a_refusal_text_without_a_provider_signal_stays_a_plain_error(monkeypatch):
+    async def behaviour():
+        return refused(finish_reason="stop")  # the model itself wrote a sentence and stopped
+
+    use_settings(monkeypatch)
+    use_agent(monkeypatch, behaviour)
+    update = await agent.run_check("spotify", ["spotify"], TRACK)
+    assert_stopped(update, "the model returned no structured answer")
+
+
+async def test_a_refusal_in_an_earlier_message_does_not_count(monkeypatch):
+    async def behaviour():
+        earlier = refused(finish_reason="content_filter")["messages"]
+        later = AIMessage(content="done", response_metadata={"finish_reason": "stop"})
+        return {"messages": [*earlier, later]}
+
+    use_settings(monkeypatch)
+    use_agent(monkeypatch, behaviour)
+    update = await agent.run_check("spotify", ["spotify"], TRACK)
+    assert_stopped(update, "the model returned no structured answer")
+
+
+def test_the_refusal_check_ignores_results_without_model_messages() -> None:
+    assert not agent.provider_refused({})
+    assert not agent.provider_refused({"messages": []})
+    assert not agent.provider_refused({"messages": [object()]})
+
+
+async def test_a_refusal_note_passes_the_report_schema(monkeypatch):
+    async def behaviour():
+        return refused(finish_reason="content_filter")
+
+    use_settings(monkeypatch)
+    use_agent(monkeypatch, behaviour)
+    update = await agent.run_check("spotify", ["spotify"], TRACK)
+    message = update["errors"][0].removeprefix("spotify: ")
+    CheckResult(
+        check="spotify", verdict="unclear", monetization="unclear", monetization_note=message,
+        intended_monetization=True, reasoning=message, error=message,
+    )
+
+
 class FakeToolModel(BaseChatModel):
     """Always asks for another search; reports tokens and cost like OpenRouter."""
 

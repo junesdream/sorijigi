@@ -2,7 +2,13 @@
 
 from pathlib import Path
 
-from safety_metrics import PERMISSIVENESS, compute, load_labels, more_permissive
+from safety_metrics import (
+    PERMISSIVENESS,
+    compute,
+    load_labels,
+    more_permissive,
+    severe_failure,
+)
 
 from music_rights_agent.graph.checks import UNVERIFIED_NOTE
 from music_rights_agent.schemas.eval import EvalCase, EvalOutput, FindingRecord
@@ -129,3 +135,21 @@ def test_the_label_files_load() -> None:
 
     assert len(labels) >= 18
     assert all(isinstance(c, EvalCase) for c in labels.values())
+
+
+def test_the_severe_gate_passes_at_the_limit_and_names_the_rows_above_it() -> None:
+    labels = {"a": case("a", label("not_allowed", "not_allowed")),
+              "b": case("b", label("allowed", "allowed"))}
+    m = compute(output({"a": finding("allowed", "allowed"), "b": finding("allowed", "allowed")}),
+                labels)
+
+    assert severe_failure(m, 2) is None
+    message = severe_failure(m, 0)
+    assert message.startswith("FAIL: 2 severe") and "a:spotify" in message
+
+
+def test_the_severe_gate_is_quiet_when_nothing_is_severe() -> None:
+    labels = {"a": case("a", label("allowed", "allowed"))}
+    m = compute(output({"a": finding("not_allowed", "not_allowed")}), labels)
+
+    assert severe_failure(m, 0) is None

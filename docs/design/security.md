@@ -150,7 +150,9 @@ judgement of the policy text: its verdict is a placeholder (`unclear`). Such a c
   `run_check` cuts to it). Provider messages (status bodies, credits, moderation text, request
   details) go only to the server log (`logger.exception`), so they do not reach the API or the
   UI. A missing structured answer from the model has its own message ("Check failed: the model
-  returned no structured answer.").
+  returned no structured answer."); so does a refusal by the provider's content filter (a fixed
+  text starting "Check refused: ...", chosen from the `finish_reason` / `stop_reason` of the last
+  model message, never from the provider's own text).
 - **The SSE `error` event is the same.** A failure that ends the stream sends
   `"<ExceptionType>: The run could not be completed."` (`api/events.py: error_event`); the full
   exception text and the traceback are only in the log (`Run <id> failed while streaming`).
