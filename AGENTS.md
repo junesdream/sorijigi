@@ -77,6 +77,13 @@ docs/             # design, evaluation, images
   --extra audio-eval python evals/audio_eval.py` (needs the cached shard; CPU only, no LLM).
   Results: `docs/evaluation/audio_eval.md`. Re-run it after changing the model or the references.
 
+- Audio check (step 5, local): `AUDIO_MODE=check` runs a job (`POST /runs/{id}/audio-jobs`, poll
+  `GET .../{job_id}`) with stages A (AcoustID), B (landmark) and G (CLAP) in a local worker
+  behind the `AudioWorker` Protocol (`audio/worker.py`). One command installs everything:
+  `cd backend && scripts/setup_audio.sh` (`--check` only verifies; it also installs basic-pitch,
+  which `uv sync` removes). Bands are computed by the backend on read (`audio/check_bands.py`).
+  Contract and limits: `docs/design/audio_job_api.md`.
+
 ## Commands
 
 ```bash

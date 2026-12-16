@@ -32,8 +32,10 @@ class Settings(BaseSettings):
     policy_fetch_timeout_s: float = 10  # per request of the policy watcher
     # off: no audio. light: optional upload; duration, format and tags are read with mutagen
     # (core install), no similarity. full: CLAP similarity against the licensed references
-    # (needs the `audio` extra, local use only). off and light never load torch.
-    audio_mode: Literal["off", "light", "full"] = "off"
+    # (needs the `audio` extra, local use only). check: the job API (POST /runs/{id}/audio-jobs),
+    # stages A (AcoustID, flagged), B (landmarks) and G (CLAP) in a worker; local for now
+    # (docs/design/audio_job_api.md). off and light never load torch.
+    audio_mode: Literal["off", "light", "full", "check"] = "off"
     audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit (light and full)
     audio_min_seconds: float = 10  # full mode: shorter uploads are rejected
     audio_max_seconds: float = 600  # full mode: longer uploads are rejected
@@ -99,6 +101,10 @@ class Settings(BaseSettings):
     @property
     def audio_refs_dir(self) -> Path:
         return self.data_dir / "audio_refs"
+
+    @property
+    def audio_landmark_dir(self) -> Path:
+        return self.data_dir / "audio_landmark"  # scripts/landmark_index.py build
 
     @property
     def policies_dir(self) -> Path:

@@ -162,7 +162,9 @@ Today: `POST /runs/{id}/audio` is synchronous, one analysis at a time (`audio_lo
 hour per IP, one `runs.audio_json` result. Part 2 takes minutes, not a second, so:
 
 - **Jobs.** `POST /runs/{id}/audio-check` returns a job id; the client follows progress with the
-  streaming channel the run page already uses (`@microsoft/fetch-event-source`), or polls. The
+  streaming channel the run page already uses (`@microsoft/fetch-event-source`), or polls.
+  **Built: polling** (`POST /runs/{id}/audio-jobs`, `GET .../{job_id}`; the stage shape is flat
+  per stage, not `data`). The
   result is a list of stage results with the shape
   `{stage, status, data, seconds, model_revision, reference_set_version}`; `extra="forbid"` as
   everywhere. Stages run in the worker concurrently where independent (A, B, G, F), then C
@@ -170,8 +172,9 @@ hour per IP, one `runs.audio_json` result. Part 2 takes minutes, not a second, s
 - **Storage.** `audio_json` holds one hint today; Part 2 needs the list (a migration or a second
   column/table; decision for the build, not here). Bands/labels are computed on read from
   settings, as `audio/bands.py` does.
-- **Mode.** `AUDIO_MODE` is `off | light | full`; add one value for the remote worker (name for
-  the build). `/health` reports it, the frontend already shows only what it allows.
+- **Mode.** `AUDIO_MODE` is `off | light | full | check`. **Built (step 5): `check` is the job API
+  with the local worker**; a remote worker will be a different `AudioWorker`, not a new mode
+  (see [audio_job_api.md](audio_job_api.md)). `/health` reports it, the frontend already shows only what it allows.
 - **UI.** One "Audio check" section in the report with a card per stage, neutral colours (no
   red/green), each card: one sentence, the evidence (reference title, artist, license link; for B
   the matching time ranges in your track and in the reference, which the existing
@@ -540,7 +543,8 @@ stages locally now** (the stages A to G of section 1), in this order, with the h
 | 0 evaluation frame | **data half done**: the set (1,425 items of which 293 **synthetic**, 496 in the collection, 5,888 cases), the bars, the freeze file and `verify` ([audio_eval_set.md](audio_eval_set.md)); the transform generators are written (`audio_set_transforms.py`). **Real classes still empty: remixes (ccMixter refuses file downloads), covers, different masters, partly-AI;** synthetic stand-ins exist for the first, the second and the last (section 4 of that file: re-played melodies, cut-ups, Suno audio mixed into human tracks; marked `_synth`, never to be called real). **Not done:** the bootstrap and scale-ladder scripts, the per-stage spike scripts |
 | 3 B landmark | **built, held-out run done (once, density 40), bars met**: audfprint chosen over dejavu ([audio_landmark_spike.md](../evaluation/audio_landmark_spike.md)), vendored (`audio/vendor/audfprint/`, MIT, 3 import patches), `audio/landmark.py` (`LandmarkIndex`: add, query with time ranges, stats, save and load without pickle), `LandmarkMatch` schema, 14 tests, `evals/audio_landmark_eval.py`; **production index of the 496-track collection built and measured** (`scripts/landmark_index.py`, [audio_landmark_index.md](../evaluation/audio_landmark_index.md): 400 MB RAM, whole-track query 0.5 s). Weak: 5 s excerpts 0.95, a reference under another track 0.73 to 0.79, tempo and pitch 0. **The whole pack needs a `2^21` table and new thresholds; tracks over 761 s cannot be indexed;** no API, card or worker yet (step 5) |
 | 4 A AcoustID | **built, held-out run done (once)**: `audio/acoustid_lookup.py`, `audio/stages.py` (the `noncommercial` flag, `AUDIO_NONCOMMERCIAL`, `ACOUSTID_API_KEY`), pyacoustid extra `audio-acoustid`, `fpcalc` via `brew install chromaprint`, 17 tests, `evals/audio_acoustid_eval.py` ([audio_acoustid.md](../evaluation/audio_acoustid.md)): known recordings found through MP3, low-pass and noise, **0 wrong recordings**, EQ and reverb partly, pitch, tempo and mixes not; **only 46 % of the held-out references are in the database**; the frozen bar names a set that does not exist, so it is not judged; no API or card yet (step 5) |
-| 2, 5 to 9 | not started |
+| 5 local half | **built, run against the real backend**: `AUDIO_MODE=check`, job API (`POST /runs/{id}/audio-jobs` -> 202, poll `GET .../{job_id}`, latest job in the run view), `AudioWorker` Protocol + `LocalWorker` (A, B, G; the seam a Modal worker will implement), backend-computed bands, `audio_jobs` table, run-page card (source, time ranges, band per stage), `scripts/setup_audio.sh` (all extras + basic-pitch), tests and Playwright e2e; details and contract: [audio_job_api.md](audio_job_api.md). **No Modal worker, no cost measurement, no privacy notice for a remote worker yet** |
+| 2, 5 (Modal half), 6 to 9 | not started |
 
 ## 7. Decisions
 

@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { recallAudio } from "@/lib/audio-preview";
-import { submitAudio, submitAudioInfo } from "@/lib/submit-audio";
+import { submitAudio, submitAudioCheck, submitAudioInfo } from "@/lib/submit-audio";
 import type { AudioMode } from "@/lib/use-audio-mode";
 import { Equalizer } from "@/components/equalizer";
 
@@ -35,10 +35,24 @@ const TEXT = {
     working: "Reading…",
     busy: "Reading audio…",
   },
+  check: {
+    title: "Check the audio (optional)",
+    description:
+      "Optional. This does not change the verdicts. It looks for known recordings, matching " +
+      "passages and similar sound, and shows each as a hint to listen to. WAV, FLAC or MP3, up " +
+      "to 20 MB. The audio is analysed in memory and not saved; only a short fingerprint may be " +
+      "sent to the AcoustID service, never the audio.",
+    action: "Check audio",
+    working: "Starting…",
+    busy: "Starting the audio check…",
+  },
 } as const;
+
+const SUBMIT = { full: submitAudio, light: submitAudioInfo, check: submitAudioCheck } as const;
 
 // Optional: upload the track. Full mode: which licensed reference songs sound similar. Light
 // mode: duration, format and tags (the track form uploads there too; this card is the retry).
+// Check mode: starts the audio check job; the result card takes over when the run reloads.
 export function AudioUploadCard({
   runId, mode, onAnalysed,
 }: {
@@ -63,7 +77,7 @@ export function AudioUploadCard({
     if (!file || file.size > MAX_BYTES) return;
     setError(null);
     setBusy(true);
-    const result = await (mode === "light" ? submitAudioInfo : submitAudio)(runId, file);
+    const result = await SUBMIT[mode](runId, file);
     if (result.kind === "done" || result.reload) await onAnalysed();
     if (result.kind === "error") {
       setError(result.message);

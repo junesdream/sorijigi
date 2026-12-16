@@ -176,3 +176,18 @@ AUDIO_UNAVAILABLE = {
         },
     }
 }
+
+
+# POST /runs/{run_id}/audio-jobs and GET /runs/{run_id}/audio-jobs/{job_id} (AUDIO_MODE=check);
+# 413, 415 and 422 are the audio upload errors above
+AUDIO_JOB_NOT_FOUND = {
+    404: _error(
+        "Unknown run or job, or AUDIO_MODE is not `check` (detail `audio_disabled`)."
+    )
+}
+AUDIO_JOB_CONFLICT = {
+    409: _error(
+        "The run is finished (done or error), or it already has an audio check that is not "
+        "failed (detail `audio_already_analysed`)."
+    )
+}

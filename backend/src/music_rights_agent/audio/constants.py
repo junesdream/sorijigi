@@ -30,3 +30,15 @@ ACOUSTID_URL = "https://api.acoustid.org/v2/"  # pyacoustid defaults to plain ht
 ACOUSTID_MAX_SECONDS = 120  # fpcalc fingerprints the first 120 s (pyacoustid's default)
 ACOUSTID_TIMEOUT_S = 15.0
 ACOUSTID_MIN_SCORE = 0.8  # a start; docs/evaluation/audio_acoustid.md measures it
+
+# Bands of the audio check (audio/check_bands.py). Landmark: the lowest score that at most 1 % of
+# the held-out negatives reach, by the length of the query (the density-40 held-out run,
+# docs/evaluation/audio_landmark_spike.md section 7); high = twice that (the best negative of
+# 327 scored 38, the full-length limit is 23). The limits were measured on a 361-track
+# collection: a bigger collection raises them (docs/evaluation/audio_landmark_index.md).
+LANDMARK_LIMITS = ((20.0, 8), (60.0, 10), (float("inf"), 23))  # (query shorter than s, limit)
+ACOUSTID_HIGH = 0.90  # the lowest correct exact-copy hit was 0.85, the cut is 0.8 (above)
+
+# The job API (api/audio_check.py)
+AUDIO_JOB_QUEUE = 2  # jobs that may wait while one runs (each holds its upload in memory)
+AUDIO_STAGE_TIMEOUT_S = 300.0  # one stage; a longer one is failed, not waited for

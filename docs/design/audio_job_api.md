@@ -1,0 +1,140 @@
+# Audio check: job API and worker interface (step 5, local)
+
+Status: built and run locally (16 December 2026). The Modal half of step 5 is not built; this
+page is the contract it has to meet. Plan: [audio_check_plan.md](audio_check_plan.md), sections 3.4
+and 3.5. The measured numbers behind the bands are in
+[audio_landmark_spike.md](../evaluation/audio_landmark_spike.md) (B),
+[audio_acoustid.md](../evaluation/audio_acoustid.md) (A) and
+[audio_eval.md](../evaluation/audio_eval.md) (G).
+
+## Switching it on
+
+```bash
+cd backend && scripts/setup_audio.sh      # every audio extra, basic-pitch, fpcalc check
+# .env:  AUDIO_MODE=check   AUDIO_NONCOMMERCIAL=true   ACOUSTID_API_KEY=...   (A needs the last two)
+```
+
+`AUDIO_MODE=check` replaces `full` and `light` (one mode at a time). `/health` reports it and
+the frontend shows the check card only then. `scripts/setup_audio.sh --check` only verifies.
+`uv sync` removes `basic-pitch` (it needs TensorFlow, so it is not in the lock file); the script
+installs it again after the sync.
+
+## API
+
+| Call | Answer |
+|---|---|
+| `POST /runs/{run_id}/audio-jobs` (multipart `file`) | **202** with the job (`queued`), nothing is analysed yet |
+| `GET /runs/{run_id}/audio-jobs/{job_id}` | the job with the stage results so far; the client polls (1.5 s) |
+| `GET /runs/{run_id}` | carries the latest job as `audio_check`, so a reload shows the stored result |
+
+Errors (the body has `detail` and, for audio, `code`): 404 `audio_disabled` (other mode),
+`unknown run`, `unknown job` (also when the job belongs to another run); 409 `run_finished`,
+`audio_already_analysed` (one job per run while it is queued, running or done; a **failed** job
+can be followed by another); 413, 415, 422 as for the other audio modes (size, format, length);
+429 (10 per hour per IP, `RATE_LIMIT_AUDIO`); 503 `audio_busy` with `Retry-After: 60` (one job
+runs, two wait, no more) and 503 `audio_unavailable` (the `audio` extra is not installed).
+
+**Polling, not a stream.** A job takes 5 to 20 s here and minutes later; a poll every 1.5 s is
+cheap, needs no open connection through Railway and survives a reload. The stage results arrive one
+by one, so the card fills while the job runs. Server-sent events stay possible without a change of
+the result shape.
+
+## The job
+
+`AudioJob`: `job_id`, `run_id`, `status` (`queued | running | done | failed`), `created_at`,
+`finished_at`, `expected_stages` (e.g. `["A", "B", "G"]`: A is absent without the non-commercial
+flag and key), `stages`, `error` (a fixed sentence, never an exception text) and `note` (hints,
+not evidence, not legal advice; a stage that finds nothing does not show that a track is
+original). A validator checks that a stage appears once, is expected, and that a failed job says
+why.
+
+**One result shape per stage** (a discriminated union on `stage`, `extra="forbid"`). The plan
+sketched `{stage, status, data, ...}`; the data fields are flat instead, so the generated types
+and the card need no cast:
+
+| Stage | Own fields | Source shown |
+|---|---|---|
+| `A` AcoustID | `recordings`: `recording_id`, `title`, `artist`, `score`, `band`, `url` (MusicBrainz) | "AcoustID database" |
+| `B` landmark | `hints`: `reference` (title, artist, license, url), `score`, `band`, `query_start_s`/`query_end_s`, `reference_start_s`/`reference_end_s`, `offset_s`; `query_seconds` | "496 tracks", audfprint revision, density |
+| `G` style (CLAP) | `similarity`: the existing `AudioSimilarity` (hits with score and band) | "30 tracks", model revision |
+
+Every stage also has `status` (`done | unavailable | failed`), `seconds`, `reason` (required unless
+`done`; then no hints), `model_revision` and `reference_set`. **Unavailable** means "could not
+run here" (no index, switched off, extra missing); **failed** means it broke or timed out
+(300 s). One stage failing does not stop the others. A job is `done` when every stage has
+answered, even if some are unavailable or failed.
+
+## Bands
+
+The worker returns raw scores; the **backend computes the bands on every read**
+(`audio/check_bands.py`), so changing a limit changes old results and a worker cannot invent a
+band. The model holds `band: null` until then.
+
+- **B:** the limit depends on the length of the upload because longer queries collect more chance
+  matches (held-out run, 1 % of negatives): under 20 s: 8, under 60 s: 10, longer: 23. `low` below
+  the limit, `high` at twice the limit, `medium` between. (`LANDMARK_LIMITS` in `audio/constants.py`.)
+  The limits come from a collection of 361 tracks and the index holds 496: a larger collection
+  needs them measured again.
+- **A:** `high` from 0.90, `medium` from 0.80, else `low` (`ACOUSTID_HIGH`, `ACOUSTID_MIN_SCORE`).
+- **G:** `AUDIO_BAND_HIGH` and `AUDIO_BAND_LOW` as before.
+
+Wording on the card: `low` is "weak, could be chance"; nothing found is never "original".
+
+## The worker interface
+
+```python
+class AudioWorker(Protocol):
+    stages: list[str]                                    # what it will answer, in order
+    def check(self, data: bytes) -> AsyncIterator[StageResult]: ...
+```
+
+`LocalWorker` (in `audio/worker.py`) runs A, B and G one after the other in threads, each with a
+timeout, and turns an exception or timeout into a `failed` stage (only the exception type is
+kept, never its message: it could hold a key or a path). **A Modal worker implements the same
+Protocol** and is passed to `create_app(settings, audio_worker=...)`; the backend, the job
+storage, the bands, the API and the card do not change. It must:
+
+- keep no audio (the Modal Server/Endpoint of [audio_licences.md](audio_licences.md), section 4);
+- return raw scores and stage results as above, and the reference descriptions (title, artist,
+  license, url) with every hint, so the backend needs no reference data;
+- answer within the timeout and never raise out of `check`.
+
+There is no `AUDIO_WORKER` setting yet (nothing to choose between); it comes with the Modal worker.
+
+## Where things live
+
+- The job is one JSON row in `audio_jobs` (the same SQLite file as the runs, `storage/audio_jobs.py`).
+  Jobs still queued or running at start-up are marked failed ("The server stopped ...").
+- **The audio is never stored**: the upload lives in memory for the length of the task. Stage A
+  writes it to a temporary folder because `fpcalc` needs a file; the folder is removed afterwards.
+  A fingerprint and the duration (not the audio) go to AcoustID.
+- The landmark index folder is self-contained (arrays, `index.json`, `references.json` with title,
+  artist, license and url per track): `scripts/landmark_index.py build` or `references`.
+  Without it stage B is `unavailable` and says how to build it.
+- One job runs at a time (`state.audio_lock`); this machine has 8 GB of RAM and CLAP, the
+  landmark index (about 400 MB) and `fpcalc` are loaded together.
+
+## Privacy and wording
+
+Locally the audio stays on the machine, except for the fingerprint sent to AcoustID. When a Modal
+worker is used, the notice of the upload card and `security.md` must say that the audio is sent
+to a processor and not stored (decision 3 of the plan); this page does not change it.
+
+## Tests
+
+`tests/audio/test_audio_check_model.py` (schemas, bands, local worker), `test_audio_stages_local.py`
+(B with a small real index of synthetic songs, A with a fake lookup), `tests/api/test_audio_jobs.py`
+(the whole API with a fake worker: modes, errors, queue, one job per run, run view, audio not
+stored), `tests/test_audio_jobs_storage.py`, `tests/test_setup_audio_script.py`;
+`frontend/e2e/audio-check.spec.ts` (upload, polling, hints with offsets and bands, reload, failed
+job and retry, busy server, no overflow on 390 px). **Checked by hand against the real backend
+(16 December 2026):** a 30 s excerpt of a collection track was found at the right place in the
+reference (score 205, `high`, 0.15 s); a full job of a synthetic remix ran A, B and G in about
+7 s (G 13 s the first time, while the model loads); a track outside the collection found
+nothing in B, as it should.
+
+## Not done
+
+Modal worker (step 5, second half); stages C to F; a per-day budget instead of the per-IP limit;
+a seek from a hint into the player (the player only has the file in light mode); the track form
+does not take the audio in check mode (the run page does); SSE.

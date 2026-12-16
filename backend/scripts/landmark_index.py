@@ -2,6 +2,7 @@
 
     uv run --extra audio --extra audio-build python scripts/landmark_index.py build
     uv run --extra audio --extra audio-build python scripts/landmark_index.py measure
+    uv run python scripts/landmark_index.py references     # only references.json of an index
 
 `build` indexes the collection of the audio eval set (the tracks of the FMA pack whose license
 label was checked: manifest items of role reference or distractor) from the shards in
@@ -77,6 +78,22 @@ def collection_ids() -> set[str]:
             if i["role"] in ("reference", "distractor") and i["source"] == "fma"}
 
 
+def write_references(folder: Path, names: list[str]) -> int:
+    """`references.json` next to the index: title, artist, license and link of every indexed
+    track the manifest describes, so the folder alone is what the audio worker needs."""
+    items = json.loads(MANIFEST.read_text(encoding="utf-8"))["items"]
+    wanted = set(names)
+    known = {i["id"]: {"title": i["title"], "artist": i["artist"], "license": i["license"],
+                       "url": i["page_url"]} for i in items if i["id"] in wanted}
+    (folder / "references.json").write_text(json.dumps(known, indent=1), encoding="utf-8")
+    return len(known)
+
+
+def references(args: argparse.Namespace) -> None:
+    names = json.loads((args.out / "index.json").read_text(encoding="utf-8"))["names"]
+    print(f"{write_references(args.out, names)} of {len(names)} tracks described")
+
+
 def build(args: argparse.Namespace) -> None:
     wanted = None if args.all_shards else collection_ids()
     index = LandmarkIndex(density=args.density)
@@ -102,6 +119,7 @@ def build(args: argparse.Namespace) -> None:
         "disk_mb": round(sum(f.stat().st_size for f in args.out.iterdir()) / 2**20),
         **index.stats()}
     (args.out / "build.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    report["described"] = write_references(args.out, index.names)
     print(report)
 
 
@@ -183,10 +201,11 @@ def main() -> None:
     two = sub.add_parser("measure")
     two.add_argument("--same-queries-as", type=Path, default=None,
                      help="query only the indexed tracks that this other index also holds")
-    for p in (one, two):
+    three = sub.add_parser("references")
+    for p in (one, two, three):
         p.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
-    {"build": build, "measure": measure}[args.command](args)
+    {"build": build, "measure": measure, "references": references}[args.command](args)
 
 
 if __name__ == "__main__":

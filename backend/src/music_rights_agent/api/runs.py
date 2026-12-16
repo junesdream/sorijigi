@@ -16,6 +16,7 @@ from music_rights_agent.schemas.report import Report
 from music_rights_agent.schemas.review import ReviewDecision
 from music_rights_agent.schemas.run import RunList, RunStatus, RunView
 from music_rights_agent.schemas.upload_pack import UploadPack
+from music_rights_agent.storage.audio_jobs import latest_audio_job
 from music_rights_agent.storage.rechecks import list_rechecks
 from music_rights_agent.storage.runs import get_run
 
@@ -53,7 +54,8 @@ async def get_run_view(run_id: str, request: Request) -> RunView:
     run = await _existing_run(request, run_id)
     state = request.app.state
     rechecks = await list_rechecks(state.db, run_id)  # marked by an accepted policy change
-    return await build_run_view(state.graph, run, state.settings, rechecks)
+    job = await latest_audio_job(state.db, run_id)  # the audio check, if there is one
+    return await build_run_view(state.graph, run, state.settings, rechecks, job)
 
 
 @router.post(

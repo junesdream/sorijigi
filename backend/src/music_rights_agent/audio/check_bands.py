@@ -1,0 +1,56 @@
+"""Bands of the audio check: how far a score is above what unrelated tracks reach.
+
+Computed whenever a job is returned or read, from the limits in audio/constants.py (landmark,
+AcoustID) and the settings (style, as before), never trusted from storage or from the worker.
+Nothing here imports the audio extra.
+"""
+
+from music_rights_agent.audio.bands import with_bands
+from music_rights_agent.audio.constants import ACOUSTID_HIGH, ACOUSTID_MIN_SCORE, LANDMARK_LIMITS
+from music_rights_agent.config import Settings
+from music_rights_agent.schemas.audio import Band
+from music_rights_agent.schemas.audio_check import (
+    AcoustidStage,
+    AudioJob,
+    LandmarkStage,
+    StageResult,
+    StyleStage,
+)
+
+
+def landmark_limit(query_seconds: float) -> int:
+    """The score that 1 % of unrelated tracks reach, for a query of this length."""
+    return next(limit for shorter_than, limit in LANDMARK_LIMITS if query_seconds < shorter_than)
+
+
+def landmark_band(score: int, query_seconds: float) -> Band:
+    """low: below the limit (chance is likely); high: twice the limit; medium: in between."""
+    limit = landmark_limit(query_seconds)
+    if score >= 2 * limit:
+        return "high"
+    return "medium" if score >= limit else "low"
+
+
+def acoustid_band(score: float) -> Band:
+    if score >= ACOUSTID_HIGH:
+        return "high"
+    return "medium" if score >= ACOUSTID_MIN_SCORE else "low"
+
+
+def banded_stage(stage: StageResult, settings: Settings) -> StageResult:
+    """The stage with its bands (re)computed."""
+    if isinstance(stage, LandmarkStage):
+        seconds = stage.query_seconds or 0.0
+        hints = [h.model_copy(update={"band": landmark_band(h.score, seconds)})
+                 for h in stage.hints]
+        return stage.model_copy(update={"hints": hints})
+    if isinstance(stage, AcoustidStage):
+        found = [r.model_copy(update={"band": acoustid_band(r.score)}) for r in stage.recordings]
+        return stage.model_copy(update={"recordings": found})
+    if isinstance(stage, StyleStage) and stage.similarity is not None:
+        return stage.model_copy(update={"similarity": with_bands(stage.similarity, settings)})
+    return stage
+
+
+def banded_job(job: AudioJob, settings: Settings) -> AudioJob:
+    return job.model_copy(update={"stages": [banded_stage(s, settings) for s in job.stages]})

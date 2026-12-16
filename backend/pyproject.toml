@@ -51,7 +51,8 @@ audio-acoustid = ["pyacoustid>=1.3"]
 # transforms of evals/audio_set_transforms.py. basic-pitch itself is NOT listed: it requires
 # TensorFlow, which has no wheel for Python 3.12 on macOS and makes the lock unsolvable. After
 # `uv sync --extra audio-synth` run `uv pip install --no-deps basic-pitch==0.4.0` (its ONNX model
-# is what is used); a later `uv sync` removes it again.
+# is what is used); a later `uv sync` removes it again. `scripts/setup_audio.sh` does all of it:
+# every audio extra, then basic-pitch, then a check of the packages and of `fpcalc`.
 audio-synth = [
     "onnxruntime>=1.17",
     "librosa>=0.10",

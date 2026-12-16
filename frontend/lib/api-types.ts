@@ -61,6 +61,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/runs/{run_id}/audio-jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Audio Job */
+        post: operations["post_audio_job_runs__run_id__audio_jobs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{run_id}/audio-jobs/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Audio Job Route */
+        get: operations["get_audio_job_route_runs__run_id__audio_jobs__job_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/runs/{run_id}": {
         parameters: {
             query?: never;
@@ -298,6 +332,44 @@ export interface components {
             ok: boolean;
         };
         /**
+         * AcoustidStage
+         * @description A: is this a released recording? Non-commercial service (AUDIO_NONCOMMERCIAL).
+         */
+        AcoustidStage: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "unavailable" | "failed";
+            /**
+             * Seconds
+             * @default 0
+             */
+            seconds: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Model Revision
+             * @default
+             */
+            model_revision: string;
+            /**
+             * Reference Set
+             * @default
+             */
+            reference_set: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            stage: "A";
+            /** Recordings */
+            recordings?: components["schemas"]["ReleasedHint"][];
+        };
+        /**
          * AiTool
          * @enum {string}
          */
@@ -342,6 +414,45 @@ export interface components {
              * @constant
              */
             note: "Similarity check needs full mode.";
+        };
+        /**
+         * AudioJob
+         * @description An audio check: where it is, and the stage results that exist so far (in finishing order).
+         *
+         *     `expected_stages` are the stages this server runs, so a page can show the ones still to come.
+         */
+        AudioJob: {
+            /** Job Id */
+            job_id: string;
+            /** Run Id */
+            run_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "done" | "failed";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finished At */
+            finished_at?: string | null;
+            /** Expected Stages */
+            expected_stages: ("A" | "B" | "G")[];
+            /** Stages */
+            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["StyleStage"])[];
+            /**
+             * Error
+             * @default
+             */
+            error: string;
+            /**
+             * Note
+             * @default Hints to listen to, not evidence of copying and not legal advice. A stage that finds nothing does not show that a track is original.
+             * @constant
+             */
+            note: "Hints to listen to, not evidence of copying and not legal advice. A stage that finds nothing does not show that a track is original.";
         };
         /**
          * AudioSimilarity
@@ -642,7 +753,68 @@ export interface components {
              * Audio Mode
              * @enum {string}
              */
-            audio_mode: "off" | "light" | "full";
+            audio_mode: "off" | "light" | "full" | "check";
+        };
+        /**
+         * LandmarkHint
+         * @description A stretch of the upload that lines up with a stretch of a reference (stage B).
+         */
+        LandmarkHint: {
+            reference: components["schemas"]["ReferenceInfo"];
+            /** Score */
+            score: number;
+            /** Band */
+            band?: ("high" | "medium" | "low") | null;
+            /** Query Start S */
+            query_start_s: number;
+            /** Query End S */
+            query_end_s: number;
+            /** Reference Start S */
+            reference_start_s: number;
+            /** Reference End S */
+            reference_end_s: number;
+            /** Offset S */
+            offset_s: number;
+        };
+        /**
+         * LandmarkStage
+         * @description B: does a stretch of the track match a stretch of a reference, and where.
+         */
+        LandmarkStage: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "unavailable" | "failed";
+            /**
+             * Seconds
+             * @default 0
+             */
+            seconds: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Model Revision
+             * @default
+             */
+            model_revision: string;
+            /**
+             * Reference Set
+             * @default
+             */
+            reference_set: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            stage: "B";
+            /** Hints */
+            hints?: components["schemas"]["LandmarkHint"][];
+            /** Query Seconds */
+            query_seconds?: number | null;
         };
         /** NodeFinished */
         NodeFinished: {
@@ -815,6 +987,43 @@ export interface components {
              * Format: date-time
              */
             marked_at: string;
+        };
+        /**
+         * ReferenceInfo
+         * @description A reference recording of our own collection, with its license and a link.
+         */
+        ReferenceInfo: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Artist */
+            artist: string;
+            /**
+             * License
+             * @enum {string}
+             */
+            license: "CC0 1.0" | "Public Domain Mark 1.0" | "CC-BY 1.0" | "CC-BY 2.0" | "CC-BY 2.5" | "CC-BY 3.0" | "CC-BY 4.0";
+            /** Url */
+            url: string;
+        };
+        /**
+         * ReleasedHint
+         * @description A released recording that AcoustID knows by this fingerprint (stage A).
+         */
+        ReleasedHint: {
+            /** Recording Id */
+            recording_id: string;
+            /** Title */
+            title?: string | null;
+            /** Artist */
+            artist?: string | null;
+            /** Score */
+            score: number;
+            /** Band */
+            band?: ("high" | "medium" | "low") | null;
+            /** Url */
+            url: string;
         };
         /** Report */
         Report: {
@@ -997,6 +1206,7 @@ export interface components {
             review_error?: string | null;
             audio?: components["schemas"]["AudioSimilarity"] | null;
             audio_file?: components["schemas"]["AudioFileInfo"] | null;
+            audio_check?: components["schemas"]["AudioJob"] | null;
             /**
              * Needs Recheck
              * @default false
@@ -1091,6 +1301,43 @@ export interface components {
              */
             assessment_reused: boolean;
             review?: components["schemas"]["ChangeReview"] | null;
+        };
+        /**
+         * StyleStage
+         * @description G: which licensed reference songs sound similar (CLAP).
+         */
+        StyleStage: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "unavailable" | "failed";
+            /**
+             * Seconds
+             * @default 0
+             */
+            seconds: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Model Revision
+             * @default
+             */
+            model_revision: string;
+            /**
+             * Reference Set
+             * @default
+             */
+            reference_set: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            stage: "G";
+            similarity?: components["schemas"]["AudioSimilarity"] | null;
         };
         /**
          * TrackInput
@@ -1513,6 +1760,168 @@ export interface operations {
                 };
             };
             /** @description Too many runs from this IP, or the daily budget is used up. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    post_audio_job_runs__run_id__audio_jobs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioJob"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run or job, or AUDIO_MODE is not `check` (detail `audio_disabled`). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The run is finished (done or error), or it already has an audio check that is not failed (detail `audio_already_analysed`). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The upload is larger than AUDIO_MAX_BYTES. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Not a WAV, FLAC or MP3 file (read from the header). */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Too short, too long, unreadable, or not a multipart upload with a `file` field. `code` is too_short, too_long or unreadable. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+            /** @description Too many runs from this IP, or the daily budget is used up. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description `audio_busy`: another track is being analysed (nothing is queued; retry after the `Retry-After` seconds). `audio_unavailable`: audio is on, but the audio packages are not installed. */
+            503: {
+                headers: {
+                    /** @description Seconds to wait before retrying (with `audio_busy`). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioError"];
+                };
+            };
+        };
+    };
+    get_audio_job_route_runs__run_id__audio_jobs__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudioJob"];
+                };
+            };
+            /** @description Missing or wrong X-Access-Code header. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run or job, or AUDIO_MODE is not `check` (detail `audio_disabled`). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too many requests from this IP. */
             429: {
                 headers: {
                     [name: string]: unknown;

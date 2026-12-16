@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
+import { AudioCheckCard } from "@/components/audio/audio-check-card";
 import { AudioFileCard } from "@/components/audio/audio-file-card";
 import { AudioHintCard } from "@/components/audio/audio-hint-card";
 import { AudioUploadCard } from "@/components/audio/audio-upload-card";
@@ -52,9 +53,14 @@ export function RunScreen({ runId }: { runId: string }) {
   // The upload pack exists only after a human approved the report (the API refuses otherwise).
   const canPack = view.status === "done" && !streaming && !!view.report && view.report.status !== "rejected";
   // Full mode adds the similarity result, light mode the file's properties, once each.
-  const canAddAudio =
-    !["done", "error"].includes(view.status) &&
-    !(audioMode === "full" ? view.audio : view.audio_file);
+  // Check mode runs a job: one per run, but a failed one can be followed by another.
+  const audioDone =
+    audioMode === "full"
+      ? view.audio
+      : audioMode === "check"
+        ? view.audio_check && view.audio_check.status !== "failed"
+        : view.audio_file;
+  const canAddAudio = !["done", "error"].includes(view.status) && !audioDone;
   const canResume = !streaming && ["interrupted", "error", "running", "created"].includes(view.status);
 
   return (
@@ -106,6 +112,15 @@ export function RunScreen({ runId }: { runId: string }) {
       {view.audio && (
         <div className={NARROW}>
           <AudioHintCard audio={view.audio} />
+        </div>
+      )}
+      {view.audio_check && (
+        <div className={NARROW}>
+          <AudioCheckCard
+            key={view.audio_check.job_id}
+            initial={view.audio_check}
+            onFinished={reload}
+          />
         </div>
       )}
       {view.audio_file && (

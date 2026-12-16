@@ -55,3 +55,17 @@ export async function submitAudioInfo(runId: string, file: File): Promise<AudioR
     return UNREACHABLE;
   }
 }
+
+// AUDIO_MODE=check: starts the audio check job (202). The result is read from the run view and by
+// polling the job (lib/use-audio-job.ts), so "done" here only means "the job exists".
+export async function submitAudioCheck(runId: string, file: File): Promise<AudioResult> {
+  try {
+    const { data, error, response } = await api.POST("/runs/{run_id}/audio-jobs", {
+      params: { path: { run_id: runId } },
+      ...asBody(file),
+    });
+    return data ? { kind: "done" } : failure(response, error);
+  } catch {
+    return UNREACHABLE;
+  }
+}

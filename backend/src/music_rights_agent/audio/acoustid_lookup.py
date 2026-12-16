@@ -96,6 +96,14 @@ class AcoustidLookup:
             status="match" if found else "no_match", recordings=found, duration_s=duration
         )
 
+    def identify_bytes(self, data: bytes) -> AcoustidResult:
+        """The same for an uploaded file: `fpcalc` needs a file, so the bytes are written to a
+        temporary folder that is removed when the call ends (nothing is kept)."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "upload"
+            path.write_bytes(data)
+            return self.identify(path)
+
     def identify_wave(self, wave: np.ndarray, rate: int) -> AcoustidResult:
         """The same for audio in memory (evaluations): written to a temporary WAV for fpcalc."""
         import soundfile as sf

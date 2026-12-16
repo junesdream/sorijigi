@@ -6,6 +6,7 @@ from enum import StrEnum
 from pydantic import BaseModel, Field
 
 from music_rights_agent.schemas.audio import AudioFileInfo, AudioSimilarity
+from music_rights_agent.schemas.audio_check import AudioJob
 from music_rights_agent.schemas.report import Check, Monetization, Report, Verdict
 from music_rights_agent.schemas.track import TrackInput
 from music_rights_agent.schemas.usage import NodeUsage
@@ -62,6 +63,7 @@ class RunView(BaseModel):
     review_error: str | None = None  # why the last review decision was rejected, if it was
     audio: AudioSimilarity | None = None  # style hint for an uploaded track (AUDIO_MODE=full)
     audio_file: AudioFileInfo | None = None  # what was read from the upload (AUDIO_MODE=light)
+    audio_check: AudioJob | None = None  # the audio check job of the run (AUDIO_MODE=check)
     # A policy the report cites changed after the report was made (accepted by a person). The
     # report is not changed: start a new run to check the track against the current policy.
     needs_recheck: bool = False
