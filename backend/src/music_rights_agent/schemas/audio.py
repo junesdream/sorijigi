@@ -133,6 +133,31 @@ class SimilarityHit(BaseModel):
         return round(value, 2)
 
 
+class LandmarkMatch(BaseModel):
+    """A reference whose landmarks line up in time with a stretch of the upload (stage B).
+
+    `score` counts the hashes that agree on one time offset; it grows with the length of the
+    shared stretch, so it is read together with `query_hashes`. A hint to listen, never a verdict.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    reference_id: str = Field(min_length=1)
+    score: int = Field(ge=0)
+    query_hashes: int = Field(ge=0)  # hashes of the upload that were looked up
+    offset_s: float  # reference time minus upload time
+    query_start_s: float = Field(ge=0)
+    query_end_s: float = Field(ge=0)
+    reference_start_s: float
+    reference_end_s: float
+
+    @model_validator(mode="after")
+    def _ordered(self) -> "LandmarkMatch":
+        if self.query_end_s < self.query_start_s:
+            raise ValueError("query_end_s must not be before query_start_s")
+        return self
+
+
 class AudioSimilarity(BaseModel):
     """Result for an uploaded track: the most similar references, best first.
 

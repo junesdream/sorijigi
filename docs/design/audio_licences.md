@@ -77,6 +77,15 @@ Suno's own terms were not read; the set relies on the dataset author's licence a
 A reader who doubts that statement can drop `suno_cc` from the manifest: the stage F cases
 for AI tracks disappear and nothing else changes.
 
+**Synthetic (derived) items.** The 293 synthetic items of the eval set (covers re-played from a
+transcription, cut-ups, Suno audio mixed into human tracks) are adaptations of the items above,
+so each carries its parents' licenses ("derived from CC-BY 4.0, CC0 1.0", the attribution names
+the tracks). CC0, PD and CC BY allow adaptation; CC BY needs the attribution, which is in the
+manifest. A cover made from a transcription keeps the composition and the recording's notes, not
+its sound; it is treated as derived all the same. The audio is not committed and not published.
+The Basic Pitch package is Apache-2.0 and its weights ship with it (not a licence class issue:
+it only builds test data).
+
 ## 4. Modal (worker, later)
 
 From modal.com/docs/guide/security (data privacy) and the Software as a Service Agreement

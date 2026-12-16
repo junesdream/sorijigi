@@ -132,7 +132,7 @@ stage is judged** (SHA-256 of the files, like
 - **Positives, reported separately, never pooled:**
   1. exact copy re-encoded (MP3 128 / 64 kbps, 16 kHz, mono);
   2. altered copy: the existing five transforms plus **stronger ones** the old eval did not have
-     (pitch shift without tempo change, time stretch, reverb, 8 kHz low-pass, noise at 10 dB,
+     (pitch shift without tempo change, time stretch, reverb, 4 kHz low-pass, noise at 10 dB,
      speed beyond 5 %, 5-10 s excerpts);
   3. **different master / different recording of the same file family** where available (not the
      same decoded 16 kHz MP3 that the reference vector came from; the old eval's own caveat);
@@ -273,6 +273,10 @@ Time and RAM are for one track of about 4 minutes unless stated.
   spike, the fallback is a small in-house implementation of the paper (peak picking, hash,
   offset histogram: a few hundred lines) after an explicit decision, because AGENTS.md prefers an
   existing library. dejavu is the choice only if the collection must live in Postgres.
+  **Spike result (16 December 2026, dev partition):** audfprint, vendored, because it cannot be a
+  dependency (no packaging) and runs unchanged on Python 3.12. dejavu does not install on it and
+  needs SQL; its algorithm found more in 5 s excerpts and samples at 5 times the compute. Numbers:
+  [audio_landmark_spike.md](../evaluation/audio_landmark_spike.md).
 - **RAM / time:** the query side is small (a few hundred MB with the index) `[E]`. Fingerprinting
   a track about 1-3 s CPU, the vote against 10k references under 1 s `[E]`. Index size per track
   is tens of KB `[E]`, so 100k references is low single-digit GB: in RAM at that size it makes
@@ -499,7 +503,7 @@ dropped, and the miss is written down (the repo's existing practice for the two 
 | 0 | **Evaluation frame and data**: manifest v2 (artist ids, splits, classes), the transform and mix generators, the held-out freeze, bootstrap intervals, the scale ladder script; a spike script per stage in the style of `spike_clap.py` (subprocess per model, peak RSS) | everything else is judged by it; written before any stage, as in the retrieval plan | frozen set, bars signed by the developer |
 | 1 | **Licence reading** (one sitting, no code): audfprint, dejavu, Basic Pitch, SONICS (code, weights, data), Demucs weights, Essentia commercial question, AcoustID commercial question | decides what may ship in a paid product and which fallback to spike | table in section 1 filled with verified licences |
 | 2 | **Reference set to about 1k, then the whole commercial pack (8,802)** (FMA; labels cross-checked, section 7 decision 5); re-measure G (CLAP) at scale | all later numbers depend on the size; G's bands are probably invalid at scale | G re-banded or cut to "nearest references" |
-| 3 | **B landmark** on CPU, local first | highest value per effort; deterministic; explainable (timestamps); fixes the known CLAP gaps | B bar met on held-out |
+| 3 | **B landmark** on CPU, local first (spike done, see the progress table) | highest value per effort; deterministic; explainable (timestamps); fixes the known CLAP gaps | B bar met on held-out |
 | 4 | **A AcoustID** (parallel with 3, tiny) | independent; answers "released track" | behind the `noncommercial` flag; bar met |
 | 5 | **Modal worker (a Server with zero data retention) with stages A, B, G and the job API/UI skeleton** | the product path exists before the heavy stages; measures cold start and real billed seconds | end-to-end upload -> 3 cards on Modal, cost per track measured |
 | 6 | **F SONICS** (full mix only), then its stem variant | needs fresh Suno samples (in the set) and human hard negatives; wording and false-positive work, not engineering | F bar met, else not shown at all; owner-only either way |
@@ -516,8 +520,9 @@ stages locally now** (the stages A to G of section 1), in this order, with the h
 | Step | State |
 |---|---|
 | 1 licences | **done**: [audio_licences.md](audio_licences.md) (every `[E]` and `[W]` licence line of this plan is now `[R]`) |
-| 0 evaluation frame | **data half done**: the set (1,132 items, 496 in the collection, 5,755 cases), the bars, the freeze file and `verify` ([audio_eval_set.md](audio_eval_set.md)); **empty classes: remixes (ccMixter refuses file downloads), covers, different masters, partly-AI**. **Not done:** the transform and mix generators (they come with step 3, the first stage that uses them), the bootstrap and scale-ladder scripts, the per-stage spike scripts |
-| 2 to 9 | not started |
+| 0 evaluation frame | **data half done**: the set (1,425 items of which 293 **synthetic**, 496 in the collection, 5,888 cases), the bars, the freeze file and `verify` ([audio_eval_set.md](audio_eval_set.md)); the transform generators are written (`audio_set_transforms.py`). **Real classes still empty: remixes (ccMixter refuses file downloads), covers, different masters, partly-AI;** synthetic stand-ins exist for the first, the second and the last (section 4 of that file: re-played melodies, cut-ups, Suno audio mixed into human tracks; marked `_synth`, never to be called real). **Not done:** the bootstrap and scale-ladder scripts, the per-stage spike scripts |
+| 3 B landmark | **built, dev only**: audfprint chosen over dejavu ([audio_landmark_spike.md](../evaluation/audio_landmark_spike.md)), vendored (`audio/vendor/audfprint/`, MIT, 3 import patches), `audio/landmark.py` (`LandmarkIndex`: add, query with time ranges, save and load without pickle), `LandmarkMatch` schema, 13 tests, `evals/audio_landmark_eval.py` (dev result: every gated copy, EQ, noise 20 dB and excerpt of 10 s or more at 1.000, 1 of 177 negatives at the threshold; excerpts of 5 s 0.66, a 10 s sample in another track 0.63, a reference under another track 0.51, tempo and pitch changes 0). **The held-out run has not been done** (once, after your go); no API, no card, no worker yet (step 5), no production index (step 2) |
+| 2, 4 to 9 | not started |
 
 ## 7. Decisions
 
@@ -532,7 +537,7 @@ open to being overruled; each has the reason next to it.
 | 3 | Send audio to Modal? | **Later; no audio retention and a notice to the user** | developer | Modal **Server/Endpoint** (zero data retention) instead of `.spawn`ed Functions (inputs kept up to 7 days): plan section 3.5 and audio_licences.md, section 4. The notice (upload card, `security.md`) says that the audio is sent to a processor and not stored; wording is written with step 5 |
 | 4 | Show stage F to creators? | **Only to the run's owner, as a hint with the measured error rate** | developer | the card shows the detector's answer with the false-positive and miss rates of the frozen eval in the same sentence; it never reaches the reviewer's verdict or a public page. **Open dependency:** the app has an access code but no user accounts, so "the run's owner" has to be defined (the session that created the run, or accounts) before the card can ship; until then F runs only in the local eval |
 | 5 | Reference growth, label audit, vendor | **Targets: about 1,000 collection tracks (step 2; the set of step 0 has 496), then the whole commercial pack (8,802). No 10k or 100k.** **Audit:** the pack's per-track label is trusted only where it agrees with FMA's own license text for that track (automatic, counts in audio_eval_set.md); at the second rung a script opens 100 random FMA pages and compares the license link, and the developer reviews the mismatch list. **No fingerprint vendor** in the plan; revisit when decision 1 turns to "now" | Claude | reason: no source with per-track licences is larger than the pack, and its artists (not its tracks) limit the statistics, so more of the same tracks would not tighten the intervals much. A vendor is a purchase and changes the product, not the build |
-| 6 | Bars | **Set as in `backend/evals/audio_set_bars.py`** (copied to `data/audio_eval/bars.json`, hashed into the freeze): the section 4 proposals, with false alarms gated at **1 %**, not 0.1 % | Claude | reason: 0.1 % needs about 3,000 negatives to show (zero errors in n tracks only bounds the rate at about 3/n); the set has a few hundred. 0.1 % is reported as that bound and becomes a gate at the second scale rung. D's bar cannot be measured until 30 cover pairs exist |
+| 6 | Bars | **Set as in `backend/evals/audio_set_bars.py`** (copied to `data/audio_eval/bars.json`, hashed into the freeze): the section 4 proposals, with false alarms gated at **1 %**, not 0.1 % | Claude | reason: 0.1 % needs about 3,000 negatives to show (zero errors in n tracks only bounds the rate at about 3/n); the set has a few hundred. 0.1 % is reported as that bound and becomes a gate at the second scale rung. D's bar is measured on the 36 held-out **synthetic** covers (re-played melodies, an easier case than real covers); real cover pairs do not exist yet |
 | 7 | Does Part 2 feed Part 1? | **No for v1.** Later only as structured evidence with its own error rates, never as the model's reading of a score | Claude | same as the plan's recommendation; stage F's hint is owner-only (decision 4), which already keeps it out of the verdict |
 
 ## 8. Limits of this plan
@@ -545,8 +550,10 @@ open to being overruled; each has the reason next to it.
   whether the Demucs weights may be used commercially, and what the NC training data of SONICS
   means for its MIT weights.
 - The evaluation set is small in **artists** (the unit that matters, section 3.2): see
-  [audio_eval_set.md](audio_eval_set.md) for the counts, the classes that are empty (covers,
-  different masters, partly-AI tracks) and what each bar can and cannot show at that size.
+  [audio_eval_set.md](audio_eval_set.md) for the counts, the classes that are empty or only
+  synthetic (covers, remixes, partly-AI tracks, different masters) and what each bar can and
+  cannot show at that size. Synthetic items are made by code from licensed tracks and are not
+  real covers, remixes or AI-assisted songs; a result on them is quoted as "synthetic".
 - The evaluation can only cover music we may hold. Covers and samples of **commercial** music (the
   real use case) are tested locally on a few items and cannot be a published benchmark.
 - A "no match" from any stage is not a clearance, and a "match" is a pointer to listen, not a

@@ -3,6 +3,11 @@
 The set is built by audio_set_build.py from sources with a per-track license and frozen by
 audio_set_freeze.py. Two committed files describe it: data/audio_eval/manifest.json (the items)
 and data/audio_eval/cases.csv (every evaluation case, one row each). The audio is not committed.
+
+Items of source "synthetic" are made from the other items by evals/audio_set_synthetic.py
+(covers re-rendered from a Basic Pitch transcription, cut-up and mixed remixes, tracks with a
+Suno part mixed in). They are not real covers, remixes or partly-AI tracks and every report says
+so: see docs/design/audio_eval_set.md, section 4.
 """
 
 import hashlib
@@ -11,7 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Source = Literal["fma", "ccmixter", "suno_cc"]
+Source = Literal["fma", "ccmixter", "suno_cc", "synthetic"]
 Partition = Literal["dev", "heldout"]
 # reference: in the collection, positives are made from it. distractor: in the collection, only
 # there to make it bigger. query: not in the collection (negatives, remixes, AI tracks).
@@ -48,6 +53,32 @@ class Audio(BaseModel):
     format: str  # MP3, FLAC, ...
 
 
+class Segment(BaseModel):
+    """Where a stretch of a synthetic track comes from: the ground truth for time offsets."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    parent: str  # item id
+    query_start_s: float
+    parent_start_s: float
+    length_s: float  # in the synthetic track
+    time_scale: float = 1.0  # synthetic seconds per parent second (1.0: tempo unchanged)
+
+
+class Synthetic(BaseModel):
+    """How a synthetic item was made. Present exactly when the item's source is "synthetic"."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["cover", "remix", "partly_ai"]
+    variant: str
+    parents: list[str] = Field(min_length=1)
+    params: dict[str, str | float | int] = {}
+    segments: list[Segment] = []
+    tools: str  # library versions that produced the audio (the audio is frozen by its hash)
+    marking: str = "SYNTHETIC: made by code from licensed tracks; not a real cover, remix or mix"
+
+
 class SetItem(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -66,13 +97,16 @@ class SetItem(BaseModel):
     is_ai: bool = False
     ai_tool: str | None = None
     audio: Audio
+    synthetic: Synthetic | None = None
     # Kept for items that must be named in the UI or the docs ("title by artist, license").
     attribution: str
 
     @model_validator(mode="after")
-    def _ai_has_tool(self) -> "SetItem":
+    def _consistent(self) -> "SetItem":
         if self.is_ai != (self.ai_tool is not None):
             raise ValueError("ai_tool is set exactly when is_ai is true")
+        if (self.source == "synthetic") != (self.synthetic is not None):
+            raise ValueError("synthetic details are set exactly when the source is synthetic")
         return self
 
     @property
@@ -107,6 +141,10 @@ class Manifest(BaseModel):
         if len(ids) != len(set(ids)):
             raise ValueError("item ids must be unique")
         known = set(ids)
+        for item in self.items:
+            for parent in item.synthetic.parents if item.synthetic else []:
+                if parent not in known:
+                    raise ValueError(f"{item.id} names an unknown parent {parent}")
         for rel in self.relations:
             if rel.child not in known or rel.parent not in known:
                 raise ValueError(f"relation names an unknown item: {rel}")
@@ -145,7 +183,7 @@ ALTERED_COPIES: dict[str, dict] = {  # plan class 2: the five of audio_eval.md, 
     "stretch_up10": {"stretch": 1.10, "keep_pitch": True},
     "stretch_down10": {"stretch": 0.90, "keep_pitch": True},
     "reverb": {"reverb": "room, wet 0.3"},
-    "lowpass8k": {"lowpass_hz": 8000},
+    "lowpass4k": {"lowpass_hz": 4000},  # 8 kHz would do nothing to the 16 kHz pack audio
     "noise10": {"noise_snr_db": 10},
     "speed_up8": {"speed": 1.08},
     "excerpt10": {"excerpt_s": 10},
@@ -167,6 +205,8 @@ CODECS_FOR_F_HUMAN: dict[str, dict] = {"mp3_128": EXACT_COPIES["mp3_128"]}
 CaseKind = Literal[
     "exact_copy", "altered_copy", "mixed", "splice",  # positive, made from a reference
     "remix", "acappella",  # positive, known parent (ccMixter)
+    # SYNTHETIC (evals/audio_set_synthetic.py): positives with a known parent / partly-AI tracks
+    "cover_synth", "remix_synth", "partly_ai_synth",
     "negative", "negative_same_artist",  # nothing in the collection should match
     "f_ai", "f_human", "f_ai_codec", "f_human_codec",  # AI-detector cases (stage F)
 ]

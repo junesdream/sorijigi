@@ -1,20 +1,25 @@
 {
  "frozen": "2026-12-16",
  "files": {
-  "manifest.json": "0d8f4b54aa4ede8d44b5dc4a4efb6df8bf70420bfca0bab412f332ebfe878470",
-  "cases.csv": "5a2611cf531a750efb8eb03cb71b11e3b4a62f72c9622c621e912a7db0dfb7b8",
-  "bars.json": "76716aac67c885fb0b1e7c39c0be1fb7eb5a1f54ceb7dc2a50202d0b583b0f74"
+  "manifest.json": "426b7398f44d8fa5f61a936efdfe97df54c5e0da861bf7292bc6bf172688d070",
+  "cases.csv": "28b4cafa9546d82b068c6100999642e2115322fb3ec6c5a6f6c58c11e14bd41e",
+  "bars.json": "9f3d6ce121607163109d9d8aa951e7867d25da79eada028873442e81be79ccc2"
  },
  "code": {
-  "audio_set_bars.py": "0a19bb4306c31ed9bceb3497210b6dfb4d7ca4519555069525ee06e442d3ff5f",
-  "audio_set_build.py": "0419692e1177ae23575a1c77602e0cfd61408724eed61e9e53a6591251e9138d",
-  "audio_set_cases.py": "b8d5b74e3674e41ae6c881e9a501822b0652e58502cbf3d9ba2488c3504e45c3",
+  "audio_set_bars.py": "1d7ae71028a93f5e7a46f12c4102d189b60d741f64c4311430de00fbfb81c926",
+  "audio_set_build.py": "b6788e54ee609e919cf168177372346f95d4521c5dc436cf2b053c90cad3319f",
+  "audio_set_cases.py": "88465f6dbf990bad7985dc0967dc79bc9becdcb23304e7a03f48094fd45be3be",
   "audio_set_ccmixter.py": "35392659d4d5a519c8715207ecbef416e25e42dc32763b297c0ddd22e5c3b5fc",
   "audio_set_fma.py": "dca7f9bf1e3789370af4fe38912b9c3957f50e4e90d8d44ada5fe92873955494",
-  "audio_set_schema.py": "ba6a51aa17e7aecfe6e9dacb87bd8667c31ad36fd82b0ae8e068a7f0ae6a9054",
-  "audio_set_suno.py": "600613a251c80ccbfb48bcc42a3c0609f15931a85cb58afaf7cc085581ef371d"
+  "audio_set_io.py": "aa5f210411c20061d425a5b03a943ab1d6ab1e530b17d68e64a27d4ba05b4e6b",
+  "audio_set_query.py": "b8666de2411433a335195f2b5ee25e8f74f09261810c9eac01c41f818dd9ee17",
+  "audio_set_render.py": "b587b0bf98d60fef2acba32fa2dfad3d30a23f7f6f3f0288dfaf3ef867829d4a",
+  "audio_set_schema.py": "b60c85940821a8c7aae1e863cc2684d07468943c20676037959bf1ee0e55121e",
+  "audio_set_suno.py": "600613a251c80ccbfb48bcc42a3c0609f15931a85cb58afaf7cc085581ef371d",
+  "audio_set_synthetic.py": "e26b9e2b1f9e1ed2135b8abe711af22f3aa36c995e9ae2dbfdc4b54186dfa2ff",
+  "audio_set_transforms.py": "c85d9b9c53a4bffb4e9656ec8d12e2abdfdee7e29acb9b442cda50632aee879f"
  },
- "audio_digest": "4d95fd6fd1746761a80d9f30d2bbd93f9b7bb94733b62b3289e033021a7e82ef",
+ "audio_digest": "788208d2ea2fabdd0b31cd85941dc9ad233f26e84ccd87760bc5726cd31dac9c",
  "items": {
   "fma/reference/heldout": 120,
   "fma/query/heldout": 327,
@@ -23,11 +28,15 @@
   "fma/distractor/dev": 100,
   "fma/reference/dev": 35,
   "suno_cc/query/dev": 35,
-  "suno_cc/query/heldout": 97
+  "suno_cc/query/heldout": 97,
+  "synthetic/query/dev": 82,
+  "synthetic/query/heldout": 211
  },
  "cases": {
   "altered_copy/dev": 525,
   "altered_copy/heldout": 1800,
+  "cover_synth/dev": 12,
+  "cover_synth/heldout": 36,
   "exact_copy/dev": 105,
   "exact_copy/heldout": 360,
   "f_ai/dev": 35,
@@ -43,6 +52,10 @@
   "negative/dev": 177,
   "negative/heldout": 319,
   "negative_same_artist/heldout": 8,
+  "partly_ai_synth/dev": 80,
+  "partly_ai_synth/heldout": 200,
+  "remix_synth/dev": 30,
+  "remix_synth/heldout": 75,
   "splice/dev": 35,
   "splice/heldout": 120
  },

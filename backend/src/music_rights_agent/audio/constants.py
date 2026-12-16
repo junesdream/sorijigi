@@ -13,3 +13,14 @@ MIN_TAIL_S = 5  # a shorter last window is dropped
 MAX_WINDOWS = 12  # long songs: windows spread evenly over the whole track
 MIN_AUDIO_S = 2
 EMBEDDING_DIM = 512
+
+# Stage B, landmark fingerprints (audio/landmark.py, docs/evaluation/audio_landmark_spike.md)
+LANDMARK_RATE = 11_025  # audfprint's analysis rate
+LANDMARK_FRAME_S = 256 / LANDMARK_RATE  # one time step of a hash (its N_HOP)
+LANDMARK_HASHBITS = 20  # 2^20 buckets of LANDMARK_DEPTH slots, uint32: 400 MB in RAM
+LANDMARK_DEPTH = 100
+LANDMARK_MAXTIME = 2**15  # frames: 760 s; longer audio would alias (audfprint's default: 380 s)
+LANDMARK_DENSITY = 20.0  # landmarks per second (audfprint's default)
+LANDMARK_MIN_COUNT = 5  # audfprint drops a match with fewer aligned hashes than this
+LANDMARK_MIN_AUDIO_S = 3
+VENDORED_AUDFPRINT_COMMIT = "cb03ba99feafd41b8874307f0f4e808a6ce34362"

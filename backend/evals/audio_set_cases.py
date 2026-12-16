@@ -68,6 +68,20 @@ def build_cases(manifest: Manifest, seed: int) -> list[Case]:
         kind = "acappella" if rel.kind == "acappella_of" else "remix"
         add(kind, child.partition, child.id, rel.parent)
 
+    # SYNTHETIC items (audio_set_synthetic.py): never a reference or a negative of their own.
+    # Covers and remixes have a known parent; partly-AI tracks contain Suno audio ("ai_part").
+    # The stratum is the variant, so every way of making them is reported on its own.
+    for item in items:
+        syn = item.synthetic
+        if syn is None:
+            continue
+        if syn.kind == "partly_ai":
+            for name in ("", "pack_like"):  # the pack's format, so that format is no giveaway
+                add("partly_ai_synth", item.partition, item.id, "ai_part", name,
+                    stratum=syn.variant)
+        else:
+            add(f"{syn.kind}_synth", item.partition, item.id, syn.parents[0], stratum=syn.variant)
+
     # Negatives: nothing in the collection is the same recording.
     for item in items:
         if item.source != "fma" or item.role != "query":

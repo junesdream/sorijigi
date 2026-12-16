@@ -39,6 +39,21 @@ BARS: list[Bar] = [
         metric="share of hits whose reported time offset is within 1 s of the truth",
         threshold=">= 90 % of the hits",
         if_missed="no timestamps are shown on the card"),
+    Bar(stage="B", name="synthetic remixes (cut-ups of a reference; SYNTHETIC, not real remixes)",
+        classes=["remix_synth: cutup", "remix_synth: cutup_tempo, cutup_mix"],
+        metric="share of cases where the parent is the top hit, at <= 1 % false alarms on "
+               "held-out negatives; per variant",
+        threshold="cutup >= 90 %; cutup_tempo and cutup_mix reported, not gated (a landmark "
+                  "fingerprint is not made for tempo or key changes: the number is the limit "
+                  "that goes on the card)",
+        if_missed="cutup below 90 %: the excerpt row of the first bar is suspect too; no "
+                  "remix claim"),
+    Bar(stage="B", name="covers are not copies (SYNTHETIC covers)",
+        classes=["cover_synth"],
+        metric="share of synthetic covers that B reports as a copy of their parent",
+        threshold="<= 1 %: a cover is another recording, so a hit would mean B matches something "
+                  "other than the recording",
+        if_missed="B is not shown for songs it cannot tell from a performance of them"),
     Bar(stage="A", name="released recordings",
         classes=["local released-track set (not in this repository)"],
         metric="found rate on exact and re-encoded copies; recordings that are the wrong one",
@@ -65,24 +80,33 @@ BARS: list[Bar] = [
         threshold="TPR >= 90 % on v5.5 and v5 in the pack_like row; older versions are "
                   "reported, not gated",
         if_missed="shown with the measured miss rate in the sentence, or off"),
+    Bar(stage="F", name="partly-AI tracks (SYNTHETIC mixes of human and Suno audio)",
+        classes=["partly_ai_synth: section25 section50 section75 layer_m6, orig and pack_like"],
+        metric="share flagged as AI at the threshold chosen for the two F bars above, per "
+               "variant, with 95 % Clopper-Pearson interval",
+        threshold="reported, not gated (no prior for it). The card text for a flagged track "
+                  "names the smallest AI share that is detected at >= 90 %",
+        if_missed="the card says the detector is for whole tracks"),
     Bar(stage="C", name="stems earn their cost",
-        classes=["exact_copy", "altered_copy", "mixed", "f_human",
+        classes=["exact_copy", "altered_copy", "mixed", "f_human", "remix_synth",
                  "acappella, remix (empty while ccMixter refuses the files)"],
         metric="per stage, the same held-out run with and without stems",
         threshold="TPR up >= 5 points at the same false-alarm rate, or a class that was 0 becomes "
                   "measurable (reused vocals); false positives of F up by no more than 0.5 point",
         if_missed="that stage does not use stems"),
     Bar(stage="E", name="melody evidence",
-        classes=["cover pairs (none in the set yet)",
+        classes=["cover_synth (SYNTHETIC covers)",
                  "acappella, remix (empty while ccMixter refuses the files)"],
         metric="gain in D's TPR at the same false-alarm rate",
         threshold=">= 5 points, else D uses a melody algorithm of its own",
         if_missed="stage dropped"),
     Bar(stage="D", name="covers",
-        classes=["cover pairs (none in the set yet)", "negative", "negative_same_artist"],
+        classes=["cover_synth (SYNTHETIC covers: 12 dev, 36 held-out)", "negative",
+                 "negative_same_artist"],
         metric="TPR on covers at <= 1 % false alarms on same-genre negatives; no 'high' band "
                "result on negatives",
-        threshold="TPR >= 60 % with at least 30 cover pairs in the set; until then not "
-                  "measurable",
+        threshold="TPR >= 60 % on the held-out synthetic covers (36 pairs). A re-played melody "
+                  "is an easier case than a human cover with a new arrangement: passing here "
+                  "does not show the card works on real covers, and the card says so",
         if_missed="card stays off (flag); the build keeps the code and the measured numbers"),
 ]

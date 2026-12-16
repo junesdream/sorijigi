@@ -5,6 +5,8 @@ Run from backend/ (network and disk only: no model, no inference; about 10 minut
   uv run python evals/audio_set_build.py [--shards 0 5 10] [--no-suno]
   (--acappella N --remix N add ccMixter pairs, but ccMixter refuses the downloads: see
   audio_set_ccmixter.py)
+  (the synthetic items need `--extra audio-synth` and `uv pip install --no-deps
+  basic-pitch==0.4.0`; `--synthetic-only` makes just those again, `--no-synthetic` skips them)
 then freeze it:  uv run python evals/audio_set_freeze.py freeze
 
 Writes data/audio_eval/{manifest.json,cases.csv,bars.json} (committed) and downloads into the
@@ -30,6 +32,7 @@ import audio_set_cases as cases  # noqa: E402
 import audio_set_ccmixter as ccm  # noqa: E402
 import audio_set_fma as fma  # noqa: E402
 import audio_set_suno as suno  # noqa: E402
+import audio_set_synthetic as synthetic  # noqa: E402
 from audio_set_schema import CASE_FIELDS, Manifest, Relation, SetItem  # noqa: E402
 
 OUT = HERE.parent / "data/audio_eval"
@@ -111,6 +114,31 @@ def summary(manifest: Manifest, case_list: list, stats: dict) -> None:
           len(items), "items")
 
 
+def write_outputs(manifest: Manifest, case_list: list) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "manifest.json").write_text(manifest.model_dump_json(indent=1) + "\n", encoding="utf-8")
+    with (OUT / "cases.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, CASE_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(c.row() for c in case_list)
+    (OUT / "bars.json").write_text(
+        "[\n" + ",\n".join(b.model_dump_json() for b in bars.BARS) + "\n]\n", encoding="utf-8")
+
+
+def add_synthetic(manifest: Manifest) -> Manifest:
+    """The manifest with its synthetic items made again (needs the `audio-synth` extra)."""
+    real = [i for i in manifest.items if i.source != "synthetic"]
+    base = manifest.model_copy(update={"items": real})
+    made = synthetic.add_synthetic(base, manifest.seed)
+    sources = {**manifest.sources, "synthetic": {
+        "made_by": "evals/audio_set_synthetic.py from the licensed items of this set",
+        "kinds": "cover (Basic Pitch notes re-played on other instruments), remix (cut-ups of a "
+                 "reference), partly_ai (Suno audio mixed into a human track)",
+        "note": "SYNTHETIC: not real covers, remixes or AI-assisted songs; every report says so"}}
+    return Manifest(created=manifest.created, seed=manifest.seed, items=[*real, *made],
+                    relations=manifest.relations, sources=sources)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--shards", type=int, nargs="+", default=[0, 5, 10])
@@ -118,7 +146,18 @@ def main() -> None:
     parser.add_argument("--remix", type=int, default=0)
     parser.add_argument("--no-suno", action="store_true", help="skip the AI side (stage F)")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--no-synthetic", action="store_true",
+                        help="skip covers, remixes and partly-AI tracks (needs `audio-synth`)")
+    parser.add_argument("--synthetic-only", action="store_true",
+                        help="keep the real items of manifest.json, make the synthetic ones again")
     args = parser.parse_args()
+    if args.synthetic_only:
+        old = Manifest.model_validate_json((OUT / "manifest.json").read_text(encoding="utf-8"))
+        manifest = add_synthetic(old)
+        case_list = cases.build_cases(manifest, manifest.seed)
+        write_outputs(manifest, case_list)
+        summary(manifest, case_list, {})
+        return
 
     print("FMA commercial pack ...")
     items, stats = fma_items(args.shards, args.seed)
@@ -146,15 +185,11 @@ def main() -> None:
                                    "is used). One creator: tracks are split by track, not artist"},
         },
     )
+    if not args.no_synthetic:
+        print("Synthetic covers, remixes, partly-AI tracks ...")
+        manifest = add_synthetic(manifest)
     case_list = cases.build_cases(manifest, args.seed)
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "manifest.json").write_text(manifest.model_dump_json(indent=1) + "\n", encoding="utf-8")
-    with (OUT / "cases.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, CASE_FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(c.row() for c in case_list)
-    (OUT / "bars.json").write_text(
-        "[\n" + ",\n".join(b.model_dump_json() for b in bars.BARS) + "\n]\n", encoding="utf-8")
+    write_outputs(manifest, case_list)
     summary(manifest, case_list, stats)
 
 
