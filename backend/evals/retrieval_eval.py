@@ -62,7 +62,7 @@ from music_rights_agent.schemas.experiment import (
     RunManifest,
     TimingInfo,
 )
-from music_rights_agent.schemas.retrieval import SearchTrace
+from music_rights_agent.schemas.retrieval import Hit, SearchTrace
 
 HERE = Path(__file__).parent
 CSV_PATH = HERE / "results" / "retrieval_eval.csv"
@@ -126,18 +126,38 @@ def run_case(trace: SearchTrace, case: Case, source_filter: str, pool: int) -> d
     return row
 
 
-def control(pipeline: RetrievalPipeline, cases: list[Case]) -> int:
-    """Searches whose depth-20 view, cut to the node's k, differs from a plain search."""
-    plain = RetrievalPipeline("off", "off")
-    wrong = 0
+TIE = 5e-3  # two identical calls differ by up to about 1.5e-3 in score (embedding endpoint)
+
+
+def same_result(a: list[Hit], b: list[Hit]) -> bool:
+    """The same chunks with scores that agree within TIE. The order may differ: chunks whose
+    scores are that close swap places between two identical calls (the embedding call and the
+    index are not exactly repeatable), so the order of near-ties says nothing about a stage."""
+    scores = {h.chunk_id: h.score for h in a}
+    return scores.keys() == {h.chunk_id for h in b} and all(
+        abs(scores[h.chunk_id] - h.score) <= TIE for h in b
+    )
+
+
+def control(
+    pipeline: RetrievalPipeline, cases: list[Case], plain: RetrievalPipeline | None = None
+) -> tuple[int, int]:
+    """(wrong, reordered): searches whose depth-20 view, cut to the node's k, has other chunks
+    or other scores than a plain search; and searches with the same result in another order
+    (near-ties, see `same_result`)."""
+    plain = plain or RetrievalPipeline("off", "off")
+    wrong = reordered = 0
     for case in cases:
         for source_filter in FILTERS:
             sources = case.sources if source_filter == "filtered" else None
             k = default_k(sources) if sources else K_UNFILTERED
             deep = pipeline.run(case.question, sources, k, CANDIDATE_DEPTH)[1].hits
             base = plain.run(case.question, sources, k)[1].hits
-            wrong += [h.chunk_id for h in deep] != [h.chunk_id for h in base]
-    return wrong
+            if not same_result(deep, base):
+                wrong += 1
+            elif [h.chunk_id for h in deep] != [h.chunk_id for h in base]:
+                reordered += 1
+    return wrong, reordered
 
 
 def datasets(
@@ -240,8 +260,9 @@ def main() -> None:
     pipeline = RetrievalPipeline.from_settings()
     pipeline.rewriter = Rewriter(cache)
     if args.control:
-        wrong = control(pipeline, cases)
-        print(f"control: {wrong} of {searches} searches differ from the plain search")
+        wrong, reordered = control(pipeline, cases)
+        print(f"control: {wrong} of {searches} searches differ from the plain search "
+              f"({reordered} more only swap near-tied chunks)")
         raise SystemExit(1 if wrong and settings.rerank == "off" else 0)
 
     pools, source_of = pool_by_source(settings.policies_dir), source_ids(settings.policies_dir)

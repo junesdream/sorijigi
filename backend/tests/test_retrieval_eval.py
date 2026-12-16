@@ -141,3 +141,53 @@ def test_a_second_acceptable_section_is_read_from_the_file(tmp_path, monkeypatch
     cases = rc.load_cases(POLICIES_DIR, ("h-ret",))
 
     assert cases[0].expected_sections == ("A", "B") and cases[0].expected_file == "suno_terms.md"
+
+
+class FakePipeline:
+    """A search stand-in: `answers` is a list of (chunk id, score) lists, one per call."""
+
+    def __init__(self, answers: list[list[tuple[str, float]]]) -> None:
+        self.answers = list(answers)
+
+    def run(self, query, sources, k=None, depth=None, keep_ranked=False):
+        found = self.answers.pop(0)
+        return [], trace([hit(i, "s", score) for i, score in found], [])
+
+
+def one_case() -> list[rc.Case]:
+    return [case()]
+
+
+def test_the_control_passes_when_the_depth_20_view_equals_the_plain_search() -> None:
+    deep = FakePipeline([[("a", 0.9)], [("b", 0.8)]])  # two modes
+    plain = FakePipeline([[("a", 0.9)], [("b", 0.8)]])
+
+    assert ev.control(deep, one_case(), plain) == (0, 0)
+
+
+def test_the_control_fails_when_the_deep_view_has_another_chunk() -> None:
+    deep = FakePipeline([[("a", 0.9)], [("b", 0.8)]])
+    plain = FakePipeline([[("x", 0.9)], [("b", 0.8)]])
+
+    assert ev.control(deep, one_case(), plain) == (1, 0)
+
+
+def test_the_control_fails_when_a_score_moves_more_than_a_tie() -> None:
+    deep = FakePipeline([[("a", 0.9)], [("b", 0.8)]])
+    plain = FakePipeline([[("a", 0.7)], [("b", 0.8)]])
+
+    assert ev.control(deep, one_case(), plain) == (1, 0)
+
+
+def test_the_control_accepts_the_score_noise_of_two_identical_calls() -> None:
+    deep = FakePipeline([[("a", 0.7260), ("b", 0.6819)], [("c", 0.5)]])
+    plain = FakePipeline([[("a", 0.7264), ("b", 0.6833)], [("c", 0.5)]])
+
+    assert ev.control(deep, one_case(), plain) == (0, 0)
+
+
+def test_the_control_counts_near_tied_chunks_in_another_order_as_a_reorder_not_an_error() -> None:
+    deep = FakePipeline([[("a", 0.63465), ("b", 0.63463)], [("c", 0.5)]])
+    plain = FakePipeline([[("b", 0.63461), ("a", 0.63464)], [("c", 0.5)]])
+
+    assert ev.control(deep, one_case(), plain) == (0, 1)

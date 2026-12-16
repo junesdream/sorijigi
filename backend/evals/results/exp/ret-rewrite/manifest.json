@@ -1,0 +1,182 @@
+{
+  "manifest_version": 1,
+  "run_id": "20261216T151225-rewrite-retrieval",
+  "started_at": "2026-12-16T14:50:58.382045Z",
+  "finished_at": "2026-12-16T15:12:25.429520Z",
+  "plan": {
+    "path": "docs/evaluation/retrieval_experiment_plan.md",
+    "sha256": "9d58510aff919dcd980c2a0d570a024875262528e06d03a8503a8149201a5fce"
+  },
+  "stage": "retrieval",
+  "variant": "rewrite",
+  "baseline_run_id": "20261216T142340-base-retrieval",
+  "note": "full experiment",
+  "code": {
+    "commit": "14cc99f80b4efc7c0b691d3338ed31e87197eb29",
+    "branch": "feat/retrieval-experiment",
+    "dirty": true,
+    "diff_sha256": null,
+    "uv_lock_sha256": "d8128dce7476c41c0de9e06487e1b8d1b3fa92311978368773eeab3b13f5cb82",
+    "python": "3.12.7",
+    "packages": {
+      "chromadb": "1.5.9",
+      "langchain": "1.5.2",
+      "langchain-core": "1.9.4",
+      "langchain-chroma": "1.2.0",
+      "langchain-openai": "1.8.5",
+      "langchain-text-splitters": "1.2.0",
+      "langgraph": "1.2.24",
+      "pydantic": "2.14.4",
+      "torch": "2.14.1",
+      "transformers": "5.24.1",
+      "langchain-experimental": "0.4.2",
+      "langchain-anthropic": "1.9.1",
+      "ragas": "0.4.4"
+    }
+  },
+  "datasets": [
+    {
+      "id": "p1",
+      "path": "backend/evals/retrieval_cases.json",
+      "sha256": "6f78ab2826bd940a5747b040081d7caa38e3304744c3c008422b0e5432c49a6a",
+      "n": 10,
+      "label_status": null,
+      "frozen": null
+    },
+    {
+      "id": "v2",
+      "path": "backend/evals/retrieval_cases_v2.json",
+      "sha256": "a5bab9d140c280d9fd76595d81956a3756bf5964acde24e130e32d10e9b2bc0f",
+      "n": 20,
+      "label_status": null,
+      "frozen": null
+    },
+    {
+      "id": "agent",
+      "path": "backend/evals/retrieval_cases_agent.json",
+      "sha256": "8f5ce90c028bc8bb57c102df3218cbb65c9b3706a927f40697e70de129d94e0e",
+      "n": 10,
+      "label_status": null,
+      "frozen": null
+    },
+    {
+      "id": "h-ret",
+      "path": "backend/evals/retrieval_cases_heldout.json",
+      "sha256": "5f340d5f8167043ec4383ab92b47de557e71c8a9071109cbb194b161d622a8f6",
+      "n": 51,
+      "label_status": null,
+      "frozen": true
+    }
+  ],
+  "index": {
+    "collection": "policies",
+    "chunking": "section",
+    "chunker": "",
+    "embedding_model": "openai/text-embedding-3-small",
+    "distance": "cosine",
+    "corpus_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "stored_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "chunk_count": 93,
+    "chunk_stats": {
+      "count": 93,
+      "chars_min": 125,
+      "chars_median": 598,
+      "chars_p90": 1927,
+      "chars_max": 3276,
+      "boundary_share": 0.0,
+      "sections_total": 93,
+      "sections_with_main_chunk": 93
+    },
+    "build_seconds": null
+  },
+  "retrieval": {
+    "modes": [
+      "filtered",
+      "unfiltered"
+    ],
+    "candidate_depth": 20,
+    "k_single_source": 4,
+    "k_per_source": 2,
+    "retrieval_mode": "agent",
+    "rerank": "off",
+    "rewrite": "llm"
+  },
+  "reranker": null,
+  "rewriter": {
+    "model": "openai/gpt-5-mini",
+    "provider": "openrouter",
+    "temperature": 0.0,
+    "prompt_sha256": "a65542b017be0e571371f0e7cc1e49b7c62a022eaf4a8ca68bce822386648832",
+    "cache": {
+      "path": "backend/evals/results/exp/rewrites.json",
+      "sha256": "95c0cdb11406e17cdd54734d47777338ff656b468535a9a63cf54129593e1847"
+    },
+    "calls": 182,
+    "cached": 0,
+    "tokens_in": 25749,
+    "tokens_out": 114120,
+    "failures": 0
+  },
+  "agent": null,
+  "judge": null,
+  "env": {
+    "os": "macOS-14.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "ram_gb": 8.0,
+    "idle_machine": null
+  },
+  "timing": {
+    "wall_seconds": 1286.78,
+    "stages": {
+      "search": {
+        "n": 182,
+        "p50_ms": 467.64,
+        "p95_ms": 1019.49
+      },
+      "rewrite": {
+        "n": 182,
+        "p50_ms": 6050.79,
+        "p95_ms": 10372.92
+      }
+    },
+    "per_check_seconds": null
+  },
+  "cost": {
+    "total_usd": 0.234677,
+    "nodes_without_cost": 0,
+    "tokens_in": null,
+    "tokens_out": null,
+    "local_cpu_seconds": null,
+    "peak_rss_mb": 209.1,
+    "note": "query embeddings are not included (a few cents at most)"
+  },
+  "outcome": {
+    "files": [
+      {
+        "path": "backend/evals/results/exp/ret-rewrite/retrieval_rows.csv",
+        "sha256": "07f8755f6a1b5c4ea53ea8f68cc08a63380f6eea1ba14f312c5624869f613c93"
+      }
+    ],
+    "errors": 0,
+    "timeouts": 0,
+    "stopped_checks": 0
+  },
+  "decision": {
+    "thresholds": {
+      "primary_gain_points": 8.0,
+      "sign_test_alpha": 0.05,
+      "max_file_hit3_loss_points": 3.0,
+      "max_added_p95_ms": 1000.0
+    },
+    "passed": false,
+    "live_app_ok": false,
+    "reasons": [
+      "primary h-ret file+section hit@3: 84.3 -> 84.3 (+0.0 points; 1 gains, 1 losses, sign test p=0.750)",
+      "primary fails: needs >= +8 points and p <= 0.05",
+      "file hit@3 on agent/filtered lost 10.0 points (limit 3)",
+      "file hit@3 on h-ret/unfiltered lost 11.8 points (limit 3)",
+      "added p95 latency per search: +10289 ms (budget 1000 ms): not for the live app"
+    ]
+  }
+}

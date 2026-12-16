@@ -3,8 +3,9 @@
 What was built for `retrieval_experiment_plan.md` (section 8) and how to use it. Nothing here
 changes the live app: with the defaults the search issues the same store calls as before
 (checked against the old `search_policy` on random fake stores), the live collection `policies`
-and its index hash are unchanged. A 10-question pilot of every variant has run (dev set only,
-`retrieval_pilot.md`); no full run yet.
+and its index hash are unchanged. A 10-question pilot of every variant (`retrieval_pilot.md`) and
+the full retrieval stage on the dev sets and the frozen H-ret have run (`retrieval_experiment_results.md`:
+no variant passed the gate; no end-to-end run). `evals/experiment_tables.py` prints the result tables.
 
 ## Switches
 
@@ -95,8 +96,9 @@ the judge in its own tasks), calls and tokens stay `null` ("not measured"), not 
 
 ## What is not covered yet
 
-- H-ret, H-agent and H-e2e are not written (`retrieval_cases.py` and `freeze.py` know their file
-  names; running them is refused until they exist and are frozen).
+- H-ret (51 questions) and H-e2e (7 cases) are written and frozen; H-agent is not written
+  (it needs the queries of a baseline end-to-end run on H-e2e, labelled by hand). No end-to-end or
+  RAGAS run of any variant has been made.
 - The pilot ran the reranker, the semantic chunker and the RAGAS calls once (10 questions per
   variant, 4 RAGAS samples). On this CPU the reranker takes about 37 s per search, too slow
   for live use; see `retrieval_pilot.md` for that and the corrected estimates.

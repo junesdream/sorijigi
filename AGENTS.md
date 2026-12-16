@@ -84,7 +84,8 @@ docs/             # design, evaluation, images
   (`policies__<name>`), the live `policies` is never touched. Extras: `rerank`, `chunk-semantic`,
   `ragas` (not in CI). Plan: `docs/evaluation/retrieval_experiment_plan.md`; harness, commands
   and differences from the plan: `docs/evaluation/retrieval_harness.md`.
-- Held-out sets run only after `evals/freeze.py write`; a run writes a manifest.
+- Held-out sets run only after `evals/freeze.py write`; a run writes a manifest. Result of the
+  full retrieval stage: `docs/evaluation/retrieval_experiment_results.md` (no variant passed).
 - `RERANK_MODEL` picks one of two pinned rerankers (the default is bge; Jina is non-commercial and
   runs its own code). Ambiguous held-out labels are skipped with `--exclusions <label sidecar>`.
 
