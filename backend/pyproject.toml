@@ -45,6 +45,14 @@ audio-build = ["pyarrow>=17"]
 audio-spike = ["librosa>=0.10"]
 audio-eval = ["matplotlib>=3.8"]  # evals/audio_eval.py draws a chart
 
+# Retrieval experiment (docs/evaluation/retrieval_experiment_plan.md): local and evals only, not
+# part of the core install or CI. `rerank`: RERANK=cross (BAAI/bge-reranker-v2-m3, pinned
+# revision, safetensors). `chunk-semantic`: CHUNKING=semantic (LangChain's SemanticChunker; the
+# package is marked as sunset by its maintainers). `ragas`: evals/ragas_eval.py.
+rerank = ["torch>=2.5", "transformers>=4.50"]
+chunk-semantic = ["langchain-experimental>=0.4"]
+ragas = ["ragas>=0.4,<1.0"]
+
 [project.scripts]
 music-rights-agent = "music_rights_agent.cli:main"
 

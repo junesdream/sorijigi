@@ -1,0 +1,52 @@
+{
+  "id": "h_udio_voice_clone_spotify_soundcloud",
+  "description": "DRAFT H-e2e. Udio, fully AI with a voice cloned from another person, monetized on Spotify and SoundCloud. Aimed at Udio 5.2 (impersonation, commercial exploitation), a section no retrieval label has used",
+  "input": {
+    "title": "Udio Cloned Voice",
+    "artist": "Test Artist",
+    "ai_tool": "udio",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "distributor": "none",
+    "is_remix": false,
+    "ai_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "human_parts": [],
+    "voice_clone_of_other_person": true,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "spotify",
+      "soundcloud"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "not_allowed",
+      "key_action": "Do not download or distribute Udio output; do not impersonate another person with Output",
+      "evidence_file": "udio_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "draft"
+    },
+    "spotify": {
+      "verdict": "not_allowed",
+      "key_action": "Get the impersonated artist's authorization or remove the vocals",
+      "evidence_file": "spotify_ai_protections_2025.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "draft"
+    },
+    "soundcloud": {
+      "verdict": "not_allowed",
+      "key_action": "Do not release cloned vocals without the artist's permission",
+      "evidence_file": "soundcloud_community_guidelines.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "draft"
+    }
+  }
+}

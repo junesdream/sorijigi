@@ -12,6 +12,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 ENV_FILE = ".env"  # relative to the working directory (backend/ when started from there)
 
 
+ANTHROPIC_KEY_PLACEHOLDER = "sk-ant-your-key-here"  # the value in .env.example
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ENV_FILE, env_file_encoding="utf-8", extra="ignore")
 
@@ -51,9 +54,21 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     # Judge of evals/judge.py (not the agent's model family, so it does not grade its own style).
     judge_model: str = "anthropic/claude-sonnet-5.5"
+    # The RAGAS judge (evals/ragas_eval.py): the Anthropic API directly (ANTHROPIC_API_KEY), the
+    # same model for every variant so scores stay comparable; recorded in the run manifest.
+    ragas_judge_model: str = "claude-haiku-5-5"
     # agent: the model writes its own search queries (search_policy tool). fixed: code runs two
     # fixed queries per check and puts the chunks in the prompt (one call, no tool). P8.4.
     retrieval_mode: Literal["agent", "fixed"] = "agent"
+    # Retrieval experiment (docs/evaluation/retrieval_experiment_plan.md). The defaults are the
+    # baseline and the live behaviour: no rewrite, no rerank, one chunk per "##" section in the
+    # collection `policies`. Every other chunking has its own collection (`policies__<name>`).
+    # rerank=cross: top-20 candidates, scored by a local cross-encoder (rag/rerank.py, lazy load).
+    # rewrite=llm: one LLM call rewrites each search query (rag/rewrite.py, REWRITE_MODEL).
+    rerank: Literal["off", "cross"] = "off"
+    rewrite: Literal["off", "llm"] = "off"
+    chunking: Literal["section", "overlap", "heading", "semantic"] = "section"
+    rewrite_model: str = "openai/gpt-5-mini"
     # Execution limits (per check node unless noted)
     max_cost_usd: float = 0.25  # per run: no further platform is checked once this is reached
     model_call_limit: int = 8
@@ -80,8 +95,18 @@ class Settings(BaseSettings):
 
         Also called by llm.get_llm(), because an eval script may switch the provider after the
         settings were built (assignment does not run the validators)."""
-        if self.agent_provider == "anthropic" and not self.anthropic_api_key:
+        if self.agent_provider == "anthropic" and not self.has_anthropic_key:
             raise ValueError("AGENT_PROVIDER=anthropic needs ANTHROPIC_API_KEY to be set")
+
+    def require_anthropic_key(self) -> None:
+        """For callers that use the Anthropic API whatever AGENT_PROVIDER says (RAGAS judge)."""
+        if not self.has_anthropic_key:
+            raise ValueError("this needs ANTHROPIC_API_KEY to be set (backend/.env)")
+
+    @property
+    def has_anthropic_key(self) -> bool:
+        """False for an empty key and for the placeholder copied from .env.example."""
+        return bool(self.anthropic_api_key) and self.anthropic_api_key != ANTHROPIC_KEY_PLACEHOLDER
 
     @property
     def cors_origin_list(self) -> list[str]:

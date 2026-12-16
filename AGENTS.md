@@ -77,6 +77,15 @@ docs/             # design, evaluation, images
   --extra audio-eval python evals/audio_eval.py` (needs the cached shard; CPU only, no LLM).
   Results: `docs/evaluation/audio_eval.md`. Re-run it after changing the model or the references.
 
+## Retrieval experiment (optional)
+
+- `RERANK=off|cross`, `REWRITE=off|llm`, `CHUNKING=section|overlap|heading|semantic`; the
+  defaults are the live behaviour. Another chunking has its own Chroma collection
+  (`policies__<name>`), the live `policies` is never touched. Extras: `rerank`, `chunk-semantic`,
+  `ragas` (not in CI). Plan: `docs/evaluation/retrieval_experiment_plan.md`; harness, commands
+  and differences from the plan: `docs/evaluation/retrieval_harness.md`.
+- Held-out sets run only after `evals/freeze.py write`; a run writes a manifest.
+
 ## Commands
 
 ```bash

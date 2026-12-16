@@ -8,6 +8,7 @@ from pathlib import Path
 
 from music_rights_agent.schemas.eval import EvalCase, FindingRecord
 from music_rights_agent.schemas.report import Finding
+from music_rights_agent.schemas.retrieval import SearchTrace
 from music_rights_agent.schemas.usage import NodeUsage
 
 
@@ -53,6 +54,7 @@ class CaseResult:
     usage: list[NodeUsage] = field(default_factory=list)  # per node, as reported by OpenRouter
     # check name -> its search_policy calls, in order (only filled with --verbose)
     searches: dict[str, list[SearchCall]] = field(default_factory=dict)
+    traces: list[SearchTrace] = field(default_factory=list)  # every search, always captured
 
 
 def _cost(cost: float | None) -> str:

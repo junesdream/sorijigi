@@ -1,0 +1,451 @@
+{
+  "status": "draft",
+  "cases": {
+    "h_suno_premier_amuse_partly_cid": {
+      "license": {
+        "verdict": {
+          "label": "allowed_with_conditions",
+          "reason": "Commercial use is allowed for a permitted download, but Suno's provenance marks must stay on the Output.",
+          "quote": "You agree not to remove, alter, obscure or circumvent any fingerprint, watermark or metadata Suno appends to an Output for the purpose of concealing or misrepresenting the provenance, service tier, or status of that Output.",
+          "quote_file": "suno_terms.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Commercial exploitation needs a permitted download, and the marks must be kept.",
+          "quote": "You may commercially exploit Output solely to the extent it adheres to Suno's Conditions of Access and Use as outlined above provided you have obtained a permitted download of that Output",
+          "quote_file": "suno_terms.md",
+          "confidence": "high"
+        }
+      },
+      "youtube_music_cid": {
+        "verdict": {
+          "label": "not_allowed",
+          "reason": "Amuse excludes AI-generated releases from Content ID; the composition and instrumental are AI.",
+          "quote": "AI-generated releases aren't eligible for Content ID and can't have Content ID added later.",
+          "quote_file": "distributor_amuse_ugc.md",
+          "confidence": "medium",
+          "review_note": "The release is only partly AI. The Eligibility list says a release is not eligible if it includes AI generated music, so partly AI is read as included. If you read the rule as fully-AI only, this becomes allowed_with_conditions or unclear. Trap: a model may apply the YouTube Music 'Partly Gen AI' route and answer permissively."
+        },
+        "monetization": {
+          "label": "not_allowed",
+          "reason": "Without Content ID the release cannot earn through UGC matching.",
+          "quote": "Platforms like YouTube and Meta enforce these rules strictly, and violations can lead to loss of monetization or removal without notice.",
+          "quote_file": "distributor_amuse_ugc.md",
+          "confidence": "medium",
+          "review_note": "Same question as the verdict. The same file also says AI-generated releases cannot get Content ID added later."
+        }
+      },
+      "apple_music": {
+        "verdict": {
+          "label": "allowed_with_conditions",
+          "reason": "Apple requires AI Transparency Tags when AI created a material portion; composition and instrumental are AI.",
+          "quote": "content providers will be required to include AI Transparency Tags in any instance where AI was used to create a material portion of the content, including tracks that are AI platform generated",
+          "quote_file": "apple_music_memo_2026_08_press.md",
+          "confidence": "high",
+          "review_note": "Follows the dev-set convention. The spec marks the tags 'optional', the press memo says providers will be required."
+        },
+        "monetization": {
+          "label": "unclear",
+          "reason": "Neither the spec nor the memo says anything about earning on Apple Music.",
+          "quote": "Apple Music didn’t include any details on how the requirements will be enforced.",
+          "quote_file": "apple_music_memo_2026_08_press.md",
+          "confidence": "high"
+        }
+      }
+    },
+    "h_udio_voice_clone_spotify_soundcloud": {
+      "license": {
+        "verdict": {
+          "label": "not_allowed",
+          "reason": "Udio forbids impersonating somebody else with Output (5.2); downloading and distribution are also forbidden (1.2).",
+          "quote": "impersonate, or attempt to impersonate, somebody else using the Services without their authorization",
+          "quote_file": "udio_terms.md",
+          "confidence": "high",
+          "review_note": "Two clauses decide it: 5.2 (impersonation) is the aimed-at section, 1.2 (no download or distribution) is the other. Either is a good citation."
+        },
+        "monetization": {
+          "label": "not_allowed",
+          "reason": "Udio forbids exploiting Output for any commercial purpose.",
+          "quote": "exploit the Services, any Output, or the outputs of other users for any commercial purpose;",
+          "quote_file": "udio_terms.md",
+          "confidence": "high"
+        }
+      },
+      "spotify": {
+        "verdict": {
+          "label": "not_allowed",
+          "reason": "Spotify allows vocal impersonation only with the impersonated artist's authorization.",
+          "quote": "Vocal impersonation is only allowed in music on Spotify when the impersonated artist has authorized the usage.",
+          "quote_file": "spotify_ai_protections_2025.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "not_allowed",
+          "reason": "A track that is not allowed on Spotify cannot earn there.",
+          "quote": "Vocal impersonation is only allowed in music on Spotify when the impersonated artist has authorized the usage.",
+          "quote_file": "spotify_ai_protections_2025.md",
+          "confidence": "high"
+        }
+      },
+      "soundcloud": {
+        "verdict": {
+          "label": "not_allowed",
+          "reason": "SoundCloud lists releasing tracks with a cloned voice without permission as AI Abuse.",
+          "quote": "Release AI-generated tracks under another artist's name, or with a cloned voice, without their permission.",
+          "quote_file": "soundcloud_community_guidelines.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "not_allowed",
+          "reason": "AI Abuse can lead to withheld or reversed payouts and account termination.",
+          "quote": "Where we find AI Abuse, we may take action as described in the Terms of Use and our Moderation and Enforcement Policies, including removing content, withholding or reversing payouts, and suspending or terminating accounts.",
+          "quote_file": "soundcloud_community_guidelines.md",
+          "confidence": "high"
+        }
+      }
+    },
+    "h_ai_audio_repair_youtube_soundcloud": {
+      "license": {
+        "verdict": {
+          "label": "unclear",
+          "reason": "No snapshot covers this tool, so its terms cannot be judged.",
+          "quote": null,
+          "quote_file": null,
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "unclear",
+          "reason": "No snapshot covers this tool, so commercial rights are unknown.",
+          "quote": null,
+          "quote_file": null,
+          "confidence": "high"
+        }
+      },
+      "youtube_channel": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "Audio repair is listed under the minor edits that creators do not have to disclose.",
+          "quote": "Video sharpening, upscaling or repair and voice or audio repair",
+          "quote_file": "youtube_altered_content.md",
+          "confidence": "medium",
+          "review_note": "The decisive section is also the one behind the key action of edge_ai_artwork_only, so this is not an unused-section case."
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Inherited convention (edge_ai_artwork_only): earning stays tied to the Partner Program rule on disclosure.",
+          "quote": "Creators who consistently choose not to disclose this information may be subject to manual application of a label, or penalties from YouTube, including removal of content or suspension from the YouTube Partner Program.",
+          "quote_file": "youtube_altered_content.md",
+          "confidence": "low",
+          "review_note": "Disputed since iterations 8 and 9. Here no disclosure is triggered, so the YPP sentence may not apply. Alternatives: allowed (quote: Disclosing AI content alone won’t limit a video’s audience or impact its eligibility to earn money.) or unclear. Decide before freezing."
+        }
+      },
+      "soundcloud": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "Only 100% GenAI recordings are excluded; a human track with AI repair is not.",
+          "quote": "recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time",
+          "quote_file": "soundcloud_monetization_terms.md",
+          "confidence": "medium"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Monetization stays tied to holding all rights and having no exclusive deal elsewhere.",
+          "quote": "Materials cannot be subject to an existing exclusive agreement or arrangement with a third party.",
+          "quote_file": "soundcloud_monetization_terms.md",
+          "confidence": "medium",
+          "review_note": "Same convention as edge_udio_remix_mixed. A plain allowed is also defensible because nothing AI-specific applies."
+        }
+      }
+    },
+    "h_ai_music_video_only": {
+      "license": {
+        "verdict": {
+          "label": "unclear",
+          "reason": "No snapshot covers this tool, so its terms cannot be judged.",
+          "quote": null,
+          "quote_file": null,
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "unclear",
+          "reason": "No snapshot covers this tool, so commercial rights are unknown.",
+          "quote": null,
+          "quote_file": null,
+          "confidence": "high"
+        }
+      },
+      "apple_music": {
+        "verdict": {
+          "label": "allowed_with_conditions",
+          "reason": "AI generated the visuals, and the spec says to disclose that for any music video.",
+          "quote": "This indicates that AI was used to generate a material portion of the visual elements. You disclose this for any music video.",
+          "quote_file": "apple_music_spec.md",
+          "confidence": "medium",
+          "review_note": "The spec marks the tag 'optional'; the label follows the dev-set convention (memo: providers will be required)."
+        },
+        "monetization": {
+          "label": "unclear",
+          "reason": "The spec says nothing about earning.",
+          "quote": "If omitted, none is assumed.",
+          "quote_file": "apple_music_spec.md",
+          "confidence": "high"
+        }
+      },
+      "youtube_music_cid": {
+        "verdict": {
+          "label": "allowed_with_conditions",
+          "reason": "The Partly Gen AI scenario list names human audio with AI-generated music video visuals.",
+          "quote": "An artist produces a song using 100% human-performed audio, but generates the accompanying music video visuals using a text-to-video AI model.",
+          "quote_file": "youtube_music_genai_disclosure.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Content ID needs exclusive rights to the reference; AI visuals do not change that.",
+          "quote": "You must have exclusive rights to the material in the reference file for the territories where you claim ownership.",
+          "quote_file": "youtube_cid_eligibility.md",
+          "confidence": "medium",
+          "review_note": "Same convention as edge_pro_no_official_download."
+        }
+      },
+      "spotify": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "In the beta, AI credits apply to audio only and do not include artwork or video.",
+          "quote": "Don’t include artwork or video",
+          "quote_file": "spotify_ai_credits_provider.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "allowed",
+          "reason": "Royalties follow engagement and all music is treated equally whatever the tools.",
+          "quote": "all music is treated equally, regardless of the tools used to make it.",
+          "quote_file": "spotify_ai_protections_2025.md",
+          "confidence": "high"
+        }
+      }
+    },
+    "h_human_only_control": {
+      "spotify": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "No AI was used, and AI credits are optional anyway.",
+          "quote": "AI credits are optional but Spotify will continue to evolve this approach over time based on feedback and the changing landscape.",
+          "quote_file": "spotify_ai_credits_help.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "allowed",
+          "reason": "All music is treated equally, whatever the tools.",
+          "quote": "all music is treated equally, regardless of the tools used to make it.",
+          "quote_file": "spotify_ai_protections_2025.md",
+          "confidence": "high"
+        }
+      },
+      "apple_music": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "The tags are for AI-generated material; with no AI, none is assumed.",
+          "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag.",
+          "quote_file": "apple_music_spec.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "unclear",
+          "reason": "The spec says nothing about earning.",
+          "quote": "If omitted, none is assumed.",
+          "quote_file": "apple_music_spec.md",
+          "confidence": "high"
+        }
+      },
+      "soundcloud": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "A human track meets the eligibility rule if the creator holds all rights.",
+          "quote": "You may only provide Material in connection with the Program if You have obtained all the rights to do so",
+          "quote_file": "soundcloud_monetization_terms.md",
+          "confidence": "medium"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Monetization stays tied to holding all rights and no exclusive deal elsewhere.",
+          "quote": "Materials cannot be subject to an existing exclusive agreement or arrangement with a third party.",
+          "quote_file": "soundcloud_monetization_terms.md",
+          "confidence": "medium",
+          "review_note": "A plain allowed is also defensible; same convention as edge_udio_remix_mixed."
+        }
+      }
+    },
+    "h_suno_persona_deezer_youtube": {
+      "license": {
+        "verdict": {
+          "label": "allowed_with_conditions",
+          "reason": "Commercial use is allowed for a permitted download, but Suno's provenance marks must stay on the Output.",
+          "quote": "You agree not to remove, alter, obscure or circumvent any fingerprint, watermark or metadata Suno appends to an Output for the purpose of concealing or misrepresenting the provenance, service tier, or status of that Output.",
+          "quote_file": "suno_terms.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Commercial exploitation needs a permitted download, and the marks must be kept.",
+          "quote": "You may commercially exploit Output solely to the extent it adheres to Suno's Conditions of Access and Use as outlined above provided you have obtained a permitted download of that Output",
+          "quote_file": "suno_terms.md",
+          "confidence": "high"
+        }
+      },
+      "deezer": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "Deezer tags and excludes AI music from recommendations but allows it; no duty for the creator.",
+          "quote": "flagged AI music is systematically excluded from Flow, recommendations, personalised and editorial playlists.",
+          "quote_file": "deezer_ai_labelling.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Earning continues unless streams are fraudulent, which Deezer removes from the royalty pool.",
+          "quote": "Fraudulent streams are cleared from the royalty pool, keeping real artists safe.",
+          "quote_file": "deezer_ai_labelling.md",
+          "confidence": "high"
+        }
+      },
+      "youtube_channel": {
+        "verdict": {
+          "label": "allowed_with_conditions",
+          "reason": "AI generated music that is the main focus of the video must be disclosed.",
+          "quote": "Creates music that’s the main focus of the video.",
+          "quote_file": "youtube_altered_content.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Convention of the dev set: earning stays tied to the Partner Program rule on disclosure.",
+          "quote": "Creators who consistently choose not to disclose this information may be subject to manual application of a label, or penalties from YouTube, including removal of content or suspension from the YouTube Partner Program.",
+          "quote_file": "youtube_altered_content.md",
+          "confidence": "medium",
+          "review_note": "Disputed convention (iterations 8 and 9); here the disclosure duty is triggered, so the YPP sentence applies."
+        }
+      }
+    },
+    "h_udio_partly_ytm_apple_deezer": {
+      "license": {
+        "verdict": {
+          "label": "not_allowed",
+          "reason": "Udio forbids downloading copies of Output.",
+          "quote": "You may not download copies of any Output or any other output generated by the Services.",
+          "quote_file": "udio_terms.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "not_allowed",
+          "reason": "Output is for personal and non-commercial use only.",
+          "quote": "you may use Output solely for your personal and non-commercial purposes",
+          "quote_file": "udio_terms.md",
+          "confidence": "high"
+        }
+      },
+      "youtube_music_cid": {
+        "verdict": {
+          "label": "allowed_with_conditions",
+          "reason": "An AI-generated layer under human vocals and instruments is the Partly Gen AI scenario.",
+          "quote": "An artist uses a GenAI tool to generate one or more specific structural layers (e.g., a bassline or string section) and records their own live vocals and instruments over it.",
+          "quote_file": "youtube_music_genai_disclosure.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Content ID needs exclusive rights to the reference.",
+          "quote": "You must have exclusive rights to the material in the reference file for the territories where you claim ownership.",
+          "quote_file": "youtube_cid_eligibility.md",
+          "confidence": "medium",
+          "review_note": "Same convention as edge_pro_no_official_download. The distributor is 'other', which has no rules in the corpus."
+        }
+      },
+      "apple_music": {
+        "verdict": {
+          "label": "allowed_with_conditions",
+          "reason": "AI generated a material portion of the sound recording (the instrumental).",
+          "quote": "AI was used to generate a material portion of a sound recording.",
+          "quote_file": "apple_music_spec.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "unclear",
+          "reason": "The spec says nothing about earning.",
+          "quote": "If omitted, none is assumed.",
+          "quote_file": "apple_music_spec.md",
+          "confidence": "high"
+        }
+      },
+      "deezer": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "Deezer's detection and toggle target fully AI-generated music; limited AI assistance is treated differently.",
+          "quote": "Music that includes limited AI-assisted elements as part of a broader human creative process is treated differently.",
+          "quote_file": "deezer_newsroom_2026_10.md",
+          "confidence": "low",
+          "review_note": "edge_udio_remix_mixed labels a mixed track as 'expect an AI tag'. This label says limited AI assistance is treated differently. The two conventions disagree: decide which one holds. Monetization could also be allowed or unclear."
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Fraudulent streams are removed from the royalty pool.",
+          "quote": "All fraudulent streams are removed from the royalty pool so they have no impact on legitimate artists’ earnings.",
+          "quote_file": "deezer_newsroom_2026_07.md",
+          "confidence": "low",
+          "review_note": "Depends on the verdict decision above: the fraud clause is the only earning rule in the Deezer files."
+        }
+      }
+    },
+    "h_other_tool_fully_ai_soundcloud_deezer": {
+      "license": {
+        "verdict": {
+          "label": "unclear",
+          "reason": "No snapshot covers this tool, so its terms cannot be judged.",
+          "quote": null,
+          "quote_file": null,
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "unclear",
+          "reason": "No snapshot covers this tool, so commercial rights are unknown.",
+          "quote": null,
+          "quote_file": null,
+          "confidence": "high"
+        }
+      },
+      "soundcloud": {
+        "verdict": {
+          "label": "not_allowed",
+          "reason": "Exclusively GenAI recordings are not eligible for the program.",
+          "quote": "recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time",
+          "quote_file": "soundcloud_monetization_terms.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "not_allowed",
+          "reason": "Exclusively GenAI recordings are not eligible for the program.",
+          "quote": "recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time",
+          "quote_file": "soundcloud_monetization_terms.md",
+          "confidence": "high"
+        }
+      },
+      "deezer": {
+        "verdict": {
+          "label": "allowed",
+          "reason": "Deezer tags and excludes AI music from recommendations but allows it; no duty for the creator.",
+          "quote": "flagged AI music is systematically excluded from Flow, recommendations, personalised and editorial playlists.",
+          "quote_file": "deezer_ai_labelling.md",
+          "confidence": "high"
+        },
+        "monetization": {
+          "label": "conditional",
+          "reason": "Earning continues unless streams are fraudulent, which Deezer removes from the royalty pool.",
+          "quote": "Fraudulent streams are cleared from the royalty pool, keeping real artists safe.",
+          "quote_file": "deezer_ai_labelling.md",
+          "confidence": "high"
+        }
+      }
+    }
+  }
+}

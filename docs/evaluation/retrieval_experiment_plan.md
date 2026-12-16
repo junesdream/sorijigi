@@ -406,6 +406,11 @@ Listed so the cost of the plan is visible; none of it is a product change.
 7. **Tests for the pure parts** (metrics, manifest, chunk-to-section mapping, the control that
    top-20 cut to 4 equals the baseline); the developer runs them.
 
+Status: items 1-7 are implemented, see `retrieval_harness.md` (switches, commands, the places
+where it differs from this plan). The held-out sets themselves are still to be written.
+The RAGAS judge was fixed afterwards: Claude Haiku (`claude-haiku-5-5`) on the Anthropic API,
+the same for every variant, its cost counted apart from OpenRouter.
+
 ## 9. Runtime and cost per variant
 
 Estimates, built from numbers that exist in this repo, with the derivation. They are replaced by

@@ -1,0 +1,95 @@
+# Retrieval experiment harness
+
+What was built for `retrieval_experiment_plan.md` (section 8) and how to use it. Nothing here
+changes the live app: with the defaults the search issues the same store calls as before
+(checked against the old `search_policy` on random fake stores), the live collection `policies`
+and its index hash are unchanged. No paid run has been made with the harness yet.
+
+## Switches
+
+| Setting (`.env`) | Flag (evals) | Values | Effect |
+|---|---|---|---|
+| `RERANK` | `--rerank` | `off` (default), `cross` | top 20 per source, ordered by `BAAI/bge-reranker-v2-m3` (local, pinned revision, safetensors, loaded at the first search), then the node's usual k per source. The reranker scores the question as asked, not the rewrite. |
+| `REWRITE` | `--rewrite` | `off` (default), `llm` | one call to `REWRITE_MODEL` (default `openai/gpt-5-mini`) per search; the prompt gets only the query and the source ids, a failed call falls back to the query and is recorded. |
+| `CHUNKING` | `--chunking` | `section` (default), `overlap`, `heading`, `semantic` | selects the collection: `policies` or `policies__<name>`, built from the raw markdown (`rag/chunking.py`). Chunk labels stay valid: `file`, parent `section`, `sections_touched`, `boundary`. |
+
+Extras (not in the core install or CI): `uv sync --extra rerank`, `--extra chunk-semantic`
+(`langchain-experimental`, which its maintainers have marked as sunset), `--extra ragas`
+(`ragas>=0.4,<1.0`: the metric classes used are deprecated in favour of
+`ragas.metrics.collections` and removed in 1.0).
+
+Build a variant index: `cd backend && uv run python -m music_rights_agent.rag.ingest --chunking
+heading` (the hash includes the chunker settings; `section` keeps today's hash).
+
+## Commands
+
+```bash
+cd backend
+# retrieval stage (embeddings only, plus rewrite calls with --rewrite llm)
+uv run python evals/retrieval_eval.py --dry-run                  # counts the work, calls nothing
+uv run python evals/retrieval_eval.py                            # baseline, same CSV as before
+uv run python evals/retrieval_eval.py --rerank cross --output-dir evals/results/runs/rerank
+uv run python evals/retrieval_eval.py --rewrite llm --rewrite-cache evals/results/rewrites.json
+uv run python evals/retrieval_eval.py --control                  # depth 20 cut to k == plain search
+uv run python evals/compare_retrieval.py <base dir> <variant dir> --write   # gate + decision
+
+# end-to-end stage (paid: the agent model)
+uv run python evals/run_cases.py --output r.json --search-log r_searches.json [--rerank cross]
+uv run python evals/safety_metrics.py r.json                     # false-permissive, evidence file
+uv run python evals/ragas_eval.py r.json r_searches.json --dry-run   # then without --dry-run
+#   add --price-in/--price-out (USD per million tokens) to get a dollar figure, see below
+
+# held-out sets (to be written): freeze once, before the first variant run
+uv run python evals/freeze.py write      # records SHA-256 in evals/heldout_freeze.json; commit it
+uv run python evals/freeze.py check
+```
+
+Every retrieval run writes `evals/results/runs/<run id>/` (or `--output-dir`): the rows
+(`retrieval_rows.csv`: legacy columns plus MRR over the ranked top 20, distinct-section hit@3,
+node recall, context size, pool > 4 stratum, per-stage ms), every search trace (`traces.json`)
+and `manifest.json`. The plain baseline run over the development sets also rewrites the tracked
+`retrieval_eval.csv` with its old columns. An end-to-end run with `--output` writes
+`<output>.manifest/manifest.json` next to the result file.
+
+## RAGAS judge
+
+`evals/ragas_eval.py` judges with **Claude Haiku (`claude-haiku-5-5`) on the Anthropic API
+directly** (`langchain-anthropic`, `ANTHROPIC_API_KEY` in `backend/.env`; `.env.example` has the
+placeholder `sk-ant-your-key-here`, which counts as "no key"). The model is the setting
+`RAGAS_JUDGE_MODEL`, not a flag, so every variant is judged by the same model; each `ragas` run
+records it (`judge.model`, `judge.provider`, ragas version, metrics, sample count) in its
+`manifest.json`, and a comparison of two variants should check that the two `judge.model` values
+are equal.
+
+Cost is counted apart from OpenRouter: the manifest's `cost.total_usd` is 0.0 for a RAGAS run
+(no OpenRouter call), and `judge` holds the calls and tokens the usage recorder saw. Anthropic
+reports tokens, not a cost, and the project never estimates one, so `judge.cost_usd` is empty
+unless you pass `--price-in` and `--price-out` (USD per million tokens, from Anthropic's price
+list); it is then marked as computed from those prices. If the recorder sees no call (RAGAS runs
+the judge in its own tasks), calls and tokens stay `null` ("not measured"), not zero.
+
+## Where the harness differs from the plan
+
+- **Latency stages:** the query embedding and the vector search are one Chroma call, so they are
+  reported together as `search_ms`; rewrite and rerank have their own stage.
+- **Baseline search time:** `retrieval_eval.py` always asks 20 candidates per source to get the
+  ranked list, so `search_ms` of `base` is for k = 20, not 4. The difference is small next to
+  the embedding call, but latency for the live app should be read from the pilot with the
+  settings of the live app (`search_policy`), not from these rows.
+- **Flags:** `--rerank/--rewrite/--chunking` (the names of the settings) instead of one
+  `--variant`.
+- **Gate and latency:** the plan says a variant above +1 s p95 is "still measured but marked not
+  for the live app". The gate implements that reading: latency sets `live_app_ok` and does not
+  block the end-to-end stage. Change `experiment_gate.py` if the other reading is wanted.
+- **RAGAS judge and cost:** Anthropic directly (not the OpenRouter `JUDGE_MODEL`), see above;
+  the plan's "existing judge model" and its cost per sample do not apply.
+
+## What is not covered yet
+
+- H-ret, H-agent and H-e2e are not written (`retrieval_cases.py` and `freeze.py` know their file
+  names; running them is refused until they exist and are frozen).
+- The reranker load, the semantic chunker and the RAGAS calls have only been read against the
+  installed package versions, not run: the first pilot run (10 questions) is their first test.
+- The tests in `backend/tests/` (chunking, pipeline, index naming and hash, metrics, safety
+  metrics, gate, freeze, manifest, search log, RAGAS samples) were written, not run, in this
+  step; the developer runs them.

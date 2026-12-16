@@ -11,7 +11,7 @@ from langchain_chroma import Chroma
 from music_rights_agent.config import get_settings
 from music_rights_agent.llm import get_embeddings
 
-COLLECTION = "policies"
+COLLECTION = "policies"  # the baseline (and live) collection: one chunk per "##" section
 # Cosine distance suits normalized text embeddings; it can only be set when a collection is created.
 DISTANCE_METADATA = {"hnsw:space": "cosine"}
 
@@ -36,13 +36,20 @@ def get_client() -> chromadb.ClientAPI:
         return _clients[path]
 
 
-def get_store(metadata: dict | None = None) -> Chroma:
-    """Open the collection. Pass `metadata` only when creating it (ingest after delete);
-    it is merged with the cosine distance setting. Without it, an existing collection is
-    opened as is."""
+def collection_name(chunking: str | None = None) -> str:
+    """`policies` for the baseline chunking, `policies__<chunking>` for every other one, so a
+    variant never touches the live index. Default: the CHUNKING setting."""
+    chunking = chunking or get_settings().chunking
+    return COLLECTION if chunking == "section" else f"{COLLECTION}__{chunking}"
+
+
+def get_store(metadata: dict | None = None, chunking: str | None = None) -> Chroma:
+    """Open the collection of `chunking` (default: the CHUNKING setting). Pass `metadata` only
+    when creating it (ingest after delete); it is merged with the cosine distance setting.
+    Without it, an existing collection is opened as is."""
     return Chroma(
         client=get_client(),
-        collection_name=COLLECTION,
+        collection_name=collection_name(chunking),
         embedding_function=get_embeddings(),
         collection_metadata={**DISTANCE_METADATA, **metadata} if metadata is not None else None,
     )
@@ -52,7 +59,9 @@ def get_chunk_texts(chunk_ids: list[str]) -> dict[str, str]:
     """Chunk text by chunk_id, read directly from the collection (no embedding call).
     Unknown ids are simply missing from the result."""
     unique_ids = list(dict.fromkeys(chunk_ids))
-    result = get_client().get_collection(COLLECTION).get(ids=unique_ids, include=["documents"])
+    result = (
+        get_client().get_collection(collection_name()).get(ids=unique_ids, include=["documents"])
+    )
     return dict(zip(result["ids"], result["documents"] or [], strict=True))
 
 
@@ -61,6 +70,8 @@ def get_chunk_metadata(chunk_ids: list[str]) -> dict[str, dict]:
     if not chunk_ids:
         return {}
     unique_ids = list(dict.fromkeys(chunk_ids))
-    result = get_client().get_collection(COLLECTION).get(ids=unique_ids, include=["metadatas"])
+    result = (
+        get_client().get_collection(collection_name()).get(ids=unique_ids, include=["metadatas"])
+    )
     metadatas = result["metadatas"] or []
     return {i: dict(m or {}) for i, m in zip(result["ids"], metadatas, strict=True)}
