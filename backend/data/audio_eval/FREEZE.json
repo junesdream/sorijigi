@@ -1,0 +1,50 @@
+{
+ "frozen": "2026-12-16",
+ "files": {
+  "manifest.json": "0d8f4b54aa4ede8d44b5dc4a4efb6df8bf70420bfca0bab412f332ebfe878470",
+  "cases.csv": "5a2611cf531a750efb8eb03cb71b11e3b4a62f72c9622c621e912a7db0dfb7b8",
+  "bars.json": "76716aac67c885fb0b1e7c39c0be1fb7eb5a1f54ceb7dc2a50202d0b583b0f74"
+ },
+ "code": {
+  "audio_set_bars.py": "0a19bb4306c31ed9bceb3497210b6dfb4d7ca4519555069525ee06e442d3ff5f",
+  "audio_set_build.py": "0419692e1177ae23575a1c77602e0cfd61408724eed61e9e53a6591251e9138d",
+  "audio_set_cases.py": "b8d5b74e3674e41ae6c881e9a501822b0652e58502cbf3d9ba2488c3504e45c3",
+  "audio_set_ccmixter.py": "35392659d4d5a519c8715207ecbef416e25e42dc32763b297c0ddd22e5c3b5fc",
+  "audio_set_fma.py": "dca7f9bf1e3789370af4fe38912b9c3957f50e4e90d8d44ada5fe92873955494",
+  "audio_set_schema.py": "ba6a51aa17e7aecfe6e9dacb87bd8667c31ad36fd82b0ae8e068a7f0ae6a9054",
+  "audio_set_suno.py": "600613a251c80ccbfb48bcc42a3c0609f15931a85cb58afaf7cc085581ef371d"
+ },
+ "audio_digest": "4d95fd6fd1746761a80d9f30d2bbd93f9b7bb94733b62b3289e033021a7e82ef",
+ "items": {
+  "fma/reference/heldout": 120,
+  "fma/query/heldout": 327,
+  "fma/distractor/heldout": 241,
+  "fma/query/dev": 177,
+  "fma/distractor/dev": 100,
+  "fma/reference/dev": 35,
+  "suno_cc/query/dev": 35,
+  "suno_cc/query/heldout": 97
+ },
+ "cases": {
+  "altered_copy/dev": 525,
+  "altered_copy/heldout": 1800,
+  "exact_copy/dev": 105,
+  "exact_copy/heldout": 360,
+  "f_ai/dev": 35,
+  "f_ai/heldout": 97,
+  "f_ai_codec/dev": 70,
+  "f_ai_codec/heldout": 194,
+  "f_human/dev": 312,
+  "f_human/heldout": 688,
+  "f_human_codec/dev": 150,
+  "f_human_codec/heldout": 150,
+  "mixed/dev": 70,
+  "mixed/heldout": 240,
+  "negative/dev": 177,
+  "negative/heldout": 319,
+  "negative_same_artist/heldout": 8,
+  "splice/dev": 35,
+  "splice/heldout": 120
+ },
+ "seed": 0
+}
