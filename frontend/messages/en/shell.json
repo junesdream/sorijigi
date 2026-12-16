@@ -1,0 +1,30 @@
+{
+  "tabTitle": "AI music release check",
+  "metaDescription": "Check music usage scenarios against curated policy documents. Informational only.",
+  "subtitle": "AI Music Rights & Release Compliance Agent",
+  "meaning": "keeper of sound",
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "catalog": "Catalog",
+    "history": "History",
+    "policies": "Policy watcher",
+    "help": "Help"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "footer": {
+    "notLegalAdvice": "Not legal advice",
+    "builtBy": "Built by <author>{name}</author>",
+    "reminder": "Findings are based on dated policy snapshots and must be reviewed by a human."
+  },
+  "pageTitle": {
+    "help": "Help",
+    "history": "History",
+    "catalog": "Catalog",
+    "policies": "Policy watcher",
+    "report": "Report",
+    "check": "Check"
+  }
+}

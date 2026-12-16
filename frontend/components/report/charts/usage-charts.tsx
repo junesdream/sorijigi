@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import {
@@ -13,25 +14,27 @@ type Measure = "seconds" | "costUsd";
 // One measure per chart (two scales never share an axis): time and cost per check. A check
 // without usage has no bar and shows "n/a" in the tooltip and the table.
 function UsageChart({
-  metrics, measure, title, description, series, tone, format, tickFormat, testId,
+  metrics, measure, title, description, series, ariaLabel, tone, format, tickFormat, testId,
 }: {
   metrics: CheckMetrics[];
   measure: Measure;
   title: string;
   description: string;
   series: string;
+  ariaLabel: string;
   tone: "time" | "cost";
   format: (value: number | null) => string;
   tickFormat: (value: number) => string;
   testId: string;
 }) {
+  const t = useTranslations("report.charts");
   return (
     <ChartCard
       testId={testId}
       title={title}
       description={description}
       chart={
-        <div role="img" aria-label={`Bar chart of the ${series.toLowerCase()} per check; the table has the numbers.`}>
+        <div role="img" aria-label={ariaLabel}>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={metrics} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={GRID_STROKE} />
@@ -68,8 +71,8 @@ function UsageChart({
       }
       table={
         <DataTable
-          headers={["Check", series]}
-          rows={metrics.map((m) => [m.name, format(m[measure]) || "n/a"])}
+          headers={[t("check"), series]}
+          rows={metrics.map((m) => [m.name, format(m[measure]) || t("na")])}
         />
       }
     />
@@ -77,18 +80,21 @@ function UsageChart({
 }
 
 export function UsageCharts({ metrics }: { metrics: CheckMetrics[] }) {
+  const t = useTranslations("report.charts");
   // The API sends a duration for every finished check; none at all means no usage is known.
   if (metrics.every((m) => m.seconds == null && m.costUsd == null)) return null;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <UsageChart
-        metrics={metrics} measure="seconds" title="Time per check" series="Time"
-        description="Seconds the model took." tone="time" format={(v) => formatDuration(v) || "n/a"}
+        metrics={metrics} measure="seconds" title={t("timeTitle")} series={t("timeSeries")}
+        description={t("timeDescription")} ariaLabel={t("timeAria")} tone="time"
+        format={(v) => formatDuration(v) || t("na")}
         tickFormat={(v) => `${v} s`} testId="time"
       />
       <UsageChart
-        metrics={metrics} measure="costUsd" title="Cost per check" series="Cost"
-        description="Model cost in US dollars." tone="cost" format={formatCost} tickFormat={formatCost} testId="cost"
+        metrics={metrics} measure="costUsd" title={t("costTitle")} series={t("costSeries")}
+        description={t("costDescription")} ariaLabel={t("costAria")} tone="cost"
+        format={(v) => (v == null ? t("na") : formatCost(v))} tickFormat={formatCost} testId="cost"
       />
     </div>
   );

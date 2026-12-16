@@ -1,0 +1,66 @@
+{
+  "aiTool": {"suno": "Suno", "udio": "Udio", "other": "Other AI tool", "none": "No AI tool"},
+  "plan": {"free": "Free", "pro": "Pro", "premier": "Premier", "unknown": "I don't know"},
+  "distributor": {"none": "None (I upload it myself)", "amuse": "Amuse", "other": "Another distributor"},
+  "part": {
+    "composition": "Composition",
+    "lyrics": "Lyrics",
+    "vocals": "Vocals",
+    "instrumental": "Instrumental",
+    "mixing_mastering": "Mixing & mastering",
+    "artwork": "Artwork",
+    "video": "Video"
+  },
+  "platform": {
+    "youtube_channel": "YouTube (channel)",
+    "youtube_music_cid": "YouTube Music / Content ID",
+    "spotify": "Spotify",
+    "apple_music": "Apple Music",
+    "deezer": "Deezer",
+    "soundcloud": "SoundCloud"
+  },
+  "platformShort": {
+    "youtube_channel": "YT channel",
+    "youtube_music_cid": "YT Music",
+    "spotify": "Spotify",
+    "apple_music": "Apple",
+    "deezer": "Deezer",
+    "soundcloud": "SoundCloud"
+  },
+  "verdict": {
+    "allowed": "Allowed",
+    "allowed_with_conditions": "Allowed with conditions",
+    "not_allowed": "Not allowed",
+    "unclear": "Unclear"
+  },
+  "monetization": {
+    "allowed": "Allowed",
+    "conditional": "Allowed with conditions",
+    "not_allowed": "Not allowed",
+    "unclear": "Unclear"
+  },
+  "reportStatus": {
+    "draft": "Draft",
+    "approved": "Approved",
+    "edited": "Edited by reviewer",
+    "rejected": "Rejected"
+  },
+  "runStatus": {
+    "created": "Queued",
+    "running": "Checking…",
+    "interrupted": "Stopped",
+    "review_required": "Waiting for review",
+    "done": "Done",
+    "error": "Error",
+    "rejected": "Rejected"
+  },
+  "snapshotStatus": {
+    "unchanged": "Unchanged",
+    "changed": "Changed",
+    "not_comparable": "Not comparable",
+    "error": "Error"
+  },
+  "topic": {"ai_disclosure": "AI disclosure", "monetization": "Monetization"},
+  "check": {"license": "AI tool license"},
+  "checkShort": {"license": "AI license"}
+}

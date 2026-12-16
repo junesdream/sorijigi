@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import {
   fetchRunHistory,
+  type HistoryProblem,
   type RunListData,
   type RunStatusValue,
 } from "@/lib/fetch-run-history";
@@ -17,15 +18,13 @@ type Query = { status: RunStatusValue | null; offset: number };
 // after the query changed again is dropped.
 export function useRunHistory() {
   const [query, setQuery] = useState<Query>({ status: null, offset: 0 });
-  const [answer, setAnswer] = useState<{ query: Query; page?: RunListData; error?: string } | null>(
-    null,
-  );
+  const [answer, setAnswer] = useState<{ query: Query; page?: RunListData; problem?: HistoryProblem } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     void fetchRunHistory(PAGE_SIZE, query.offset, query.status).then((result) => {
       if (cancelled) return;
-      setAnswer("error" in result ? { query, error: result.error } : { query, page: result.page });
+      setAnswer("problem" in result ? { query, problem: result.problem } : { query, page: result.page });
     });
     return () => {
       cancelled = true;
@@ -37,7 +36,7 @@ export function useRunHistory() {
     status: query.status,
     offset: query.offset,
     page: answer?.page ?? null,
-    error: loading ? null : (answer?.error ?? null),
+    problem: loading ? null : (answer?.problem ?? null),
     loading,
     setStatus: (status: RunStatusValue | null) => setQuery({ status, offset: 0 }),
     setOffset: (offset: number) => setQuery((q) => ({ ...q, offset })),

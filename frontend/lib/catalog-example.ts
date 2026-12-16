@@ -18,7 +18,11 @@ const COLUMNS: Column[] = [
   "notes",
 ];
 
-const ROWS: Partial<Record<Column, string>>[] = [
+// The notes are prose and come in the language of the page; titles, names and the values of the
+// other columns (the API's own) are the same everywhere.
+export type ExampleNotes = { first: string; third: string };
+
+const rows = (notes: ExampleNotes): Partial<Record<Column, string>>[] => [
   {
     title: "Midnight Drive",
     artist: "Nova Lane",
@@ -30,7 +34,7 @@ const ROWS: Partial<Record<Column, string>>[] = [
     human_parts: "lyrics|vocals",
     target_platforms: "spotify|youtube_channel",
     monetize: "true",
-    notes: "Lyrics and vocals are my own.",
+    notes: notes.first,
   },
   {
     title: "Glass Rain",
@@ -51,7 +55,7 @@ const ROWS: Partial<Record<Column, string>>[] = [
     human_parts: "composition|lyrics|vocals|instrumental",
     target_platforms: "soundcloud",
     monetize: "false",
-    notes: "Fully human track, for comparison.",
+    notes: notes.third,
   },
 ];
 
@@ -60,11 +64,16 @@ function cell(value: string | undefined): string {
   return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-export const EXAMPLE_CSV =
-  [COLUMNS.join(","), ...ROWS.map((row) => COLUMNS.map((c) => cell(row[c])).join(","))].join("\n") +
-  "\n";
+export function exampleCsv(notes: ExampleNotes): string {
+  return (
+    [COLUMNS.join(","), ...rows(notes).map((row) => COLUMNS.map((c) => cell(row[c])).join(","))]
+      .join("\n") + "\n"
+  );
+}
 
 export const EXAMPLE_CSV_FILENAME = "music-rights-catalog-example.csv";
 
 // A data URL works as a download link without any script.
-export const EXAMPLE_CSV_HREF = `data:text/csv;charset=utf-8,${encodeURIComponent(EXAMPLE_CSV)}`;
+export function exampleCsvHref(notes: ExampleNotes): string {
+  return `data:text/csv;charset=utf-8,${encodeURIComponent(exampleCsv(notes))}`;
+}

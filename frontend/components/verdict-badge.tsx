@@ -1,6 +1,8 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import type { components } from "@/lib/api-types";
-import { VERDICT_LABELS } from "@/lib/labels";
+import { useLabels } from "@/lib/use-labels";
 import { VERDICT_TONES } from "@/lib/verdict-tones";
 
 type Verdict = components["schemas"]["Verdict"];
@@ -20,9 +22,10 @@ const TONES: Partial<Record<Verdict, string>> = {
 };
 
 export function VerdictBadge({ verdict }: { verdict: Verdict }) {
+  const labels = useLabels();
   return (
     <Badge variant={VARIANTS[verdict]} className={TONES[verdict]}>
-      {VERDICT_LABELS[verdict]}
+      {labels.verdict(verdict)}
     </Badge>
   );
 }

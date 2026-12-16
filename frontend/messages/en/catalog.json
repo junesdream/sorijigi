@@ -1,0 +1,144 @@
+{
+  "select": {
+    "placeholder": "Select…"
+  },
+  "start": {
+    "advanced": "Advanced: upload a CSV"
+  },
+  "screen": {
+    "catalogId": "Catalog {id}",
+    "startNew": "Start a new catalog"
+  },
+  "loadError": {
+    "notFound": "Catalog not found.",
+    "failed": "Could not load the catalog (HTTP {status})."
+  },
+  "queue": {
+    "budget": "Stopped: the catalog budget or a rate limit is used up. The remaining tracks were not started.",
+    "stopped": "Stopped: {message}"
+  },
+  "problem": {
+    "rejected": "The catalog was rejected.",
+    "serverMessage": "Server message: {message}",
+    "tooLarge": "The file is too large. The limit is 128 KiB.",
+    "file": "File",
+    "row": "Row {row}"
+  },
+  "album": {
+    "form": {
+      "title": "Check an album",
+      "description": "Fill in what every track shares once, then add the tracks. Tick what was made with AI; everything not ticked counts as human, and a track with nothing ticked is checked as a fully human track. Up to {max} tracks.",
+      "tracksHeading": "Tracks",
+      "addTrack": "Add track",
+      "loadExample": "Load example album",
+      "submit": "Check album",
+      "creating": "Creating…",
+      "download": "Download as CSV",
+      "hint": "This creates the catalog. The checks start on the next screen."
+    },
+    "fields": {
+      "albumHeading": "Album",
+      "artist": "Artist",
+      "persona": "The artist is an AI persona",
+      "aiToolHeading": "AI tool and plan",
+      "aiTool": "AI tool",
+      "aiToolPlaceholder": "Choose a tool",
+      "toolName": "Name of the tool",
+      "plan": "Plan when the tracks were generated",
+      "officialDownload": "Downloaded officially from the tool?",
+      "download": {
+        "yes": "Yes, from the tool's own download",
+        "no": "No",
+        "unknown": "I don't know"
+      },
+      "platformsHeading": "Target platforms",
+      "platformsLegend": "Where will the album be released?",
+      "distributor": "Distributor (for Content ID)",
+      "monetize": "I want to earn money with this album"
+    },
+    "track": {
+      "heading": "Track {number}",
+      "remove": "Remove",
+      "removeLabel": "Remove track {number}",
+      "title": "Title",
+      "madeWithAi": "Made with AI (no tick = human)",
+      "parts": {
+        "composition": "Composition",
+        "instrumental": "Instrumental",
+        "vocals": "Vocals",
+        "lyrics": "Lyrics",
+        "mastering": "Mastering",
+        "artwork": "Artwork"
+      },
+      "voiceClone": "Voice cloned from a real person",
+      "different": "Different tool or plan for this track",
+      "toolOf": "AI tool of this track",
+      "planOf": "Plan of this track",
+      "toolName": "Name of the tool",
+      "same": "Same as the album"
+    },
+    "errors": {
+      "artistRequired": "Enter the artist.",
+      "aiToolRequired": "Choose the AI tool (or No AI tool).",
+      "platformRequired": "Choose at least one platform.",
+      "titleRequired": "Enter a title.",
+      "aiWithoutTool": "AI is ticked but no AI tool is chosen. Choose a tool for the album or for this track, or untick the AI parts.",
+      "toolNameRequired": "Name the other tool."
+    }
+  },
+  "upload": {
+    "title": "Upload a CSV",
+    "description": "Check a whole release at once: a CSV with one row per track, up to 20 tracks. The columns are the fields of the single-track form. Separate several values in one cell with <code>|</code>, for example <code>spotify|deezer</code>. The whole file is checked first; if one row is wrong, nothing is created.",
+    "fileLabel": "CSV file",
+    "selected": "Selected: {name} ({size})",
+    "remove": "Remove",
+    "create": "Create catalog",
+    "creating": "Creating…",
+    "example": "Download an example CSV",
+    "exampleNotes": {
+      "first": "Lyrics and vocals are my own.",
+      "third": "Fully human track, for comparison."
+    }
+  },
+  "controls": {
+    "totalCost": "Total cost: <b>{cost}</b> of {budget} budget",
+    "incomplete": "(incomplete)",
+    "costHelp": "Cost is what the AI answers cost. The budget is the most this catalog may spend: when it is used up, the remaining tracks are not checked.",
+    "counts": "{tracks, plural, one {# track} other {# tracks}} · {queued} to check · {waiting} waiting for review",
+    "stop": "Stop",
+    "newCatalog": "New catalog",
+    "checkAll": "Check all {count, plural, one {# track} other {# tracks}}",
+    "checkRemaining": "Check remaining {count, plural, one {# track} other {# tracks}}",
+    "running": "Checking the tracks one after another. You can leave this page open; Stop keeps the finished checks."
+  },
+  "table": {
+    "track": "Track",
+    "status": "Status",
+    "aiToolLicense": "AI tool license",
+    "cost": "Cost",
+    "run": "Run",
+    "notSelected": "Not selected for this track",
+    "noLicenseCheck": "No license check runs for a track without an AI tool",
+    "noAiTool": "No AI tool",
+    "pending": "Pending",
+    "checking": "Checking…",
+    "incomplete": "(incomplete)",
+    "review": "Review",
+    "open": "Open"
+  },
+  "bulk": {
+    "button": "Approve all clean tracks",
+    "looking": "Looking at the reports…",
+    "none": "No track qualifies. {waiting, plural, one {The # track waiting for review has} other {The # tracks waiting for review have}} a verdict other than allowed, a failed check, a license that blocks monetization or a platform that rules out earning money (or leaves it open): review them one by one.",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirmTitle": "Approve {count, plural, one {# track} other {# tracks}}?",
+    "confirmBody": "All checks of {count, plural, one {this track are} other {these tracks are}} allowed, none failed, the AI tool license does not block monetization and, where you want to earn money, no platform rules it out or leaves it open. Each gets the review comment “{comment}”.",
+    "confirmOthers": "The other {others, plural, one {# track} other {# tracks}} waiting for review {others, plural, one {stays} other {stay}} for individual review.",
+    "confirmButton": "Approve {count, plural, one {# track} other {# tracks}}",
+    "approving": "Approving {done} of {total}…",
+    "approved": "Approved {count, plural, one {# track} other {# tracks}}.",
+    "stopped": "Stopped: the tracks after this one were not approved.",
+    "comment": "Bulk approved: all checks allowed"
+  }
+}

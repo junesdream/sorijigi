@@ -27,6 +27,14 @@ the evidence.
   watcher cannot compare the Deezer newsroom pages on the live server (HTTP 403, cause unknown;
   see [Policy watcher](#policy-watcher); two Deezer snapshots disagree on a date, see
   [Policy snapshots](#policy-snapshots)).
+- **Languages (en, de, ko).** The German and Korean texts of the interface and of the fixed
+  notes are model-written and have not been reviewed by a native speaker. The model is asked to
+  write its findings and the AI disclosure in the run's language; code does not check that it
+  did (it checks quotes and downgrades only), so a finding can come back in English. Policy quotes
+  stay in the policy's language by design. Server error details (validation messages, the per-row
+  errors of a rejected CSV), the policy watcher's change summaries and the stream's error
+  message are English, shown behind a translated sentence. The evals run in English only; no
+  German or Korean case was measured. See [i18n.md](design/i18n.md).
 - **Human-in-the-loop effort.** A person reviews each report (approve, override or reject); a
   catalog of many tracks means many reviews (clean tracks can be approved in bulk, everything
   else needs a look).

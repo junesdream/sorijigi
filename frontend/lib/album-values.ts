@@ -12,13 +12,14 @@ export const MAX_ALBUM_TRACKS = 20;
 export type AlbumPart =
   | "composition" | "instrumental" | "vocals" | "lyrics" | "mastering" | "artwork";
 
-export const ALBUM_PARTS: { key: AlbumPart; label: string; parts: Schemas["Part"][] }[] = [
-  { key: "composition", label: "Composition", parts: ["composition"] },
-  { key: "instrumental", label: "Instrumental", parts: ["instrumental"] },
-  { key: "vocals", label: "Vocals", parts: ["vocals"] },
-  { key: "lyrics", label: "Lyrics", parts: ["lyrics"] },
-  { key: "mastering", label: "Mastering", parts: ["mixing_mastering"] },
-  { key: "artwork", label: "Artwork", parts: ["artwork"] },
+// The label of each tick is in messages (catalog.album.track.parts.<key>).
+export const ALBUM_PARTS: { key: AlbumPart; parts: Schemas["Part"][] }[] = [
+  { key: "composition", parts: ["composition"] },
+  { key: "instrumental", parts: ["instrumental"] },
+  { key: "vocals", parts: ["vocals"] },
+  { key: "lyrics", parts: ["lyrics"] },
+  { key: "mastering", parts: ["mixing_mastering"] },
+  { key: "artwork", parts: ["artwork"] },
 ];
 
 export type AlbumTrack = {

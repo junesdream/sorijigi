@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { Label } from "@/components/ui/label";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -19,6 +21,7 @@ export function AlbumSelect({
   placeholder?: string;
   invalid?: boolean;
 }) {
+  const t = useTranslations("catalog");
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <Label htmlFor={id} className={hideLabel ? "sr-only" : undefined}>
@@ -26,7 +29,7 @@ export function AlbumSelect({
       </Label>
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger id={id} className="w-full" aria-invalid={invalid || undefined}>
-          <SelectValue placeholder={placeholder ?? "Select…"} />
+          <SelectValue placeholder={placeholder ?? t("select.placeholder")} />
         </SelectTrigger>
         <SelectContent>
           {options.map((option) => (

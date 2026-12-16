@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
@@ -16,31 +16,37 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { useProblemText, type ApiProblem } from "@/lib/api-problem";
 import { rememberAudio } from "@/lib/audio-preview";
 import { submitAudioInfo } from "@/lib/submit-audio";
 import { submitTrack } from "@/lib/submit-track";
 import {
   clearTrackDraft, loadTrackDraft, saveTrackDraft, type AudioMeta,
 } from "@/lib/track-draft";
-import { EMPTY_VALUES, EXAMPLE_VALUES, type FormValues } from "@/lib/track-form-values";
+import {
+  EMPTY_VALUES, exampleValues, isExampleValues, type FormValues,
+} from "@/lib/track-form-values";
 import { useAudioMode } from "@/lib/use-audio-mode";
 import { Equalizer } from "@/components/equalizer";
+import { useRouter } from "@/i18n/navigation";
 
 // The form is a draft until it is sent: every change is kept in sessionStorage, so leaving the
 // page (or a reload) does not lose it, and it is cleared once the run exists. The audio file
 // cannot be kept, only its name and size, so the form asks for the file again.
 export function TrackForm() {
   const router = useRouter();
+  const t = useTranslations("trackForm");
+  const language = useLocale();
+  const problemText = useProblemText();
   // The gate renders this only in the browser, so reading the draft here cannot mismatch the
   // server HTML.
   const [draft] = useState(loadTrackDraft);
   const form = useForm<FormValues>({ defaultValues: draft?.values ?? EMPTY_VALUES });
-  const [alerts, setAlerts] = useState<string[]>([]);
+  // What the server said about the form as a whole (English), or a failed call (a problem).
+  const [alerts, setAlerts] = useState<(string | ApiProblem)[]>([]);
   // "Load example" puts made-up data in the form: say so until it is cleared or sent. A draft
   // that is still exactly the example (after a reload or coming back) keeps the notice.
-  const [example, setExample] = useState(
-    () => !!draft && JSON.stringify(draft.values) === JSON.stringify(EXAMPLE_VALUES),
-  );
+  const [example, setExample] = useState(() => !!draft && isExampleValues(draft.values));
   const [redirecting, setRedirecting] = useState(false);
   const audioMode = useAudioMode();
   const [audio, setAudio] = useState<File | null>(null);
@@ -78,7 +84,7 @@ export function TrackForm() {
   async function onSubmit(values: FormValues) {
     setAlerts([]);
     clearErrors();
-    const result = await submitTrack(values);
+    const result = await submitTrack(values, language);
     if (result.kind === "created") {
       clearTrackDraft(); // the run exists: sending the same form again would make a second one
       setRedirecting(true); // stay disabled until the next page has taken over
@@ -86,7 +92,7 @@ export function TrackForm() {
         // The run exists either way. If reading the file fails, the run page shows why and
         // lets the person try again; the file is kept in memory for its player.
         const sent = await submitAudioInfo(result.runId, audio);
-        rememberAudio(result.runId, audio, sent.kind === "error" ? sent.message : undefined);
+        rememberAudio(result.runId, audio, sent.kind === "error" ? sent.problem : undefined);
       }
       reset(EMPTY_VALUES);
       pickAudio(null);
@@ -99,7 +105,7 @@ export function TrackForm() {
       }
       setAlerts(result.otherErrors);
     } else {
-      setAlerts([result.message]);
+      setAlerts([result.problem]);
     }
   }
 
@@ -113,9 +119,13 @@ export function TrackForm() {
             {alerts.length > 0 && (
               <Alert variant="destructive">
                 <AlertDescription>
-                  {alerts.map((message) => (
-                    <p key={message}>{message}</p>
-                  ))}
+                  {alerts.map((alert) => {
+                    const message =
+                      typeof alert === "string"
+                        ? t("serverMessage", { message: alert })
+                        : problemText(alert);
+                    return <p key={message}>{message}</p>;
+                  })}
                 </AlertDescription>
               </Alert>
             )}
@@ -136,24 +146,24 @@ export function TrackForm() {
             {example && <ExampleNotice onClear={clearForm} disabled={busy} />}
             <div className="flex gap-3">
               <Button type="submit" disabled={busy}>
-                {busy ? <><Equalizer size="xs" />Submitting…</> : "Check track"}
+                {busy ? <><Equalizer size="xs" />{t("actions.submitting")}</> : t("actions.check")}
               </Button>
               <Button
                 type="button"
                 variant="outline"
                 disabled={busy}
                 onClick={() => {
-                  reset(EXAMPLE_VALUES);
+                  reset(exampleValues(t("example.notes")));
                   setExample(true);
                   setAlerts([]);
                 }}
               >
-                Load example
+                {t("actions.loadExample")}
               </Button>
               {/* while the example notice is shown, its button is the one "Clear form" */}
               {!example && (
                 <Button type="button" variant="ghost" disabled={busy} onClick={clearForm}>
-                  Clear form
+                  {t("actions.clear")}
                 </Button>
               )}
             </div>

@@ -1,7 +1,8 @@
 // Same rule as the backend (money.py): two decimals, up to four when two would hide a small
 // amount ($2.00, $0.25, $0.004; never "$0.00" for a limit that is not zero).
+// An unknown cost shows as a dash: a word ("n/a") would need a translation.
 export function formatCost(usd: number | null | undefined): string {
-  if (usd == null) return "n/a";
+  if (usd == null) return "–";
   const [whole, decimals = ""] = usd.toFixed(4).replace(/0+$/, "").split(".");
   return `$${whole}.${decimals.padEnd(2, "0")}`;
 }

@@ -1,0 +1,23 @@
+{
+  "screen": {
+    "noReportTitle": "No report yet",
+    "noReportBody": "This run has no report, so there is no check to show.",
+    "notFoundTitle": "Check not found",
+    "notFoundBody": "This report has no such check.",
+    "backToRun": "Back to the run",
+    "position": "Check {index} of {total}"
+  },
+  "nav": {
+    "label": "Checks",
+    "backToReport": "Back to report",
+    "previous": "Previous check:",
+    "next": "Next check:"
+  },
+  "checklist": {
+    "title": "To-do checklist",
+    "progress": "{done} of {total} done",
+    "empty": "No to-dos for this check.",
+    "actions": "Required actions",
+    "conditions": "Conditions for earning money"
+  }
+}

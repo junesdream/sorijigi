@@ -7,9 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  /* Geist has no Hangul: Noto Sans KR (lib/hangul-font.ts) takes any Korean text in every language. */
+  --font-sans: var(--font-sans), var(--font-noto-kr), sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-sans), var(--font-noto-kr), sans-serif;
   --color-neon-pink: var(--sw-pink);
   --color-neon-cyan: var(--sw-cyan);
   --color-neon-green: var(--sw-green);
@@ -63,6 +64,11 @@
   }
   html {
     @apply font-sans;
+  }
+  /* Korean pages: Noto Sans KR for everything, Latin letters included, so the text has one
+     voice; Geist stays the fallback (and the font of the other languages). */
+  html:lang(ko) {
+    font-family: var(--font-noto-kr), var(--font-sans), sans-serif;
   }
 }
 /* Print / "Save as PDF" of the final report: only the report, on white, no frames. */

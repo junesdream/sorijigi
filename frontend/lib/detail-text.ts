@@ -3,7 +3,8 @@ export function detailText(error: unknown, fallback: string): string {
   const detail = (error as { detail?: unknown } | undefined)?.detail;
   if (typeof detail === "string") return detail;
   if (Array.isArray(detail)) {
-    return detail.map((item: { msg?: string }) => item.msg ?? "invalid").join("; ");
+    const messages = detail.flatMap((item: { msg?: string }) => (item.msg ? [item.msg] : []));
+    return messages.join("; ") || fallback;
   }
   return fallback;
 }

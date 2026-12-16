@@ -1,5 +1,5 @@
 import type { components } from "@/lib/api-types";
-import { checkLabel, checkShortLabel } from "@/lib/labels";
+import type { Labels } from "@/lib/use-labels";
 
 type S = components["schemas"];
 
@@ -17,14 +17,16 @@ export type CheckMetrics = {
 
 const nodeOf = (check: S["CheckResult"]["check"]) => (check === "license" ? "license_check" : check);
 
-export function checkMetrics(report: S["Report"], usage: S["NodeUsage"][]): CheckMetrics[] {
+export function checkMetrics(
+  report: S["Report"], usage: S["NodeUsage"][], labels: Labels,
+): CheckMetrics[] {
   const byNode = new Map(usage.map((row) => [row.node, row]));
   return (report.checks ?? []).map((result) => {
     const row = byNode.get(nodeOf(result.check));
     return {
       check: result.check,
-      name: checkLabel(result.check),
-      shortName: checkShortLabel(result.check),
+      name: labels.check(result.check),
+      shortName: labels.checkShort(result.check),
       actions: result.obligations?.length ?? 0,
       conditions: result.monetization_conditions?.length ?? 0,
       seconds: row ? row.duration_s : null,

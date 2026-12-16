@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { BulkApprove } from "@/components/catalog/bulk-approve";
 import { CatalogControls } from "@/components/catalog/catalog-controls";
 import { CatalogTable } from "@/components/catalog/catalog-table";
@@ -12,6 +14,7 @@ import { Loading } from "@/components/equalizer";
 // The catalog page: the album form first (the CSV upload is folded away), then the overview with
 // the queue that checks every track.
 export function CatalogScreen({ initialId }: { initialId: string | null }) {
+  const t = useTranslations("catalog.screen");
   const catalog = useCatalog(initialId);
 
   if (!catalog.catalogId) return <CatalogStart onCreated={catalog.open} />;
@@ -22,7 +25,7 @@ export function CatalogScreen({ initialId }: { initialId: string | null }) {
         <AlertDescription className="flex flex-col items-start gap-3">
           <p>{catalog.loadError}</p>
           <Button variant="outline" size="sm" onClick={catalog.reset}>
-            Start a new catalog
+            {t("startNew")}
           </Button>
         </AlertDescription>
       </Alert>
@@ -34,7 +37,7 @@ export function CatalogScreen({ initialId }: { initialId: string | null }) {
   return (
     <div className="flex w-full flex-col gap-6">
       <p className="font-mono text-sm break-all text-muted-foreground">
-        Catalog {catalog.view.catalog_id}
+        {t("catalogId", { id: catalog.view.catalog_id })}
       </p>
       <CatalogControls
         view={catalog.view}

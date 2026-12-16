@@ -51,7 +51,9 @@ export const EMPTY_VALUES: FormValues = {
   notes: "",
 };
 
-export const EXAMPLE_VALUES: FormValues = {
+// The "Load example" data. The title and artist are made up and the same in every language; the
+// notes are a sentence in the page's language, so the caller passes them.
+export const exampleValues = (notes: string): FormValues => ({
   title: "Midnight Drive",
   artist: "Nova Lane",
   ai_tool: "suno",
@@ -66,8 +68,15 @@ export const EXAMPLE_VALUES: FormValues = {
   artist_is_ai_persona: false,
   target_platforms: [...PLATFORM_ORDER], // all six: the example shows the full report
   monetize: true,
-  notes: "Lyrics and vocals are my own.",
-};
+  notes,
+});
+
+// True for the example data (what a restored draft may still be): the notes are left out of the
+// comparison because they are in the language the example was loaded in.
+export function isExampleValues(values: FormValues): boolean {
+  const withoutNotes = (v: FormValues) => JSON.stringify({ ...v, notes: "" });
+  return withoutNotes(values) === withoutNotes(exampleValues(""));
+}
 
 const DOWNLOAD: Record<OfficialDownload, boolean | null> = { yes: true, no: false, unknown: null };
 

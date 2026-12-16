@@ -1,0 +1,75 @@
+{
+  "player": {
+    "unsupported": "Your browser cannot play this file."
+  },
+  "problem": {
+    "tooLarge": "The file is too large. The limit is 20 MB.",
+    "unsupportedFormat": "This file type is not supported. Please upload a WAV, FLAC or MP3 file.",
+    "lengthRange": "The track length is outside the allowed range.",
+    "lengthRangeDetail": "{detail}",
+    "unreadable": "The file could not be read. Try another file or export it again.",
+    "runFinished": "This run is already finished, so audio can no longer be added.",
+    "alreadyAnalysed": "This run already has an audio analysis.",
+    "busyIn": "Another track is being analysed. Please try again in {seconds, plural, one {# second} other {# seconds}}.",
+    "busy": "Another track is being analysed. Please try again shortly.",
+    "unavailable": "Audio analysis is not available on this server.",
+    "disabled": "Audio analysis is switched off on this server.",
+    "tooManyUploads": "Too many uploads. Please try again later.",
+    "tooManyUploadsDetail": "Too many uploads. {detail}",
+    "runNotFound": "Run not found."
+  },
+  "hint": {
+    "title": "Sounds similar to",
+    "description": "Style similarity, 0–1 (higher = more similar sound), compared with {count, plural, one {# licensed reference song} other {# licensed reference songs}}.",
+    "summary": {
+      "high": "Very similar sound – listen and compare before release.",
+      "medium": "Some resemblance in sound – the score alone cannot tell a shared style from an altered copy.",
+      "low": "No close match among the {count, plural, one {# reference} other {# references}} – this does not prove originality."
+    },
+    "band": {
+      "high": "high",
+      "medium": "medium",
+      "low": "low"
+    },
+    "bandLabel": "{band} style similarity {score}",
+    "evaluation": "Bands come from an evaluation with 130 altered copies and 47 unrelated tracks."
+  },
+  "file": {
+    "title": "Audio file",
+    "description": "Read from the uploaded file. The file itself is not stored.",
+    "rows": {
+      "format": "Format",
+      "length": "Length",
+      "sampleRate": "Sample rate",
+      "channels": "Channels",
+      "bitrate": "Bitrate",
+      "size": "Size",
+      "tagTitle": "Tag: title",
+      "tagArtist": "Tag: artist",
+      "tagAlbum": "Tag: album"
+    },
+    "mono": "mono",
+    "stereo": "stereo",
+    "playingPicked": "Playing the file you picked. It is not uploaded.",
+    "pickAgainHint": "The audio is not stored, so the player needs the file again. Pick it to play it here; it stays in this browser and is not uploaded.",
+    "pickAgainLabel": "Pick the audio file again to play it",
+    "differs": "This file has a different size than the one that was read ({size}), so it may be another file."
+  },
+  "upload": {
+    "fileLabel": "Audio file",
+    "full": {
+      "title": "Compare with licensed songs (optional)",
+      "description": "Optional. This does not change the verdicts. It shows which licensed reference songs sound similar, as a hint for you. WAV, FLAC or MP3, up to 20 MB. The audio is analysed in memory and not saved.",
+      "action": "Analyse audio",
+      "working": "Analysing…",
+      "busy": "Analysing audio… (first upload can take ~5 s)"
+    },
+    "light": {
+      "title": "Add the audio file (optional)",
+      "description": "Optional. This does not change the result. We show the file's length, format and tags in the report and let you play it here. The file is not saved. WAV, FLAC or MP3, up to 20 MB.",
+      "action": "Read audio",
+      "working": "Reading…",
+      "busy": "Reading audio…"
+    }
+  }
+}

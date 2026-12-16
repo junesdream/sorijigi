@@ -4,12 +4,10 @@ import { fetchRun } from "@/lib/fetch-run";
 import { blocksMonetization } from "@/lib/license-block";
 import { toDecision } from "@/lib/review-decision";
 import type { RunViewData } from "@/lib/run-steps";
-import { submitReview } from "@/lib/submit-review";
+import { submitReview, type ReviewProblem } from "@/lib/submit-review";
 
 type Report = components["schemas"]["Report"];
 type CheckResult = components["schemas"]["CheckResult"];
-
-export const BULK_COMMENT = "Bulk approved: all checks allowed";
 
 export type CleanTrack = { runId: string; title: string };
 
@@ -74,24 +72,26 @@ export async function findCleanTracks(
   return { clean, waiting: waiting.length };
 }
 
-export type BulkFailure = { title: string; message: string };
+// `problem` is data: the component turns it into text with `useReviewProblemText()`.
+export type BulkFailure = { title: string; problem: ReviewProblem };
 
-// One POST /runs/{id}/review per track: "approve" without overrides, the same call as the review
-// form makes. A track that is no longer waiting (409, for example reviewed in another tab) is
+// One POST /runs/{id}/review per track: "approve" without overrides and with `comment` (the
+// review comment, in the language of the page), the same call as the review form makes. A track that is no longer waiting (409, for example reviewed in another tab) is
 // listed and the rest goes on; any other error (rate limit, rejected access code, unreachable
 // API) stops the loop, and the tracks after it stay untouched.
 export async function approveTracks(
   tracks: CleanTrack[],
+  comment: string,
   onProgress: (done: number) => void,
 ): Promise<{ approved: number; failures: BulkFailure[]; stopped: boolean }> {
-  const decision = toDecision("approve", {}, BULK_COMMENT);
+  const decision = toDecision("approve", {}, comment);
   const failures: BulkFailure[] = [];
   let approved = 0;
   for (const [index, track] of tracks.entries()) {
     const result = await submitReview(track.runId, decision);
     if (result.kind === "done") approved += 1;
     else {
-      failures.push({ title: track.title, message: result.message });
+      failures.push({ title: track.title, problem: result.problem });
       if (!result.reload) {
         return { approved, failures, stopped: index < tracks.length - 1 };
       }

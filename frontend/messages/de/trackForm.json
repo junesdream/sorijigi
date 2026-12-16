@@ -1,0 +1,58 @@
+{
+  "info": {
+    "heading": "Titel",
+    "title": "Titel",
+    "artist": "Künstler",
+    "remix": "Dieser Titel ist ein Remix"
+  },
+  "aiTool": {
+    "heading": "KI-Tool und Tarif",
+    "tool": "KI-Tool",
+    "toolPlaceholder": "Wähle ein Tool",
+    "otherName": "Name des Tools",
+    "plan": "Tarif zum Zeitpunkt der Erzeugung des Titels",
+    "download": "Offiziell vom Tool heruntergeladen?",
+    "downloadYes": "Ja, über den eigenen Download des Tools",
+    "downloadNo": "Nein",
+    "downloadUnknown": "Weiß ich nicht"
+  },
+  "parts": {
+    "heading": "KI- und menschliche Anteile",
+    "noAiTool": "Kein KI-Tool: Es gibt keine KI-generierten Anteile.",
+    "generated": "Von KI erzeugt",
+    "human": "Von einem Menschen gemacht"
+  },
+  "persona": {
+    "heading": "Stimme und Persona",
+    "voiceClone": "Eine Stimme wurde von einer anderen realen Person geklont",
+    "aiPersona": "Der Künstler ist eine KI-Persona"
+  },
+  "platforms": {
+    "heading": "Zielplattformen",
+    "where": "Wo soll er veröffentlicht werden?",
+    "distributor": "Vertrieb (für Content ID)",
+    "monetize": "Ich möchte mit diesem Titel Geld verdienen"
+  },
+  "notes": {
+    "label": "Anmerkungen (optional)",
+    "remaining": "{count, plural, one {noch {count} Zeichen} other {noch {count} Zeichen}}"
+  },
+  "audio": {
+    "label": "Audiodatei (optional)",
+    "description": "Optional. Das ändert das Ergebnis nicht. Wir zeigen Länge, Format und Tags der Datei im Bericht und lassen dich sie abspielen. Die Datei wird nicht gespeichert. WAV, FLAC oder MP3, bis 20 MB.",
+    "draftNote": "Dein gespeicherter Entwurf enthielt „{name}“ ({size}). Ein Entwurf behält die Datei nicht: Wähle sie noch einmal aus, um sie einzubeziehen."
+  },
+  "example": {
+    "title": "Das sind Beispieldaten",
+    "body": "Es ist nicht dein Titel. Leere das Formular, bevor du deinen eigenen Titel prüfst.",
+    "notes": "Text und Gesang sind von mir selbst."
+  },
+  "actions": {
+    "check": "Titel prüfen",
+    "submitting": "Wird gesendet…",
+    "loadExample": "Beispiel laden",
+    "clear": "Formular leeren"
+  },
+  "selectPlaceholder": "Auswählen…",
+  "serverMessage": "Meldung des Servers: {message}"
+}

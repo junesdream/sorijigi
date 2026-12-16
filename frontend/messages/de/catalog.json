@@ -1,0 +1,144 @@
+{
+  "select": {
+    "placeholder": "Auswählen…"
+  },
+  "start": {
+    "advanced": "Erweitert: CSV hochladen"
+  },
+  "screen": {
+    "catalogId": "Katalog {id}",
+    "startNew": "Neuen Katalog beginnen"
+  },
+  "loadError": {
+    "notFound": "Katalog nicht gefunden.",
+    "failed": "Der Katalog konnte nicht geladen werden (HTTP {status})."
+  },
+  "queue": {
+    "budget": "Gestoppt: Das Budget des Katalogs oder ein Anfragelimit ist aufgebraucht. Die übrigen Titel wurden nicht gestartet.",
+    "stopped": "Gestoppt: {message}"
+  },
+  "problem": {
+    "rejected": "Der Katalog wurde abgelehnt.",
+    "serverMessage": "Meldung des Servers: {message}",
+    "tooLarge": "Die Datei ist zu groß. Das Limit liegt bei 128 KiB.",
+    "file": "Datei",
+    "row": "Zeile {row}"
+  },
+  "album": {
+    "form": {
+      "title": "Album prüfen",
+      "description": "Trage einmal ein, was alle Titel gemeinsam haben, und füge dann die Titel hinzu. Hake an, was mit KI entstanden ist; alles ohne Haken gilt als von einem Menschen gemacht, und ein Titel ohne Haken wird als vollständig menschlicher Titel geprüft. Bis zu {max} Titel.",
+      "tracksHeading": "Titel",
+      "addTrack": "Titel hinzufügen",
+      "loadExample": "Beispielalbum laden",
+      "submit": "Album prüfen",
+      "creating": "Wird erstellt…",
+      "download": "Als CSV herunterladen",
+      "hint": "Dadurch wird der Katalog erstellt. Die Prüfungen starten auf dem nächsten Bildschirm."
+    },
+    "fields": {
+      "albumHeading": "Album",
+      "artist": "Künstler",
+      "persona": "Der Künstler ist eine KI-Persona",
+      "aiToolHeading": "KI-Tool und Tarif",
+      "aiTool": "KI-Tool",
+      "aiToolPlaceholder": "Wähle ein Tool",
+      "toolName": "Name des Tools",
+      "plan": "Tarif zum Zeitpunkt der Erzeugung der Titel",
+      "officialDownload": "Offiziell vom Tool heruntergeladen?",
+      "download": {
+        "yes": "Ja, über den eigenen Download des Tools",
+        "no": "Nein",
+        "unknown": "Weiß ich nicht"
+      },
+      "platformsHeading": "Zielplattformen",
+      "platformsLegend": "Wo soll das Album veröffentlicht werden?",
+      "distributor": "Vertrieb (für Content ID)",
+      "monetize": "Ich möchte mit diesem Album Geld verdienen"
+    },
+    "track": {
+      "heading": "Titel {number}",
+      "remove": "Entfernen",
+      "removeLabel": "Titel {number} entfernen",
+      "title": "Titel",
+      "madeWithAi": "Mit KI erstellt (kein Haken = von einem Menschen)",
+      "parts": {
+        "composition": "Komposition",
+        "instrumental": "Instrumental",
+        "vocals": "Gesang",
+        "lyrics": "Songtext",
+        "mastering": "Mastering",
+        "artwork": "Artwork"
+      },
+      "voiceClone": "Stimme von einer realen Person geklont",
+      "different": "Anderes Tool oder anderer Tarif für diesen Titel",
+      "toolOf": "KI-Tool dieses Titels",
+      "planOf": "Tarif dieses Titels",
+      "toolName": "Name des Tools",
+      "same": "Wie beim Album"
+    },
+    "errors": {
+      "artistRequired": "Gib den Künstler an.",
+      "aiToolRequired": "Wähle das KI-Tool (oder „Kein KI-Tool“).",
+      "platformRequired": "Wähle mindestens eine Plattform.",
+      "titleRequired": "Gib einen Titel ein.",
+      "aiWithoutTool": "KI ist angehakt, aber es ist kein KI-Tool gewählt. Wähle ein Tool für das Album oder für diesen Titel oder entferne die Haken bei den KI-Anteilen.",
+      "toolNameRequired": "Gib den Namen des anderen Tools an."
+    }
+  },
+  "upload": {
+    "title": "CSV hochladen",
+    "description": "Prüfe eine ganze Veröffentlichung auf einmal: eine CSV-Datei mit einer Zeile pro Titel, bis zu 20 Titel. Die Spalten sind die Felder des Formulars für einen einzelnen Titel. Trenne mehrere Werte in einer Zelle mit <code>|</code>, zum Beispiel <code>spotify|deezer</code>. Die ganze Datei wird zuerst geprüft; ist eine Zeile fehlerhaft, wird nichts erstellt.",
+    "fileLabel": "CSV-Datei",
+    "selected": "Ausgewählt: {name} ({size})",
+    "remove": "Entfernen",
+    "create": "Katalog erstellen",
+    "creating": "Wird erstellt…",
+    "example": "Beispiel-CSV herunterladen",
+    "exampleNotes": {
+      "first": "Text und Gesang sind von mir selbst.",
+      "third": "Komplett menschlicher Titel, zum Vergleich."
+    }
+  },
+  "controls": {
+    "totalCost": "Gesamtkosten: <b>{cost}</b> von {budget} Budget",
+    "incomplete": "(unvollständig)",
+    "costHelp": "Die Kosten sind das, was die KI-Antworten kosten. Das Budget ist der Höchstbetrag, den dieser Katalog ausgeben darf: Ist es aufgebraucht, werden die übrigen Titel nicht geprüft.",
+    "counts": "{tracks} Titel · {queued} zu prüfen · {waiting} warten auf die Prüfung durch einen Menschen",
+    "stop": "Stopp",
+    "newCatalog": "Neuer Katalog",
+    "checkAll": "{count, plural, one {Den Titel prüfen} other {Alle # Titel prüfen}}",
+    "checkRemaining": "{count, plural, one {Den verbleibenden Titel prüfen} other {Die verbleibenden # Titel prüfen}}",
+    "running": "Die Titel werden nacheinander geprüft. Du kannst diese Seite geöffnet lassen; „Stopp“ behält die abgeschlossenen Prüfungen."
+  },
+  "table": {
+    "track": "Titel",
+    "status": "Status",
+    "aiToolLicense": "Lizenz des KI-Tools",
+    "cost": "Kosten",
+    "run": "Durchlauf",
+    "notSelected": "Für diesen Titel nicht ausgewählt",
+    "noLicenseCheck": "Für einen Titel ohne KI-Tool läuft keine Lizenzprüfung",
+    "noAiTool": "Kein KI-Tool",
+    "pending": "Ausstehend",
+    "checking": "Wird geprüft …",
+    "incomplete": "(unvollständig)",
+    "review": "Prüfen",
+    "open": "Öffnen"
+  },
+  "bulk": {
+    "button": "Alle unauffälligen Titel freigeben",
+    "looking": "Berichte werden angesehen …",
+    "none": "Kein Titel kommt infrage. {waiting, plural, one {Der # Titel, der auf die Prüfung wartet, hat} other {Die # Titel, die auf die Prüfung warten, haben}} ein anderes Ergebnis als „Erlaubt“, eine fehlgeschlagene Prüfung, eine Lizenz, die die Monetarisierung blockiert, oder eine Plattform, die das Geldverdienen ausschließt (oder offenlässt): Prüfe sie einzeln.",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "confirmTitle": "{count, plural, one {# Titel} other {# Titel}} freigeben?",
+    "confirmBody": "Alle Prüfungen {count, plural, one {dieses Titels sind} other {dieser Titel sind}} erlaubt, keine ist fehlgeschlagen, die Lizenz des KI-Tools blockiert die Monetarisierung nicht und, wenn du Geld verdienen möchtest, schließt keine Plattform es aus oder lässt es offen. Jeder Titel erhält den Prüfkommentar „{comment}“.",
+    "confirmOthers": "{others, plural, one {Der andere # Titel, der auf die Prüfung wartet, bleibt} other {Die anderen # Titel, die auf die Prüfung warten, bleiben}} für die einzelne Prüfung.",
+    "confirmButton": "{count, plural, one {# Titel} other {# Titel}} freigeben",
+    "approving": "{done} von {total} werden freigegeben …",
+    "approved": "{count, plural, one {# Titel} other {# Titel}} freigegeben.",
+    "stopped": "Gestoppt: Die Titel nach diesem wurden nicht freigegeben.",
+    "comment": "Sammelfreigabe: alle Prüfungen erlaubt"
+  }
+}

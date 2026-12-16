@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
 import { AudioFileCard } from "@/components/audio/audio-file-card";
@@ -17,11 +17,12 @@ import { StepTimeline } from "@/components/run/step-timeline";
 import { UploadPackSection } from "@/components/upload-pack/upload-pack-section";
 import { Badge } from "@/components/ui/badge";
 import { APP_FULL_NAME } from "@/lib/brand";
+import { Link } from "@/i18n/navigation";
 import { NARROW } from "@/lib/layout";
-import { runStatusBadge } from "@/lib/labels";
 import { totalCost } from "@/lib/run-steps";
 import { recallAudio } from "@/lib/audio-preview";
 import { useAudioMode } from "@/lib/use-audio-mode";
+import { useLabels } from "@/lib/use-labels";
 import { useRun } from "@/lib/use-run";
 import { Equalizer, Loading } from "@/components/equalizer";
 
@@ -31,11 +32,14 @@ const WIDE_GRID = "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start";
 export function RunScreen({ runId }: { runId: string }) {
   const { view, steps, streaming, error, stop, resume, reload, retry } = useRun(runId);
   const audioMode = useAudioMode(); // only the upload card depends on it
+  const t = useTranslations("run.header");
+  const reportTitle = useTranslations("shell.pageTitle")("report");
+  const labels = useLabels();
 
   const title = view?.input.title;
   useEffect(() => {
-    if (title) document.title = `Report · ${title} · ${APP_FULL_NAME}`;
-  }, [title]);
+    if (title) document.title = `${reportTitle} · ${title} · ${APP_FULL_NAME}`;
+  }, [title, reportTitle]);
 
   if (!view) {
     return error ? (
@@ -48,7 +52,7 @@ export function RunScreen({ runId }: { runId: string }) {
   const hasReport = !!view.report;
   const status = streaming ? "running" : view.status;
   // Resume after a stop, a failed run, or a stream that broke before the run could continue.
-  const badge = runStatusBadge(status, view.report?.status);
+  const badge = labels.runStatus(status, view.report?.status);
   // The upload pack exists only after a human approved the report (the API refuses otherwise).
   const canPack = view.status === "done" && !streaming && !!view.report && view.report.status !== "rejected";
   // Full mode adds the similarity result, light mode the file's properties, once each.
@@ -61,14 +65,14 @@ export function RunScreen({ runId }: { runId: string }) {
     <div className="flex w-full flex-col items-center gap-6 print:block">
       <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 print:hidden">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-sm break-all text-muted-foreground">Run {runId}</span>
+          <span className="font-mono text-sm break-all text-muted-foreground">{t("runLabel", { id: runId })}</span>
           <Badge variant={badge.variant} data-testid="run-status">
             {status === "running" && <Equalizer size="xs" />}
             {badge.label}
           </Badge>
         </div>
         <Link href="/" className="rounded text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-          New check
+          {t("newCheck")}
         </Link>
       </div>
       {view.needs_recheck && <RecheckBanner reasons={view.recheck_reasons ?? []} />}

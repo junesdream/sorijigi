@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Controller, useFormContext } from "react-hook-form";
 
 import { FieldError } from "@/components/track-form/field-error";
@@ -19,6 +20,7 @@ export function SelectField({
   options: { value: string; label: string }[];
   placeholder?: string;
 }) {
+  const t = useTranslations("trackForm");
   const { control } = useFormContext<FormValues>();
   return (
     <div className="flex flex-col gap-2">
@@ -29,7 +31,7 @@ export function SelectField({
         render={({ field }) => (
           <Select value={field.value} onValueChange={field.onChange}>
             <SelectTrigger id={name} className="w-full">
-              <SelectValue placeholder={placeholder ?? "Select…"} />
+              <SelectValue placeholder={placeholder ?? t("selectPlaceholder")} />
             </SelectTrigger>
             <SelectContent>
               {options.map((option) => (

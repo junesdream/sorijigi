@@ -47,6 +47,13 @@ docs/             # design, evaluation, images
 - Next.js (App Router, TypeScript, Tailwind, shadcn/ui) in `frontend/`; no `src/` dir. Folders:
   `app/` routes, `components/` (`ui/` = shadcn), `lib/` (API client, access code, utils).
 - The Next.js version has breaking changes: read `frontend/node_modules/next/dist/docs/` first.
+- Three languages (en default, de, ko) with next-intl: routes are under `app/[locale]/`, every
+  text is in `messages/<locale>/<namespace>.json` (no English in JSX, `aria-label`, `title`,
+  `document.title`), internal links and routers come from `@/i18n/navigation`, enum labels from
+  `useLabels()`, API failures are data (`ApiProblem`, `useProblemText()`). A text added to
+  English needs de and ko with the same `{placeholders}` (`e2e/i18n-messages.spec.ts`). The
+  backend takes `language` in the run request; policy quotes stay in the original and evals stay
+  English. Details and glossary: `docs/design/i18n.md`.
 - API types are generated, never hand-written: with the backend running, `npm run gen:api`
   rewrites `lib/api-types.ts` from `http://localhost:8000/openapi.json`. Commit the result (the
   Vercel build must not need the backend). Re-run it whenever the backend schema changes.

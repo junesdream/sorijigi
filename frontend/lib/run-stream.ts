@@ -3,6 +3,7 @@ import { fetchEventSource } from "@microsoft/fetch-event-source";
 import { getAccessCode, rejectAccessCode } from "@/lib/access-code";
 import { ACCESS_CODE_HEADER, API_URL } from "@/lib/api";
 import type { components } from "@/lib/api-types";
+import { problemFromStatus, UNREACHABLE, type ApiProblem } from "@/lib/api-problem";
 
 type Events = components["schemas"]["RunStreamEvents"];
 
@@ -21,20 +22,13 @@ const EVENT_NAMES: Record<keyof Events, true> = {
 export type StreamOutcome =
   | { kind: "closed" } // the server ended the stream
   | { kind: "aborted" } // we stopped it
-  | { kind: "failed"; message: string; status?: number }; // no status = network error
+  | { kind: "failed"; problem: ApiProblem; status?: number }; // no status = network error
 
 class StreamClosed extends Error {}
 class StreamFailed extends Error {
-  constructor(message: string, readonly status: number) {
-    super(message);
+  constructor(readonly status: number) {
+    super(`HTTP ${status}`); // for logs, never shown
   }
-}
-
-function httpMessage(status: number): string {
-  if (status === 401) return "The access code was rejected.";
-  if (status === 404) return "Unknown run.";
-  if (status === 409) return "This run is already streaming (another tab or request).";
-  return `The stream could not be opened (HTTP ${status}).`;
 }
 
 // One stream of one run. Never retries on its own: a closed or broken stream ends here and the
@@ -54,7 +48,7 @@ export function openRunStream(runId: string, onEvent: (event: RunEvent) => void)
         return;
       }
       if (response.status === 401) rejectAccessCode();
-      throw new StreamFailed(httpMessage(response.status), response.status);
+      throw new StreamFailed(response.status);
     },
     onmessage(message) {
       if (message.event in EVENT_NAMES) {
@@ -72,9 +66,9 @@ export function openRunStream(runId: string, onEvent: (event: RunEvent) => void)
     (error: unknown): StreamOutcome => {
       if (error instanceof StreamClosed) return { kind: "closed" };
       if (error instanceof StreamFailed) {
-        return { kind: "failed", message: error.message, status: error.status };
+        return { kind: "failed", problem: problemFromStatus(error.status), status: error.status };
       }
-      return { kind: "failed", message: "API unreachable" };
+      return { kind: "failed", problem: UNREACHABLE };
     },
   );
 

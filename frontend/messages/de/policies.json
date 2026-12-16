@@ -1,0 +1,73 @@
+{
+  "screen": {
+    "intro": "Die Antworten sind nur so aktuell wie die gespeicherten Richtlinien-Schnappschüsse. Der Beobachter vergleicht jeden Schnappschuss mit seiner Live-Seite, und ein Modell beurteilt, ob ein Unterschied für die KI-Kennzeichnung oder die Monetarisierung wichtig ist. Er meldet nur: Es wird nichts bearbeitet oder neu eingelesen. Nur zur Information, keine Rechtsberatung.",
+    "run": "Richtlinien-Prüfung starten",
+    "checking": "Wird geprüft …",
+    "latest": "Letzte Prüfung {when} · Modell {model}",
+    "latestWithCost": "Letzte Prüfung {when} · Modell {model} · Kosten {cost}",
+    "noCheck": "Es wurde noch keine Prüfung durchgeführt.",
+    "running": "Die Live-Seiten werden abgerufen und verglichen. Das dauert einige Sekunden bis etwa eine Minute.",
+    "failedTitle": "Die Prüfung ist fehlgeschlagen",
+    "unknownError": "Unbekannter Fehler.",
+    "summary": "{total} Schnappschüsse: {unchanged} unverändert, {changed} geändert ({relevant} relevant), {notComparable} nicht vergleichbar, {errors} mit einem Fehler.",
+    "relevantHeading": "Relevante Änderungen",
+    "relevantHeadingOpen": "Relevante Änderungen · {open} zu prüfen",
+    "noRelevant": "Keine Änderung, die geprüft werden muss."
+  },
+  "problem": {
+    "noCheckLoaded": "Es ist keine Prüfung geladen.",
+    "rateLimit": "Ein Limit oder das Tagesbudget ist aufgebraucht.",
+    "rateLimitDetail": "Ein Limit oder das Tagesbudget ist aufgebraucht: {detail}",
+    "reviewRefused": "Die Entscheidung wurde abgelehnt.",
+    "reviewRefusedDetail": "Die Entscheidung wurde abgelehnt: {detail}"
+  },
+  "table": {
+    "policy": "Richtlinie",
+    "status": "Status",
+    "found": "Gefunden",
+    "foundTitle": "Anteil des Schnappschuss-Textes, der auf der Live-Seite gefunden wurde",
+    "relevance": "Relevanz",
+    "detail": "Details",
+    "livePage": "Live-Seite",
+    "snapshotDate": "Schnappschuss {date}",
+    "sameAsLast": "Wie bei der letzten Prüfung",
+    "notRelevant": "Nicht relevant",
+    "relevant": "Relevant",
+    "accepted": "Übernommen",
+    "dismissed": "Verworfen",
+    "needsReview": "Muss geprüft werden",
+    "openPage": "Seite öffnen<sr> von {title}</sr>"
+  },
+  "card": {
+    "confidence": "Sicherheit: {level}",
+    "level": {"low": "niedrig", "medium": "mittel", "high": "hoch"},
+    "whatTheModelSees": "Was das Modell sieht",
+    "whyItMatters": "Warum das wichtig ist: {reasoning}",
+    "disclaimer": "Von einem Modell nur aus den Unterschieden geschrieben; es kann falsch sein. Keine Rechtsberatung.",
+    "openLivePage": "Live-Seite öffnen",
+    "passage": "{section} · {kind}",
+    "kind": {"removed": "kein ähnlicher Text auf der Seite", "changed": "geändert"},
+    "moreCount": "{count, plural, one {# weitere Passage} other {# weitere Passagen}}",
+    "morePassages": "Weitere Passagen",
+    "notStored": "(+{omitted} nicht gespeichert)"
+  },
+  "review": {
+    "help": "Öffne zuerst die Live-Seite und lies die Passage. <b>Übernehmen</b> = die Änderung ist echt: Abgeschlossene Durchläufe, deren freigegebener Bericht diese Richtlinie zitiert, werden als „erneut prüfen“ markiert. <b>Verwerfen</b> = sie spielt keine Rolle. Eine Entscheidung ist endgültig; sonst wird nichts geändert.",
+    "note": "Notiz (optional)",
+    "saving": "Wird gespeichert …",
+    "accept": "Änderung übernehmen",
+    "dismiss": "Verwerfen"
+  },
+  "decided": {
+    "accepted": "Übernommen",
+    "dismissed": "Verworfen",
+    "decision": "{decision} · {when}",
+    "note": "Notiz: {note}",
+    "noRunMarked": "Kein abgeschlossener Durchlauf zitiert diese Richtlinie, deshalb wurde kein Durchlauf markiert.",
+    "runsMarked": "{count, plural, one {# Durchlauf} other {# Durchläufe}} als „erneut prüfen“ markiert."
+  },
+  "diff": {
+    "removed": "<sr>[entfernt: </sr>{text}<sr>]</sr>",
+    "added": "<sr>[hinzugefügt: </sr>{text}<sr>]</sr>"
+  }
+}

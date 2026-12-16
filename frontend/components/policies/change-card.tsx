@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useState, type ReactNode } from "react";
 
 import { WordDiff } from "@/components/policies/word-diff";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -9,23 +10,24 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import type { SnapshotCheckData } from "@/lib/fetch-policy-check";
+import type { PolicyProblem, SnapshotCheckData } from "@/lib/fetch-policy-check";
 import { formatTimestamp } from "@/lib/format";
-import { TOPIC_LABELS } from "@/lib/labels";
 import { safeHttpUrl } from "@/lib/safe-url";
+import { useLabels } from "@/lib/use-labels";
+import { usePolicyProblemText } from "@/lib/use-policy-check";
 import { Equalizer } from "@/components/equalizer";
 
 type Decision = "accept" | "dismiss";
+type OnReview = (file: string, decision: Decision, note: string) => Promise<PolicyProblem | null>;
 
-function ReviewForm({
-  snapshot, onReview,
-}: {
-  snapshot: SnapshotCheckData;
-  onReview: (file: string, decision: Decision, note: string) => Promise<string | null>;
-}) {
+const bold = (chunks: ReactNode) => <strong>{chunks}</strong>;
+
+function ReviewForm({ snapshot, onReview }: { snapshot: SnapshotCheckData; onReview: OnReview }) {
+  const t = useTranslations("policies.review");
+  const problemText = usePolicyProblemText();
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState<Decision | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<PolicyProblem | null>(null);
   const noteId = `note-${snapshot.file}`;
 
   async function decide(decision: Decision) {
@@ -41,13 +43,9 @@ function ReviewForm({
 
   return (
     <div className="flex flex-col gap-3 border-t pt-4">
-      <p className="text-base text-muted-foreground">
-        Open the live page and read the passage first. <strong>Accept</strong> = the change is real:
-        finished runs whose approved report cites this policy are marked &quot;needs recheck&quot;.{" "}
-        <strong>Dismiss</strong> = it does not matter. A decision is final; nothing else is changed.
-      </p>
+      <p className="text-base text-muted-foreground">{t.rich("help", { b: bold })}</p>
       <div className="flex flex-col gap-2">
-        <Label htmlFor={noteId}>Note (optional)</Label>
+        <Label htmlFor={noteId}>{t("note")}</Label>
         <Textarea
           id={noteId}
           value={note}
@@ -58,15 +56,15 @@ function ReviewForm({
       </div>
       {error && (
         <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
+          <AlertDescription>{problemText(error)}</AlertDescription>
         </Alert>
       )}
       <div className="flex flex-wrap gap-3">
         <Button disabled={busy !== null} onClick={() => void decide("accept")}>
-          {busy === "accept" ? <><Equalizer size="xs" />Saving…</> : "Accept change"}
+          {busy === "accept" ? <><Equalizer size="xs" />{t("saving")}</> : t("accept")}
         </Button>
         <Button variant="outline" disabled={busy !== null} onClick={() => void decide("dismiss")}>
-          {busy === "dismiss" ? <><Equalizer size="xs" />Saving…</> : "Dismiss"}
+          {busy === "dismiss" ? <><Equalizer size="xs" />{t("saving")}</> : t("dismiss")}
         </Button>
       </div>
     </div>
@@ -74,20 +72,24 @@ function ReviewForm({
 }
 
 function Decided({ review }: { review: NonNullable<SnapshotCheckData["review"]> }) {
+  const t = useTranslations("policies.decided");
   const accepted = review.decision === "accept";
   const marked = review.runs_marked ?? [];
   return (
     <Alert data-testid="decided">
       <AlertDescription>
         <p className="font-medium">
-          {accepted ? "Accepted" : "Dismissed"} · {formatTimestamp(review.decided_at)}
+          {t("decision", {
+            decision: t(accepted ? "accepted" : "dismissed"),
+            when: formatTimestamp(review.decided_at),
+          })}
         </p>
-        {review.note && <p>Note: {review.note}</p>}
+        {review.note && <p>{t("note", { note: review.note })}</p>}
         {accepted && (
           <p>
             {marked.length === 0
-              ? "No finished run cites this policy, so no run was marked."
-              : `${marked.length} run${marked.length === 1 ? "" : "s"} marked "needs recheck".`}
+              ? t("noRunMarked")
+              : t("runsMarked", { count: marked.length })}
           </p>
         )}
       </AlertDescription>
@@ -98,12 +100,9 @@ function Decided({ review }: { review: NonNullable<SnapshotCheckData["review"]> 
 const MAX_SHOWN = 3;
 
 // A change the model judged relevant: its summary, the word diffs and the human decision.
-export function ChangeCard({
-  snapshot, onReview,
-}: {
-  snapshot: SnapshotCheckData;
-  onReview: (file: string, decision: Decision, note: string) => Promise<string | null>;
-}) {
+export function ChangeCard({ snapshot, onReview }: { snapshot: SnapshotCheckData; onReview: OnReview }) {
+  const t = useTranslations("policies.card");
+  const labels = useLabels();
   const assessment = snapshot.assessment;
   const url = snapshot.url ? safeHttpUrl(snapshot.url) : null;
   const changes = snapshot.changes ?? [];
@@ -114,17 +113,19 @@ export function ChangeCard({
       <CardHeader className="flex-row flex-wrap items-center gap-3">
         <CardTitle className="flex-1">{snapshot.title ?? snapshot.file}</CardTitle>
         {assessment.topics?.map((topic) => (
-          <Badge key={topic} variant="secondary">{TOPIC_LABELS[topic]}</Badge>
+          <Badge key={topic} variant="secondary">{labels.topic(topic)}</Badge>
         ))}
-        <Badge variant="outline">Confidence: {assessment.confidence}</Badge>
+        <Badge variant="outline">
+          {t("confidence", { level: t(`level.${assessment.confidence}`) })}
+        </Badge>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-1 text-base">
-          <p className="font-medium">What the model sees</p>
+          <p className="font-medium">{t("whatTheModelSees")}</p>
           <p data-testid="change-summary">{assessment.summary}</p>
-          <p className="text-muted-foreground">Why it matters: {assessment.reasoning}</p>
+          <p className="text-muted-foreground">{t("whyItMatters", { reasoning: assessment.reasoning })}</p>
           <p className="text-base text-muted-foreground">
-            Written by a model from the differences only; it can be wrong. Not legal advice.
+            {t("disclaimer")}
             {url && (
               <>
                 {" "}
@@ -134,7 +135,7 @@ export function ChangeCard({
                   rel="noopener noreferrer"
                   className="underline underline-offset-4"
                 >
-                  Open the live page
+                  {t("openLivePage")}
                 </a>
               </>
             )}
@@ -144,7 +145,7 @@ export function ChangeCard({
           {changes.slice(0, MAX_SHOWN).map((change, i) => (
             <li key={i} className="neon-box flex flex-col gap-1 rounded-md p-3">
               <span className="text-sm text-muted-foreground">
-                {change.section} · {change.kind === "removed" ? "no similar text on the page" : "changed"}
+                {t("passage", { section: change.section, kind: t(`kind.${change.kind}`) })}
               </span>
               <WordDiff diff={change.diff} />
             </li>
@@ -153,8 +154,10 @@ export function ChangeCard({
         {(changes.length > MAX_SHOWN || omitted > 0) && (
           <details className="text-base">
             <summary className="cursor-pointer">
-              {changes.length > MAX_SHOWN ? `${changes.length - MAX_SHOWN} more passages` : "More passages"}
-              {omitted > 0 ? ` (+${omitted} not stored)` : ""}
+              {changes.length > MAX_SHOWN
+                ? t("moreCount", { count: changes.length - MAX_SHOWN })
+                : t("morePassages")}
+              {omitted > 0 ? ` ${t("notStored", { omitted })}` : ""}
             </summary>
             <ul className="mt-3 flex flex-col gap-3">
               {changes.slice(MAX_SHOWN).map((change, i) => (

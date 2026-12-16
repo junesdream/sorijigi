@@ -5,8 +5,6 @@ import { expect, test, type Page } from "@playwright/test";
 import { setupFakeApi } from "./fake-api";
 import { menu, openCsvUpload, signIn } from "./helpers";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-
 const HEADER =
   "title,artist,ai_tool,ai_tool_other_name,plan_at_generation,official_download,distributor," +
   "ai_parts,human_parts,voice_clone_of_other_person,artist_is_ai_persona,target_platforms," +
@@ -192,7 +190,8 @@ test("the draft is gone once the catalog exists", async ({ page }) => {
 
 test("a rejected album shows the problems of the server and keeps the form", async ({ page }) => {
   await setupFakeApi(page);
-  await page.route(`${API}/catalogs`, (route) =>
+  // The upload carries ?language=, so the route matches the path, not the whole URL.
+  await page.route((url) => url.pathname === "/catalogs", (route) =>
     route.request().method() === "POST"
       ? route.fulfill({
           status: 422,

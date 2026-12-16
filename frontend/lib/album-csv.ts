@@ -62,27 +62,31 @@ export function albumToCsv(album: AlbumValues): string {
   return [COLUMNS.join(","), ...rows].join("\n") + "\n";
 }
 
+// A problem is a code, not a sentence: the form turns it into text in the page's language
+// (messages catalog.album.errors.<code>).
+export type AlbumErrorCode =
+  | "artistRequired" | "aiToolRequired" | "platformRequired" | "titleRequired" | "aiWithoutTool"
+  | "toolNameRequired";
+
 export type AlbumErrors = {
-  artist?: string;
-  ai_tool?: string;
-  target_platforms?: string;
-  tracks: Record<number, string>; // by track id: one message per track
+  artist?: AlbumErrorCode;
+  ai_tool?: AlbumErrorCode;
+  target_platforms?: AlbumErrorCode;
+  tracks: Record<number, AlbumErrorCode>; // by track id: one problem per track
 };
 
 // Only what the person can fix before sending; the server still validates the whole file.
 export function validateAlbum(album: AlbumValues): AlbumErrors {
   const errors: AlbumErrors = { tracks: {} };
-  if (!album.artist.trim()) errors.artist = "Enter the artist.";
-  if (album.ai_tool === "") errors.ai_tool = "Choose the AI tool (or No AI tool).";
-  if (album.target_platforms.length === 0) errors.target_platforms = "Choose at least one platform.";
+  if (!album.artist.trim()) errors.artist = "artistRequired";
+  if (album.ai_tool === "") errors.ai_tool = "aiToolRequired";
+  if (album.target_platforms.length === 0) errors.target_platforms = "platformRequired";
   for (const track of album.tracks) {
     const f = trackFields(album, track);
-    if (!track.title.trim()) errors.tracks[track.id] = "Enter a title.";
+    if (!track.title.trim()) errors.tracks[track.id] = "titleRequired";
     else if (f.usesAi && (f.tool === "" || f.tool === "none")) {
-      errors.tracks[track.id] =
-        "AI is ticked but no AI tool is chosen. Choose a tool for the album or for this track, " +
-        "or untick the AI parts.";
-    } else if (f.tool === "other" && !f.otherName) errors.tracks[track.id] = "Name the other tool.";
+      errors.tracks[track.id] = "aiWithoutTool";
+    } else if (f.tool === "other" && !f.otherName) errors.tracks[track.id] = "toolNameRequired";
   }
   return errors;
 }

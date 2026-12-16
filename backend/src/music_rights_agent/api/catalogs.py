@@ -26,6 +26,7 @@ from music_rights_agent.schemas.catalog import (
     CatalogView,
 )
 from music_rights_agent.schemas.run import RunStatus
+from music_rights_agent.schemas.track import Language
 from music_rights_agent.storage.catalogs import create_catalog, get_catalog
 
 
@@ -71,14 +72,14 @@ def create_router(limiter: Limiter, settings: Settings) -> APIRouter:
                    **responses.CATALOG_REJECTED, **responses.RATE_LIMITED},
     )
     @limiter.limit(settings.rate_limit_catalogs)  # needs the `request` argument
-    async def post_catalog(request: Request):
+    async def post_catalog(request: Request, language: Language = Language.EN):
         db = request.app.state.db
         await ensure_daily_budget(db, settings)  # before the body is read
         data = await _read_csv(request)
         if isinstance(data, JSONResponse):
             return data
         try:
-            tracks = parse_catalog_csv(data)
+            tracks = parse_catalog_csv(data, language)
         except CatalogCsvError as exc:
             return _rejected(422, exc.detail, exc.errors)
         catalog_id = uuid4().hex

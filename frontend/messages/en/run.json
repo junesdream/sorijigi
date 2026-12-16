@@ -1,0 +1,61 @@
+{
+  "header": {"runLabel": "Run {id}", "newCheck": "New check"},
+  "inputSummary": {
+    "title": "Track",
+    "rowTitle": "Title",
+    "rowArtist": "Artist",
+    "rowAiTool": "AI tool",
+    "rowPlatforms": "Platforms",
+    "rowDistributor": "Distributor",
+    "toolWithPlan": "{tool} ({plan})"
+  },
+  "recheck": {
+    "title": "Needs recheck: a policy this report cites has changed",
+    "body": "The report below is unchanged and may be out of date. Update the policy snapshot, then start a new check for this track.",
+    "marked": "Marked {time} · <link>Policy watcher</link>"
+  },
+  "banner": {
+    "conflictTitle": "Already streaming",
+    "errorTitle": "Error",
+    "reload": "Reload",
+    "interrupted": "The run was stopped. Finished steps are kept; Resume continues.",
+    "streamingElsewhere": "This run is streaming in another tab.",
+    "whatNowTitle": "What now?",
+    "whatNowRejected": "You rejected this report. Start a new check when you are ready.",
+    "whatNowFinal": "The report is final. Prepare your upload pack below, then use it when you upload.",
+    "reviewTitle": "Ready for your review",
+    "reviewBody": "The draft report is complete and waits for your decision.",
+    "reviewLink": "Go to your review"
+  },
+  "controls": {
+    "totalCost": "Total cost: <cost>{amount}</cost>",
+    "incomplete": "(incomplete)",
+    "costHint": "What the AI answers for this check cost.",
+    "stop": "Stop",
+    "resume": "Resume"
+  },
+  "loadError": {
+    "notFoundTitle": "Run not found",
+    "notFoundBody": "There is no run with this id.",
+    "startNew": "Start a new check",
+    "retry": "Retry"
+  },
+  "error": {
+    "notFound": "Run not found.",
+    "conflict": "This run is streaming in another tab.",
+    "loadFailed": "Could not load the run (HTTP {status}).",
+    "streamFailed": "The stream could not be opened (HTTP {status}).",
+    "failed": "{detail}"
+  },
+  "timeline": {
+    "title": "Progress",
+    "buildReport": "Build report",
+    "humanReview": "Human review",
+    "waitingForReview": "Waiting for review",
+    "notRun": "Not run",
+    "iconRunning": "running",
+    "iconDone": "done",
+    "iconPending": "pending",
+    "duration": "Each check takes about 23–90 s."
+  }
+}

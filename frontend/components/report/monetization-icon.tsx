@@ -1,8 +1,11 @@
+"use client";
+
 import { BadgeDollarSign, Ban, CircleAlert, CircleHelp, Lock } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
 import type { components } from "@/lib/api-types";
-import { MONETIZATION_LABELS } from "@/lib/labels";
+import { useLabels } from "@/lib/use-labels";
 
 type Monetization = components["schemas"]["CheckResult"]["monetization"];
 
@@ -14,8 +17,6 @@ const ICONS: Record<Monetization, { Icon: ComponentType<{ className?: string }>;
   unclear: { Icon: CircleHelp, tone: "text-muted-foreground" },
 };
 
-export const BLOCKED_BY_LICENSE = "Blocked by license";
-
 // `blockedByLicense`: the AI tool's license does not allow earning money, so a platform tile
 // shows a lock instead of the platform's own answer (which cannot be used then).
 export function MonetizationIcon({
@@ -24,10 +25,14 @@ export function MonetizationIcon({
   monetization: Monetization;
   blockedByLicense?: boolean;
 }) {
+  const t = useTranslations("report.monetizationIcon");
+  const labels = useLabels();
   const { Icon, tone } = blockedByLicense
     ? { Icon: Lock, tone: "text-destructive" }
     : ICONS[monetization];
-  const label = `Monetization: ${blockedByLicense ? BLOCKED_BY_LICENSE : MONETIZATION_LABELS[monetization]}`;
+  const label = t("label", {
+    value: blockedByLicense ? t("blockedByLicense") : labels.monetization(monetization),
+  });
   return (
     <span
       title={label}

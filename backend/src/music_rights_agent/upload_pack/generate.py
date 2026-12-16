@@ -74,7 +74,7 @@ async def build_upload_pack(run_id: str, report: Report) -> UploadPack:
     packs, removed, cost = [], 0, 0.0  # no model call, no cost
     if eligible:
         draft, cost = await _draft(report, eligible, usable)
-        packs, no_pack, removed = verify_draft(draft, eligible, usable)
+        packs, no_pack, removed = verify_draft(draft, eligible, usable, report.track.language)
         skipped += no_pack
     pack = UploadPack(
         run_id=run_id,

@@ -1,11 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 
 // Opens every "details" and "Sources" fold while printing (also Ctrl/Cmd+P), restores them after.
 export function PrintControls() {
+  const t = useTranslations("report.print");
   useEffect(() => {
     let before: boolean[] = [];
     const sources = () => [...document.querySelectorAll<HTMLDetailsElement>("details[data-print-open]")];
@@ -24,7 +26,7 @@ export function PrintControls() {
 
   return (
     <Button variant="outline" size="sm" onClick={() => window.print()} className="print:hidden">
-      Print / Save as PDF
+      {t("button")}
     </Button>
   );
 }

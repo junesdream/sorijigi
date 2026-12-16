@@ -1,27 +1,29 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+
+import { Link, usePathname } from "@/i18n/navigation";
 
 const LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/catalog", label: "Catalog" },
-  { href: "/history", label: "History" },
-  { href: "/policies", label: "Policy watcher" },
-  { href: "/help", label: "Help" },
+  { href: "/", key: "home" },
+  { href: "/catalog", key: "catalog" },
+  { href: "/history", key: "history" },
+  { href: "/policies", key: "policies" },
+  { href: "/help", key: "help" },
 ] as const;
 
 function NavLinks({ isCurrent }: { isCurrent: (href: string) => boolean }) {
+  const t = useTranslations("shell.nav");
   return (
-    <nav aria-label="Main" className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-base">
-      {LINKS.map(({ href, label }) => (
+    <nav aria-label={t("label")} className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-base">
+      {LINKS.map(({ href, key }) => (
         <Link
           key={href}
           href={href}
           aria-current={isCurrent(href) ? "page" : undefined}
           className="rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:font-medium aria-[current=page]:underline"
         >
-          {label}
+          {t(key)}
         </Link>
       ))}
     </nav>

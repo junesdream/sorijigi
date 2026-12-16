@@ -1,22 +1,19 @@
 import { ACCESS_CODE_HEADER, api } from "@/lib/api";
-import { detailText } from "@/lib/detail-text";
+import { problemFromStatus, UNREACHABLE, type ApiProblem } from "@/lib/api-problem";
 
-export type AccessCheck = { ok: true } | { ok: false; message: string };
-
-export const INVALID_CODE_MESSAGE = "Invalid access code. Please try again.";
+export type AccessCheck = { ok: true } | { ok: false; problem: ApiProblem };
 
 // GET /auth/check with the typed code: the gate learns at once whether it is right, instead of
-// the first real request failing later. The code is only stored after this says ok.
+// the first real request failing later. The code is only stored after this says ok. A 401 comes
+// back as `accessCodeRejected` (the gate has its own sentence for it).
 export async function checkAccessCode(code: string): Promise<AccessCheck> {
   try {
-    const { response, error } = await api.GET("/auth/check", {
+    const { response } = await api.GET("/auth/check", {
       headers: { [ACCESS_CODE_HEADER]: code },
     });
     if (response.ok) return { ok: true };
-    if (response.status === 401) return { ok: false, message: INVALID_CODE_MESSAGE };
-    const fallback = `Unexpected error (HTTP ${response.status}).`;
-    return { ok: false, message: response.status === 429 ? detailText(error, fallback) : fallback };
+    return { ok: false, problem: problemFromStatus(response.status) };
   } catch {
-    return { ok: false, message: "API unreachable. Please try again." };
+    return { ok: false, problem: UNREACHABLE };
   }
 }

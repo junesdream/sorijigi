@@ -53,7 +53,7 @@ export function useRun(runId: string) {
     const opened = openRunStream(runId, (event: RunEvent) => {
       const now = Date.now(); // outside the updater, which must stay pure
       setSteps((current) => applyEvent(current, event, now));
-      if (event.event === "error") setError({ kind: "other", message: event.data.message });
+      if (event.event === "error") setError({ kind: "failed", detail: event.data.message });
     });
     stream.current = opened;
     void opened.done.then(async (outcome) => {
@@ -61,7 +61,7 @@ export function useRun(runId: string) {
       stream.current = null;
       setStreaming(false);
       if (outcome.kind === "failed") {
-        setError(errorFromStatus(outcome.status, outcome.message));
+        setError(errorFromStatus(outcome.status, "stream"));
       }
       await settle();
     });

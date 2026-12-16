@@ -1,0 +1,8 @@
+{
+  "problem": {
+    "accessCodeRejected": "Der Zugangscode wurde abgelehnt.",
+    "rateLimited": "Zu viele Anfragen. Bitte versuche es später noch einmal.",
+    "unreachable": "API nicht erreichbar",
+    "unexpected": "Unerwarteter Fehler (HTTP {status})."
+  }
+}

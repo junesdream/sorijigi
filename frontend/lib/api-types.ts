@@ -644,6 +644,14 @@ export interface components {
              */
             audio_mode: "off" | "light" | "full";
         };
+        /**
+         * Language
+         * @description Language of the report's own words (reasoning, notes, required actions) and the upload
+         *     pack. Policy quotes are never translated: they stay in the original language of the policy.
+         *     Evals use the default, English.
+         * @enum {string}
+         */
+        Language: "en" | "de" | "ko";
         /** NodeFinished */
         NodeFinished: {
             /** Node */
@@ -1159,6 +1167,11 @@ export interface components {
              * @default
              */
             notes: string;
+            /**
+             * @description Language of the report's notes and explanations (en, de or ko). Quotes from the policies stay in their original language.
+             * @default en
+             */
+            language: components["schemas"]["Language"];
         };
         /** UploadPack */
         UploadPack: {
@@ -1833,7 +1846,9 @@ export interface operations {
     };
     post_catalog_catalogs_post: {
         parameters: {
-            query?: never;
+            query?: {
+                language?: components["schemas"]["Language"];
+            };
             header?: never;
             path?: never;
             cookie?: never;

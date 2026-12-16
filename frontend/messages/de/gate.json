@@ -1,0 +1,9 @@
+{
+  "title": "Zugangscode",
+  "description": "Gib den Zugangscode ein, um den Agenten zu nutzen. Du hast keinen? Frag den Entwickler nach einem Zugangscode.",
+  "label": "Zugangscode",
+  "continue": "Weiter",
+  "checking": "Wird geprüft…",
+  "invalidCode": "Ungültiger Zugangscode. Bitte versuche es erneut.",
+  "unreachable": "API nicht erreichbar. Bitte versuche es erneut."
+}

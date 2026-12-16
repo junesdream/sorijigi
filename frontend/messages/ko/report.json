@@ -1,0 +1,70 @@
+{
+  "view": {
+    "finalReport": "최종 보고서",
+    "draftReport": "보고서 초안",
+    "basis": "입력하신 설명을 바탕으로 합니다. 오디오 자체는 분석하지 않습니다.",
+    "rejectedByReviewer": "검토자가 반려함",
+    "reviewedByHuman": "사람이 검토함",
+    "reviewedAt": "검토 시각: {time}",
+    "reasonLine": "사유: {text}",
+    "commentLine": "의견: {text}",
+    "snapshotsUsed": "사용한 정책 스냅샷: {list}"
+  },
+  "print": {"button": "인쇄 / PDF로 저장"},
+  "card": {
+    "conditionsTitle": "수익 창출 조건",
+    "actionsTitle": "필수 조치",
+    "overridden": "검토자가 변경함",
+    "overrideNote": "모델 판정: {original} → 검토자 판정: {verdict}",
+    "overrideReason": "— 사유: {note}",
+    "verdictAdjusted": "모델은 처음에 “{verdict}”(으)로 답했습니다. 필수 조치가 있어 판정이 자동으로 조정되었습니다.",
+    "monetization": "수익화:",
+    "planMonetize": "(수익화할 계획입니다)",
+    "noPlanMonetize": "(수익화할 계획이 없습니다)",
+    "monetizationAdjusted": "모델은 처음에 “{value}”(으)로 답했습니다. 결과가 자동으로 조정되었습니다(위 설명 참고).",
+    "sources": "출처 ({count})",
+    "noQuote": "이 결과를 뒷받침하는 정책 인용문이 없습니다."
+  },
+  "evidence": {"snapshot": "스냅샷 {date}"},
+  "licenseBanner": {
+    "title": "AI 도구 라이선스 때문에 수익화가 막혀 있습니다",
+    "body": "이 라이선스는 이 트랙으로 수익을 내는 것을 허용하지 않으므로, 아래 플랫폼 결과로는 이를 바꿀 수 없습니다.",
+    "whatNow": "다음에 할 일: 도구의 요금제와 약관을 확인하거나, 다른 도구를 사용하거나, 수익 없이 발매해 주세요.",
+    "readWhy": "이유 보기"
+  },
+  "licenseReason": {
+    "monetization": "수익화: {value}",
+    "fallback": "이 라이선스는 이 트랙으로 수익을 내는 것을 허용하지 않습니다.",
+    "plan": "이 트랙을 수익화할 계획입니다.",
+    "noPlan": "이 트랙을 수익화할 계획이 없습니다."
+  },
+  "monetizationIcon": {
+    "label": "수익화: {value}",
+    "blockedByLicense": "라이선스로 막힘"
+  },
+  "glance": {
+    "title": "결과 한눈에 보기",
+    "unclearWhatNow": "‘불명확’은 규정에 명시되어 있지 않다는 뜻입니다. 다음에 할 일: 플랫폼이나 유통사에 문의해 주세요.",
+    "noAction": "필수 조치 없음",
+    "tileAria": "{check}: {verdict}. 점검 열기",
+    "tileAriaBlocked": "{check}: {verdict}. 라이선스로 막힘. 점검 열기"
+  },
+  "charts": {
+    "showTable": "표로 보기",
+    "check": "점검",
+    "na": "해당 없음",
+    "actions": "필수 조치",
+    "conditions": "수익 창출 조건",
+    "todoTitle": "점검별 할 일",
+    "todoDescription": "필수 조치와 수익 창출 조건의 합계입니다.",
+    "todoAria": "점검별 할 일의 누적 막대 차트입니다. 수치는 표에 있습니다.",
+    "timeTitle": "점검별 소요 시간",
+    "timeSeries": "시간",
+    "timeDescription": "모델이 걸린 시간(초)입니다.",
+    "timeAria": "점검별 소요 시간 막대 차트입니다. 수치는 표에 있습니다.",
+    "costTitle": "점검별 비용",
+    "costSeries": "비용",
+    "costDescription": "모델 비용(미국 달러)입니다.",
+    "costAria": "점검별 비용 막대 차트입니다. 수치는 표에 있습니다."
+  }
+}

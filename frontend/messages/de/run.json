@@ -1,0 +1,61 @@
+{
+  "header": {"runLabel": "Durchlauf {id}", "newCheck": "Neue Prüfung"},
+  "inputSummary": {
+    "title": "Track",
+    "rowTitle": "Titel",
+    "rowArtist": "Artist",
+    "rowAiTool": "KI-Tool",
+    "rowPlatforms": "Plattformen",
+    "rowDistributor": "Distributor",
+    "toolWithPlan": "{tool} ({plan})"
+  },
+  "recheck": {
+    "title": "Neue Prüfung nötig: Eine Richtlinie, die dieser Bericht zitiert, hat sich geändert",
+    "body": "Der Bericht unten ist unverändert und möglicherweise veraltet. Aktualisiere den Richtlinien-Schnappschuss und starte dann eine neue Prüfung für diesen Track.",
+    "marked": "Markiert am {time} · <link>Richtlinien-Beobachter</link>"
+  },
+  "banner": {
+    "conflictTitle": "Wird bereits gestreamt",
+    "errorTitle": "Fehler",
+    "reload": "Neu laden",
+    "interrupted": "Der Durchlauf wurde gestoppt. Abgeschlossene Schritte bleiben erhalten; mit „Fortsetzen“ geht es weiter.",
+    "streamingElsewhere": "Dieser Durchlauf läuft in einem anderen Tab.",
+    "whatNowTitle": "Wie geht es weiter?",
+    "whatNowRejected": "Du hast diesen Bericht abgelehnt. Starte eine neue Prüfung, wenn du so weit bist.",
+    "whatNowFinal": "Der Bericht ist endgültig. Bereite unten dein Upload-Paket vor und nutze es beim Hochladen.",
+    "reviewTitle": "Bereit für deine Prüfung",
+    "reviewBody": "Der Berichtsentwurf ist fertig und wartet auf deine Entscheidung.",
+    "reviewLink": "Zur Prüfung"
+  },
+  "controls": {
+    "totalCost": "Gesamtkosten: <cost>{amount}</cost>",
+    "incomplete": "(unvollständig)",
+    "costHint": "Was die KI-Antworten für diese Prüfung gekostet haben.",
+    "stop": "Stopp",
+    "resume": "Fortsetzen"
+  },
+  "loadError": {
+    "notFoundTitle": "Durchlauf nicht gefunden",
+    "notFoundBody": "Es gibt keinen Durchlauf mit dieser ID.",
+    "startNew": "Neue Prüfung starten",
+    "retry": "Erneut versuchen"
+  },
+  "error": {
+    "notFound": "Durchlauf nicht gefunden.",
+    "conflict": "Dieser Durchlauf läuft in einem anderen Tab.",
+    "loadFailed": "Der Durchlauf konnte nicht geladen werden (HTTP {status}).",
+    "streamFailed": "Der Stream konnte nicht geöffnet werden (HTTP {status}).",
+    "failed": "Der Durchlauf ist fehlgeschlagen. Meldung des Servers: {detail}"
+  },
+  "timeline": {
+    "title": "Fortschritt",
+    "buildReport": "Bericht erstellen",
+    "humanReview": "Prüfung durch einen Menschen",
+    "waitingForReview": "Wartet auf Prüfung",
+    "notRun": "Nicht ausgeführt",
+    "iconRunning": "läuft",
+    "iconDone": "fertig",
+    "iconPending": "ausstehend",
+    "duration": "Jede Prüfung dauert etwa 23–90 s."
+  }
+}

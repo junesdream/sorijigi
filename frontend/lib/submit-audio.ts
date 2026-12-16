@@ -1,9 +1,10 @@
 import { api } from "@/lib/api";
-import { audioErrorMessage } from "@/lib/audio-errors";
+import { audioProblem, type AudioProblem } from "@/lib/audio-errors";
+import { UNREACHABLE } from "@/lib/api-problem";
 
 export type AudioResult =
   | { kind: "done" } // the run now has an audio result: reload it
-  | { kind: "error"; message: string; reload: boolean };
+  | { kind: "error"; problem: AudioProblem; reload: boolean };
 
 type Failure = Extract<AudioResult, { kind: "error" }>;
 
@@ -19,16 +20,16 @@ const asBody = (file: File) => ({
 });
 
 function failure(response: Response, error: unknown): Failure {
-  const message = audioErrorMessage(
+  const problem = audioProblem(
     response.status,
     error as { detail?: string; code?: string } | undefined,
     response.headers.get("retry-after"),
   );
   // 409: the run changed under us (finished, or analysed elsewhere): show its real state.
-  return { kind: "error", message, reload: response.status === 409 };
+  return { kind: "error", problem, reload: response.status === 409 };
 }
 
-const UNREACHABLE: Failure = { kind: "error", message: "API unreachable", reload: false };
+const UNREACHED: Failure = { kind: "error", problem: UNREACHABLE, reload: false };
 
 // AUDIO_MODE=full: similarity with the licensed reference songs.
 export async function submitAudio(runId: string, file: File): Promise<AudioResult> {
@@ -39,7 +40,7 @@ export async function submitAudio(runId: string, file: File): Promise<AudioResul
     });
     return data ? { kind: "done" } : failure(response, error);
   } catch {
-    return UNREACHABLE;
+    return UNREACHED;
   }
 }
 
@@ -52,6 +53,6 @@ export async function submitAudioInfo(runId: string, file: File): Promise<AudioR
     });
     return data ? { kind: "done" } : failure(response, error);
   } catch {
-    return UNREACHABLE;
+    return UNREACHED;
   }
 }

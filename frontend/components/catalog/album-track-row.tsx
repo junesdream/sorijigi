@@ -1,18 +1,19 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { AI_TOOLS, PLANS } from "@/components/catalog/album-fields";
 import { AlbumSelect } from "@/components/catalog/album-select";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ALBUM_PARTS, type AlbumTrack } from "@/lib/album-values";
+import type { AlbumErrorCode } from "@/lib/album-csv";
 import { TRACK_LIMITS } from "@/lib/api-limits";
+import { useLabels } from "@/lib/use-labels";
 
 const SAME = "same"; // the select value for "as for the album" (an empty value is no option)
-const SAME_OPTION = { value: SAME, label: "Same as the album" };
 
 // One track of the album: its title, what was made with AI (a tick means AI, no tick means
 // human) and, if this track used another tool or plan, its own.
@@ -21,11 +22,15 @@ export function AlbumTrackRow({
 }: {
   track: AlbumTrack;
   index: number;
-  error?: string;
+  error?: AlbumErrorCode;
   canRemove: boolean;
   onChange: (patch: Partial<AlbumTrack>) => void;
   onRemove: () => void;
 }) {
+  const t = useTranslations("catalog.album.track");
+  const tError = useTranslations("catalog.album.errors");
+  const labels = useLabels();
+  const sameOption = { value: SAME, label: t("same") };
   const number = index + 1;
   // Open from the start when the track already has its own tool or plan, so it is not hidden.
   const [open, setOpen] = useState(track.tool !== "" || track.plan !== "");
@@ -35,20 +40,20 @@ export function AlbumTrackRow({
       data-testid="album-track"
     >
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-base font-medium">Track {number}</h3>
+        <h3 className="text-base font-medium">{t("heading", { number })}</h3>
         <Button
           type="button"
           variant="ghost"
           size="sm"
           disabled={!canRemove}
           onClick={onRemove}
-          aria-label={`Remove track ${number}`}
+          aria-label={t("removeLabel", { number })}
         >
-          Remove
+          {t("remove")}
         </Button>
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor={`track-title-${track.id}`}>Title</Label>
+        <Label htmlFor={`track-title-${track.id}`}>{t("title")}</Label>
         <Input
           id={`track-title-${track.id}`}
           maxLength={TRACK_LIMITS.titleMax}
@@ -58,7 +63,7 @@ export function AlbumTrackRow({
         />
       </div>
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-sm font-medium">Made with AI (no tick = human)</legend>
+        <legend className="mb-1 text-sm font-medium">{t("madeWithAi")}</legend>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           {ALBUM_PARTS.map((part) => {
             const id = `track-${track.id}-${part.key}`;
@@ -72,7 +77,7 @@ export function AlbumTrackRow({
                   }
                 />
                 <Label htmlFor={id} className="font-normal">
-                  {part.label}
+                  {t(`parts.${part.key}`)}
                 </Label>
               </div>
             );
@@ -86,31 +91,31 @@ export function AlbumTrackRow({
           onCheckedChange={(checked) => onChange({ voice_clone: checked === true })}
         />
         <Label htmlFor={`track-${track.id}-voice-clone`} className="font-normal">
-          Voice cloned from a real person
+          {t("voiceClone")}
         </Label>
       </div>
       <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
         <summary className="cursor-pointer text-base underline underline-offset-4">
-          Different tool or plan for this track
+          {t("different")}
         </summary>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <AlbumSelect
             id={`track-tool-${track.id}`}
-            label="AI tool of this track"
+            label={t("toolOf")}
             value={track.tool || SAME}
             onChange={(v) => onChange({ tool: v === SAME ? "" : (v as AlbumTrack["tool"]) })}
-            options={[SAME_OPTION, ...AI_TOOLS]}
+            options={[sameOption, ...labels.options.aiTool]}
           />
           <AlbumSelect
             id={`track-plan-${track.id}`}
-            label="Plan of this track"
+            label={t("planOf")}
             value={track.plan || SAME}
             onChange={(v) => onChange({ plan: v === SAME ? "" : (v as AlbumTrack["plan"]) })}
-            options={[SAME_OPTION, ...PLANS]}
+            options={[sameOption, ...labels.options.plan]}
           />
           {track.tool === "other" && (
             <div className="flex flex-col gap-2 sm:col-span-2">
-              <Label htmlFor={`track-tool-name-${track.id}`}>Name of the tool</Label>
+              <Label htmlFor={`track-tool-name-${track.id}`}>{t("toolName")}</Label>
               <Input
                 id={`track-tool-name-${track.id}`}
                 maxLength={TRACK_LIMITS.aiToolOtherNameMax}
@@ -123,7 +128,7 @@ export function AlbumTrackRow({
       </details>
       {error && (
         <p role="alert" className="text-base text-destructive" data-testid="track-error">
-          {error}
+          {tError(error)}
         </p>
       )}
     </li>

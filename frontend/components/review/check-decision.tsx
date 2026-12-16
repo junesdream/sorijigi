@@ -1,3 +1,7 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
@@ -7,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { VerdictBadge } from "@/components/verdict-badge";
 import { REVIEW_LIMITS } from "@/lib/api-limits";
 import type { components } from "@/lib/api-types";
-import { checkLabel, VERDICT_LABELS } from "@/lib/labels";
+import { useLabels } from "@/lib/use-labels";
 import { otherVerdicts, type CheckChoice, type Verdict } from "@/lib/review-decision";
 
 type CheckResult = components["schemas"]["CheckResult"];
@@ -21,11 +25,13 @@ export function CheckDecision({
   reasonMissing: boolean;
   onChange: (choice: CheckChoice) => void;
 }) {
+  const t = useTranslations("review.decision");
+  const labels = useLabels();
   const name = `decision-${result.check}`;
   return (
     <div className="neon-box flex flex-col gap-3 rounded-lg p-4" data-decision={result.check}>
       <div className="flex items-center gap-2">
-        <span className="flex-1 font-medium">{checkLabel(result.check)}</span>
+        <span className="flex-1 font-medium">{labels.check(result.check)}</span>
         <VerdictBadge verdict={result.verdict} />
       </div>
       <RadioGroup
@@ -35,17 +41,17 @@ export function CheckDecision({
       >
         <div className="flex items-center gap-2">
           <RadioGroupItem value="accept" id={`${name}-accept`} />
-          <Label htmlFor={`${name}-accept`} className="font-normal">Accept</Label>
+          <Label htmlFor={`${name}-accept`} className="font-normal">{t("accept")}</Label>
         </div>
         <div className="flex items-center gap-2">
           <RadioGroupItem value="override" id={`${name}-override`} />
-          <Label htmlFor={`${name}-override`} className="font-normal">Override</Label>
+          <Label htmlFor={`${name}-override`} className="font-normal">{t("override")}</Label>
         </div>
       </RadioGroup>
       {choice.override && (
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-2">
-            <Label htmlFor={`${name}-verdict`}>New verdict</Label>
+            <Label htmlFor={`${name}-verdict`}>{t("newVerdict")}</Label>
             <Select
               value={choice.verdict}
               onValueChange={(verdict) => onChange({ ...choice, verdict: verdict as Verdict })}
@@ -56,14 +62,14 @@ export function CheckDecision({
               <SelectContent>
                 {otherVerdicts(result.verdict).map((verdict) => (
                   <SelectItem key={verdict} value={verdict}>
-                    {VERDICT_LABELS[verdict]}
+                    {labels.verdict(verdict)}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor={`${name}-reason`}>Reason (required)</Label>
+            <Label htmlFor={`${name}-reason`}>{t("reason")}</Label>
             <Textarea
               id={`${name}-reason`}
               rows={2}
@@ -74,7 +80,7 @@ export function CheckDecision({
             />
             {reasonMissing && (
               <p role="alert" className="text-base text-destructive">
-                Please give a reason for the override.
+                {t("reasonMissing")}
               </p>
             )}
           </div>

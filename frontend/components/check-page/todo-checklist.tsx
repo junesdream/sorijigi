@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { SafeMarkdown } from "@/components/safe-markdown";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useChecklist } from "@/lib/use-checklist";
@@ -51,23 +53,24 @@ export function TodoChecklist({
   actions: string[];
   conditions: string[];
 }) {
+  const t = useTranslations("check.checklist");
   const { done, toggle } = useChecklist(`todo:${runId}:${check}`);
   const all = [...actions, ...conditions];
   const ticked = all.filter((item) => done.has(item)).length;
   return (
     <div className="flex flex-col gap-4" data-testid="todo-checklist">
       <div className="flex items-baseline justify-between gap-3">
-        <h4 className="font-medium">To-do checklist</h4>
+        <h4 className="font-medium">{t("title")}</h4>
         {all.length > 0 && (
           <span className="text-sm text-muted-foreground" data-testid="todo-progress">
-            {ticked} of {all.length} done
+            {t("progress", { done: ticked, total: all.length })}
           </span>
         )}
       </div>
-      {all.length === 0 && <p className="text-base text-muted-foreground">No to-dos for this check.</p>}
-      <Group title="Required actions" items={actions} done={done} onToggle={toggle} idPrefix={`${check}-a`} />
+      {all.length === 0 && <p className="text-base text-muted-foreground">{t("empty")}</p>}
+      <Group title={t("actions")} items={actions} done={done} onToggle={toggle} idPrefix={`${check}-a`} />
       <Group
-        title="Conditions for earning money" items={conditions} done={done} onToggle={toggle}
+        title={t("conditions")} items={conditions} done={done} onToggle={toggle}
         idPrefix={`${check}-c`}
       />
     </div>

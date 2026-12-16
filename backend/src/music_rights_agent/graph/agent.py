@@ -46,24 +46,21 @@ from music_rights_agent.graph.retry import NODE_MAX_ATTEMPTS, is_transient
 from music_rights_agent.graph.tools import make_search_tool
 from music_rights_agent.graph.usage import record_usage
 from music_rights_agent.llm import get_llm
+from music_rights_agent.notes import text
 from music_rights_agent.schemas.report import CHECK_ERROR_MAX_LENGTH, Check, Finding, Verdict
-from music_rights_agent.schemas.track import TrackInput
+from music_rights_agent.schemas.track import Language, TrackInput
 
 SEARCH_TOOL = "search_policy"
 # What the report and the UI say about a check that failed unexpectedly. The exception text
 # itself (provider messages, request details) stays in the server log.
-FAILED_NOTE = "The check could not be completed."
+FAILED_NOTE = text("failed")  # English; run_check writes the text of the run's language
 logger = logging.getLogger(__name__)
 
 
 # What the provider reports when it, not the model, ended the answer: OpenAI's (and OpenRouter's)
 # `finish_reason` and Anthropic's `stop_reason`. The reply then holds only a refusal sentence.
 REFUSAL_SIGNALS = {"finish_reason": "content_filter", "stop_reason": "refusal"}
-REFUSED_NOTE = (
-    "Check refused: the model provider's content filter declined to answer, so this check was "
-    "not assessed. This is not a verdict. Reword the notes field or run the check again, and "
-    "have a person look at it."
-)
+REFUSED_NOTE = text("refused")  # English; run_check writes the text of the run's language
 
 
 class NoStructuredAnswerError(RuntimeError):
@@ -197,17 +194,19 @@ def _node_attempt() -> int | None:
     return info.node_attempt if info else None
 
 
-def _with_retry_info(error: str, retries: int, attempt: int) -> str:
+def _with_retry_info(error: str, retries: int, attempt: int, language: Language) -> str:
     parts = []
     if retries:
-        parts.append(f"after {retries} retr{'y' if retries == 1 else 'ies'}")
+        key = "retry_one" if retries == 1 else "retry_many"
+        parts.append(text(key, language, count=retries))
     if attempt > 1:
-        parts.append(f"node attempt {attempt} of {NODE_MAX_ATTEMPTS}")
+        parts.append(text("node_attempt", language, attempt=attempt, total=NODE_MAX_ATTEMPTS))
     return f"{error} ({', '.join(parts)})" if parts else error
 
 
 async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict:
     settings = get_settings()
+    language = track.language  # the language of the notes the code writes
     node = "license_check" if check == "license" else str(check)
     finding: Finding | None = None
     note = error = None
@@ -223,25 +222,27 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
             answer = result.get("structured_response")
             if answer is None:
                 if provider_refused(result):
-                    raise ProviderRefusedError(REFUSED_NOTE)
-                raise NoStructuredAnswerError("the model returned no structured answer.")
+                    raise ProviderRefusedError(text("refused", language))
+                raise NoStructuredAnswerError(text("no_answer", language))
             # The check name is fixed by the graph, not by the model.
             finding = answer.model_copy(update={"check": check})
-            finding = reconcile_verdict(reconcile_monetization(verify_citations(finding)))
+            finding = reconcile_verdict(
+                reconcile_monetization(verify_citations(finding, language), language), language
+            )
         except TimeoutError:
-            note = error = f"Check stopped: timed out after {settings.node_timeout_s:g} s."
+            note = error = text("timeout", language, seconds=f"{settings.node_timeout_s:g}")
             logger.warning("Check %s: %s", check, note)
         except ModelCallLimitExceededError:
-            note = error = f"Check stopped: model call limit ({settings.model_call_limit}) reached."
+            note = error = text("model_limit", language, limit=settings.model_call_limit)
             logger.warning("Check %s: %s", check, note)
         except ToolCallLimitExceededError:
-            note = error = f"Check stopped: search call limit ({settings.tool_call_limit}) reached."
+            note = error = text("tool_limit", language, limit=settings.tool_call_limit)
             logger.warning("Check %s: %s", check, note)
         except ProviderRefusedError as exc:
             note = error = str(exc)  # a fixed text; the provider's own message is not shown
             logger.warning("Check %s: refused by the provider (content filter).", check)
         except NoStructuredAnswerError as exc:
-            note = error = f"Check failed: {exc}"
+            note = error = str(exc)
             logger.warning("Check %s: %s", check, note)
         except Exception as exc:  # one failing check must not stop the report
             attempt = _node_attempt()
@@ -254,9 +255,9 @@ async def run_check(check: Check, sources: list[str], track: TrackInput) -> dict
             )
             if retrying:
                 raise  # the node's RetryPolicy runs this check once more (graph/retry.py)
-            note = FAILED_NOTE
+            note = text("failed", language)
             error = _with_retry_info(
-                f"{type(exc).__name__}: {FAILED_NOTE}", usage.retries, attempt or 1
+                f"{type(exc).__name__}: {note}", usage.retries, attempt or 1, language
             )[:CHECK_ERROR_MAX_LENGTH]
     update: dict = {
         "usage": [usage.snapshot(node, time.perf_counter() - start)],

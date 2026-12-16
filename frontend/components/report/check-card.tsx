@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { SafeMarkdown } from "@/components/safe-markdown";
@@ -7,7 +10,7 @@ import { MonetizationIcon } from "@/components/report/monetization-icon";
 import { Badge } from "@/components/ui/badge";
 import { VerdictBadge } from "@/components/verdict-badge";
 import type { components } from "@/lib/api-types";
-import { checkLabel, MONETIZATION_LABELS, VERDICT_LABELS } from "@/lib/labels";
+import { useLabels } from "@/lib/use-labels";
 import { blocksMonetization } from "@/lib/license-block";
 
 type CheckResult = components["schemas"]["CheckResult"];
@@ -38,6 +41,8 @@ export function CheckCard({
   todos?: ReactNode;
   sourcesOpen?: boolean;
 }) {
+  const t = useTranslations("report.card");
+  const labels = useLabels();
   const overridden = result.overridden_by_human && result.original_verdict;
   const blocked = blocksMonetization(result); // the license page then has one reason box
   const conditions = result.monetization_conditions ?? [];
@@ -45,29 +50,30 @@ export function CheckCard({
   const bullets = (
     <>
       {conditions.length > 0 && (
-        <Bullets title="Conditions for earning money" items={conditions} testId="monetization-conditions" />
+        <Bullets title={t("conditionsTitle")} items={conditions} testId="monetization-conditions" />
       )}
-      {obligations.length > 0 && <Bullets title="Required actions" items={obligations} />}
+      {obligations.length > 0 && <Bullets title={t("actionsTitle")} items={obligations} />}
     </>
   );
   return (
     <section className="neon-box flex flex-col gap-3 rounded-lg p-4" data-check={result.check}>
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="flex-1 font-medium">{checkLabel(result.check)}</h3>
-        {overridden && <Badge variant="outline">Overridden by reviewer</Badge>}
+        <h3 className="flex-1 font-medium">{labels.check(result.check)}</h3>
+        {overridden && <Badge variant="outline">{t("overridden")}</Badge>}
         <VerdictBadge verdict={result.verdict} />
       </div>
       {overridden && result.original_verdict && (
         <p className="text-base" data-testid="override-note">
-          Model verdict: {VERDICT_LABELS[result.original_verdict]} → reviewer verdict:{" "}
-          {VERDICT_LABELS[result.verdict]}
-          {result.reviewer_note && <> — reason: {result.reviewer_note}</>}
+          {t("overrideNote", {
+            original: labels.verdict(result.original_verdict),
+            verdict: labels.verdict(result.verdict),
+          })}
+          {result.reviewer_note && <> {t("overrideReason", { note: result.reviewer_note })}</>}
         </p>
       )}
       {!blocked && result.model_verdict && (
         <p className="text-base text-muted-foreground" data-testid="verdict-adjusted">
-          The model first answered “{VERDICT_LABELS[result.model_verdict]}”. The verdict was
-          adjusted automatically because required actions are listed.
+          {t("verdictAdjusted", { verdict: labels.verdict(result.model_verdict) })}
         </p>
       )}
       {blocked ? (
@@ -76,11 +82,11 @@ export function CheckCard({
         <p className="flex items-start gap-2 text-base">
           <MonetizationIcon monetization={result.monetization} />
           <span>
-            <span className="text-muted-foreground">Monetization: </span>
-            {MONETIZATION_LABELS[result.monetization]}
+            <span className="text-muted-foreground">{t("monetization")} </span>
+            {labels.monetization(result.monetization)}
             <span className="text-muted-foreground">
               {" "}
-              (you {result.intended_monetization ? "plan" : "do not plan"} to monetize)
+              {result.intended_monetization ? t("planMonetize") : t("noPlanMonetize")}
             </span>
           </span>
         </p>
@@ -96,15 +102,14 @@ export function CheckCard({
       )}
       {!blocked && result.original_monetization && (
         <p className="text-base text-muted-foreground" data-testid="monetization-adjusted">
-          The model first answered “{MONETIZATION_LABELS[result.original_monetization]}”. The result
-          was adjusted automatically (see the note above).
+          {t("monetizationAdjusted", { value: labels.monetization(result.original_monetization) })}
         </p>
       )}
       {!todos && bullets}
       {result.evidence && result.evidence.length > 0 ? (
         <details open={sourcesOpen} data-print-open data-sources>
           <summary className="cursor-pointer rounded text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-            Sources ({result.evidence.length})
+            {t("sources", { count: result.evidence.length })}
           </summary>
           <ul className="mt-3 flex flex-col gap-3">
             {result.evidence.map((evidence) => (
@@ -113,7 +118,7 @@ export function CheckCard({
           </ul>
         </details>
       ) : (
-        <p className="text-base text-muted-foreground">No quote from a policy supports this result.</p>
+        <p className="text-base text-muted-foreground">{t("noQuote")}</p>
       )}
     </section>
   );

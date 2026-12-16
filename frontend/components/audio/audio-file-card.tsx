@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState, type ChangeEvent } from "react";
 
 import { AudioPlayer } from "@/components/audio/audio-player";
@@ -16,6 +17,7 @@ type AudioFileInfo = components["schemas"]["AudioFileInfo"];
 // What was read is stored with the run, so this card is there on every visit; the audio is not,
 // so the player needs the file again (picked here, played from the browser, never uploaded).
 export function AudioFileCard({ info, file }: { info: AudioFileInfo; file?: File }) {
+  const t = useTranslations("audio.file");
   const [again, setAgain] = useState<File | null>(null);
   const playable = file ?? again;
 
@@ -24,21 +26,24 @@ export function AudioFileCard({ info, file }: { info: AudioFileInfo; file?: File
   }
 
   const rows: [string, string | null][] = [
-    ["Format", info.format],
-    ["Length", formatTrackLength(info.duration_s)],
-    ["Sample rate", `${info.sample_rate} Hz`],
-    ["Channels", info.channels === 1 ? "mono" : info.channels === 2 ? "stereo" : `${info.channels}`],
-    ["Bitrate", info.bitrate_kbps ? `${info.bitrate_kbps} kbps` : null],
-    ["Size", formatBytes(info.size_bytes)],
-    ["Tag: title", info.tags?.title ?? null],
-    ["Tag: artist", info.tags?.artist ?? null],
-    ["Tag: album", info.tags?.album ?? null],
+    [t("rows.format"), info.format],
+    [t("rows.length"), formatTrackLength(info.duration_s)],
+    [t("rows.sampleRate"), `${info.sample_rate} Hz`],
+    [
+      t("rows.channels"),
+      info.channels === 1 ? t("mono") : info.channels === 2 ? t("stereo") : `${info.channels}`,
+    ],
+    [t("rows.bitrate"), info.bitrate_kbps ? `${info.bitrate_kbps} kbps` : null],
+    [t("rows.size"), formatBytes(info.size_bytes)],
+    [t("rows.tagTitle"), info.tags?.title ?? null],
+    [t("rows.tagArtist"), info.tags?.artist ?? null],
+    [t("rows.tagAlbum"), info.tags?.album ?? null],
   ];
   return (
     <Card className="w-full" data-testid="audio-file">
       <CardHeader>
-        <CardTitle>Audio file</CardTitle>
-        <CardDescription>Read from the uploaded file. The file itself is not stored.</CardDescription>
+        <CardTitle>{t("title")}</CardTitle>
+        <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {playable && <AudioPlayer file={playable} />}
@@ -58,22 +63,18 @@ export function AudioFileCard({ info, file }: { info: AudioFileInfo; file?: File
         {!file && (
           <div className="flex flex-col gap-2 print:hidden" data-testid="audio-again">
             <Label htmlFor="audio-again" className="font-normal text-muted-foreground">
-              {again
-                ? "Playing the file you picked. It is not uploaded."
-                : "The audio is not stored, so the player needs the file again. Pick it to play " +
-                  "it here; it stays in this browser and is not uploaded."}
+              {again ? t("playingPicked") : t("pickAgainHint")}
             </Label>
             <Input
               id="audio-again"
               type="file"
               accept=".wav,.flac,.mp3"
               onChange={pickAgain}
-              aria-label="Pick the audio file again to play it"
+              aria-label={t("pickAgainLabel")}
             />
             {again && again.size !== info.size_bytes && (
               <p role="status" className="text-base text-destructive" data-testid="audio-again-differs">
-                This file has a different size than the one that was read (
-                {formatBytes(info.size_bytes)}), so it may be another file.
+                {t("differs", { size: formatBytes(info.size_bytes) })}
               </p>
             )}
           </div>

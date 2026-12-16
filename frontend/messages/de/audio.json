@@ -1,0 +1,75 @@
+{
+  "player": {
+    "unsupported": "Dein Browser kann diese Datei nicht abspielen."
+  },
+  "problem": {
+    "tooLarge": "Die Datei ist zu groß. Das Limit liegt bei 20 MB.",
+    "unsupportedFormat": "Dieser Dateityp wird nicht unterstützt. Bitte lade eine WAV-, FLAC- oder MP3-Datei hoch.",
+    "lengthRange": "Die Länge des Titels liegt außerhalb des erlaubten Bereichs.",
+    "lengthRangeDetail": "Die Länge des Titels liegt außerhalb des erlaubten Bereichs. Meldung des Servers: {detail}",
+    "unreadable": "Die Datei konnte nicht gelesen werden. Probiere eine andere Datei oder exportiere sie noch einmal.",
+    "runFinished": "Dieser Durchlauf ist bereits abgeschlossen, daher kann kein Audio mehr hinzugefügt werden.",
+    "alreadyAnalysed": "Für diesen Durchlauf gibt es bereits eine Audioanalyse.",
+    "busyIn": "Gerade wird ein anderer Titel analysiert. Bitte versuche es in {seconds, plural, one {# Sekunde} other {# Sekunden}} erneut.",
+    "busy": "Gerade wird ein anderer Titel analysiert. Bitte versuche es gleich noch einmal.",
+    "unavailable": "Die Audioanalyse ist auf diesem Server nicht verfügbar.",
+    "disabled": "Die Audioanalyse ist auf diesem Server ausgeschaltet.",
+    "tooManyUploads": "Zu viele Uploads. Bitte versuche es später erneut.",
+    "tooManyUploadsDetail": "Zu viele Uploads. Meldung des Servers: {detail}",
+    "runNotFound": "Durchlauf nicht gefunden."
+  },
+  "hint": {
+    "title": "Klingt ähnlich wie",
+    "description": "Stilähnlichkeit von 0 bis 1 (höher = ähnlicherer Klang), verglichen mit {count, plural, one {# lizenzierten Referenzsong} other {# lizenzierten Referenzsongs}}.",
+    "summary": {
+      "high": "Sehr ähnlicher Klang – höre vor der Veröffentlichung hinein und vergleiche.",
+      "medium": "Gewisse Ähnlichkeit im Klang – allein am Wert lässt sich ein gemeinsamer Stil nicht von einer veränderten Kopie unterscheiden.",
+      "low": "Keine enge Übereinstimmung unter {count, plural, one {# Referenz} other {# Referenzen}} – das beweist keine Originalität."
+    },
+    "band": {
+      "high": "hoch",
+      "medium": "mittel",
+      "low": "niedrig"
+    },
+    "bandLabel": "Stilähnlichkeit {band} {score}",
+    "evaluation": "Die Bereiche stammen aus einer Auswertung mit 130 veränderten Kopien und 47 nicht verwandten Titeln."
+  },
+  "file": {
+    "title": "Audiodatei",
+    "description": "Aus der hochgeladenen Datei gelesen. Die Datei selbst wird nicht gespeichert.",
+    "rows": {
+      "format": "Format",
+      "length": "Länge",
+      "sampleRate": "Abtastrate",
+      "channels": "Kanäle",
+      "bitrate": "Bitrate",
+      "size": "Größe",
+      "tagTitle": "Tag: Titel",
+      "tagArtist": "Tag: Künstler",
+      "tagAlbum": "Tag: Album"
+    },
+    "mono": "Mono",
+    "stereo": "Stereo",
+    "playingPicked": "Die ausgewählte Datei wird abgespielt. Sie wird nicht hochgeladen.",
+    "pickAgainHint": "Das Audio wird nicht gespeichert, daher braucht der Player die Datei noch einmal. Wähle sie aus, um sie hier abzuspielen; sie bleibt in diesem Browser und wird nicht hochgeladen.",
+    "pickAgainLabel": "Audiodatei zum Abspielen noch einmal auswählen",
+    "differs": "Diese Datei hat eine andere Größe als die gelesene ({size}), es könnte also eine andere Datei sein."
+  },
+  "upload": {
+    "fileLabel": "Audiodatei",
+    "full": {
+      "title": "Mit lizenzierten Songs vergleichen (optional)",
+      "description": "Optional. Das ändert die Ergebnisse nicht. Es zeigt, welche lizenzierten Referenzsongs ähnlich klingen, als Hinweis für dich. WAV, FLAC oder MP3, bis 20 MB. Das Audio wird im Arbeitsspeicher analysiert und nicht gespeichert.",
+      "action": "Audio analysieren",
+      "working": "Wird analysiert…",
+      "busy": "Audio wird analysiert… (der erste Upload kann ca. 5 s dauern)"
+    },
+    "light": {
+      "title": "Audiodatei hinzufügen (optional)",
+      "description": "Optional. Das ändert das Ergebnis nicht. Wir zeigen Länge, Format und Tags der Datei im Bericht und lassen dich sie hier abspielen. Die Datei wird nicht gespeichert. WAV, FLAC oder MP3, bis 20 MB.",
+      "action": "Audio einlesen",
+      "working": "Wird gelesen…",
+      "busy": "Audio wird gelesen…"
+    }
+  }
+}

@@ -5,7 +5,13 @@ export type RunListData = components["schemas"]["RunList"];
 export type RunSummaryData = components["schemas"]["RunSummary"];
 export type RunStatusValue = components["schemas"]["RunStatus"];
 
-export type HistoryLoad = { page: RunListData } | { error: string };
+// Why the page did not load, as data: the history screen turns it into text in the page's
+// language (`history.problem` in messages/<locale>/history.json).
+export type HistoryProblem =
+  | { code: "accessCodeRejected" | "rateLimited" | "unreachable" }
+  | { code: "loadFailed"; status: number };
+
+export type HistoryLoad = { page: RunListData } | { problem: HistoryProblem };
 
 // GET /runs as a plain function (no React state): one page, newest first, optionally one status.
 export async function fetchRunHistory(
@@ -18,10 +24,10 @@ export async function fetchRunHistory(
       params: { query: { limit, offset, status: status ?? undefined } },
     });
     if (data) return { page: data };
-    if (response.status === 401) return { error: "The access code was rejected." };
-    if (response.status === 429) return { error: "Too many requests. Wait a moment and retry." };
-    return { error: `Could not load the history (HTTP ${response.status}).` };
+    if (response.status === 401) return { problem: { code: "accessCodeRejected" } };
+    if (response.status === 429) return { problem: { code: "rateLimited" } };
+    return { problem: { code: "loadFailed", status: response.status } };
   } catch {
-    return { error: "API unreachable" };
+    return { problem: { code: "unreachable" } };
   }
 }

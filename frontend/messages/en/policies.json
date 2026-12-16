@@ -1,0 +1,73 @@
+{
+  "screen": {
+    "intro": "The answers are only as current as the stored policy snapshots. The watcher compares each snapshot with its live page and a model judges whether a difference matters for AI disclosure or monetization. It only reports: nothing is edited or re-ingested. Informational, not legal advice.",
+    "run": "Run policy check",
+    "checking": "Checking…",
+    "latest": "Latest check {when} · model {model}",
+    "latestWithCost": "Latest check {when} · model {model} · cost {cost}",
+    "noCheck": "No check has been run yet.",
+    "running": "Fetching the live pages and comparing them. This takes a few seconds up to about a minute.",
+    "failedTitle": "The check failed",
+    "unknownError": "Unknown error.",
+    "summary": "{total} snapshots: {unchanged} unchanged, {changed} changed ({relevant} relevant), {notComparable} not comparable, {errors} with an error.",
+    "relevantHeading": "Relevant changes",
+    "relevantHeadingOpen": "Relevant changes · {open} to review",
+    "noRelevant": "No change that needs a review."
+  },
+  "problem": {
+    "noCheckLoaded": "No check loaded.",
+    "rateLimit": "A rate limit or the daily budget is used up.",
+    "rateLimitDetail": "A rate limit or the daily budget is used up: {detail}",
+    "reviewRefused": "The review was refused.",
+    "reviewRefusedDetail": "The review was refused: {detail}"
+  },
+  "table": {
+    "policy": "Policy",
+    "status": "Status",
+    "found": "Found",
+    "foundTitle": "Share of the snapshot text found on the live page",
+    "relevance": "Relevance",
+    "detail": "Detail",
+    "livePage": "Live page",
+    "snapshotDate": "snapshot {date}",
+    "sameAsLast": "Same as last check",
+    "notRelevant": "Not relevant",
+    "relevant": "Relevant",
+    "accepted": "Accepted",
+    "dismissed": "Dismissed",
+    "needsReview": "Needs review",
+    "openPage": "Open page<sr> of {title}</sr>"
+  },
+  "card": {
+    "confidence": "Confidence: {level}",
+    "level": {"low": "low", "medium": "medium", "high": "high"},
+    "whatTheModelSees": "What the model sees",
+    "whyItMatters": "Why it matters: {reasoning}",
+    "disclaimer": "Written by a model from the differences only; it can be wrong. Not legal advice.",
+    "openLivePage": "Open the live page",
+    "passage": "{section} · {kind}",
+    "kind": {"removed": "no similar text on the page", "changed": "changed"},
+    "moreCount": "{count, plural, one {# more passage} other {# more passages}}",
+    "morePassages": "More passages",
+    "notStored": "(+{omitted} not stored)"
+  },
+  "review": {
+    "help": "Open the live page and read the passage first. <b>Accept</b> = the change is real: finished runs whose approved report cites this policy are marked \"needs recheck\". <b>Dismiss</b> = it does not matter. A decision is final; nothing else is changed.",
+    "note": "Note (optional)",
+    "saving": "Saving…",
+    "accept": "Accept change",
+    "dismiss": "Dismiss"
+  },
+  "decided": {
+    "accepted": "Accepted",
+    "dismissed": "Dismissed",
+    "decision": "{decision} · {when}",
+    "note": "Note: {note}",
+    "noRunMarked": "No finished run cites this policy, so no run was marked.",
+    "runsMarked": "{count, plural, one {# run} other {# runs}} marked \"needs recheck\"."
+  },
+  "diff": {
+    "removed": "<sr>[removed: </sr>{text}<sr>]</sr>",
+    "added": "<sr>[added: </sr>{text}<sr>]</sr>"
+  }
+}

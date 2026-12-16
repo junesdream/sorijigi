@@ -1,12 +1,16 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
 
 import { Equalizer } from "@/components/equalizer";
 import { Badge } from "@/components/ui/badge";
 import { VerdictBadge } from "@/components/verdict-badge";
+import { Link } from "@/i18n/navigation";
 import type { components } from "@/lib/api-types";
 import type { CatalogTrackData, CatalogViewData } from "@/lib/fetch-catalog";
 import { formatCost } from "@/lib/format";
-import { PLATFORM_LABELS, PLATFORM_ORDER, runStatusBadge } from "@/lib/labels";
+import { PLATFORM_ORDER } from "@/lib/labels";
+import { useLabels } from "@/lib/use-labels";
 
 type Platform = components["schemas"]["Platform"];
 type Check = "license" | Platform;
@@ -27,23 +31,24 @@ function VerdictCell({
   check: Check;
   checking: boolean;
 }) {
+  const t = useTranslations("catalog.table");
   const verdict = track.verdicts?.find((v) => v.check === check);
   if (verdict) return <VerdictBadge verdict={verdict.verdict} />;
   if (check !== "license" && !track.target_platforms.includes(check)) {
     return (
-      <span className="text-muted-foreground" title="Not selected for this track">
+      <span className="text-muted-foreground" title={t("notSelected")}>
         –
       </span>
     );
   }
   if (check === "license" && track.ai_tool === "none") {
     return (
-      <span className="text-muted-foreground" title="No license check runs for a track without an AI tool">
-        No AI tool
+      <span className="text-muted-foreground" title={t("noLicenseCheck")}>
+        {t("noAiTool")}
       </span>
     );
   }
-  return <span className="text-muted-foreground">{checking ? <Equalizer size="xs" /> : "Pending"}</span>;
+  return <span className="text-muted-foreground">{checking ? <Equalizer size="xs" /> : t("pending")}</span>;
 }
 
 function TrackRow({
@@ -53,7 +58,11 @@ function TrackRow({
   columns: Check[];
   checking: boolean;
 }) {
-  const badge = checking ? { label: "Checking…", variant: "default" as const } : runStatusBadge(track.status);
+  const t = useTranslations("catalog.table");
+  const labels = useLabels();
+  const badge = checking
+    ? { label: t("checking"), variant: "default" as const }
+    : labels.runStatus(track.status);
   const started = track.status !== "created" || track.total_cost_usd > 0;
   return (
     <tr className="border-t align-top" data-testid="catalog-row">
@@ -74,11 +83,11 @@ function TrackRow({
       ))}
       <td className="px-3 py-2 whitespace-nowrap">
         {started ? formatCost(track.total_cost_usd) : "–"}
-        {started && !track.cost_complete && <span className="text-muted-foreground"> (incomplete)</span>}
+        {started && !track.cost_complete && <span className="text-muted-foreground"> {t("incomplete")}</span>}
       </td>
       <td className="px-3 py-2 whitespace-nowrap">
         <Link href={`/runs/${track.run_id}`} className={LINK_CLASS}>
-          {track.status === "review_required" ? "Review" : "Open"}
+          {track.status === "review_required" ? t("review") : t("open")}
         </Link>
       </td>
     </tr>
@@ -92,22 +101,24 @@ export function CatalogTable({
   view: CatalogViewData;
   currentRunId: string | null;
 }) {
+  const t = useTranslations("catalog.table");
+  const labels = useLabels();
   const columns = checkColumns(view.tracks);
   return (
     <div className="neon-box relative w-full overflow-x-auto rounded-lg" data-testid="catalog-table">
       <table className="w-full text-left text-sm">
         <thead className="bg-muted/50 text-muted-foreground">
           <tr>
-            <th scope="col" className="px-3 py-2 font-medium">Track</th>
-            <th scope="col" className="px-3 py-2 font-medium">Status</th>
+            <th scope="col" className="px-3 py-2 font-medium">{t("track")}</th>
+            <th scope="col" className="px-3 py-2 font-medium">{t("status")}</th>
             {columns.map((check) => (
               <th key={check} scope="col" className="px-3 py-2 font-medium">
-                {check === "license" ? "AI tool license" : PLATFORM_LABELS[check]}
+                {check === "license" ? t("aiToolLicense") : labels.platform(check)}
               </th>
             ))}
-            <th scope="col" className="px-3 py-2 font-medium">Cost</th>
+            <th scope="col" className="px-3 py-2 font-medium">{t("cost")}</th>
             <th scope="col" className="px-3 py-2 font-medium">
-              <span className="sr-only">Run</span>
+              <span className="sr-only">{t("run")}</span>
             </th>
           </tr>
         </thead>
