@@ -85,6 +85,8 @@ docs/             # design, evaluation, images
   `ragas` (not in CI). Plan: `docs/evaluation/retrieval_experiment_plan.md`; harness, commands
   and differences from the plan: `docs/evaluation/retrieval_harness.md`.
 - Held-out sets run only after `evals/freeze.py write`; a run writes a manifest.
+- `RERANK_MODEL` picks one of two pinned rerankers (the default is bge; Jina is non-commercial and
+  runs its own code). Ambiguous held-out labels are skipped with `--exclusions <label sidecar>`.
 
 ## Commands
 

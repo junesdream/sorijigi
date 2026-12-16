@@ -3,17 +3,21 @@
 What was built for `retrieval_experiment_plan.md` (section 8) and how to use it. Nothing here
 changes the live app: with the defaults the search issues the same store calls as before
 (checked against the old `search_policy` on random fake stores), the live collection `policies`
-and its index hash are unchanged. No paid run has been made with the harness yet.
+and its index hash are unchanged. A 10-question pilot of every variant has run (dev set only,
+`retrieval_pilot.md`); no full run yet.
 
 ## Switches
 
 | Setting (`.env`) | Flag (evals) | Values | Effect |
 |---|---|---|---|
-| `RERANK` | `--rerank` | `off` (default), `cross` | top 20 per source, ordered by `BAAI/bge-reranker-v2-m3` (local, pinned revision, safetensors, loaded at the first search), then the node's usual k per source. The reranker scores the question as asked, not the rewrite. |
+| `RERANK` | `--rerank` | `off` (default), `cross` | top 20 per source, ordered by a local cross-encoder (pinned revision, safetensors, loaded at the first search), then the node's usual k per source. It runs on Apple MPS in float16 when that works (tried in a child process first), else on the CPU in float32; the manifest records device, dtype and any fallback. The reranker scores the question as asked, not the rewrite. |
+| `RERANK_MODEL` | `--rerank-model` | `BAAI/bge-reranker-v2-m3` (default), `jinaai/jina-reranker-v2-base-multilingual` | which pinned reranker `RERANK` uses (`rag/constants.py::RERANKERS`); variant id `rerank` or `rerank-jina`. Jina is CC-BY-NC-4.0 (non-commercial) and runs its own modelling code (`trust_remote_code`, pinned commit). |
 | `REWRITE` | `--rewrite` | `off` (default), `llm` | one call to `REWRITE_MODEL` (default `openai/gpt-5-mini`) per search; the prompt gets only the query and the source ids, a failed call falls back to the query and is recorded. |
 | `CHUNKING` | `--chunking` | `section` (default), `overlap`, `heading`, `semantic` | selects the collection: `policies` or `policies__<name>`, built from the raw markdown (`rag/chunking.py`). Chunk labels stay valid: `file`, parent `section`, `sections_touched`, `boundary`. |
 
-Extras (not in the core install or CI): `uv sync --extra rerank`, `--extra chunk-semantic`
+Extras (not in the core install or CI): `uv sync --extra rerank` (torch is held below 2.15: 2.15.0
+aborts the process on MPS under macOS 14; use `uv sync --inexact` to keep other extras installed),
+`--extra chunk-semantic`
 (`langchain-experimental`, which its maintainers have marked as sunset), `--extra ragas`
 (`ragas>=0.4,<1.0`: the metric classes used are deprecated in favour of
 `ragas.metrics.collections` and removed in 1.0).
@@ -36,6 +40,8 @@ uv run python evals/compare_retrieval.py <base dir> <variant dir> --write   # ga
 # end-to-end stage (paid: the agent model)
 uv run python evals/run_cases.py --output r.json --search-log r_searches.json [--rerank cross]
 uv run python evals/safety_metrics.py r.json                     # false-permissive, evidence file
+#   held-out run: add --exclusions evals/<label sidecar>.json to both run_cases.py and
+#   safety_metrics.py: labels the sidecar marks ambiguous are not scored and are listed apart
 uv run python evals/ragas_eval.py r.json r_searches.json --dry-run   # then without --dry-run
 #   add --price-in/--price-out (USD per million tokens) to get a dollar figure, see below
 
@@ -65,7 +71,10 @@ Cost is counted apart from OpenRouter: the manifest's `cost.total_usd` is 0.0 fo
 (no OpenRouter call), and `judge` holds the calls and tokens the usage recorder saw. Anthropic
 reports tokens, not a cost, and the project never estimates one, so `judge.cost_usd` is empty
 unless you pass `--price-in` and `--price-out` (USD per million tokens, from Anthropic's price
-list); it is then marked as computed from those prices. If the recorder sees no call (RAGAS runs
+list); it is then marked as computed from those prices. The model rejects a `temperature`
+(HTTP 400), so none is set and RAGAS's own is bypassed; RAGAS's finish check is replaced by one on
+Anthropic's `stop_reason`. `calls` counts calls started (retries included); a run where no score
+came back records `scores_missing` and exits with code 1. If the recorder sees no call (RAGAS runs
 the judge in its own tasks), calls and tokens stay `null` ("not measured"), not zero.
 
 ## Where the harness differs from the plan
@@ -88,8 +97,9 @@ the judge in its own tasks), calls and tokens stay `null` ("not measured"), not 
 
 - H-ret, H-agent and H-e2e are not written (`retrieval_cases.py` and `freeze.py` know their file
   names; running them is refused until they exist and are frozen).
-- The reranker load, the semantic chunker and the RAGAS calls have only been read against the
-  installed package versions, not run: the first pilot run (10 questions) is their first test.
+- The pilot ran the reranker, the semantic chunker and the RAGAS calls once (10 questions per
+  variant, 4 RAGAS samples). On this CPU the reranker takes about 37 s per search, too slow
+  for live use; see `retrieval_pilot.md` for that and the corrected estimates.
 - The tests in `backend/tests/` (chunking, pipeline, index naming and hash, metrics, safety
   metrics, gate, freeze, manifest, search log, RAGAS samples) were written, not run, in this
   step; the developer runs them.

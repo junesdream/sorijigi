@@ -1,47 +1,17 @@
 """Result container, verbose output and summaries for evals/run_cases.py."""
 
-import ast
 import json
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from exclusions import NONE, Exclusion, excluded_rows, format_excluded
+from search_calls import SearchCall
+
 from music_rights_agent.schemas.eval import EvalCase, FindingRecord
 from music_rights_agent.schemas.report import Finding
 from music_rights_agent.schemas.retrieval import SearchTrace
 from music_rights_agent.schemas.usage import NodeUsage
-
-
-@dataclass
-class SearchCall:
-    """One search_policy call of a check: the query the agent wrote and the chunks it got."""
-
-    query: str
-    chunks: list[str] = field(default_factory=list)  # "file::section (relevance)", best first
-
-
-def query_of(input_str: str, inputs: dict | None = None) -> str:
-    """The query text of a search_policy tool call (LangChain passes it as a dict repr)."""
-    if inputs and isinstance(inputs.get("query"), str):
-        return inputs["query"]
-    try:
-        parsed = ast.literal_eval(input_str)
-    except (ValueError, SyntaxError):
-        return input_str
-    return parsed["query"] if isinstance(parsed, dict) and "query" in parsed else input_str
-
-
-def parse_chunks(tool_output: str) -> list[str]:
-    """'file::section (relevance)' of every chunk in the text the search tool returned."""
-    chunks = []
-    for block in tool_output.split("\n\n---\n\n"):
-        header = block.split("\ntext:", 1)[0]  # the chunk text itself may contain "file: ..."
-        fields = dict(ln.split(": ", 1) for ln in header.splitlines() if ": " in ln)
-        if "file" in fields:
-            chunks.append(
-                f"{fields['file']}::{fields.get('section', '?')} ({fields.get('relevance', '?')})"
-            )
-    return chunks
 
 
 @dataclass
@@ -116,9 +86,10 @@ def _accuracy_line(name: str, matches: list[bool], note: str = "") -> str:
 
 
 def score_rows(
-    results: list[CaseResult], confirmed_only: bool
+    results: list[CaseResult], confirmed_only: bool, exclusions: frozenset[Exclusion] = NONE
 ) -> tuple[list[tuple[str, ...]], list[tuple[str, ...]], int]:
-    """Verdict rows, monetization rows (id, check, expected, actual, match) and errored cases."""
+    """Verdict rows, monetization rows (id, check, expected, actual, match) and errored cases.
+    A label in `exclusions` (ambiguous, evals/exclusions.py) is left out of its rows."""
     rows: list[tuple[str, str, str, str, str]] = []
     money_rows: list[tuple[str, str, str, str, str]] = []
     errored = 0
@@ -131,12 +102,14 @@ def score_rows(
             expected = result.case.expected.get(finding.check)
             if expected is None:
                 continue
+            who = (result.case.id, str(finding.check))
             wanted, actual = expected.verdict.value, finding.verdict.value
-            rows.append((result.case.id, str(finding.check), wanted, actual,
-                         "yes" if wanted == actual else "NO"))
+            if (*who, "verdict") not in exclusions:
+                rows.append((*who, wanted, actual, "yes" if wanted == actual else "NO"))
             label = expected.expected_monetization
             status = expected.monetization_label_status
-            if label is None or (confirmed_only and status != "confirmed"):
+            if (label is None or (confirmed_only and status != "confirmed")
+                    or (*who, "monetization") in exclusions):
                 continue
             money_rows.append((result.case.id, str(finding.check), f"{label} ({status})",
                                finding.monetization,
@@ -150,9 +123,10 @@ def print_summary(
     confirmed_only: bool,
     model: str,
     retrieval: str,
+    exclusions: frozenset[Exclusion] = NONE,
 ) -> None:
     print(f"\nmodel: {model} | retrieval: {retrieval}")
-    rows, money_rows, errored = score_rows(results, confirmed_only)
+    rows, money_rows, errored = score_rows(results, confirmed_only, exclusions)
     print("\nid | check | expected | actual | match")
     for row in rows:
         print(" | ".join(row))
@@ -166,6 +140,7 @@ def print_summary(
     print("\n" + _accuracy_line("accuracy", compared, errored_note))
     scope = " (confirmed labels only)" if confirmed_only else " (draft + confirmed labels)"
     print(_accuracy_line("monetization_accuracy", [r[4] == "yes" for r in money_rows], scope))
+    print(format_excluded(excluded_rows(results, exclusions)), end="")
     print(cost_line(results))
     print(token_line(results))
     print(f"total time: {total_seconds:.1f}s")
@@ -191,11 +166,13 @@ def print_multi_summary(
     confirmed_only: bool,
     model: str,
     retrieval: str,
+    exclusions: frozenset[Exclusion] = NONE,
 ) -> None:
     print(f"\nmodel: {model} | retrieval: {retrieval}")
     verdict_pct, money_pct = [], []
     for i in range(runs):
-        rows, money_rows, _ = score_rows([r for r in results if r.run == i], confirmed_only)
+        rows, money_rows, _ = score_rows([r for r in results if r.run == i], confirmed_only,
+                                         exclusions)
         verdict_pct.append(_percent(rows))
         money_pct.append(_percent(money_rows))
     print(f"\nOver {runs} runs (per-run values: verdict "
@@ -225,6 +202,7 @@ def print_multi_summary(
     print(f"\nUnstable checks (agreement < 100%): {len(unstable)}")
     for line in unstable:
         print(f"  {line}")
+    print(format_excluded(excluded_rows(results, exclusions)), end="")
     print(cost_line(results))
     print(token_line(results))
     print(f"total time: {total_seconds:.1f}s")
@@ -256,12 +234,15 @@ def write_json(
     runs: int,
     total_seconds: float,
     confirmed_only: bool,
+    exclusions: frozenset[Exclusion] = NONE,
 ) -> None:
-    """Machine-readable result of one eval invocation; the model name is part of it."""
+    """Machine-readable result of one eval invocation; the model name is part of it. Excluded
+    labels are not in the rows or the accuracies; their answers are listed under `excluded`."""
     costs = [u.cost_usd for r in results for u in r.usage if u.cost_usd is not None]
     per_run = []
     for i in range(runs):
-        rows, money_rows, errored = score_rows([r for r in results if r.run == i], confirmed_only)
+        rows, money_rows, errored = score_rows([r for r in results if r.run == i], confirmed_only,
+                                               exclusions)
         per_run.append(
             {
                 "run": i + 1,
@@ -284,6 +265,7 @@ def write_json(
         "total_tokens_out": sum(u.tokens_out for r in results for u in r.usage),
         "nodes_without_cost": sum(1 for r in results for u in r.usage if u.cost_usd is None),
         "per_run": per_run,
+        "excluded": excluded_rows(results, exclusions),
         # Read by evals/judge.py: the case inputs once, every finding with its full text.
         "cases": {r.case.id: r.case.input.model_dump(mode="json") for r in results},
         "findings": finding_records(results),

@@ -100,7 +100,9 @@ def env_info(idle: bool | None = None) -> EnvInfo:
 def variant_id(settings: Settings) -> str:
     parts = []
     if settings.rerank == "cross":
-        parts.append("rerank")
+        short = rag_constants.RERANKERS[settings.rerank_model].short
+        parts.append("rerank" if settings.rerank_model == rag_constants.RERANK_MODEL_ID
+                     else f"rerank-{short}")
     if settings.rewrite == "llm":
         parts.append("rewrite")
     if settings.chunking != "section":
@@ -127,14 +129,22 @@ def retrieval_info(modes: list[str]) -> RetrievalInfo:
 
 
 def reranker_info(
-    cold_start: float | None = None, pairs: int | None = None, longer: int | None = None
+    cold_start: float | None = None, pairs: int | None = None, longer: int | None = None,
+    encoder=None,
 ) -> RerankerInfo | None:
-    if get_settings().rerank != "cross":
+    """`encoder`: the LocalCrossEncoder that did the scoring (its device and dtype are only known
+    once it has run)."""
+    settings = get_settings()
+    if settings.rerank != "cross":
         return None
+    pinned = rag_constants.RERANKERS[settings.rerank_model]
     return RerankerInfo(
-        model_id=rag_constants.RERANK_MODEL_ID, revision=rag_constants.RERANK_REVISION,
+        model_id=settings.rerank_model, revision=pinned.revision,
+        trust_remote_code=pinned.trust_remote_code,
         max_length=rag_constants.RERANK_MAX_LENGTH, batch_size=rag_constants.RERANK_BATCH_SIZE,
         cold_start_seconds=cold_start, pairs_scored=pairs, pairs_longer_than_max=longer,
+        device=getattr(encoder, "device", None), dtype=getattr(encoder, "dtype", None),
+        device_fallback=getattr(encoder, "fallback", None),
     )
 
 
@@ -165,6 +175,12 @@ def agent_info(concurrency: int, runs: int) -> AgentInfo:
                 "max_retries": s.max_retries},
         concurrency=concurrency, runs=runs,
     )
+
+
+def build_seconds_of(result) -> float | None:
+    """Seconds the run's `build_index()` took; None when the index was already up to date (a
+    build that did not happen has no time, 0.0 would claim it was instant)."""
+    return result.build_seconds if result.rebuilt else None
 
 
 def index_info(build_seconds: float | None = None) -> IndexInfo | None:

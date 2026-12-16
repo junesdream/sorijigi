@@ -22,6 +22,7 @@ reported next to the model.
 Anthropic id such as claude-sonnet-5-5, not an OpenRouter id). The embeddings stay on OpenRouter.
 The Anthropic API reports tokens but no cost: the summary shows the token totals and the cost as
 n/a (never estimated). The live app is not affected; the provider is set for this run only.
+--exclusions <sidecar> leaves the labels it marks ambiguous out of the scores and lists them.
 --rerank / --rewrite / --chunking pick a retrieval variant, --search-log writes every search's
 chunks, --output also writes <output>.manifest/, --cases-dir picks other cases (the held-out set
 needs evals/freeze.py first). See docs/evaluation/retrieval_experiment_plan.md.
@@ -34,20 +35,19 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from e2e_artifacts import add_artifact_arguments, resolve_cases_dir, write_artifacts
+from exclusions import add_exclusion_argument, load_exclusions
 from experiment_flags import add_variant_arguments, apply_variant
 from langchain_core.callbacks import AsyncCallbackHandler
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.state import CompiledStateGraph
 from reporting import (
     CaseResult,
-    SearchCall,
     format_verbose,
-    parse_chunks,
     print_multi_summary,
     print_summary,
-    query_of,
     write_json,
 )
+from search_calls import SearchCall, parse_chunks, query_of
 
 from music_rights_agent.config import get_settings
 from music_rights_agent.graph.builder import REVIEW_NODE, build_workflow, run_config
@@ -227,14 +227,12 @@ async def main(
         )
     )
     total = time.perf_counter() - start
+    skip = load_exclusions(getattr(options, "exclusions", None))  # ambiguous labels: not scored
+    shown = (settings.agent_model, settings.retrieval_mode, skip)
     if runs == 1:
-        print_summary(
-            results, total, confirmed_only, settings.agent_model, settings.retrieval_mode
-        )
+        print_summary(results, total, confirmed_only, *shown)
     else:
-        print_multi_summary(
-            results, runs, total, confirmed_only, settings.agent_model, settings.retrieval_mode
-        )
+        print_multi_summary(results, runs, total, confirmed_only, *shown)
     if output:
         write_json(
             output,
@@ -244,6 +242,7 @@ async def main(
             runs=runs,
             total_seconds=total,
             confirmed_only=confirmed_only,
+            exclusions=skip,
         )
         print(f"result written to {output}")
     manifest = write_artifacts(
@@ -288,6 +287,7 @@ if __name__ == "__main__":
     )
     add_variant_arguments(parser)
     add_artifact_arguments(parser)
+    add_exclusion_argument(parser)
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least 1")

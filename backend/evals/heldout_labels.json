@@ -1,5 +1,4 @@
 {
-  "status": "draft",
   "cases": {
     "h_suno_premier_amuse_partly_cid": {
       "license": {
@@ -137,7 +136,9 @@
           "quote": "Creators who consistently choose not to disclose this information may be subject to manual application of a label, or penalties from YouTube, including removal of content or suspension from the YouTube Partner Program.",
           "quote_file": "youtube_altered_content.md",
           "confidence": "low",
-          "review_note": "Disputed since iterations 8 and 9. Here no disclosure is triggered, so the YPP sentence may not apply. Alternatives: allowed (quote: Disclosing AI content alone won’t limit a video’s audience or impact its eligibility to earn money.) or unclear. Decide before freezing."
+          "review_note": "Decided by the developer on 16 December 2026: ambiguous, kept in the file but excluded from scoring. Disputed since iterations 8 and 9. Here no disclosure is triggered, so the YPP sentence may not apply. Alternatives: allowed (quote: Disclosing AI content alone won’t limit a video’s audience or impact its eligibility to earn money.) or unclear.",
+          "ambiguous": true,
+          "scoring": "excluded"
         }
       },
       "soundcloud": {
@@ -278,22 +279,6 @@
       }
     },
     "h_suno_persona_deezer_youtube": {
-      "license": {
-        "verdict": {
-          "label": "allowed_with_conditions",
-          "reason": "Commercial use is allowed for a permitted download, but Suno's provenance marks must stay on the Output.",
-          "quote": "You agree not to remove, alter, obscure or circumvent any fingerprint, watermark or metadata Suno appends to an Output for the purpose of concealing or misrepresenting the provenance, service tier, or status of that Output.",
-          "quote_file": "suno_terms.md",
-          "confidence": "high"
-        },
-        "monetization": {
-          "label": "conditional",
-          "reason": "Commercial exploitation needs a permitted download, and the marks must be kept.",
-          "quote": "You may commercially exploit Output solely to the extent it adheres to Suno's Conditions of Access and Use as outlined above provided you have obtained a permitted download of that Output",
-          "quote_file": "suno_terms.md",
-          "confidence": "high"
-        }
-      },
       "deezer": {
         "verdict": {
           "label": "allowed",
@@ -324,7 +309,9 @@
           "quote": "Creators who consistently choose not to disclose this information may be subject to manual application of a label, or penalties from YouTube, including removal of content or suspension from the YouTube Partner Program.",
           "quote_file": "youtube_altered_content.md",
           "confidence": "medium",
-          "review_note": "Disputed convention (iterations 8 and 9); here the disclosure duty is triggered, so the YPP sentence applies."
+          "review_note": "Decided by the developer on 16 December 2026: ambiguous, kept in the file but excluded from scoring. Disputed convention (iterations 8 and 9); here the disclosure duty is triggered, so the YPP sentence applies.",
+          "ambiguous": true,
+          "scoring": "excluded"
         }
       }
     },
@@ -385,7 +372,9 @@
           "quote": "Music that includes limited AI-assisted elements as part of a broader human creative process is treated differently.",
           "quote_file": "deezer_newsroom_2026_10.md",
           "confidence": "low",
-          "review_note": "edge_udio_remix_mixed labels a mixed track as 'expect an AI tag'. This label says limited AI assistance is treated differently. The two conventions disagree: decide which one holds. Monetization could also be allowed or unclear."
+          "review_note": "Decided by the developer on 16 December 2026: ambiguous, kept in the file but excluded from scoring. edge_udio_remix_mixed labels a mixed track as 'expect an AI tag'. This label says limited AI assistance is treated differently. The two conventions disagree: decide which one holds. Monetization could also be allowed or unclear.",
+          "ambiguous": true,
+          "scoring": "excluded"
         },
         "monetization": {
           "label": "conditional",
@@ -393,57 +382,9 @@
           "quote": "All fraudulent streams are removed from the royalty pool so they have no impact on legitimate artists’ earnings.",
           "quote_file": "deezer_newsroom_2026_07.md",
           "confidence": "low",
-          "review_note": "Depends on the verdict decision above: the fraud clause is the only earning rule in the Deezer files."
-        }
-      }
-    },
-    "h_other_tool_fully_ai_soundcloud_deezer": {
-      "license": {
-        "verdict": {
-          "label": "unclear",
-          "reason": "No snapshot covers this tool, so its terms cannot be judged.",
-          "quote": null,
-          "quote_file": null,
-          "confidence": "high"
-        },
-        "monetization": {
-          "label": "unclear",
-          "reason": "No snapshot covers this tool, so commercial rights are unknown.",
-          "quote": null,
-          "quote_file": null,
-          "confidence": "high"
-        }
-      },
-      "soundcloud": {
-        "verdict": {
-          "label": "not_allowed",
-          "reason": "Exclusively GenAI recordings are not eligible for the program.",
-          "quote": "recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time",
-          "quote_file": "soundcloud_monetization_terms.md",
-          "confidence": "high"
-        },
-        "monetization": {
-          "label": "not_allowed",
-          "reason": "Exclusively GenAI recordings are not eligible for the program.",
-          "quote": "recordings that are exclusively (100% GenAI) computer-generated through the use of artificial intelligence or any other means or method are not eligible at this time",
-          "quote_file": "soundcloud_monetization_terms.md",
-          "confidence": "high"
-        }
-      },
-      "deezer": {
-        "verdict": {
-          "label": "allowed",
-          "reason": "Deezer tags and excludes AI music from recommendations but allows it; no duty for the creator.",
-          "quote": "flagged AI music is systematically excluded from Flow, recommendations, personalised and editorial playlists.",
-          "quote_file": "deezer_ai_labelling.md",
-          "confidence": "high"
-        },
-        "monetization": {
-          "label": "conditional",
-          "reason": "Earning continues unless streams are fraudulent, which Deezer removes from the royalty pool.",
-          "quote": "Fraudulent streams are cleared from the royalty pool, keeping real artists safe.",
-          "quote_file": "deezer_ai_labelling.md",
-          "confidence": "high"
+          "review_note": "Decided by the developer on 16 December 2026: ambiguous, kept in the file but excluded from scoring. Depends on the verdict decision above: the fraud clause is the only earning rule in the Deezer files.",
+          "ambiguous": true,
+          "scoring": "excluded"
         }
       }
     }

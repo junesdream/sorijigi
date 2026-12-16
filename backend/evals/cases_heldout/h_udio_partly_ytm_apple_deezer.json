@@ -1,6 +1,6 @@
 {
   "id": "h_udio_partly_ytm_apple_deezer",
-  "description": "DRAFT H-e2e. Udio, only the instrumental is AI, human composition, lyrics and vocals; YouTube Music/Content ID (other distributor), Apple Music and Deezer",
+  "description": "Udio, only the instrumental is AI, human composition, lyrics and vocals; YouTube Music/Content ID (other distributor), Apple Music and Deezer. Ambiguous, not scored: deezer verdict and monetization.",
   "input": {
     "title": "Udio Partly",
     "artist": "Test Artist",
@@ -35,21 +35,21 @@
       "key_action": "Do not download or distribute Udio output; no commercial use",
       "evidence_file": "udio_terms.md",
       "expected_monetization": "not_allowed",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     },
     "youtube_music_cid": {
       "verdict": "allowed_with_conditions",
       "key_action": "Declare 'Partly Gen AI' and hold exclusive rights to the reference",
       "evidence_file": "youtube_music_genai_disclosure.md",
       "expected_monetization": "conditional",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     },
     "apple_music": {
       "verdict": "allowed_with_conditions",
       "key_action": "Deliver the ai_transparency tag Track",
       "evidence_file": "apple_music_spec.md",
       "expected_monetization": "unclear",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     },
     "deezer": {
       "verdict": "allowed",

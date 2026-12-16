@@ -92,7 +92,7 @@ def write_artifacts(
         retrieval=retrieval_info([settings.retrieval_mode]),
         reranker=reranker_info(
             reranker.load_seconds if reranker else None,
-            sum(r.pairs for r in reranks), sum(r.longer_than_max for r in reranks),
+            sum(r.pairs for r in reranks), sum(r.longer_than_max for r in reranks), reranker,
         ),
         rewriter=rewriter_info(
             None, len(rewrites), 0,

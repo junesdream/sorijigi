@@ -1,0 +1,133 @@
+{
+  "manifest_version": 1,
+  "run_id": "20261216T125734-base-ragas",
+  "started_at": "2026-12-16T12:56:49.313287Z",
+  "finished_at": "2026-12-16T12:57:34.619939Z",
+  "plan": {
+    "path": "docs/evaluation/retrieval_experiment_plan.md",
+    "sha256": "1792761f5bcd91a11022c7f40b064341a727961672bdaa628382de8d46bc40e5"
+  },
+  "stage": "ragas",
+  "variant": "base",
+  "baseline_run_id": null,
+  "note": "RAGAS pilot, 4 samples",
+  "code": {
+    "commit": "79374eed678b2b3b92f7172d1e23dcb01b359e0a",
+    "branch": "feat/retrieval-experiment",
+    "dirty": true,
+    "diff_sha256": "c686bcfdd838a686863cf425895282f4d7dcab520663372bfc94fbceab5659d8",
+    "uv_lock_sha256": "05204996e2dc5d5b1008499c86b6922e5fa6c5f83a3eb59e03079f49289a1578",
+    "python": "3.12.7",
+    "packages": {
+      "chromadb": "1.5.9",
+      "langchain": "1.5.2",
+      "langchain-core": "1.9.4",
+      "langchain-chroma": "1.2.0",
+      "langchain-openai": "1.8.5",
+      "langchain-text-splitters": "1.2.0",
+      "langgraph": "1.2.24",
+      "pydantic": "2.14.4",
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "langchain-experimental": "0.4.2",
+      "langchain-anthropic": "1.9.1",
+      "ragas": "0.4.4"
+    }
+  },
+  "datasets": [
+    {
+      "id": "input:result.json",
+      "path": "backend/evals/results/pilot/e2e/result.json",
+      "sha256": "c3db4aa6e08490cc1a988e2f51737d9d24ccabd0b395f9a565ee6d86d2c682ef",
+      "n": 4,
+      "label_status": null,
+      "frozen": null
+    },
+    {
+      "id": "input:searches.json",
+      "path": "backend/evals/results/pilot/e2e/searches.json",
+      "sha256": "a6a1b34957eabb16ef0c3c320a5a7f7913f9e99d785ceac7348adc2251af2e32",
+      "n": 9,
+      "label_status": null,
+      "frozen": null
+    }
+  ],
+  "index": {
+    "collection": "policies",
+    "chunking": "section",
+    "chunker": "",
+    "embedding_model": "openai/text-embedding-3-small",
+    "distance": "cosine",
+    "corpus_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "stored_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "chunk_count": 93,
+    "chunk_stats": {
+      "count": 93,
+      "chars_min": 125,
+      "chars_median": 598,
+      "chars_p90": 1927,
+      "chars_max": 3276,
+      "boundary_share": 0.0,
+      "sections_total": 93,
+      "sections_with_main_chunk": 93
+    },
+    "build_seconds": null
+  },
+  "retrieval": null,
+  "reranker": null,
+  "rewriter": null,
+  "agent": null,
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "temperature": null,
+    "ragas_version": "0.4.4",
+    "metrics": [
+      "context_precision",
+      "context_recall",
+      "faithfulness"
+    ],
+    "samples": 4,
+    "scores_missing": 0,
+    "calls": 34,
+    "tokens_in": 79424,
+    "tokens_out": 34701,
+    "price_per_mtok_in": null,
+    "price_per_mtok_out": null,
+    "cost_usd": null,
+    "cost_note": "Anthropic reports tokens, not a cost: no price is built in or estimated"
+  },
+  "env": {
+    "os": "macOS-14.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "ram_gb": 8.0,
+    "idle_machine": null
+  },
+  "timing": {
+    "wall_seconds": 45.3,
+    "stages": {},
+    "per_check_seconds": null
+  },
+  "cost": {
+    "total_usd": 0.0,
+    "nodes_without_cost": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "local_cpu_seconds": null,
+    "peak_rss_mb": 281.6,
+    "note": "OpenRouter: no calls in this run; the Anthropic judge is in `judge`"
+  },
+  "outcome": {
+    "files": [
+      {
+        "path": "backend/evals/results/pilot/ragas/ragas_scores.json",
+        "sha256": "dd98035980677788f02fa3391c596d766b47b97f634d185eb77b6d13ffd6239a"
+      }
+    ],
+    "errors": 0,
+    "timeouts": 0,
+    "stopped_checks": 0
+  },
+  "decision": null
+}

@@ -1,0 +1,123 @@
+{
+  "manifest_version": 1,
+  "run_id": "20261216T124835-chunk-overlap-retrieval",
+  "started_at": "2026-12-16T12:48:25.998755Z",
+  "finished_at": "2026-12-16T12:48:35.628674Z",
+  "plan": {
+    "path": "docs/evaluation/retrieval_experiment_plan.md",
+    "sha256": "1792761f5bcd91a11022c7f40b064341a727961672bdaa628382de8d46bc40e5"
+  },
+  "stage": "retrieval",
+  "variant": "chunk-overlap",
+  "baseline_run_id": null,
+  "note": "pilot, 10 questions of v2",
+  "code": {
+    "commit": "79374eed678b2b3b92f7172d1e23dcb01b359e0a",
+    "branch": "feat/retrieval-experiment",
+    "dirty": true,
+    "diff_sha256": "a95ef9ee1f5b94ae086530d07bb02ad527d04cb31a381118007050d3bb7376b6",
+    "uv_lock_sha256": "05204996e2dc5d5b1008499c86b6922e5fa6c5f83a3eb59e03079f49289a1578",
+    "python": "3.12.7",
+    "packages": {
+      "chromadb": "1.5.9",
+      "langchain": "1.5.2",
+      "langchain-core": "1.9.4",
+      "langchain-chroma": "1.2.0",
+      "langchain-openai": "1.8.5",
+      "langchain-text-splitters": "1.2.0",
+      "langgraph": "1.2.24",
+      "pydantic": "2.14.4",
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "langchain-experimental": "0.4.2",
+      "langchain-anthropic": "1.9.1",
+      "ragas": "0.4.4"
+    }
+  },
+  "datasets": [
+    {
+      "id": "v2",
+      "path": "backend/evals/retrieval_cases_v2.json",
+      "sha256": "a5bab9d140c280d9fd76595d81956a3756bf5964acde24e130e32d10e9b2bc0f",
+      "n": 10,
+      "label_status": null,
+      "frozen": null
+    }
+  ],
+  "index": {
+    "collection": "policies__overlap",
+    "chunking": "overlap",
+    "chunker": "overlap:600/120",
+    "embedding_model": "openai/text-embedding-3-small",
+    "distance": "cosine",
+    "corpus_hash": "0e3da8f1caea1313b4c063045f8ea29714d561589a9cd439064ae8d184a6997c",
+    "stored_hash": "0e3da8f1caea1313b4c063045f8ea29714d561589a9cd439064ae8d184a6997c",
+    "chunk_count": 200,
+    "chunk_stats": {
+      "count": 200,
+      "chars_min": 16,
+      "chars_median": 473.5,
+      "chars_p90": 594,
+      "chars_max": 599,
+      "boundary_share": 0.265,
+      "sections_total": 93,
+      "sections_with_main_chunk": 84
+    },
+    "build_seconds": null
+  },
+  "retrieval": {
+    "modes": [
+      "filtered",
+      "unfiltered"
+    ],
+    "candidate_depth": 20,
+    "k_single_source": 4,
+    "k_per_source": 2,
+    "retrieval_mode": "agent",
+    "rerank": "off",
+    "rewrite": "off"
+  },
+  "reranker": null,
+  "rewriter": null,
+  "agent": null,
+  "judge": null,
+  "env": {
+    "os": "macOS-14.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "ram_gb": 8.0,
+    "idle_machine": null
+  },
+  "timing": {
+    "wall_seconds": 8.02,
+    "stages": {
+      "search": {
+        "n": 20,
+        "p50_ms": 384.65,
+        "p95_ms": 466.91
+      }
+    },
+    "per_check_seconds": null
+  },
+  "cost": {
+    "total_usd": 0.0,
+    "nodes_without_cost": 0,
+    "tokens_in": null,
+    "tokens_out": null,
+    "local_cpu_seconds": null,
+    "peak_rss_mb": 189.0,
+    "note": "query embeddings are not included (a few cents at most)"
+  },
+  "outcome": {
+    "files": [
+      {
+        "path": "backend/evals/results/pilot/chunk-overlap/retrieval_rows.csv",
+        "sha256": "dd1e0037cfb6bb0c14798d03bc54b9bba4b27971ef8ba76c0a068f548c9184e3"
+      }
+    ],
+    "errors": 0,
+    "timeouts": 0,
+    "stopped_checks": 0
+  },
+  "decision": null
+}

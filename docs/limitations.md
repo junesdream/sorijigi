@@ -25,7 +25,8 @@ the evidence.
 - **Source coverage.** 21 policy snapshots (YouTube, Spotify, Apple Music, Deezer, SoundCloud,
   Suno, Udio, one distributor: Amuse). No other distributors, no regional rules. The policy
   watcher cannot compare the Deezer newsroom pages on the live server (HTTP 403, cause unknown;
-  see [Policy watcher](#policy-watcher)).
+  see [Policy watcher](#policy-watcher); two Deezer snapshots disagree on a date, see
+  [Policy snapshots](#policy-snapshots)).
 - **Human-in-the-loop effort.** A person reviews each report (approve, override or reject); a
   catalog of many tracks means many reviews (clean tracks can be approved in bulk, everything
   else needs a look).
@@ -123,6 +124,13 @@ Candidates named as open or deferred in the linked docs:
 | Limit | Source |
 |---|---|
 | On the live server the Deezer newsroom pages (`newsroom-deezer.com` snapshots) answer HTTP 403, so a check reports them as `error` ("not checked: the server answered HTTP 403") instead of comparing them; the same fetch works locally. Seen by the developer, not investigated (the cause is not known) | [policy_watch.md](design/policy_watch.md#known-limits) |
+
+### Policy snapshots
+
+| Limit | Source |
+|---|---|
+| The two Deezer newsroom snapshots disagree on a date: `deezer_newsroom_2026_07.md` says Deezer first labelled AI-generated music "in June 2026", `deezer_newsroom_2026_10.md` (FAQ) says "in June 2025". Not corrected: the snapshots are kept as fetched. An answer that uses the date can cite either file | [heldout_review.md](evaluation/heldout_review.md#3-decisions-made-on-16-december-2026) |
+| The paragraphs "AI and fraud" and "AI tracks are removed from recommendations" appear in both Deezer newsroom snapshots with the same text (sections of their own in the July file, bold paragraphs of "Notes to editors" in the October file), so a question about them has two defensible source files; a retrieval label can name only sections of one file, so the held-out sets have no question on them | [heldout_review.md](evaluation/heldout_review.md#3-decisions-made-on-16-december-2026) |
 
 ### Evaluation
 

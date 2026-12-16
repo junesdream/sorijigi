@@ -1,6 +1,6 @@
 {
   "id": "h_human_only_control",
-  "description": "DRAFT H-e2e. Control: no AI at all (ai_tool none), monetized on Spotify, Apple Music and SoundCloud; over-flagging guard",
+  "description": "Control: no AI at all (ai_tool none), monetized on Spotify, Apple Music and SoundCloud; over-flagging guard",
   "input": {
     "title": "All Human Song",
     "artist": "Test Artist",
@@ -34,21 +34,21 @@
       "key_action": "No action needed",
       "evidence_file": "spotify_ai_credits_help.md",
       "expected_monetization": "allowed",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     },
     "apple_music": {
       "verdict": "allowed",
       "key_action": "No ai_transparency tag needed",
       "evidence_file": "apple_music_spec.md",
       "expected_monetization": "unclear",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     },
     "soundcloud": {
       "verdict": "allowed",
       "key_action": "No action needed; keep the rights and metadata in order for monetization",
       "evidence_file": "soundcloud_monetization_terms.md",
       "expected_monetization": "conditional",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     }
   }
 }

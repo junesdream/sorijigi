@@ -30,6 +30,7 @@ from pathlib import Path
 from experiment_flags import add_variant_arguments, apply_variant, is_baseline
 from freeze import require_frozen
 from manifest import (
+    build_seconds_of,
     code_info,
     env_info,
     file_ref,
@@ -163,7 +164,7 @@ def write_csv(path: Path, fields: list[str], rows: list[dict]) -> Path:
 def build_manifest(
     run_id: str, started: datetime, traces: list[SearchTrace], cases: list[Case], args, *,
     names: tuple[str, ...], modes: tuple[str, ...], frozen: dict[str, str], wall: float,
-    rows_path: Path,
+    rows_path: Path, build_seconds: float | None = None,
 ) -> RunManifest:
     settings = get_settings()
     rewrites = [t.rewrite for t in traces if t.rewrite]
@@ -179,11 +180,11 @@ def build_manifest(
     return RunManifest(
         run_id=run_id, started_at=started, finished_at=datetime.now(UTC), plan=plan_ref(),
         stage="retrieval", variant=variant_id(settings), note=args.note, code=code_info(),
-        datasets=datasets(names, cases, frozen), index=index_info(),
+        datasets=datasets(names, cases, frozen), index=index_info(build_seconds),
         retrieval=retrieval_info(list(modes)),
         reranker=reranker_info(
             reranker.load_seconds if reranker else None,
-            sum(r.pairs for r in reranks), sum(r.longer_than_max for r in reranks),
+            sum(r.pairs for r in reranks), sum(r.longer_than_max for r in reranks), reranker,
         ),
         rewriter=rewriter_info(
             args.rewrite_cache, len(fresh), len(rewrites) - len(fresh),
@@ -264,7 +265,8 @@ def main() -> None:
     if legacy_run:
         write_csv(CSV_PATH, FIELDS, rows)  # the tracked file of the earlier runs, same columns
     manifest = build_manifest(run_id, started, traces, cases, args, names=names, modes=modes,
-                              frozen=frozen, wall=wall, rows_path=rows_path)
+                              frozen=frozen, wall=wall, rows_path=rows_path,
+                              build_seconds=build_seconds_of(result))
     write_manifest(directory, manifest)
     dumped = [t.model_dump(mode="json") for t in traces]
     (directory / "traces.json").write_text(json.dumps(dumped, ensure_ascii=False) + "\n")

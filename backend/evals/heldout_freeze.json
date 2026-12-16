@@ -1,0 +1,16 @@
+{
+  "frozen_at": "2026-12-16T14:05:28.462007+00:00",
+  "commit": "79374eed678b2b3b92f7172d1e23dcb01b359e0a",
+  "sets": {
+    "h-ret": {
+      "path": "retrieval_cases_heldout.json",
+      "sha256": "5f340d5f8167043ec4383ab92b47de557e71c8a9071109cbb194b161d622a8f6",
+      "n": 51
+    },
+    "h-e2e": {
+      "path": "cases_heldout",
+      "sha256": "33449e173c8d7aad6d3370dc78447f491adb31d01ddbc4d5fdd802d9c97930d6",
+      "n": 7
+    }
+  }
+}

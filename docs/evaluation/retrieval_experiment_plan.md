@@ -414,7 +414,9 @@ the same for every variant, its cost counted apart from OpenRouter.
 ## 9. Runtime and cost per variant
 
 Estimates, built from numbers that exist in this repo, with the derivation. They are replaced by
-measured values after the 10-question pilot of each variant. All dollar figures are OpenRouter
+measured values after the 10-question pilot of each variant. The pilot has run: the measured
+values and the corrected estimates are in `retrieval_pilot.md` (the reranker is far slower than
+assumed, the rewrite dearer; the table below is the earlier estimate). All dollar figures are OpenRouter
 usage cost for `gpt-5-mini` unless a row says otherwise.
 
 **Anchors**

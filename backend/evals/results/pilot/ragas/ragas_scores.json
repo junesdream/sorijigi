@@ -1,0 +1,67 @@
+{
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "temperature": null,
+    "ragas_version": "0.4.4",
+    "metrics": [
+      "context_precision",
+      "context_recall",
+      "faithfulness"
+    ],
+    "samples": 4,
+    "scores_missing": 0,
+    "calls": 34,
+    "tokens_in": 79424,
+    "tokens_out": 34701,
+    "price_per_mtok_in": null,
+    "price_per_mtok_out": null,
+    "cost_usd": null,
+    "cost_note": "Anthropic reports tokens, not a cost: no price is built in or estimated"
+  },
+  "n": 4,
+  "skipped": {
+    "stopped_or_error": 0,
+    "no_label": 0,
+    "no_chunks": 0
+  },
+  "means": {
+    "context_precision": 0.8358,
+    "context_recall": 0.9167,
+    "faithfulness": 0.5219
+  },
+  "rows": [
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.9999999999666667,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.5714285714285714
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.8541666666453125,
+      "context_recall": 1.0,
+      "faithfulness": 0.4666666666666667
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.6791666666496875,
+      "context_recall": 1.0,
+      "faithfulness": 0.35714285714285715
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "youtube_channel",
+      "context_precision": 0.8099999999838,
+      "context_recall": 1.0,
+      "faithfulness": 0.6923076923076923
+    }
+  ]
+}

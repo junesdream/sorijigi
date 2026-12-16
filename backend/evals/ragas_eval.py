@@ -54,6 +54,7 @@ from music_rights_agent.schemas.report import Finding
 
 RUNS_DIR = Path(__file__).parent / "results" / "runs"
 METRICS = ("context_precision", "context_recall", "faithfulness")
+FINISHED_REASONS = ("end_turn", "stop_sequence")  # Anthropic stop_reason: complete
 CALLS_PER_SAMPLE = 3  # a rough planning figure: each metric makes one or more judge calls
 
 
@@ -125,14 +126,21 @@ def averages(rows: list[dict]) -> dict[str, float | None]:
     return result
 
 
+def missing_scores(rows: list[dict]) -> int:
+    """Sample x metric cells without a number: a judge call that failed leaves None or NaN."""
+    return sum(1 for r in rows for name in METRICS
+               if not isinstance(r.get(name), int | float) or r[name] != r[name])
+
+
 def judge_info(
     samples: int, calls: int | None, tokens: tuple[int, int] | None,
     prices: tuple[float, float] | None = None, ragas_version: str | None = None,
+    scores_missing: int | None = None,
 ) -> JudgeInfo:
     """The judge record of the manifest. `calls` None = the recorder saw no call (not measured)."""
     info = JudgeInfo(
         model=get_settings().ragas_judge_model, ragas_version=ragas_version,
-        metrics=list(METRICS), samples=samples, calls=calls,
+        metrics=list(METRICS), samples=samples, calls=calls, scores_missing=scores_missing,
         tokens_in=tokens[0] if tokens else None, tokens_out=tokens[1] if tokens else None,
         cost_note="Anthropic reports tokens, not a cost: no price is built in or estimated",
     )
@@ -141,6 +149,28 @@ def judge_info(
         info.cost_usd = round(tokens[0] * prices[0] / 1e6 + tokens[1] * prices[1] / 1e6, 6)
         info.cost_note = "computed from the prices given on the command line, not reported"
     return info
+
+
+def anthropic_finished(response) -> bool:
+    """Did every generation end by itself? RAGAS reads `finish_reason` first, and langchain-
+    anthropic puts `end_turn` there, which RAGAS only accepts as a `stop_reason`: every complete
+    answer looked cut off. Anthropic's own `stop_reason` decides here; `max_tokens` is a cut."""
+    reasons = [getattr(g[0], "message", None) for g in response.generations]
+    return all(m is not None and m.response_metadata.get("stop_reason") in FINISHED_REASONS
+               for m in reasons)
+
+
+def ragas_judge():
+    """The judge for RAGAS: the Anthropic client of llm.py in RAGAS's adapter. RAGAS sets a
+    temperature of its own before every call, which the model rejects (HTTP 400); the adapter's
+    bypass_temperature switches that off, and `anthropic_finished` replaces its finish check."""
+    from ragas.llms import LangchainLLMWrapper
+
+    from music_rights_agent.llm import get_ragas_judge_llm
+
+    return LangchainLLMWrapper(
+        get_ragas_judge_llm(), bypass_temperature=True, is_finished_parser=anthropic_finished
+    )
 
 
 def score(samples: list[dict]) -> tuple[list[dict], int, tuple[int, int], str | None]:
@@ -154,13 +184,12 @@ def score(samples: list[dict]) -> tuple[list[dict], int, tuple[int, int], str | 
     except ImportError as exc:
         raise SystemExit("RAGAS needs the optional extra: uv sync --extra ragas") from exc
     from music_rights_agent.graph.usage import record_usage
-    from music_rights_agent.llm import get_ragas_judge_llm
 
     keys = ("user_input", "retrieved_contexts", "response", "reference")
     dataset = EvaluationDataset.from_list([{k: s[k] for k in keys} for s in samples])
     with record_usage() as usage:
         result = evaluate(
-            dataset, llm=get_ragas_judge_llm(), raise_exceptions=False, show_progress=False,
+            dataset, llm=ragas_judge(), raise_exceptions=False, show_progress=False,
             metrics=[LLMContextPrecisionWithReference(), LLMContextRecall(), Faithfulness()],
         )
     rows = []
@@ -232,12 +261,17 @@ def main() -> None:
     started, begin = datetime.now(UTC), time.perf_counter()
     rows, calls, tokens, ragas_version = score(samples)
     prices = (args.price_in, args.price_out) if args.price_in is not None else None
-    judge = judge_info(len(rows), calls or None, tokens if calls else None, prices, ragas_version)
+    missing = missing_scores(rows)
+    judge = judge_info(len(rows), calls or None, tokens if calls else None, prices, ragas_version,
+                       missing)
     means = averages(rows)
     print(means)
-    seen = f"{judge.calls} calls, {judge.tokens_in} tokens in, {judge.tokens_out} out"
+    seen = f"{judge.calls} calls started, {judge.tokens_in} tokens in, {judge.tokens_out} out"
     print(f"judge (Anthropic, separate from OpenRouter): {seen if judge.calls else 'not measured'};"
           f" cost: {'n/a' if judge.cost_usd is None else f'${judge.cost_usd:.4f}'}")
+    if missing:
+        print(f"WARNING: {missing} of {len(rows) * len(METRICS)} scores are missing: judge calls "
+              "failed (the errors are printed above)")
     payload = {"judge": judge.model_dump(), "n": len(rows), "skipped": skipped, "means": means,
                "rows": rows}
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
@@ -246,6 +280,8 @@ def main() -> None:
     path = write_run(directory, log, inputs, judge, args.note, payload, started,
                      time.perf_counter() - begin)
     print(f"manifest written to {path}")
+    if missing == len(rows) * len(METRICS):
+        raise SystemExit("every judge call failed: no score was computed")
 
 
 if __name__ == "__main__":

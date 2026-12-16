@@ -49,7 +49,9 @@ audio-eval = ["matplotlib>=3.8"]  # evals/audio_eval.py draws a chart
 # part of the core install or CI. `rerank`: RERANK=cross (BAAI/bge-reranker-v2-m3, pinned
 # revision, safetensors). `chunk-semantic`: CHUNKING=semantic (LangChain's SemanticChunker; the
 # package is marked as sunset by its maintainers). `ragas`: evals/ragas_eval.py.
-rerank = ["torch>=2.5", "transformers>=4.50"]
+# torch < 2.15: 2.15.0 aborts the whole process on Apple MPS under macOS 14 (an Objective-C
+# exception in the linear layer, not catchable); 2.8 to 2.14 were tried and run.
+rerank = ["torch>=2.5,<2.15", "transformers>=4.50", "einops>=0.8"]  # einops: jina code
 chunk-semantic = ["langchain-experimental>=0.4"]
 ragas = ["ragas>=0.4,<1.0"]
 

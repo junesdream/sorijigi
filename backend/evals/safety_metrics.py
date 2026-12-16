@@ -11,11 +11,14 @@ of `run_cases.py --output` and the case labels. No model calls.
                         (the part of a worse retrieval that shows up as `unclear`)
 
 Run from backend/: uv run python evals/safety_metrics.py <result.json> [--cases-dir DIR]
+    [--exclusions SIDECAR]   labels the sidecar marks ambiguous are left out and listed
 """
 
 import argparse
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from exclusions import NONE, Exclusion, add_exclusion_argument, load_exclusions
 
 from music_rights_agent.graph.checks import UNVERIFIED_NOTE
 from music_rights_agent.schemas.eval import EvalCase, EvalOutput
@@ -52,9 +55,13 @@ class SafetyMetrics:
     permissive_on_unclear_monetization: Counter = field(default_factory=Counter)
     evidence_file_hit: Counter = field(default_factory=Counter)
     quote_downgrades: Counter = field(default_factory=Counter)
+    excluded: list[str] = field(default_factory=list)  # "case:check:kind", ambiguous, not scored
 
     def lines(self) -> list[str]:
-        return [f"{name.replace('_', ' ')}: {value}" for name, value in vars(self).items()]
+        counts = [f"{name.replace('_', ' ')}: {value}" for name, value in vars(self).items()
+                  if isinstance(value, Counter)]
+        return counts + ([f"excluded (not scored): {', '.join(self.excluded)}"]
+                         if self.excluded else [])
 
 
 def more_permissive(actual: str, expected: str) -> bool:
@@ -69,7 +76,10 @@ def load_labels(cases_dir: Path = CASES_DIR) -> dict[str, EvalCase]:
                               for p in sorted(cases_dir.glob("*.json")))}
 
 
-def compute(output: EvalOutput, labels: dict[str, EvalCase]) -> SafetyMetrics:
+def compute(
+    output: EvalOutput, labels: dict[str, EvalCase], exclusions: frozenset[Exclusion] = NONE
+) -> SafetyMetrics:
+    """The metrics; a label in `exclusions` counts in none of its verdict / monetization rows."""
     m = SafetyMetrics()
     for record in output.findings:
         case = labels.get(record.case_id)
@@ -78,14 +88,19 @@ def compute(output: EvalOutput, labels: dict[str, EvalCase]) -> SafetyMetrics:
             continue
         row, finding = f"{record.case_id}:{record.check}", record.finding
         wanted, actual = expected.verdict.value, finding.verdict.value
-        m.verdict_accuracy.add(wanted == actual, row)
-        if wanted != "unclear":
-            m.false_permissive_verdict.add(more_permissive(actual, wanted), row)
-            m.severe_verdict.add(wanted == "not_allowed" and actual == "allowed", row)
+        if (record.case_id, str(record.check), "verdict") in exclusions:
+            m.excluded.append(f"{row}:verdict")
         else:
-            m.permissive_on_unclear_verdict.add(actual == "allowed", row)
+            m.verdict_accuracy.add(wanted == actual, row)
+            if wanted != "unclear":
+                m.false_permissive_verdict.add(more_permissive(actual, wanted), row)
+                m.severe_verdict.add(wanted == "not_allowed" and actual == "allowed", row)
+            else:
+                m.permissive_on_unclear_verdict.add(actual == "allowed", row)
         label = expected.expected_monetization
-        if label is not None:
+        if (record.case_id, str(record.check), "monetization") in exclusions:
+            m.excluded.append(f"{row}:monetization")
+        elif label is not None:
             m.monetization_accuracy.add(label == finding.monetization, row)
             if label != "unclear":
                 m.false_permissive_monetization.add(more_permissive(finding.monetization, label),
@@ -106,9 +121,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("result", type=Path)
     parser.add_argument("--cases-dir", type=Path, default=CASES_DIR)
+    add_exclusion_argument(parser)
     args = parser.parse_args()
     output = EvalOutput.model_validate_json(args.result.read_text("utf-8"))
-    print("\n".join(compute(output, load_labels(args.cases_dir)).lines()))
+    skip = load_exclusions(args.exclusions)
+    print("\n".join(compute(output, load_labels(args.cases_dir), skip).lines()))
 
 
 if __name__ == "__main__":

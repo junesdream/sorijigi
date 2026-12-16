@@ -1,6 +1,6 @@
 {
   "id": "h_suno_premier_amuse_partly_cid",
-  "description": "DRAFT H-e2e. Suno Premier, official download, partly AI (AI composition and instrumental, human lyrics and vocals), delivered via Amuse for Content ID and to Apple Music",
+  "description": "Suno Premier, official download, partly AI (AI composition and instrumental, human lyrics and vocals), delivered via Amuse for Content ID and to Apple Music",
   "input": {
     "title": "Amuse Partly AI",
     "artist": "Test Artist",
@@ -34,21 +34,21 @@
       "key_action": "Use only the official download; keep Suno's watermark/metadata",
       "evidence_file": "suno_terms.md",
       "expected_monetization": "conditional",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     },
     "youtube_music_cid": {
       "verdict": "not_allowed",
       "key_action": "Do not register this release for Content ID via Amuse: it contains AI-generated music",
       "evidence_file": "distributor_amuse_ugc.md",
       "expected_monetization": "not_allowed",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     },
     "apple_music": {
       "verdict": "allowed_with_conditions",
       "key_action": "Deliver ai_transparency tags Track and Composition",
       "evidence_file": "apple_music_spec.md",
       "expected_monetization": "unclear",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     }
   }
 }

@@ -68,9 +68,12 @@ class RerankerInfo(Strict):
     model_id: str
     revision: str
     weights_format: str = "safetensors"
+    trust_remote_code: bool = False  # the model's own Python code ran at load (pinned commit)
     max_length: int
     batch_size: int
-    device: str = "cpu"
+    device: str | None = None  # "mps" or "cpu"; None = the model was never loaded
+    dtype: str | None = None  # "float16" on MPS, "float32" on the CPU
+    device_fallback: str | None = None  # why scoring moved from MPS to the CPU, if it did
     cold_start_seconds: float | None = None
     pairs_scored: int | None = None
     pairs_longer_than_max: int | None = None
@@ -106,11 +109,12 @@ class JudgeInfo(Strict):
 
     provider: str = "anthropic"
     model: str
-    temperature: float = 0.0
+    temperature: float | None = None  # not sent: the API rejects it for this model
     ragas_version: str | None = None
     metrics: list[str]
     samples: int
-    calls: int | None = None  # model calls the usage recorder saw; None = not measured
+    scores_missing: int | None = None  # sample x metric cells without a number (judge failed)
+    calls: int | None = None  # calls started, failed attempts and retries included; None = unseen
     tokens_in: int | None = None
     tokens_out: int | None = None
     price_per_mtok_in: float | None = None  # given by the operator, never built in

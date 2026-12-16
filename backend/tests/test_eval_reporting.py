@@ -1,11 +1,11 @@
-"""--verbose helpers of evals/reporting.py: search queries and returned chunks (no API calls)."""
+"""--verbose helpers of evals/search_calls.py: search queries and returned chunks (no API calls)."""
 
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "evals"))
 
-from reporting import SearchCall, parse_chunks, query_of  # noqa: E402
+from search_calls import SearchCall, parse_chunks, query_of  # noqa: E402
 
 TOOL_OUTPUT = (
     "chunk_id: a::1\nfile: youtube_altered_content.md\nurl: http://x\n"

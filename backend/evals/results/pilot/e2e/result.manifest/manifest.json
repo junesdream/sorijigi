@@ -1,0 +1,146 @@
+{
+  "manifest_version": 1,
+  "run_id": "20261216T125051-base-e2e",
+  "started_at": "2026-12-16T12:49:28.001611Z",
+  "finished_at": "2026-12-16T12:50:51.771549Z",
+  "plan": {
+    "path": "docs/evaluation/retrieval_experiment_plan.md",
+    "sha256": "1792761f5bcd91a11022c7f40b064341a727961672bdaa628382de8d46bc40e5"
+  },
+  "stage": "e2e",
+  "variant": "base",
+  "baseline_run_id": null,
+  "note": "RAGAS pilot input, 1 case",
+  "code": {
+    "commit": "79374eed678b2b3b92f7172d1e23dcb01b359e0a",
+    "branch": "feat/retrieval-experiment",
+    "dirty": true,
+    "diff_sha256": "a95ef9ee1f5b94ae086530d07bb02ad527d04cb31a381118007050d3bb7376b6",
+    "uv_lock_sha256": "05204996e2dc5d5b1008499c86b6922e5fa6c5f83a3eb59e03079f49289a1578",
+    "python": "3.12.7",
+    "packages": {
+      "chromadb": "1.5.9",
+      "langchain": "1.5.2",
+      "langchain-core": "1.9.4",
+      "langchain-chroma": "1.2.0",
+      "langchain-openai": "1.8.5",
+      "langchain-text-splitters": "1.2.0",
+      "langgraph": "1.2.24",
+      "pydantic": "2.14.4",
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "langchain-experimental": "0.4.2",
+      "langchain-anthropic": "1.9.1",
+      "ragas": "0.4.4"
+    }
+  },
+  "datasets": [
+    {
+      "id": "cases",
+      "path": "/Users/junes/Projects/sorijigi/backend/evals/cases",
+      "sha256": "41ef947e61ef0a1f42dc80fb6800d8068a2e307ae05bf4903f039d71f7d1f26c",
+      "n": 18,
+      "label_status": {
+        "confirmed": 4
+      },
+      "frozen": null
+    }
+  ],
+  "index": {
+    "collection": "policies",
+    "chunking": "section",
+    "chunker": "",
+    "embedding_model": "openai/text-embedding-3-small",
+    "distance": "cosine",
+    "corpus_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "stored_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "chunk_count": 93,
+    "chunk_stats": {
+      "count": 93,
+      "chars_min": 125,
+      "chars_median": 598,
+      "chars_p90": 1927,
+      "chars_max": 3276,
+      "boundary_share": 0.0,
+      "sections_total": 93,
+      "sections_with_main_chunk": 93
+    },
+    "build_seconds": null
+  },
+  "retrieval": {
+    "modes": [
+      "agent"
+    ],
+    "candidate_depth": 20,
+    "k_single_source": 4,
+    "k_per_source": 2,
+    "retrieval_mode": "agent",
+    "rerank": "off",
+    "rewrite": "off"
+  },
+  "reranker": null,
+  "rewriter": null,
+  "agent": {
+    "model": "openai/gpt-5-mini",
+    "provider": "openrouter",
+    "temperature": 0.0,
+    "prompt_sha256": "a551fc66c632ee2551367ccc09bfb6db01c895996c16cada40fe524176141bcb",
+    "limits": {
+      "max_cost_usd": 0.25,
+      "model_call_limit": 8,
+      "tool_call_limit": 6,
+      "node_timeout_s": 120.0,
+      "max_retries": 2
+    },
+    "concurrency": 3,
+    "runs": 1
+  },
+  "judge": null,
+  "env": {
+    "os": "macOS-14.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "ram_gb": 8.0,
+    "idle_machine": null
+  },
+  "timing": {
+    "wall_seconds": 83.8,
+    "stages": {
+      "search": {
+        "n": 9,
+        "p50_ms": 485.09,
+        "p95_ms": 526.22
+      }
+    },
+    "per_check_seconds": {
+      "n": 4,
+      "p50_ms": 20873.5,
+      "p95_ms": 27411.45
+    }
+  },
+  "cost": {
+    "total_usd": 0.023407,
+    "nodes_without_cost": 0,
+    "tokens_in": 29055,
+    "tokens_out": 9353,
+    "local_cpu_seconds": null,
+    "peak_rss_mb": 196.2,
+    "note": "provider-reported per node (the rewrite calls are part of it); never estimated"
+  },
+  "outcome": {
+    "files": [
+      {
+        "path": "backend/evals/results/pilot/e2e/searches.json",
+        "sha256": "a6a1b34957eabb16ef0c3c320a5a7f7913f9e99d785ceac7348adc2251af2e32"
+      },
+      {
+        "path": "backend/evals/results/pilot/e2e/result.json",
+        "sha256": "c3db4aa6e08490cc1a988e2f51737d9d24ccabd0b395f9a565ee6d86d2c682ef"
+      }
+    ],
+    "errors": 0,
+    "timeouts": 0,
+    "stopped_checks": 0
+  },
+  "decision": null
+}

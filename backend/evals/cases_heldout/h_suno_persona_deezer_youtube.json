@@ -1,6 +1,6 @@
 {
   "id": "h_suno_persona_deezer_youtube",
-  "description": "DRAFT H-e2e. Suno Pro, official download, fully AI music with an AI persona artist, on Deezer and YouTube",
+  "description": "Suno Pro, official download, fully AI music with an AI persona artist, on Deezer and YouTube. Ambiguous, not scored: youtube_channel monetization. The license check was not confirmed in review and is not part of the set.",
   "input": {
     "title": "Persona Single",
     "artist": "Test Artist",
@@ -29,19 +29,12 @@
     "notes": ""
   },
   "expected": {
-    "license": {
-      "verdict": "allowed_with_conditions",
-      "key_action": "Use only the official download; keep Suno's watermark/metadata",
-      "evidence_file": "suno_terms.md",
-      "expected_monetization": "conditional",
-      "monetization_label_status": "draft"
-    },
     "deezer": {
       "verdict": "allowed",
       "key_action": "No action needed; expect an AI tag and no recommendations, avoid fraudulent streams",
       "evidence_file": "deezer_ai_labelling.md",
       "expected_monetization": "conditional",
-      "monetization_label_status": "draft"
+      "monetization_label_status": "confirmed"
     },
     "youtube_channel": {
       "verdict": "allowed_with_conditions",

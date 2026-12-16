@@ -6,9 +6,12 @@ from pathlib import Path
 import pytest
 from ragas_eval import (
     METRICS,
+    anthropic_finished,
     averages,
     build_samples,
     judge_info,
+    missing_scores,
+    ragas_judge,
     reference_for,
     render_finding,
     write_run,
@@ -178,6 +181,7 @@ def test_the_example_env_file_carries_the_placeholder_and_the_judge_setting() ->
 
 def test_the_judge_client_is_anthropic_and_needs_a_real_key(monkeypatch) -> None:
     from langchain_anthropic import ChatAnthropic
+    from langchain_core.messages import HumanMessage
 
     from music_rights_agent import llm
 
@@ -192,7 +196,68 @@ def test_the_judge_client_is_anthropic_and_needs_a_real_key(monkeypatch) -> None
     llm.get_ragas_judge_llm.cache_clear()
 
     assert isinstance(client, ChatAnthropic) and client.model == "claude-haiku-5-5"
-    assert client.temperature == 0
+    assert client.temperature is None  # the API rejects `temperature` for this model
+    payload = client._get_request_payload([HumanMessage("hi")])
+    assert "temperature" not in payload
+
+
+def test_ragas_does_not_set_a_temperature_on_the_judge(monkeypatch) -> None:
+    pytest.importorskip("ragas")
+    from music_rights_agent import llm
+
+    llm.get_ragas_judge_llm.cache_clear()
+    settings = Settings(_env_file=None, anthropic_api_key="a-key")
+    monkeypatch.setattr(llm, "get_settings", lambda: settings)
+    wrapper = ragas_judge()
+    llm.get_ragas_judge_llm.cache_clear()
+
+    assert wrapper.bypass_temperature is True
+    assert wrapper.langchain_llm.temperature is None
+
+
+def result(*reasons: str):
+    from langchain_core.messages import AIMessage
+    from langchain_core.outputs import ChatGeneration, LLMResult
+
+    def generation(reason: str) -> list[ChatGeneration]:
+        meta = {"finish_reason": reason, "stop_reason": reason}  # langchain-anthropic sets both
+        return [ChatGeneration(message=AIMessage(content="{}", response_metadata=meta))]
+
+    return LLMResult(generations=[generation(r) for r in reasons])
+
+
+def test_a_complete_anthropic_answer_counts_as_finished() -> None:
+    assert anthropic_finished(result("end_turn"))
+    assert anthropic_finished(result("end_turn", "stop_sequence"))
+
+
+def test_an_answer_cut_by_the_token_limit_does_not_count_as_finished() -> None:
+    assert not anthropic_finished(result("max_tokens"))
+    assert not anthropic_finished(result("end_turn", "max_tokens"))
+
+
+def test_ragas_judges_with_the_anthropic_finish_check(monkeypatch) -> None:
+    pytest.importorskip("ragas")
+    from music_rights_agent import llm
+
+    llm.get_ragas_judge_llm.cache_clear()
+    settings = Settings(_env_file=None, anthropic_api_key="a-key")
+    monkeypatch.setattr(llm, "get_settings", lambda: settings)
+    wrapper = ragas_judge()
+    llm.get_ragas_judge_llm.cache_clear()
+
+    assert wrapper.is_finished(result("end_turn"))
+    assert not wrapper.is_finished(result("max_tokens"))
+
+
+def test_failed_judge_calls_show_as_missing_scores() -> None:
+    rows = [{"context_precision": 1.0, "context_recall": None, "faithfulness": float("nan")},
+            {"context_precision": 0.5, "context_recall": 0.5, "faithfulness": 0.0}]
+
+    assert missing_scores(rows) == 2
+    assert missing_scores([]) == 0
+    assert judge_info(2, 12, None, scores_missing=2).scores_missing == 2
+    assert judge_info(2, 12, None).scores_missing is None
 
 
 def test_a_ragas_run_writes_a_manifest_with_the_judge_and_no_openrouter_cost(tmp_path) -> None:

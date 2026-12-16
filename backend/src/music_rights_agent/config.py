@@ -6,8 +6,10 @@ from pathlib import Path
 from typing import Literal
 
 from dotenv import dotenv_values
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from music_rights_agent.rag.constants import RERANK_MODEL_ID, RERANKERS
 
 ENV_FILE = ".env"  # relative to the working directory (backend/ when started from there)
 
@@ -69,6 +71,7 @@ class Settings(BaseSettings):
     rewrite: Literal["off", "llm"] = "off"
     chunking: Literal["section", "overlap", "heading", "semantic"] = "section"
     rewrite_model: str = "openai/gpt-5-mini"
+    rerank_model: str = RERANK_MODEL_ID  # a key of rag.constants.RERANKERS (pinned revisions)
     # Execution limits (per check node unless noted)
     max_cost_usd: float = 0.25  # per run: no further platform is checked once this is reached
     model_call_limit: int = 8
@@ -78,6 +81,13 @@ class Settings(BaseSettings):
     recursion_limit: int = 40  # LangGraph steps per graph run
     max_retries: int = 2  # retries of ONE model/tool call after a transient error
     retry_initial_delay_s: float = 1.0  # first backoff delay; doubles with every retry
+
+    @field_validator("rerank_model")
+    @classmethod
+    def _known_reranker(cls, value: str) -> str:
+        if value not in RERANKERS:
+            raise ValueError(f"RERANK_MODEL must be one of {sorted(RERANKERS)}, not {value!r}")
+        return value
 
     @model_validator(mode="after")
     def _bands_in_order(self) -> "Settings":

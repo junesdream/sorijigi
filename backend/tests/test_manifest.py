@@ -2,6 +2,7 @@
 
 import json
 from datetime import UTC, datetime
+from types import SimpleNamespace
 
 import manifest
 import pytest
@@ -69,11 +70,15 @@ def test_reranker_and_rewriter_are_only_recorded_when_they_are_on(monkeypatch) -
 
     monkeypatch.setattr(settings, "rerank", "cross")
     monkeypatch.setattr(settings, "rewrite", "llm")
-    reranker = manifest.reranker_info(cold_start=2.5, pairs=40, longer=1)
+    ran = SimpleNamespace(device="mps", dtype="float16", fallback=None)
+    reranker = manifest.reranker_info(cold_start=2.5, pairs=40, longer=1, encoder=ran)
     rewriter = manifest.rewriter_info(None, calls=10, cached=2, tokens=(100, 20), failures=0)
 
     assert reranker is not None and reranker.revision == c.RERANK_REVISION
     assert reranker.weights_format == "safetensors" and reranker.cold_start_seconds == 2.5
+    assert (reranker.device, reranker.dtype, reranker.device_fallback) == ("mps", "float16", None)
+    assert reranker.max_length == c.RERANK_MAX_LENGTH
+    assert manifest.reranker_info().device is None  # a model that never ran has no device
     assert rewriter is not None and len(rewriter.prompt_sha256) == 64
     assert (rewriter.calls, rewriter.cached, rewriter.tokens_in) == (10, 2, 100)
 
@@ -131,3 +136,13 @@ def test_the_plan_is_referenced_when_it_exists() -> None:
 
 def test_peak_memory_is_a_positive_number_of_mb() -> None:
     assert 10 < manifest.peak_rss_mb() < 200_000
+
+
+def test_a_build_has_a_time_only_when_the_index_was_rebuilt() -> None:
+    from types import SimpleNamespace
+
+    rebuilt = SimpleNamespace(rebuilt=True, build_seconds=12.5)
+    current = SimpleNamespace(rebuilt=False, build_seconds=0.0)
+
+    assert manifest.build_seconds_of(rebuilt) == 12.5
+    assert manifest.build_seconds_of(current) is None
