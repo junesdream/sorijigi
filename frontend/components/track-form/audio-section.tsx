@@ -43,17 +43,17 @@ export function AudioSection({
         onChange={pick}
         disabled={disabled}
       />
-      <p className="text-xs text-muted-foreground">
+      <p className="text-base text-muted-foreground">
         Optional. This does not change the result. We show the file&apos;s length, format and tags in
         the report and let you play it. The file is not saved. WAV, FLAC or MP3, up to 20 MB.
       </p>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-base text-destructive">
           {error}
         </p>
       )}
       {!file && previous && (
-        <p className="text-sm text-muted-foreground" data-testid="audio-draft-note">
+        <p className="text-base text-muted-foreground" data-testid="audio-draft-note">
           Your saved draft had “{previous.name}” ({formatBytes(previous.size)}). A draft does not
           keep the file: pick it again to include it.
         </p>

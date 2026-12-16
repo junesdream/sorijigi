@@ -13,7 +13,7 @@ export function LicenseReason({ result }: { result: CheckResult }) {
   const note = result.monetization_note.trim();
   return (
     <div
-      className="flex flex-col gap-1 rounded-lg border border-destructive/60 bg-destructive/15 p-3 text-sm"
+      className="flex flex-col gap-1 rounded-lg border border-destructive/60 bg-destructive/15 p-3 text-base"
       data-testid="license-reason"
     >
       <p className="flex items-center gap-2 font-semibold text-destructive">
@@ -23,7 +23,7 @@ export function LicenseReason({ result }: { result: CheckResult }) {
       <div>
         <SafeMarkdown>{note || "The license does not allow earning money with this track."}</SafeMarkdown>
       </div>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-base text-muted-foreground">
         You {result.intended_monetization ? "plan" : "do not plan"} to monetize this track.
       </p>
     </div>

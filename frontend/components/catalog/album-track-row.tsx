@@ -35,7 +35,7 @@ export function AlbumTrackRow({
       data-testid="album-track"
     >
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-sm font-medium">Track {number}</h3>
+        <h3 className="text-base font-medium">Track {number}</h3>
         <Button
           type="button"
           variant="ghost"
@@ -90,7 +90,7 @@ export function AlbumTrackRow({
         </Label>
       </div>
       <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
-        <summary className="cursor-pointer text-sm underline underline-offset-4">
+        <summary className="cursor-pointer text-base underline underline-offset-4">
           Different tool or plan for this track
         </summary>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -122,7 +122,7 @@ export function AlbumTrackRow({
         </div>
       </details>
       {error && (
-        <p role="alert" className="text-sm text-destructive" data-testid="track-error">
+        <p role="alert" className="text-base text-destructive" data-testid="track-error">
           {error}
         </p>
       )}

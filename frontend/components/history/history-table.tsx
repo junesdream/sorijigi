@@ -20,7 +20,7 @@ function Verdicts({ run }: { run: RunSummaryData }) {
           className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5"
           data-check={v.check}
         >
-          <span className="text-xs text-muted-foreground">{checkLabel(v.check)}</span>
+          <span className="text-sm text-muted-foreground">{checkLabel(v.check)}</span>
           <VerdictBadge verdict={v.verdict} />
         </li>
       ))}
@@ -72,12 +72,12 @@ function HistoryRow({ run }: { run: RunSummaryData }) {
         {run.catalog_id && (
           <Link
             href={`/catalog?id=${run.catalog_id}`}
-            className={`${LINK_CLASS} text-xs text-muted-foreground`}
+            className={`${LINK_CLASS} text-sm text-muted-foreground`}
           >
             From a catalog
           </Link>
         )}
-        <div className="mt-2 flex flex-col gap-1 text-xs sm:hidden">
+        <div className="mt-2 flex flex-col gap-1 text-sm sm:hidden">
           <StatusBadges run={run} testIds={false} />
           <span className="text-muted-foreground">
             {isStarted(run) && <><Cost run={run} /> · </>}

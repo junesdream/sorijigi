@@ -8,7 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t bg-background px-4 py-6 text-center print:border-0">
       {/* Phones: one item per line (a dot at a line end would dangle); from sm: one line with dots. */}
-      <p className="flex flex-col items-center gap-1 text-sm sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-3">
+      <p className="flex flex-col items-center gap-1 text-base sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-3">
         {/* the title of the header: Hangul in the brush font with the rainbow, smaller */}
         <span className="neon-title-rainbow font-[family-name:var(--font-dokdo)] text-2xl leading-none font-normal">
           {APP_NAME}
@@ -30,7 +30,7 @@ export function SiteFooter() {
         <span aria-hidden="true" className="hidden text-muted-foreground sm:inline">·</span>
         <span>© {YEAR}</span>
       </p>
-      <p className="mx-auto mt-2 max-w-xl text-xs text-muted-foreground">
+      <p className="mx-auto mt-2 max-w-xl text-base text-muted-foreground">
         Findings are based on dated policy snapshots and must be reviewed by a human.
       </p>
     </footer>

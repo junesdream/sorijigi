@@ -143,7 +143,7 @@ export function AlbumForm({ onCreated }: { onCreated: (catalogId: string) => voi
               Download as CSV
             </Button>
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             This creates the catalog. The checks start on the next screen.
           </p>
         </form>

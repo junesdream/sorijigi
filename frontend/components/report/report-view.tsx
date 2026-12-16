@@ -41,10 +41,10 @@ export function ReportView({
         {final && <PrintControls />}
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <p className="hidden text-sm print:block">
+        <p className="hidden text-base print:block">
           {report.track.title} — {report.track.artist}
         </p>
-        <p className="text-sm text-muted-foreground" data-testid="report-basis">
+        <p className="text-base text-muted-foreground" data-testid="report-basis">
           Based on your description – the audio itself is not analysed.
         </p>
         {final && (
@@ -87,11 +87,11 @@ export function ReportView({
           ))}
         </div>
         {snapshots.length > 0 && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             Policy snapshots used: {snapshots.map(([file, asOf]) => `${file} (${asOf})`).join(", ")}
           </p>
         )}
-        <p className="text-sm font-medium">{report.disclaimer}</p>
+        <p className="text-base font-medium">{report.disclaimer}</p>
       </CardContent>
     </Card>
   );

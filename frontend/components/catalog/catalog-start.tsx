@@ -20,7 +20,7 @@ export function CatalogStart({ onCreated }: { onCreated: (catalogId: string) => 
         data-testid="catalog-advanced"
         className="w-full"
       >
-        <summary className="cursor-pointer text-sm underline underline-offset-4">
+        <summary className="cursor-pointer text-base underline underline-offset-4">
           Advanced: upload a CSV
         </summary>
         <div className="mt-4">

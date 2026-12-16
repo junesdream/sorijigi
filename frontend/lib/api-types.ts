@@ -432,7 +432,8 @@ export interface components {
         /**
          * CatalogTrack
          * @description A track with its progress. `verdicts` come from the report once there is one (including
-         *     the reviewer's changes), otherwise from the checks finished so far.
+         *     the reviewer's changes), otherwise from the checks finished so far. `ai_tool` tells the UI
+         *     whether a license check applies at all (none for `none`); null only if it is unknown.
          */
         CatalogTrack: {
             /** Row */
@@ -446,6 +447,7 @@ export interface components {
             /** Target Platforms */
             target_platforms: components["schemas"]["Platform"][];
             status: components["schemas"]["RunStatus"];
+            ai_tool?: components["schemas"]["AiTool"] | null;
             /** Verdicts */
             verdicts?: components["schemas"]["FindingSummary"][];
             /**

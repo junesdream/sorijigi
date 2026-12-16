@@ -16,13 +16,13 @@ function Group({
   if (items.length === 0) return null;
   return (
     <div>
-      <p className="text-sm font-medium">{title}</p>
+      <p className="text-base font-medium">{title}</p>
       <ul className="mt-2 flex flex-col gap-2">
         {items.map((item, index) => {
           const id = `${idPrefix}-${index}`;
           return (
             <li key={item}>
-              <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm">
+              <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-base">
                 <Checkbox
                   id={id}
                   className="mt-0.5"
@@ -59,12 +59,12 @@ export function TodoChecklist({
       <div className="flex items-baseline justify-between gap-3">
         <h4 className="font-medium">To-do checklist</h4>
         {all.length > 0 && (
-          <span className="text-xs text-muted-foreground" data-testid="todo-progress">
+          <span className="text-sm text-muted-foreground" data-testid="todo-progress">
             {ticked} of {all.length} done
           </span>
         )}
       </div>
-      {all.length === 0 && <p className="text-sm text-muted-foreground">No to-dos for this check.</p>}
+      {all.length === 0 && <p className="text-base text-muted-foreground">No to-dos for this check.</p>}
       <Group title="Required actions" items={actions} done={done} onToggle={toggle} idPrefix={`${check}-a`} />
       <Group
         title="Conditions for earning money" items={conditions} done={done} onToggle={toggle}

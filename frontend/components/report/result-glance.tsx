@@ -19,7 +19,7 @@ function CountTile({ verdict, count }: { verdict: Verdict; count: number }) {
       data-count={verdict}
     >
       <span className="text-2xl font-bold leading-none">{count}</span>
-      <span className="mt-1 text-xs font-medium">{VERDICT_LABELS[verdict]}</span>
+      <span className="mt-1 text-sm font-medium">{VERDICT_LABELS[verdict]}</span>
     </li>
   );
 }
@@ -28,10 +28,10 @@ function CountTile({ verdict, count }: { verdict: Verdict; count: number }) {
 function FirstAction({ result }: { result: CheckResult }) {
   const first = result.obligations?.[0];
   if (!first) {
-    return <p className="truncate text-sm text-muted-foreground">No required action</p>;
+    return <p className="truncate text-base text-muted-foreground">No required action</p>;
   }
   return (
-    <p className="truncate text-sm" title={first} data-testid="first-action">
+    <p className="truncate text-base" title={first} data-testid="first-action">
       <InlineMarkdown>{first}</InlineMarkdown>
     </p>
   );
@@ -62,7 +62,7 @@ function CheckTile({
           />
           <ChevronRight className="size-4 shrink-0" aria-hidden />
         </div>
-        <span className="text-xs font-semibold uppercase tracking-wide">
+        <span className="text-sm font-semibold uppercase tracking-wide">
           {VERDICT_LABELS[result.verdict]}
         </span>
         <div className="text-foreground">
@@ -98,7 +98,7 @@ export function ResultGlance({
         ))}
       </ul>
       {checks.some((result) => result.verdict === "unclear") && (
-        <p className="text-sm text-muted-foreground" data-testid="unclear-what-now">
+        <p className="text-base text-muted-foreground" data-testid="unclear-what-now">
           Unclear means the rules do not say. What now: ask the platform or your distributor.
         </p>
       )}

@@ -25,7 +25,7 @@ export function HistoryScreen() {
 
   return (
     <div className="flex w-full flex-col gap-6">
-      <p className="text-backdrop w-fit max-w-full px-3 py-1 text-sm text-muted-foreground" data-testid="history-note">
+      <p className="text-backdrop w-fit max-w-full px-3 py-1 text-base text-muted-foreground" data-testid="history-note">
         Everyone who has the access code sees these runs. Cost is what the AI answers for a run
         cost.
       </p>
@@ -49,7 +49,7 @@ export function HistoryScreen() {
             </SelectContent>
           </Select>
         </div>
-        <p className="text-sm text-muted-foreground" data-testid="history-count">
+        <p className="text-base text-muted-foreground" data-testid="history-count">
           {page ? `${first}–${last} of ${total} runs` : ""}
         </p>
       </div>
@@ -68,7 +68,7 @@ export function HistoryScreen() {
       {!page ? (
         !history.error && <Loading />
       ) : page.runs.length === 0 ? (
-        <p className="text-sm text-muted-foreground" data-testid="history-empty">
+        <p className="text-base text-muted-foreground" data-testid="history-empty">
           {status ? "No runs with this status." : "No runs yet. Check a track on the home page."}
         </p>
       ) : (

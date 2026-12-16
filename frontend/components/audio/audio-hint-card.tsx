@@ -34,7 +34,7 @@ export function AudioHintCard({ audio }: { audio: AudioSimilarity }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {audio.top_band && (
-          <p className="text-sm font-medium" data-testid="audio-summary">
+          <p className="text-base font-medium" data-testid="audio-summary">
             {summary(audio.top_band, audio.reference_count)}
           </p>
         )}
@@ -47,7 +47,7 @@ export function AudioHintCard({ audio }: { audio: AudioSimilarity }) {
                 className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2"
               >
                 <div className="min-w-0 flex-1 basis-48">
-                  <p className="text-sm font-medium break-words">
+                  <p className="text-base font-medium break-words">
                     {href ? (
                       <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
                         {hit.title}
@@ -56,7 +56,7 @@ export function AudioHintCard({ audio }: { audio: AudioSimilarity }) {
                       hit.title
                     )}
                   </p>
-                  <p className="text-xs text-muted-foreground break-words">
+                  <p className="text-sm text-muted-foreground break-words">
                     {hit.artist} · {hit.license}
                   </p>
                 </div>
@@ -72,8 +72,8 @@ export function AudioHintCard({ audio }: { audio: AudioSimilarity }) {
             );
           })}
         </ol>
-        <p className="text-xs text-muted-foreground">{audio.note}</p>
-        <p className="text-xs text-muted-foreground">Bands come from {EVALUATION}.</p>
+        <p className="text-base text-muted-foreground">{audio.note}</p>
+        <p className="text-base text-muted-foreground">Bands come from {EVALUATION}.</p>
       </CardContent>
     </Card>
   );

@@ -89,7 +89,7 @@ export function CatalogUploadCard({ onCreated }: { onCreated: (catalogId: string
               disabled={busy}
             />
             {file && (
-              <p className="flex flex-wrap items-center gap-2 text-sm" data-testid="catalog-selected">
+              <p className="flex flex-wrap items-center gap-2 text-base" data-testid="catalog-selected">
                 <span>
                   Selected: {file.name} ({formatBytes(file.size)})
                 </span>

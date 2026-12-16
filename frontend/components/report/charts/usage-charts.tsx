@@ -36,11 +36,11 @@ function UsageChart({
             <BarChart data={metrics} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={GRID_STROKE} />
               <XAxis
-                dataKey="shortName" interval={0} angle={-35} textAnchor="end" height={56}
+                dataKey="shortName" interval={0} angle={-35} textAnchor="end" height={72}
                 tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: GRID_STROKE }}
               />
               <YAxis
-                tick={AXIS_TICK} tickLine={false} axisLine={false} width={52}
+                tick={AXIS_TICK} tickLine={false} axisLine={false} width={68}
                 tickFormatter={tickFormat}
               />
               <Tooltip

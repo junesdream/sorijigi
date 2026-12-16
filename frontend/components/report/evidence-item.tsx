@@ -10,10 +10,10 @@ export function EvidenceItem({ evidence }: { evidence: Evidence }) {
   const source = evidence.source ? `${evidence.source} · ${evidence.file}` : evidence.file;
   return (
     <li className="flex flex-col gap-1">
-      <blockquote className="border-l-2 pl-3 text-sm">
+      <blockquote className="border-l-2 pl-3 text-base">
         <SafeMarkdown>{evidence.quote}</SafeMarkdown>
       </blockquote>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         {href ? (
           <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
             {source}

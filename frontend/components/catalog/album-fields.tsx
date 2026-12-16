@@ -25,7 +25,7 @@ const DOWNLOADS = labelOptions(DOWNLOAD_LABELS);
 
 function FieldMessage({ message }: { message?: string }) {
   return message ? (
-    <p role="alert" className="text-sm text-destructive">
+    <p role="alert" className="text-base text-destructive">
       {message}
     </p>
   ) : null;

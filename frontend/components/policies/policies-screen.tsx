@@ -20,7 +20,7 @@ export function PoliciesScreen() {
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           The answers are only as current as the stored policy snapshots. The watcher compares each
           snapshot with its live page and a model judges whether a difference matters for AI
           disclosure or monetization. It only reports: nothing is edited or re-ingested. Informational,
@@ -31,7 +31,7 @@ export function PoliciesScreen() {
             {starting || running ? <><Equalizer size="xs" />Checking…</> : "Run policy check"}
           </Button>
           {check && (
-            <span className="text-xs text-muted-foreground" data-testid="check-meta">
+            <span className="text-sm text-muted-foreground" data-testid="check-meta">
               Latest check {formatTimestamp(check.created_at)} · model {check.model}
               {check.status === "done" && ` · cost ${formatCost(check.cost_usd)}`}
             </span>
@@ -46,7 +46,7 @@ export function PoliciesScreen() {
       )}
       {!loaded && !error && <Loading />}
       {loaded && !check && !error && (
-        <p className="text-sm text-muted-foreground" data-testid="no-check">
+        <p className="text-base text-muted-foreground" data-testid="no-check">
           No check has been run yet.
         </p>
       )}
@@ -67,7 +67,7 @@ export function PoliciesScreen() {
 
       {check?.status === "done" && summary && (
         <>
-          <p className="text-sm" data-testid="check-summary">
+          <p className="text-base" data-testid="check-summary">
             {summary.total} snapshots: {summary.unchanged} unchanged, {summary.changed} changed (
             {summary.relevant} relevant), {summary.not_comparable} not comparable, {summary.errors} with
             an error.
@@ -84,7 +84,7 @@ export function PoliciesScreen() {
             </section>
           )}
           {relevant.length === 0 && (
-            <p className="text-sm text-muted-foreground" data-testid="no-relevant">
+            <p className="text-base text-muted-foreground" data-testid="no-relevant">
               No change that needs a review.
             </p>
           )}

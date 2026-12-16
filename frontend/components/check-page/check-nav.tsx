@@ -23,7 +23,7 @@ export function CheckNav({
       <Link href={`/runs/${runId}`} className={LINK} data-testid="back-to-report">
         <ChevronLeft className="size-4" aria-hidden /> Back to report
       </Link>
-      <span className="ml-auto text-xs text-muted-foreground">{position}</span>
+      <span className="ml-auto text-sm text-muted-foreground">{position}</span>
       <div className="flex w-full justify-between gap-3 sm:w-auto sm:justify-start">
         {previous ? (
           <Link href={`/runs/${runId}/checks/${previous}`} className={LINK} data-testid="prev-check" rel="prev">

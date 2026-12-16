@@ -25,7 +25,7 @@ export function RecheckBanner({ reasons }: { reasons: Reason[] }) {
                 {reason.source ? ` (${reason.source})` : ""}
               </span>
               <span>{reason.summary}</span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-base text-muted-foreground">
                 Marked {formatTimestamp(reason.marked_at)} ·{" "}
                 <Link href="/policies" className="underline underline-offset-4">
                   Policy watcher

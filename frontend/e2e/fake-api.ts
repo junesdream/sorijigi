@@ -114,7 +114,8 @@ export async function setupFakeApi(
         cost_complete: true,
         tracks: [{
           row: 1, run_id: "run1", title: "Draft Song", artist: "Test Artist",
-          target_platforms: ["spotify"], status: "created", total_cost_usd: 0, cost_complete: true,
+          target_platforms: ["spotify"], ai_tool: "suno", status: "created", total_cost_usd: 0,
+          cost_complete: true,
         }],
       });
     }

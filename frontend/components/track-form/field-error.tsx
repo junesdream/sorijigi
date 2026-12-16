@@ -11,7 +11,7 @@ export function FieldError({ name }: { name: keyof FormValues }) {
   } = useFormContext<FormValues>();
   const message = errors[name]?.message;
   return message ? (
-    <p role="alert" className="text-sm text-destructive">
+    <p role="alert" className="text-base text-destructive">
       {String(message)}
     </p>
   ) : null;

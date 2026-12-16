@@ -36,6 +36,13 @@ function VerdictCell({
       </span>
     );
   }
+  if (check === "license" && track.ai_tool === "none") {
+    return (
+      <span className="text-muted-foreground" title="No license check runs for a track without an AI tool">
+        No AI tool
+      </span>
+    );
+  }
   return <span className="text-muted-foreground">{checking ? <Equalizer size="xs" /> : "Pending"}</span>;
 }
 

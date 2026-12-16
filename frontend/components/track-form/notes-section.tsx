@@ -15,7 +15,7 @@ export function NotesSection() {
     <section className="flex flex-col gap-2">
       <Label htmlFor="notes">Notes (optional)</Label>
       <Textarea id="notes" rows={4} maxLength={TRACK_LIMITS.notesMax} {...register("notes")} />
-      <p className="text-right text-xs text-muted-foreground">{remaining} characters remaining</p>
+      <p className="text-right text-base text-muted-foreground">{remaining} characters remaining</p>
       <FieldError name="notes" />
     </section>
   );

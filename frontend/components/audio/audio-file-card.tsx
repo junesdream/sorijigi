@@ -52,7 +52,7 @@ export function AudioFileCard({ info, file }: { info: AudioFileInfo; file?: File
               </div>
             ))}
         </dl>
-        <p className="text-xs text-muted-foreground" data-testid="audio-file-note">
+        <p className="text-base text-muted-foreground" data-testid="audio-file-note">
           {info.note}
         </p>
         {!file && (
@@ -71,7 +71,7 @@ export function AudioFileCard({ info, file }: { info: AudioFileInfo; file?: File
               aria-label="Pick the audio file again to play it"
             />
             {again && again.size !== info.size_bytes && (
-              <p role="status" className="text-xs text-destructive" data-testid="audio-again-differs">
+              <p role="status" className="text-base text-destructive" data-testid="audio-again-differs">
                 This file has a different size than the one that was read (
                 {formatBytes(info.size_bytes)}), so it may be another file.
               </p>

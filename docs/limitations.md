@@ -148,4 +148,4 @@ Candidates named as open or deferred in the linked docs:
 
 | Limit | Source |
 |---|---|
-| In the catalog table a track without an AI tool shows "Pending" in the AI tool license column, although no license check runs for it; the label should say that no check is needed. Display only: bulk approval treats the track correctly (seen in a live run on 2026-12-14) | Live catalog run, 2026-12-14 |
+| Text sizes are set by rule, not measured against a standard: helper and description text is 16 px, badges and table text 14 px at the least, but form labels, legends, buttons, links and key/value lists stay at 14 px, and colour contrast was not checked (review of 2026-12-16, screenshots in the folder) | [ui-readability review](reviews/2026-12-16-ui-readability/) |

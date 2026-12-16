@@ -15,7 +15,8 @@ per-IP request limit (`RATE_LIMIT_API`, one counter for all routes).
   `catalog_id`, the budget and one entry per row (`row`, `run_id`, `title`, `artist`, `status`).
   Own limit per IP: `RATE_LIMIT_CATALOGS` (default `2/hour`, a catalog creates up to 20 runs).
   Refused with 429 when the daily budget is reached (same check as `POST /runs`).
-- `GET /catalogs/{catalog_id}`: the tracks in upload order with `status`, `verdicts` (one per
+- `GET /catalogs/{catalog_id}`: the tracks in upload order with `status`, `ai_tool` (from the
+  input; `none` means no license check runs), `verdicts` (one per
   check; from the report once there is one, so reviewer changes show, otherwise the checks
   finished so far) and the cost of the track, plus the catalog's budget and total cost. The data
   comes from the run view of each track; nothing is copied.
@@ -85,7 +86,9 @@ says so. Leaving the page stops the queue like it stops a single run. Tracks tha
 error are not started again by the queue; open the track and resume it there.
 
 The columns of the overview need each track's platforms before it has run, so
-`CatalogTrack.target_platforms` is part of the API. Code: `app/catalog/page.tsx`,
+`CatalogTrack.target_platforms` is part of the API, and so is `CatalogTrack.ai_tool`: the license
+column shows "No AI tool" for `none` (also before the track is checked) and "Pending" only for a
+track that still has a check to run. Code: `app/catalog/page.tsx`,
 `components/catalog/`, `lib/use-catalog.ts`, `lib/submit-catalog.ts`, `lib/fetch-catalog.ts`,
 `lib/catalog-example.ts`. Checked with Playwright against the local backend (upload, rejected
 file, example download, Stop, a two-track run to the review, the review link, reload).

@@ -73,7 +73,7 @@ export function CheckDecision({
               aria-invalid={reasonMissing}
             />
             {reasonMissing && (
-              <p role="alert" className="text-sm text-destructive">
+              <p role="alert" className="text-base text-destructive">
                 Please give a reason for the override.
               </p>
             )}

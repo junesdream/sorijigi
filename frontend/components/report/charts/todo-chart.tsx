@@ -23,7 +23,7 @@ export function TodoChart({ metrics }: { metrics: CheckMetrics[] }) {
             <BarChart data={metrics} margin={{ top: 8, right: 4, left: -16, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={GRID_STROKE} />
               <XAxis
-                dataKey="shortName" interval={0} angle={-35} textAnchor="end" height={56}
+                dataKey="shortName" interval={0} angle={-35} textAnchor="end" height={72}
                 tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: GRID_STROKE }}
               />
               <YAxis allowDecimals={false} tick={AXIS_TICK} tickLine={false} axisLine={false} />
@@ -47,7 +47,7 @@ export function TodoChart({ metrics }: { metrics: CheckMetrics[] }) {
               />
               <Legend
                 verticalAlign="bottom"
-                wrapperStyle={{ fontSize: 12, color: "var(--foreground)" }}
+                wrapperStyle={{ fontSize: 14, color: "var(--foreground)" }}
                 formatter={(value) => <span className="text-foreground">{value}</span>}
               />
               <Bar

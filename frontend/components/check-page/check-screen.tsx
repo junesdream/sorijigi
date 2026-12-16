@@ -73,7 +73,7 @@ export function CheckScreen({ runId, check }: { runId: string; check: string }) 
           />
         }
       />
-      <p className="text-sm font-medium">{view.report.disclaimer}</p>
+      <p className="text-base font-medium">{view.report.disclaimer}</p>
       {nav}
     </div>
   );

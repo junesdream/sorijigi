@@ -39,17 +39,17 @@ function StepRow({ node, step, runStatus }: { node: string; step: Step; runStatu
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2" data-node={node} data-status={step.status}>
       <StepIcon status={step.status} waiting={waiting} />
-      <span className="min-w-32 flex-1 text-sm">{stepLabel(node)}</span>
+      <span className="min-w-32 flex-1 text-base">{stepLabel(node)}</span>
       {waiting && <Badge variant="outline">Waiting for review</Badge>}
       {skipped && <Badge variant="outline">Not run</Badge>}
       {step.verdict && <VerdictBadge verdict={step.verdict} />}
       {step.status === "running" && step.startedAt != null && (
-        <span className="text-xs text-muted-foreground">
+        <span className="text-sm text-muted-foreground">
           <ElapsedTimer startedAt={step.startedAt} />
         </span>
       )}
       {step.durationS != null && (
-        <span className="text-right text-xs text-muted-foreground sm:w-32">
+        <span className="text-right text-sm text-muted-foreground sm:w-32">
           {formatCost(step.costUsd)} · {formatDuration(step.durationS)}
         </span>
       )}
@@ -77,7 +77,7 @@ export function StepTimeline({
           ))}
         </ol>
         {runStatus === "running" && (
-          <p className="mt-3 text-xs text-muted-foreground">Each check takes about 23–90 s.</p>
+          <p className="mt-3 text-base text-muted-foreground">Each check takes about 23–90 s.</p>
         )}
       </CardContent>
     </Card>

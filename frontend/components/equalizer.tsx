@@ -30,7 +30,7 @@ export function Equalizer({
 // A loading state on its own, e.g. a page waiting for its data. Announced politely.
 export function Loading({ children = "Loading…" }: { children?: ReactNode }) {
   return (
-    <p role="status" className="flex items-center gap-3 text-sm text-muted-foreground">
+    <p role="status" className="flex items-center gap-3 text-base text-muted-foreground">
       <Equalizer size="md" tone="neon" />
       {children}
     </p>

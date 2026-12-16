@@ -15,8 +15,8 @@ type CheckResult = components["schemas"]["CheckResult"];
 function Bullets({ title, items, testId }: { title: string; items: string[]; testId?: string }) {
   return (
     <div data-testid={testId}>
-      <p className="text-sm font-medium">{title}</p>
-      <ul className="list-disc pl-5 text-sm">
+      <p className="text-base font-medium">{title}</p>
+      <ul className="list-disc pl-5 text-base">
         {items.map((item) => (
           <li key={item}>
             <SafeMarkdown>{item}</SafeMarkdown>
@@ -58,14 +58,14 @@ export function CheckCard({
         <VerdictBadge verdict={result.verdict} />
       </div>
       {overridden && result.original_verdict && (
-        <p className="text-sm" data-testid="override-note">
+        <p className="text-base" data-testid="override-note">
           Model verdict: {VERDICT_LABELS[result.original_verdict]} → reviewer verdict:{" "}
           {VERDICT_LABELS[result.verdict]}
           {result.reviewer_note && <> — reason: {result.reviewer_note}</>}
         </p>
       )}
       {!blocked && result.model_verdict && (
-        <p className="text-xs text-muted-foreground" data-testid="verdict-adjusted">
+        <p className="text-base text-muted-foreground" data-testid="verdict-adjusted">
           The model first answered “{VERDICT_LABELS[result.model_verdict]}”. The verdict was
           adjusted automatically because required actions are listed.
         </p>
@@ -73,7 +73,7 @@ export function CheckCard({
       {blocked ? (
         <LicenseReason result={result} />
       ) : (
-        <p className="flex items-start gap-2 text-sm">
+        <p className="flex items-start gap-2 text-base">
           <MonetizationIcon monetization={result.monetization} />
           <span>
             <span className="text-muted-foreground">Monetization: </span>
@@ -86,16 +86,16 @@ export function CheckCard({
         </p>
       )}
       {todos}
-      <div className="text-sm">
+      <div className="text-base">
         <SafeMarkdown>{result.reasoning}</SafeMarkdown>
       </div>
       {!blocked && result.monetization_note && (
-        <div className="text-sm text-muted-foreground">
+        <div className="text-base text-muted-foreground">
           <SafeMarkdown>{result.monetization_note}</SafeMarkdown>
         </div>
       )}
       {!blocked && result.original_monetization && (
-        <p className="text-xs text-muted-foreground" data-testid="monetization-adjusted">
+        <p className="text-base text-muted-foreground" data-testid="monetization-adjusted">
           The model first answered “{MONETIZATION_LABELS[result.original_monetization]}”. The result
           was adjusted automatically (see the note above).
         </p>
@@ -103,7 +103,7 @@ export function CheckCard({
       {!todos && bullets}
       {result.evidence && result.evidence.length > 0 ? (
         <details open={sourcesOpen} data-print-open data-sources>
-          <summary className="cursor-pointer rounded text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <summary className="cursor-pointer rounded text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             Sources ({result.evidence.length})
           </summary>
           <ul className="mt-3 flex flex-col gap-3">
@@ -113,7 +113,7 @@ export function CheckCard({
           </ul>
         </details>
       ) : (
-        <p className="text-xs text-muted-foreground">No quote from a policy supports this result.</p>
+        <p className="text-base text-muted-foreground">No quote from a policy supports this result.</p>
       )}
     </section>
   );

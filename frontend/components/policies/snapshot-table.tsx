@@ -13,7 +13,7 @@ function Relevance({ snapshot }: { snapshot: SnapshotCheckData }) {
   return (
     <div className="flex flex-col items-start gap-1">
       <Badge variant="destructive">Relevant</Badge>
-      <span className="text-xs text-muted-foreground" data-testid="review-state">
+      <span className="text-sm text-muted-foreground" data-testid="review-state">
         {review ? (review.decision === "accept" ? "Accepted" : "Dismissed") : "Needs review"}
       </span>
     </div>
@@ -42,7 +42,7 @@ function SnapshotRow({ snapshot }: { snapshot: SnapshotCheckData }) {
       <td className="px-3 py-2">
         <Badge variant={badge.variant} data-testid="snapshot-status">{badge.label}</Badge>
         {snapshot.assessment_reused && (
-          <div className="mt-1 text-xs text-muted-foreground">Same as last check</div>
+          <div className="mt-1 text-sm text-muted-foreground">Same as last check</div>
         )}
       </td>
       <td className="px-3 py-2 whitespace-nowrap">

@@ -139,6 +139,17 @@ def test_a_new_catalog_lists_its_tracks_as_created(make_client) -> None:
     assert [t["run_id"] for t in view["tracks"]] == [r["run_id"] for r in created["runs"]]
 
 
+def test_the_view_names_the_ai_tool_of_each_track(make_client) -> None:
+    client = make_client()
+    created = create(
+        client, ROW, "Song B,Artist,none,deezer,false", "Song C,Artist,udio,deezer,false"
+    )
+
+    view = client.get(f"/catalogs/{created['catalog_id']}").json()
+
+    assert [t["ai_tool"] for t in view["tracks"]] == ["suno", "none", "udio"]
+
+
 def test_the_view_shows_status_verdicts_and_cost_of_a_streamed_track(client) -> None:
     created = create(client, ROW, ROW)
     first, second = (r["run_id"] for r in created["runs"])

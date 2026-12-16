@@ -4,7 +4,7 @@ import { parseWordDiff } from "@/lib/word-diff";
 // strikethrough/underline (not by color alone), and by an sr-only label for screen readers.
 export function WordDiff({ diff }: { diff: string }) {
   return (
-    <p className="text-sm leading-relaxed break-words" data-testid="word-diff">
+    <p className="text-base leading-relaxed break-words" data-testid="word-diff">
       {parseWordDiff(diff).map((part, i) => {
         if (part.kind === "removed") {
           return (

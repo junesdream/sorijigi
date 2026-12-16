@@ -36,6 +36,7 @@ export function reviewCatalog(tracks: Track[], refuse: string[] = []): ReviewCat
             tracks: tracks.map((track, index) => ({
               row: index + 1, run_id: track.run_id, title: track.title, artist: "Nova Lane",
               target_platforms: ["spotify", "youtube_channel"], status: statusOf(track.run_id),
+              ai_tool: track.report.track.ai_tool,
               verdicts: track.report.checks.map(({ check, verdict, monetization }) => ({
                 check, verdict, monetization,
               })),

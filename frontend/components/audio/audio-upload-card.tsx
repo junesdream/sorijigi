@@ -99,7 +99,7 @@ export function AudioUploadCard({
             <Button type="submit" disabled={!file || busy || file.size > MAX_BYTES}>
               {busy ? <><Equalizer size="xs" />{text.working}</> : text.action}
             </Button>
-            <p aria-live="polite" className="text-sm text-muted-foreground">
+            <p aria-live="polite" className="text-base text-muted-foreground">
               {busy && text.busy}
             </p>
           </div>

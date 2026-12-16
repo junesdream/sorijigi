@@ -33,7 +33,7 @@ export function CatalogScreen({ initialId }: { initialId: string | null }) {
 
   return (
     <div className="flex w-full flex-col gap-6">
-      <p className="font-mono text-xs break-all text-muted-foreground">
+      <p className="font-mono text-sm break-all text-muted-foreground">
         Catalog {catalog.view.catalog_id}
       </p>
       <CatalogControls

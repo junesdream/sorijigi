@@ -61,7 +61,7 @@ export function RunScreen({ runId }: { runId: string }) {
     <div className="flex w-full flex-col items-center gap-6 print:block">
       <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 print:hidden">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-xs break-all text-muted-foreground">Run {runId}</span>
+          <span className="font-mono text-sm break-all text-muted-foreground">Run {runId}</span>
           <Badge variant={badge.variant} data-testid="run-status">
             {status === "running" && <Equalizer size="xs" />}
             {badge.label}

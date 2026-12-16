@@ -59,7 +59,7 @@ export function UploadPackSection({
             <Button onClick={generate} disabled={busy}>
               {busy ? <><Equalizer size="xs" />Preparing…</> : "Prepare upload pack"}
             </Button>
-            <p aria-live="polite" className="text-sm text-muted-foreground">
+            <p aria-live="polite" className="text-base text-muted-foreground">
               {busy && "Writing the pack from the report… this can take a few seconds."}
             </p>
           </div>
@@ -81,7 +81,7 @@ function PackView({ pack, title }: { pack: UploadPack; title: string }) {
         </Button>
         <CopyButton text={pack.markdown} label="Copy all as Markdown" />
       </div>
-      <p className="text-sm text-muted-foreground" data-testid="pack-what-now">
+      <p className="text-base text-muted-foreground" data-testid="pack-what-now">
         What now: use each text when you upload to that platform, and go through its checklist.
       </p>
       {platforms.map((entry) => (
@@ -102,13 +102,13 @@ function PackView({ pack, title }: { pack: UploadPack; title: string }) {
         </Alert>
       )}
       {pack.removed_items > 0 && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           {pack.removed_items === 1
             ? "1 cited item was left out because its source is not in the report."
             : `${pack.removed_items} cited items were left out because their source is not in the report.`}
         </p>
       )}
-      <p className="text-sm font-medium">{pack.disclaimer}</p>
+      <p className="text-base font-medium">{pack.disclaimer}</p>
     </div>
   );
 }

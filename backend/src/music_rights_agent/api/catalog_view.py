@@ -24,6 +24,7 @@ async def build_catalog_view(graph: Any, db: Any, settings: Settings, catalog: d
                 artist=view.input.artist,
                 target_platforms=view.input.target_platforms,
                 status=view.status,
+                ai_tool=view.input.ai_tool,
                 verdicts=check_verdicts(view),
                 total_cost_usd=view.total_cost_usd,
                 cost_complete=view.cost_complete,

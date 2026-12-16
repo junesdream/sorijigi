@@ -160,7 +160,7 @@ export function ReviewForm({
             aria-invalid={commentMissing}
           />
           {commentMissing && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-base text-destructive">
               {mode === "reject"
                 ? "Please give a reason for rejecting the report."
                 : overriding

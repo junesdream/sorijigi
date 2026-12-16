@@ -41,7 +41,7 @@ function ReviewForm({
 
   return (
     <div className="flex flex-col gap-3 border-t pt-4">
-      <p className="text-sm text-muted-foreground">
+      <p className="text-base text-muted-foreground">
         Open the live page and read the passage first. <strong>Accept</strong> = the change is real:
         finished runs whose approved report cites this policy are marked &quot;needs recheck&quot;.{" "}
         <strong>Dismiss</strong> = it does not matter. A decision is final; nothing else is changed.
@@ -119,11 +119,11 @@ export function ChangeCard({
         <Badge variant="outline">Confidence: {assessment.confidence}</Badge>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1 text-sm">
+        <div className="flex flex-col gap-1 text-base">
           <p className="font-medium">What the model sees</p>
           <p data-testid="change-summary">{assessment.summary}</p>
           <p className="text-muted-foreground">Why it matters: {assessment.reasoning}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             Written by a model from the differences only; it can be wrong. Not legal advice.
             {url && (
               <>
@@ -143,7 +143,7 @@ export function ChangeCard({
         <ul className="flex flex-col gap-3">
           {changes.slice(0, MAX_SHOWN).map((change, i) => (
             <li key={i} className="neon-box flex flex-col gap-1 rounded-md p-3">
-              <span className="text-xs text-muted-foreground">
+              <span className="text-sm text-muted-foreground">
                 {change.section} · {change.kind === "removed" ? "no similar text on the page" : "changed"}
               </span>
               <WordDiff diff={change.diff} />
@@ -151,7 +151,7 @@ export function ChangeCard({
           ))}
         </ul>
         {(changes.length > MAX_SHOWN || omitted > 0) && (
-          <details className="text-sm">
+          <details className="text-base">
             <summary className="cursor-pointer">
               {changes.length > MAX_SHOWN ? `${changes.length - MAX_SHOWN} more passages` : "More passages"}
               {omitted > 0 ? ` (+${omitted} not stored)` : ""}
@@ -159,7 +159,7 @@ export function ChangeCard({
             <ul className="mt-3 flex flex-col gap-3">
               {changes.slice(MAX_SHOWN).map((change, i) => (
                 <li key={i} className="neon-box flex flex-col gap-1 rounded-md p-3">
-                  <span className="text-xs text-muted-foreground">{change.section}</span>
+                  <span className="text-sm text-muted-foreground">{change.section}</span>
                   <WordDiff diff={change.diff} />
                 </li>
               ))}

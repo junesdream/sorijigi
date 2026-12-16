@@ -5,7 +5,7 @@ from datetime import datetime
 from pydantic import BaseModel, Field
 
 from music_rights_agent.schemas.run import FindingSummary, RunStatus
-from music_rights_agent.schemas.track import Platform
+from music_rights_agent.schemas.track import AiTool, Platform
 
 MAX_CATALOG_TRACKS = 20  # rows of one CSV
 CATALOG_MAX_BYTES = 128 * 1024  # size of the CSV (20 rows of maximal length are about 30 KB)
@@ -47,8 +47,10 @@ class CatalogCreated(BaseModel):
 
 class CatalogTrack(CatalogRunRef):
     """A track with its progress. `verdicts` come from the report once there is one (including
-    the reviewer's changes), otherwise from the checks finished so far."""
+    the reviewer's changes), otherwise from the checks finished so far. `ai_tool` tells the UI
+    whether a license check applies at all (none for `none`); null only if it is unknown."""
 
+    ai_tool: AiTool | None = None
     verdicts: list[FindingSummary] = Field(default_factory=list)
     total_cost_usd: float = 0.0
     cost_complete: bool = True

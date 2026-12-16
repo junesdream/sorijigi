@@ -24,13 +24,13 @@ export function CatalogControls({
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex w-full flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-col gap-1 text-sm">
+        <div className="flex flex-col gap-1 text-base">
           <p data-testid="catalog-cost">
             Total cost: <span className="font-medium">{formatCost(view.total_cost_usd)}</span> of{" "}
             {formatCost(view.budget_usd)} budget
             {!view.cost_complete && <span className="text-muted-foreground"> (incomplete)</span>}
           </p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             Cost is what the AI answers cost. The budget is the most this catalog may spend: when it
             is used up, the remaining tracks are not checked.
           </p>

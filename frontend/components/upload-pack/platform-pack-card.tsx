@@ -16,7 +16,7 @@ const KIND_LABELS: Record<PackEntry["kind"], string> = {
 // by the model. This line says which check and which part of it the item comes from.
 function Origin({ entry, quote = false }: { entry: PackEntry; quote?: boolean }) {
   return (
-    <p className="text-xs text-muted-foreground">
+    <p className="text-base text-muted-foreground">
       {checkLabel(entry.check)} check, {KIND_LABELS[entry.kind]}
       {quote && <>: “{entry.text}”</>}
     </p>
@@ -40,10 +40,10 @@ export function PlatformPackCard({ pack }: { pack: PlatformPack }) {
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h4 className="flex-1 text-sm font-medium">AI disclosure</h4>
+          <h4 className="flex-1 text-base font-medium">AI disclosure</h4>
           <CopyButton text={pack.ai_disclosure} label="Copy disclosure" />
         </div>
-        <p className="rounded-md bg-muted p-3 text-sm whitespace-pre-wrap">{pack.ai_disclosure}</p>
+        <p className="rounded-md bg-muted p-3 text-base whitespace-pre-wrap">{pack.ai_disclosure}</p>
         {sources.map((source) => (
           <Origin key={source.id} entry={source} quote />
         ))}
@@ -51,10 +51,10 @@ export function PlatformPackCard({ pack }: { pack: PlatformPack }) {
       {checklist.length > 0 && (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
-            <h4 className="flex-1 text-sm font-medium">Upload checklist</h4>
+            <h4 className="flex-1 text-base font-medium">Upload checklist</h4>
             <CopyButton text={checklistText} label="Copy checklist" />
           </div>
-          <ol className="flex list-decimal flex-col gap-3 pl-5 text-sm">
+          <ol className="flex list-decimal flex-col gap-3 pl-5 text-base">
             {checklist.map((item) => (
               <li key={item.id} className="flex flex-col gap-1">
                 <span>{item.text}</span>
