@@ -33,10 +33,10 @@ test("a license that does not allow monetization: red banner above the glance, l
     "data-monetization", "not_allowed",
   );
 
-  // "Read why" opens the license page in the same tab, no new access-code prompt
+  // "Read why" opens the license page in the same tab, no new login prompt
   await banner.getByRole("link", { name: "Read why" }).click();
   await page.waitForURL(/\/runs\/run1\/checks\/license$/);
-  await expect(page.locator("#access-code")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Log in to continue" })).toHaveCount(0);
 });
 
 test("the license page gives one reason, not several hints side by side", async ({ page }) => {

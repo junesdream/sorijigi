@@ -9,21 +9,24 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
 
 from music_rights_agent.api import responses
 from music_rights_agent.api.audio import create_router as create_audio_router
 from music_rights_agent.api.audio_info import create_router as create_audio_info_router
-from music_rights_agent.api.auth import router as auth_router
+from music_rights_agent.api.auth import create_router as create_auth_router
 from music_rights_agent.api.catalogs import create_router as create_catalogs_router
+from music_rights_agent.api.owner import owner_key
 from music_rights_agent.api.policy_checks import create_router as create_policy_checks_router
 from music_rights_agent.api.run_create import create_router
-from music_rights_agent.api.runs import router as runs_router
+from music_rights_agent.api.runs import create_router as create_runs_router
 from music_rights_agent.api.security import (
+    API_LIMIT_SCOPE,
     check_access_config,
-    make_api_rate_limit,
-    require_access_code,
+    make_ip_limit,
+    make_origin_check,
 )
+from music_rights_agent.auth.backend import build_auth
+from music_rights_agent.auth.manager import PASSWORD_HELPER
 from music_rights_agent.config import Settings, get_settings
 from music_rights_agent.graph.builder import build_graph
 from music_rights_agent.schemas.health import Health
@@ -35,16 +38,19 @@ from music_rights_agent.storage.policy_checks import (
 from music_rights_agent.storage.rechecks import init_rechecks_table
 from music_rights_agent.storage.runs import init_runs_table
 from music_rights_agent.storage.upload_packs import init_upload_packs_table
+from music_rights_agent.storage.users import ensure_demo_user, init_users_table
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Build the app. Tests pass their own Settings (e.g. a temp data_dir)."""
     settings = settings or get_settings()
+    kit = build_auth(settings)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # Same graph + checkpointer setup as the CLI; opened once, closed on shutdown.
-        check_access_config(settings.access_code, settings.auth_disabled)  # fail closed
+        # fail closed
+        check_access_config(settings.access_code, settings.auth_disabled, settings.auth_secret)
         async with build_graph(settings.checkpoint_db) as graph:
             app.state.graph = graph
             app.state.db = graph.checkpointer.conn  # shared SQLite connection
@@ -55,7 +61,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.policy_tasks = set()  # the background tasks of the policy checks
             app.state.policy_review_lock = asyncio.Lock()  # one policy review at a time
             app.state.audio_lock = asyncio.Semaphore(1)  # one audio analysis at a time
-            await init_runs_table(app.state.db)
+            await init_users_table(app.state.db)
+            await ensure_demo_user(app.state.db, PASSWORD_HELPER.hash)
+            await init_runs_table(app.state.db)  # after the users: legacy runs go to the demo user
             await init_catalogs_table(app.state.db)
             await init_upload_packs_table(app.state.db)
             await init_policy_checks_table(app.state.db)
@@ -75,8 +83,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    # Rate limit per client IP (behind a proxy it needs uvicorn --proxy-headers: security.md).
-    limiter = Limiter(key_func=get_remote_address)  # one per app: in-memory counters
+    # The limits of the routes are per signed-in user, the client IP is the key before there is
+    # one (behind a proxy the IP needs uvicorn --proxy-headers: security.md).
+    limiter = Limiter(key_func=owner_key)  # one per app: in-memory counters
     app.state.limiter = limiter
     app.state.settings = settings
 
@@ -84,28 +93,34 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def rate_limited(request: Request, exc: RateLimitExceeded) -> JSONResponse:
         return JSONResponse({"detail": f"Rate limit exceeded: {exc.detail}"}, status_code=429)
 
-    # Order matters: the IP limit runs first, so wrong codes count too. /health and /docs stay
-    # public. The 429 of the IP limit is documented on every /runs, /catalogs, /policy-checks and
-    # /auth route (json_errors: the stream route does not have a JSON response class).
-    documented = responses.json_errors(responses.RATE_LIMITED_API)
-    guarded = [
-        Depends(make_api_rate_limit(limiter, settings.rate_limit_api)),
-        Depends(require_access_code),
-    ]
-    app.include_router(create_router(limiter, settings), dependencies=guarded, responses=documented)
+    # Order matters: the IP limit runs first, so refused requests count too (wrong passwords and
+    # invite codes). /health and /docs stay public, so do the routes that sign in or up. The 429
+    # of the IP limit and the 403 of the origin check are documented on every route (json_errors:
+    # the stream route does not have a JSON response class).
+    documented = responses.json_errors(responses.RATE_LIMITED_API, responses.FORBIDDEN_ORIGIN)
+    ip_limit = Depends(make_ip_limit(limiter, settings.rate_limit_api, API_LIMIT_SCOPE))
+    origin_check = Depends(make_origin_check(settings.cors_origin_list))
+    public = [ip_limit, origin_check]
+    guarded = [*public, Depends(kit.current_owner)]  # every route of user data needs a session
+    login_limit = Depends(make_ip_limit(limiter, settings.rate_limit_login, "login"))
+
+    app.include_router(create_router(kit, limiter, settings), dependencies=guarded,
+                       responses=documented)
+    app.include_router(create_audio_router(kit, limiter, settings), dependencies=guarded,
+                       responses=documented)
+    app.include_router(create_audio_info_router(kit, limiter, settings), dependencies=guarded,
+                       responses=documented)
+    app.include_router(create_runs_router(kit), dependencies=guarded, responses=documented)
+    app.include_router(create_catalogs_router(kit, limiter, settings), dependencies=guarded,
+                       responses=documented)
+    app.include_router(create_policy_checks_router(kit, limiter, settings), dependencies=guarded,
+                       responses=documented)
+    app.include_router(create_auth_router(kit, limiter, settings), dependencies=public,
+                       responses=documented)
+    # POST /auth/login and /auth/logout are fastapi-users' routes.
     app.include_router(
-        create_audio_router(limiter, settings), dependencies=guarded, responses=documented
-    )
-    app.include_router(
-        create_audio_info_router(limiter, settings), dependencies=guarded, responses=documented
-    )
-    app.include_router(runs_router, dependencies=guarded, responses=documented)
-    app.include_router(auth_router, dependencies=guarded, responses=documented)
-    app.include_router(
-        create_catalogs_router(limiter, settings), dependencies=guarded, responses=documented
-    )
-    app.include_router(
-        create_policy_checks_router(limiter, settings), dependencies=guarded, responses=documented
+        kit.fastapi_users.get_auth_router(kit.backend), prefix="/auth", tags=["auth"],
+        dependencies=[*public, login_limit], responses=documented,
     )
 
     @app.get("/health")

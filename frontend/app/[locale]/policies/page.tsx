@@ -1,4 +1,4 @@
-import { AccessCodeGate } from "@/components/access-code-gate";
+import { AuthGate } from "@/components/auth/auth-gate";
 import { PageShell } from "@/components/page-shell";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PoliciesScreen } from "@/components/policies/policies-screen";
@@ -10,9 +10,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/policies
 export default function PoliciesPage() {
   return (
     <PageShell width="wide">
-      <AccessCodeGate>
+      <AuthGate>
         <PoliciesScreen />
-      </AccessCodeGate>
+      </AuthGate>
     </PageShell>
   );
 }

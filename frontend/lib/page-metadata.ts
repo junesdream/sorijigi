@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
 
-type Title = "help" | "history" | "catalog" | "policies" | "report" | "check";
+type Title =
+  | "help" | "history" | "catalog" | "policies" | "report" | "check" | "login" | "signup";
 
 // The `title` of a page in the language of its URL (generateMetadata of every page).
 export async function pageMetadata(

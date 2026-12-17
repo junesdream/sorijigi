@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { AccessCodeGate } from "@/components/access-code-gate";
+import { AuthGate } from "@/components/auth/auth-gate";
 import { CatalogScreen } from "@/components/catalog/catalog-screen";
 import { PageShell } from "@/components/page-shell";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -17,9 +17,9 @@ async function CatalogContent({
 }) {
   const { id } = await searchParams;
   return (
-    <AccessCodeGate>
+    <AuthGate>
       <CatalogScreen initialId={typeof id === "string" ? id : null} />
-    </AccessCodeGate>
+    </AuthGate>
   );
 }
 

@@ -62,8 +62,9 @@ the evidence.
   ([results](evaluation/retrieval_experiment_results.md#baseline-drift-found-and-explained-first-the-plans-stop-rule)).
 - **Slow.** The checks run one after another: 2-4 minutes for a typical track (developer's
   figure), 377 s for six platforms in the one traced run (see [Run time](#run-time)).
-- **Shared history, no login.** One access code for everyone; every run is readable by every
-  holder of the code (see [Security and privacy](#security-and-privacy)).
+- **Accounts without email.** Login is email and password; there is no email verification and no
+  self-service password reset (the operator resets it), and a logout does not revoke the token
+  (see [Security and privacy](#security-and-privacy)).
 
 ## Risk → Mitigation
 
@@ -78,7 +79,7 @@ the evidence.
 | Eval too small or fitted | Three runs per number, ranges reported, edge cases added; labels are not changed to match a run ([Step 71](decisions.md)); results files are kept in `backend/evals/results/` |
 | Model-specific tuning | Model and tool ablations documented; `AGENT_MODEL` is a setting; a regression run after changes to prompt, schemas or agent |
 | Long runs | Progress streamed per check; 120 s limit per check attempt; cost cap per run and per catalog; daily budget |
-| Shared access, no accounts | Access code (12+ characters), per-IP rate limits, daily budget; treat the code like a team password ([security.md](design/security.md#known-limits)) |
+| Open sign-up would spend the budget | Sign-up needs the invite code (12+ characters); per-user run limits and daily budget on top of the service budget; per-IP login and sign-up limits ([security.md](design/security.md#known-limits)) |
 
 ## What's next
 
@@ -113,13 +114,14 @@ Candidates named as open or deferred in the linked docs:
 
 | Limit | Source |
 |---|---|
-| One shared access code: same access for everyone, every run readable (the history page lists all runs), revoked only for all at once | [security.md](design/security.md#known-limits) |
+| A logout does not revoke the JWT (valid until it expires); no email, so no verification and no password reset; no lockout per account; argon2 hashing blocks the event loop for about 60 ms | [security.md](design/security.md#known-limits) |
+| The invite code is one shared secret, rotated for all; the session cookie is cross-site (Vercel to Railway) and browsers that block third-party cookies do not keep the login | [security.md](design/security.md#known-limits) |
 | Per-IP limits can be bypassed with many IPs and are shared behind one NAT; counters are in memory and reset on restart | [security.md](design/security.md#known-limits) |
 | The daily budget is approximate (runs count when their stream ends; concurrent starts can overshoot) | [security.md](design/security.md#known-limits) |
 | The unmasked track data (including `notes`) stays in checkpoints, the report and the human-review payload | [security.md](design/security.md#known-limits) |
 | PII masking covers only email, credit card and IP; phone numbers, names and addresses reach the model; output is not scanned | [security.md](design/security.md#known-limits) |
 | LangSmith traces (on in the live service) hold the unmasked track input for 14 days | [security.md](design/security.md#langsmith-traces) |
-| The 12-character minimum for `ACCESS_CODE` checks length, not randomness | [Step 50](decisions.md) |
+| The 12-character minimum for `ACCESS_CODE` (now the invite code) checks length, not randomness | [Step 50](decisions.md) |
 | Prompt-injection eval is small and not adaptive; index poisoning was not tested | [injection_eval.md](evaluation/injection_eval.md) |
 
 ### Deployment and operations

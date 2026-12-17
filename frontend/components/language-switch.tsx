@@ -14,7 +14,7 @@ import { LOCALE_NAMES, routing, type Locale } from "@/i18n/routing";
 // left in memory (hidden), and a hidden page of the other language would stay next to the new one
 // with the same element ids, so a label could focus the hidden field. The reload also writes the
 // cookie first, because the unprefixed English URL would otherwise be sent back to the language
-// of the old cookie. The form drafts and the access code live in sessionStorage and survive it.
+// of the old cookie. The form drafts live in sessionStorage and survive it, the session is a cookie.
 function switchTo(event: React.MouseEvent, locale: Locale, pathname: string) {
   if (event.defaultPrevented || event.button !== 0) return;
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // new tab/window

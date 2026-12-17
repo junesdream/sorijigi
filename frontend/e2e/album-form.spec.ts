@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 
 import { expect, test, type Page } from "@playwright/test";
 
-import { setupFakeApi } from "./fake-api";
+import { CORS, setupFakeApi } from "./fake-api";
 import { menu, openCsvUpload, signIn } from "./helpers";
 
 const HEADER =
@@ -195,7 +195,7 @@ test("a rejected album shows the problems of the server and keeps the form", asy
     route.request().method() === "POST"
       ? route.fulfill({
           status: 422,
-          headers: { "access-control-allow-origin": "*" },
+          headers: CORS,
           contentType: "application/json",
           body: JSON.stringify({
             detail: "The catalog was rejected.",

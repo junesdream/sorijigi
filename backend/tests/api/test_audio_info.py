@@ -40,8 +40,8 @@ def test_health_reports_the_mode(make_client) -> None:
     assert modes == {m: {"status": "ok", "audio_mode": m} for m in ("off", "light", "full")}
 
 
-def test_no_access_code_is_401(make_client) -> None:
-    client = make_client(headers={}, audio_mode="light")
+def test_no_session_is_401(make_client) -> None:
+    client = make_client(user=None, audio_mode="light")
 
     assert upload(client, "any").status_code == 401
 

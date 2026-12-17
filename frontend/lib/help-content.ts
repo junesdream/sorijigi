@@ -11,7 +11,7 @@ export const HELP_RESULTS = [
 ] as const;
 
 export const HELP_FAQ = [
-  "legalAdvice", "audio", "accessCode", "whoSees", "approve", "override", "reject", "unclear",
+  "legalAdvice", "audio", "account", "whoSees", "approve", "override", "reject", "unclear",
   "licenseBlock", "uploadPack", "album", "rules",
 ] as const;
 

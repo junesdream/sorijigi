@@ -67,13 +67,13 @@
         "question": "Do you check my audio?",
         "answer": "No. The result is based on what you type. The optional audio upload only shows the file's length, format and tags and plays it back; it does not change the result, and the file is not saved."
       },
-      "accessCode": {
-        "question": "Why do I need an access code?",
-        "answer": "The code keeps the service to the people it is meant for."
+      "account": {
+        "question": "Why do I need an account?",
+        "answer": "The account keeps your checks and your history private. Signing up needs an invite code, which keeps the service to the people it is meant for."
       },
       "whoSees": {
         "question": "Who sees my checks?",
-        "answer": "Everyone who has the same access code can see all checks in History. Do not enter anything you do not want them to see. The text you type is sent to an AI service to produce the answers."
+        "answer": "Only you can see your checks in History. Do not enter anything you do not want the developer to be able to read: the text you type is stored on the server and sent to an AI service to produce the answers."
       },
       "approve": {
         "question": "What does \"Approve\" do?",

@@ -17,8 +17,8 @@ import { PAGE_SIZE, useRunHistory } from "@/lib/use-run-history";
 
 const ALL = "all";
 
-// The history page: every run of the service, newest first, with a status filter. Everyone with
-// the shared access code sees every run (docs/design/security.md).
+// The history page: the signed-in user's runs, newest first, with a status filter. The API only
+// ever lists the runs of the person who asks (docs/design/security.md).
 export function HistoryScreen() {
   const t = useTranslations("history.screen");
   const labels = useLabels();

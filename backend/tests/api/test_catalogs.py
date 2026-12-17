@@ -1,8 +1,8 @@
 """Catalog mode: POST /catalogs and GET /catalogs/{id}. Real lifespan and SQLite, fake checks."""
 
 import pytest
-from catalog_helpers import BAD_CODE, ROW, create, csv_bytes, stored, stream, upload
-from conftest import CODE, VALID
+from catalog_helpers import ROW, create, csv_bytes, stored, stream, upload
+from conftest import VALID, sign_in
 
 from music_rights_agent.config import Settings
 from music_rights_agent.storage.runs import get_run
@@ -52,19 +52,19 @@ def test_creating_a_catalog_starts_no_graph(client, calls) -> None:
 # --- guards ----------------------------------------------------------------------------------
 
 
-def test_no_or_wrong_code_is_401_and_nothing_is_created(make_client) -> None:
-    client = make_client(headers={})
+def test_no_session_is_401_and_nothing_is_created(make_client) -> None:
+    client = make_client(user=None)
 
-    for headers in ({}, BAD_CODE):
-        assert upload(client, csv_bytes(ROW), headers=headers).status_code == 401
-        assert client.get("/catalogs/anything", headers=headers).status_code == 401
+    assert upload(client, csv_bytes(ROW)).status_code == 401
+    assert client.get("/catalogs/anything").status_code == 401
     assert stored(client, "catalogs") == 0 and stored(client, "runs") == 0
 
 
-def test_the_right_code_in_a_header_creates_a_catalog(make_client) -> None:
-    client = make_client(headers={})
+def test_a_signed_in_user_creates_a_catalog(make_client) -> None:
+    client = make_client(user=None)
+    sign_in(client)
 
-    assert upload(client, csv_bytes(ROW), headers={"X-Access-Code": CODE}).status_code == 201
+    assert upload(client, csv_bytes(ROW)).status_code == 201
 
 
 def test_the_catalog_limit_comes_from_the_settings(make_client) -> None:
@@ -81,21 +81,23 @@ def test_the_default_catalog_limit_is_two_an_hour() -> None:
     assert Settings(_env_file=None).rate_limit_catalogs == "2/hour"
 
 
-def test_requests_without_the_code_do_not_use_up_the_catalog_limit(make_client) -> None:
-    client = make_client(rate_limit_catalogs="1/hour")
-    assert upload(client, csv_bytes(ROW), headers=BAD_CODE).status_code == 401
+def test_requests_without_a_session_do_not_use_up_the_catalog_limit(make_client) -> None:
+    client = make_client(user=None, rate_limit_catalogs="1/hour")
+    assert upload(client, csv_bytes(ROW)).status_code == 401
+    sign_in(client)
 
     assert upload(client, csv_bytes(ROW)).status_code == 201
 
 
 def test_the_request_limit_counts_catalog_routes_too(make_client) -> None:
-    client = make_client(headers={}, rate_limit_api="2/minute")
-    client.get("/runs/anything", headers=BAD_CODE)
-    client.get("/catalogs/anything", headers=BAD_CODE)
+    client = make_client(user=None, rate_limit_api="2/minute")
+    client.get("/runs/anything")
+    client.get("/catalogs/anything")
+    sign_in(client)
 
-    response = upload(client, csv_bytes(ROW), headers={"X-Access-Code": CODE})
+    response = upload(client, csv_bytes(ROW))
 
-    assert response.status_code == 429  # one counter for all routes, the right code does not help
+    assert response.status_code == 429  # one counter for all routes, signing in does not help
 
 
 def test_the_daily_budget_stops_new_catalogs(make_client, calls) -> None:

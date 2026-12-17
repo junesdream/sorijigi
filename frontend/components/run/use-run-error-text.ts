@@ -21,7 +21,7 @@ export function useRunErrorText(): (error: RunError) => string {
         return t("failed", { detail: error.detail });
       case "other":
         if (error.source === "stream" && error.status === 401) {
-          return problemText({ code: "accessCodeRejected" });
+          return problemText({ code: "signedOut" });
         }
         return error.source === "load"
           ? t("loadFailed", { status: error.status })

@@ -9,3 +9,7 @@ export const REVIEW_LIMITS = {
   "commentMax": 2000,
   "overrideNoteMax": 1000
 } as const;
+export const AUTH_LIMITS = {
+  "passwordMin": 10,
+  "passwordMax": 128
+} as const;

@@ -25,6 +25,8 @@
     "catalog": "카탈로그",
     "policies": "정책 감시",
     "report": "보고서",
-    "check": "점검"
+    "check": "점검",
+    "login": "로그인",
+    "signup": "회원가입"
   }
 }

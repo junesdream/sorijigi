@@ -1,9 +1,9 @@
 import { fetchEventSource } from "@microsoft/fetch-event-source";
 
-import { getAccessCode, rejectAccessCode } from "@/lib/access-code";
-import { ACCESS_CODE_HEADER, API_URL } from "@/lib/api";
+import { API_URL } from "@/lib/api";
 import type { components } from "@/lib/api-types";
 import { problemFromStatus, UNREACHABLE, type ApiProblem } from "@/lib/api-problem";
+import { endSession } from "@/lib/session";
 
 type Events = components["schemas"]["RunStreamEvents"];
 
@@ -35,19 +35,16 @@ class StreamFailed extends Error {
 // caller decides (Resume). That keeps it to exactly one open stream per run.
 export function openRunStream(runId: string, onEvent: (event: RunEvent) => void) {
   const controller = new AbortController();
-  const headers: Record<string, string> = {};
-  const code = getAccessCode();
-  if (code) headers[ACCESS_CODE_HEADER] = code;
 
   const done: Promise<StreamOutcome> = fetchEventSource(`${API_URL}/runs/${runId}/stream`, {
-    headers,
+    credentials: "include", // the session cookie of the API
     signal: controller.signal,
     openWhenHidden: true, // keep streaming in a background tab
     async onopen(response) {
       if (response.ok && response.headers.get("content-type")?.startsWith("text/event-stream")) {
         return;
       }
-      if (response.status === 401) rejectAccessCode();
+      if (response.status === 401) endSession();
       throw new StreamFailed(response.status);
     },
     onmessage(message) {

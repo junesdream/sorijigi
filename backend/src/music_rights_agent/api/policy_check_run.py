@@ -65,7 +65,7 @@ async def start_policy_check(state: Any, settings: Settings) -> PolicyCheck:
         raise HTTPException(status.HTTP_409_CONFLICT, "a policy check is already running")
     state.policy_check_active = True
     try:
-        await ensure_daily_budget(state.db, settings)
+        await ensure_daily_budget(state.db, settings, None)  # a check is nobody's
         previous = await latest_policy_check(state.db, status="done")
         running = PolicyCheck(
             check_id=uuid4().hex, status="running", created_at=datetime.now(UTC),

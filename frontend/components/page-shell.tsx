@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Suspense, type ReactNode } from "react";
 
+import { AccountBar } from "@/components/auth/account-bar";
 import { LanguageSwitch, LanguageSwitchFallback } from "@/components/language-switch";
 import { Logo } from "@/components/logo";
 import { SiteNav, SiteNavFallback } from "@/components/site-nav";
@@ -58,6 +59,7 @@ export function PageShell({
           <Suspense fallback={<LanguageSwitchFallback />}>
             <LanguageSwitch />
           </Suspense>
+          <AccountBar />
         </div>
         <div className="neon-rainbow mt-2" aria-hidden="true" />
       </header>

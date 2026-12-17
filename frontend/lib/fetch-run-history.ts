@@ -8,7 +8,7 @@ export type RunStatusValue = components["schemas"]["RunStatus"];
 // Why the page did not load, as data: the history screen turns it into text in the page's
 // language (`history.problem` in messages/<locale>/history.json).
 export type HistoryProblem =
-  | { code: "accessCodeRejected" | "rateLimited" | "unreachable" }
+  | { code: "signedOut" | "rateLimited" | "unreachable" }
   | { code: "loadFailed"; status: number };
 
 export type HistoryLoad = { page: RunListData } | { problem: HistoryProblem };
@@ -24,7 +24,7 @@ export async function fetchRunHistory(
       params: { query: { limit, offset, status: status ?? undefined } },
     });
     if (data) return { page: data };
-    if (response.status === 401) return { problem: { code: "accessCodeRejected" } };
+    if (response.status === 401) return { problem: { code: "signedOut" } };
     if (response.status === 429) return { problem: { code: "rateLimited" } };
     return { problem: { code: "loadFailed", status: response.status } };
   } catch {

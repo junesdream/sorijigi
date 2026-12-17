@@ -55,7 +55,7 @@ async def test_disconnect_cancels_the_running_node_and_the_run_can_resume(tmp_pa
     async with builder.build_graph(tmp_path / "app.db") as graph:
         db, active = graph.checkpointer.conn, set()
         await init_runs_table(db)
-        await create_run(db, RUN_ID, TRACK.model_dump_json())
+        await create_run(db, RUN_ID, TRACK.model_dump_json(), owner_id="owner-1")
         run = await get_run(db, RUN_ID)
 
         async def consume() -> None:

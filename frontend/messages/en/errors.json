@@ -1,8 +1,12 @@
 {
   "problem": {
-    "accessCodeRejected": "The access code was rejected.",
+    "signedOut": "Your session has ended. Please log in again.",
     "rateLimited": "Too many requests. Try again later.",
     "unreachable": "API unreachable",
-    "unexpected": "Unexpected error (HTTP {status})."
+    "unexpected": "Unexpected error (HTTP {status}).",
+    "badCredentials": "Wrong email or password.",
+    "wrongInviteCode": "The invite code is wrong.",
+    "emailTaken": "An account with this email already exists.",
+    "invalidInput": "Please check the email and the password length."
   }
 }

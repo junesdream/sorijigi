@@ -23,14 +23,27 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     cors_origins: str = "http://localhost:3000"  # comma-separated list of allowed origins
-    access_code: str = ""  # shared code for /runs (X-Access-Code); at least 12 characters
-    auth_disabled: bool = False  # AUTH_DISABLED=true: no code at all; only with an empty code
-    rate_limit_runs: str = "5/hour"  # POST /runs per client IP (slowapi syntax)
-    rate_limit_api: str = "30/minute"  # every /runs request per client IP, wrong codes included
-    rate_limit_audio: str = "10/hour"  # POST /runs/{id}/audio per client IP
-    rate_limit_catalogs: str = "2/hour"  # POST /catalogs per client IP (up to 20 runs each)
-    rate_limit_policy_checks: str = "2/hour"  # POST /policy-checks per client IP (fetches pages)
-    daily_budget_usd: float = 2.0  # POST /runs is refused once today's (UTC) runs cost this much
+    access_code: str = ""  # the invite code of POST /auth/register; at least 12 characters
+    auth_disabled: bool = False  # AUTH_DISABLED=true: no login, everyone is the demo owner
+    # Signs the session JWT (HS256); at least 32 characters, required unless AUTH_DISABLED.
+    auth_secret: str = ""
+    auth_session_hours: int = 168  # how long a login (the JWT in the cookie) is valid
+    # The session cookie is httpOnly. Locally (same site) lax and not secure works over http. When
+    # the frontend and the API are on different sites (Vercel and Railway) the cookie must be
+    # SameSite=None and Secure: AUTH_COOKIE_SAMESITE=none AUTH_COOKIE_SECURE=true.
+    auth_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    auth_cookie_secure: bool = False
+    rate_limit_login: str = "10/minute"  # POST /auth/login per client IP (slowapi syntax)
+    rate_limit_register: str = "5/hour"  # POST /auth/register per client IP, wrong codes included
+    # The next four are per signed-in user (the client IP is only the fallback of the key).
+    rate_limit_runs: str = "5/hour"  # POST /runs per user (slowapi syntax)
+    rate_limit_api: str = "30/minute"  # every request per client IP, before the login is checked
+    rate_limit_audio: str = "10/hour"  # POST /runs/{id}/audio per user
+    rate_limit_catalogs: str = "2/hour"  # POST /catalogs per user (up to 20 runs each)
+    rate_limit_policy_checks: str = "2/hour"  # POST /policy-checks per user (fetches pages)
+    daily_budget_usd: float = 2.0  # all users together: refused once today's (UTC) runs cost this
+    # One user's share of the day (UTC): their runs, catalogs and upload packs together.
+    user_daily_budget_usd: float = 0.5
     # Total for all runs of one catalog: its tracks that have not started are refused once the
     # catalog's runs cost this much (on top of MAX_COST_USD per run and the daily budget).
     catalog_budget_usd: float = 1.0
@@ -96,6 +109,12 @@ class Settings(BaseSettings):
         return self
 
     @model_validator(mode="after")
+    def _none_cookie_is_secure(self) -> "Settings":
+        if self.auth_cookie_samesite == "none" and not self.auth_cookie_secure:
+            raise ValueError("AUTH_COOKIE_SAMESITE=none needs AUTH_COOKIE_SECURE=true")
+        return self
+
+    @model_validator(mode="after")
     def _provider_has_its_key(self) -> "Settings":
         self.require_provider_key()
         return self
@@ -117,6 +136,12 @@ class Settings(BaseSettings):
     def has_anthropic_key(self) -> bool:
         """False for an empty key and for the placeholder copied from .env.example."""
         return bool(self.anthropic_api_key) and self.anthropic_api_key != ANTHROPIC_KEY_PLACEHOLDER
+
+    @property
+    def auth_off(self) -> bool:
+        """No login at all: AUTH_DISABLED with an empty ACCESS_CODE (a code that is set always
+        wins, so a flag that was left behind cannot switch the protection off)."""
+        return self.auth_disabled and not self.access_code
 
     @property
     def cors_origin_list(self) -> list[str]:

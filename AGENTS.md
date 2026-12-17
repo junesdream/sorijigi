@@ -20,6 +20,7 @@ backend/
     rag/          # document loading, chunking, ChromaDB retrieval
     graph/        # LangGraph nodes, state, workflow
     api/          # FastAPI app and routes
+    auth/         # users, login (fastapi-users), operator CLI (claim-demo, set-password)
     storage/      # persistence (checkpoints, SQLite)
   evals/          # evaluation datasets and scripts
   tests/          # pytest tests
@@ -45,7 +46,7 @@ docs/             # design, evaluation, images
 ## Frontend
 
 - Next.js (App Router, TypeScript, Tailwind, shadcn/ui) in `frontend/`; no `src/` dir. Folders:
-  `app/` routes, `components/` (`ui/` = shadcn), `lib/` (API client, access code, utils).
+  `app/` routes, `components/` (`ui/` = shadcn), `lib/` (API client, session, utils).
 - The Next.js version has breaking changes: read `frontend/node_modules/next/dist/docs/` first.
 - Three languages (en default, de, ko) with next-intl: routes are under `app/[locale]/`, every
   text is in `messages/<locale>/<namespace>.json` (no English in JSX, `aria-label`, `title`,
@@ -57,13 +58,16 @@ docs/             # design, evaluation, images
 - API types are generated, never hand-written: with the backend running, `npm run gen:api`
   rewrites `lib/api-types.ts` from `http://localhost:8000/openapi.json`. Commit the result (the
   Vercel build must not need the backend). Re-run it whenever the backend schema changes.
-- Calls to the API go through the typed client in `lib/api.ts` (adds `X-Access-Code`; a 401
-  clears the stored code). Streaming uses `@microsoft/fetch-event-source`, not `EventSource`
-  (it cannot send headers).
+- Calls to the API go through the typed client in `lib/api.ts` (it sends the session cookie,
+  `credentials: "include"`; a 401 ends the session in the page and the gate asks for the login).
+  Streaming uses `@microsoft/fetch-event-source`, not `EventSource` (it cannot send
+  `credentials: "include"` and headers the same way). Login is email + password; sign-up needs the
+  invite code (`ACCESS_CODE`); every route of user data is owner-scoped (`docs/design/security.md`).
+  Pages of user data sit inside `AuthGate`; `login` and `signup` pages and `help` do not.
 - Keep files under ~300 lines (generated `lib/api-types.ts` and `components/ui/` excepted).
 - What the person typed survives leaving a page: forms keep a draft in sessionStorage
   (`lib/session-draft.ts`) until they are sent. Files cannot be kept: say so and ask again.
-- Internal links are Next `Link`s in the same tab (the access code lives in sessionStorage, which
+- Internal links are Next `Link`s in the same tab (the form drafts live in sessionStorage, which
   a new tab does not share); only external links use `target="_blank"`.
 - Browser behaviour is tested in `frontend/e2e/` (Playwright, `e2e/fake-api.ts` stands in for the
   backend: no LLM, no cost).

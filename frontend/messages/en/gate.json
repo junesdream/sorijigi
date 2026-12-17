@@ -1,9 +1,0 @@
-{
-  "title": "Access code",
-  "description": "Enter the access code to use the agent. Don't have one? Ask the developer for an access code.",
-  "label": "Access code",
-  "continue": "Continue",
-  "checking": "Checking…",
-  "invalidCode": "Invalid access code. Please try again.",
-  "unreachable": "API unreachable. Please try again."
-}

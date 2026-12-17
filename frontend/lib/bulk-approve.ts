@@ -77,7 +77,7 @@ export type BulkFailure = { title: string; problem: ReviewProblem };
 
 // One POST /runs/{id}/review per track: "approve" without overrides and with `comment` (the
 // review comment, in the language of the page), the same call as the review form makes. A track that is no longer waiting (409, for example reviewed in another tab) is
-// listed and the rest goes on; any other error (rate limit, rejected access code, unreachable
+// listed and the rest goes on; any other error (rate limit, signed-out session, unreachable
 // API) stops the loop, and the tracks after it stay untouched.
 export async function approveTracks(
   tracks: CleanTrack[],

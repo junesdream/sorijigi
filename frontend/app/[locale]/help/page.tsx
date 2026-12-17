@@ -6,7 +6,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/help">) 
   return pageMetadata(params, "help");
 }
 
-// No access code here: a newcomer can read this before they have one.
+// No login here: a newcomer can read this before they have an account.
 export default function HelpPage() {
   return (
     <PageShell>

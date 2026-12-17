@@ -1,6 +1,6 @@
 {
   "screen": {
-    "note": "접근 코드를 가진 모든 사람이 이 실행 기록을 볼 수 있습니다. 비용은 한 번의 실행에서 AI 응답에 든 비용입니다.",
+    "note": "이 실행 기록은 나만 볼 수 있습니다. 비용은 한 번의 실행에서 AI 응답에 든 비용입니다.",
     "status": "상태",
     "allRuns": "모든 실행",
     "count": "전체 {total, plural, other {#회}} 중 {first}–{last}",
@@ -25,7 +25,7 @@
     "open": "열기"
   },
   "problem": {
-    "accessCodeRejected": "접근 코드가 거부되었습니다.",
+    "signedOut": "세션이 종료되었습니다. 다시 로그인해 주세요.",
     "rateLimited": "요청이 너무 많습니다. 잠시 기다린 후 다시 시도해 주세요.",
     "unreachable": "API에 연결할 수 없습니다",
     "loadFailed": "기록을 불러오지 못했습니다 (HTTP {status})."

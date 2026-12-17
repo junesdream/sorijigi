@@ -9,42 +9,84 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 
 ## API access and abuse limits
 
-- **Access code.** All `/runs` endpoints need the header `X-Access-Code` (setting `ACCESS_CODE`),
-  compared with `secrets.compare_digest`. A missing or wrong code gives 401. `/health` and the docs
-  (`/docs`, `/openapi.json`) are public; Swagger shows the Authorize button.
-- **Fail closed.** At startup the service refuses to run (`RuntimeError`, the code is never
-  logged) if `ACCESS_CODE` is empty or shorter than 12 characters. The only way to run without a
-  code is `AUTH_DISABLED=true` with an empty `ACCESS_CODE` (local development and tests; a warning
-  is logged). A code that is set is always enforced, even with `AUTH_DISABLED=true` (a warning
-  says the flag is ignored), so a flag left behind cannot switch off a configured code. If the
-  startup check were skipped, the dependency still answers 401 to everybody when the code is empty
-  and the flag is off (an empty header must not match an empty code).
-- **Request limit on all `/runs` routes.** Every request to a `/runs` route counts against one
-  per-IP counter (`RATE_LIMIT_API`, default `30/minute`, slowapi's limiter storage, one counter
-  for all routes) **before** the access code is checked, so wrong codes count: guessing the code
-  is slowed to about 30 tries a minute per IP. Over the limit gives 429 with `Retry-After`. The
-  limit does not apply to `/health` and the docs. It is in addition to the two below.
-- **Run and upload limits.** `POST /runs` is limited per client IP with slowapi (`RATE_LIMIT_RUNS`,
-  default `5/hour`, in-memory counters, reset on restart). Over the limit gives 429. Requests
-  rejected earlier (401, 422) do not count here (they do count for the request limit above).
-  Behind a reverse proxy uvicorn must run with `--proxy-headers`
-  (and a trusted `--forwarded-allow-ips`), otherwise every client has the proxy's IP. The Docker
-  image of the backend starts uvicorn with `--proxy-headers` and `--forwarded-allow-ips` from
-  `FORWARDED_ALLOW_IPS` (default `*`, which is only safe where nothing but the proxy can reach the
-  port, as on Railway). Setup and a check after the deploy: [deployment.md](deployment.md).
-- **Daily budget.** The cost of every run is stored in the `runs` table whenever its stream ends
+- **Accounts and login.** Every route of user data needs a signed-in user: `/runs`, `/catalogs`
+  and `/policy-checks`. Accounts are email and password (`fastapi-users`, passwords hashed with
+  argon2id only, 10 to 128 characters, email lowercased and unique case-insensitively), stored in
+  the `users` table of `data/app.db`. `POST /auth/login` (the OAuth2 password form) sets the
+  session as a JWT (HS256, signed with `AUTH_SECRET`, valid `AUTH_SESSION_HOURS`, default 168) in
+  an **httpOnly** cookie named `session`, so no script of the page can read it; `POST
+  /auth/logout` clears it; `GET /auth/me` says who is signed in. A missing, expired or invalid
+  session gives 401 `not signed in`. `/health` and the docs (`/docs`, `/openapi.json`) are public.
+  `is_active` is read from the database on every request, so switching an account off works at
+  once.
+- **Sign-up needs the invite code.** `POST /auth/register` takes email, password and
+  `invite_code`; the invite code is the old `ACCESS_CODE` (compared with
+  `secrets.compare_digest`) and protects the budget: nobody can make an account, and so nobody
+  can start runs, without it. The code is checked **before** the address is looked up, so a
+  wrong code never tells whether an address exists. A wrong code is 403 `INVALID_INVITE_CODE`, a
+  taken address 400 `REGISTER_USER_ALREADY_EXISTS` (so someone who has the invite code can learn
+  that an address is registered; nobody else can reach that answer). Login errors are one answer
+  for an unknown address and a wrong password (400 `LOGIN_BAD_CREDENTIALS`).
+- **Fail closed.** At startup the service refuses to run (`RuntimeError`, the secrets are never
+  logged) if `ACCESS_CODE` is empty or shorter than 12 characters, or if `AUTH_SECRET` is shorter
+  than 32 characters. The only way to run without a login is `AUTH_DISABLED=true` with an empty
+  `ACCESS_CODE` (local development and tests; a warning is logged): every request is then the
+  demo owner. A code that is set is always enforced, even with `AUTH_DISABLED=true` (a warning
+  says the flag is ignored), so a flag left behind cannot switch off the login. `SameSite=None`
+  without `Secure` is refused at startup too (browsers would drop the cookie).
+- **Private histories.** `runs` and `catalogs` have an `owner_id`. `GET /runs` lists only the
+  runs of the person who asks; a run, its stream, review, audio, upload pack and a catalog of
+  somebody else answer **404**, the same as an unknown id, so ids cannot be probed. Audio results
+  are columns of the run (there is no separate audio-jobs table), so they follow the run's owner
+  and the audio routes check it. Policy checks are shared (the policy watcher has one result for
+  the service): any signed-in user reads and reviews them, but `runs_marked` only lists the
+  viewer's own runs. Runs that existed before the login belong to a **demo owner** (a row
+  `demo@demo.invalid`, inactive, with a random discarded password, so nobody can log in as it).
+  The operator moves them to a real account with `python -m music_rights_agent.auth.admin
+  claim-demo EMAIL`; `set-password EMAIL` resets a forgotten password (there is no email, so no
+  self-service reset).
+- **Cross-site cookie and CSRF.** The cookie is `SameSite=Lax` and not `Secure` by default (local
+  development). The live deployment is cross-site (Vercel and Railway have different registrable
+  domains), so production sets `AUTH_COOKIE_SAMESITE=none` and `AUTH_COOKIE_SECURE=true`, and the
+  frontend sends `credentials: "include"`; CORS names the exact origins in `CORS_ORIGINS` (never
+  `*`) and allows credentials. Because `SameSite=None` sends the cookie on cross-site requests, an
+  origin check guards every unsafe method (POST, PUT, PATCH, DELETE): a request that carries an
+  `Origin` header which is not in `CORS_ORIGINS` is 403 `untrusted origin`. A request without
+  `Origin` (curl, scripts) is not a browser cross-site request and is allowed; it still needs the
+  session.
+- **Request limit on all routes of user data.** Every request counts against one per-IP counter
+  (`RATE_LIMIT_API`, default `30/minute`, slowapi's limiter storage) **before** the login is
+  checked, so anonymous guessing is slowed too. Over the limit gives 429 with `Retry-After`. The
+  limit does not apply to `/health` and the docs. Login and sign-up have their own per-IP limits
+  (`RATE_LIMIT_LOGIN`, default `10/minute`; `RATE_LIMIT_REGISTER`, default `5/hour`); wrong
+  passwords and wrong invite codes count, so guessing either is slowed to those rates.
+- **Run and upload limits (per user).** `POST /runs` is limited per signed-in user with slowapi
+  (`RATE_LIMIT_RUNS`, default `5/hour`, in-memory counters, reset on restart); the audio upload,
+  catalogs and policy checks have their own (`RATE_LIMIT_AUDIO`, `RATE_LIMIT_CATALOGS`,
+  `RATE_LIMIT_POLICY_CHECKS`). The limit key is the user, not the IP (the IP is the fallback for
+  an anonymous request), so one person behind a shared address does not use up the others'
+  runs. Over the limit gives 429. Requests rejected earlier (401, 422) do not count here (they do
+  count for the per-IP request limit above). Behind a reverse proxy uvicorn must run with
+  `--proxy-headers` (and a trusted `--forwarded-allow-ips`), otherwise every client has the
+  proxy's IP. The Docker image of the backend starts uvicorn with `--proxy-headers` and
+  `--forwarded-allow-ips` from `FORWARDED_ALLOW_IPS` (default `*`, which is only safe where
+  nothing but the proxy can reach the port, as on Railway). Setup and a check after the deploy:
+  [deployment.md](deployment.md).
+- **Daily budgets.** The cost of every run is stored in the `runs` table whenever its stream ends
   (paused, done, error or cut by a disconnect). `POST /runs` sums the cost of the runs created
-  today (UTC) and answers 429 once it reaches `DAILY_BUDGET_USD` (default 2.0); no graph is
-  started. This is on top of the per-run limit `MAX_COST_USD`. `POST /catalogs` makes the same
-  check, and has its own per-IP limit (`RATE_LIMIT_CATALOGS`, default `2/hour`) because one
-  upload creates up to 20 runs. A catalog also has a total budget (`CATALOG_BUDGET_USD`, default
-  1.0): its tracks that have not started are refused with 429 once the catalog's runs reach it
-  ([catalog.md](catalog.md)).
+  today (UTC) and answers 429 once **the user's** runs reach `USER_DAILY_BUDGET_USD` (default
+  0.5; the cost of the upload pack counts) or **all** runs reach `DAILY_BUDGET_USD` (default
+  2.0); no graph is started. So one account cannot use up the service's budget for the others.
+  This is on top of the per-run limit `MAX_COST_USD`. `POST /catalogs` makes the same checks and
+  has its own limit because one upload creates up to 20 runs. A catalog also has a total budget
+  (`CATALOG_BUDGET_USD`, default 1.0): its tracks that have not started are refused with 429
+  once the catalog's runs reach it ([catalog.md](catalog.md)).
 - **Policy watcher.** `POST /policy-checks`, `GET /policy-checks/latest`, `GET /policy-checks/{id}`
-  and `POST /policy-checks/{id}/review` sit behind the same access code and request limit; the
-  POST has its own per-IP limit (`RATE_LIMIT_POLICY_CHECKS`, default `2/hour`), one check at a time
-  (409), and its model cost counts into the daily budget. The POST answers 202 and the check runs
-  in a background task; the reviews are serialized by a lock and only mark runs (`run_rechecks`):
+  and `POST /policy-checks/{id}/review` need a signed-in user and the request limit; the POST has
+  its own per-user limit (`RATE_LIMIT_POLICY_CHECKS`, default `2/hour`), one check at a time
+  (409), and its model cost counts into the service budget (`DAILY_BUDGET_USD`) but into nobody's
+  own budget (a policy check has no owner). The POST answers 202 and the check runs in a
+  background task; the reviews are serialized by a lock and only mark runs (`run_rechecks`):
   they never edit a snapshot, a report or the index. It is the only code that fetches URLs: the
   URLs come from the snapshots' front matter, never from a request, and every hop (redirects
   included) must be https on a host that occurs in a snapshot URL, so it cannot be steered to
@@ -53,11 +95,22 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 - **Input limits.** Free text is capped (title and artist 200, other tool name 100, notes 1000,
   review comment 2000, override note 1000 characters); lists are capped at the size of their enum.
   Longer input gives 422.
-- **Documented errors.** Every route lists its 401/404/409/422/429 responses in `/docs` (the 429
-  of the request limit on every `/runs` route); error bodies are `{"detail": "..."}`.
-- **Tests.** `tests/api/test_security.py` walks the app's routes: every `/runs` route must answer
-  401 without the code (and with a wrong one), and nothing outside `/runs` may be open except
-  `/health` and the docs paths, so a new unguarded route fails the test.
+- **Documented errors.** Every route lists its 401/403/404/409/422/429 responses in `/docs`;
+  error bodies are `{"detail": "..."}`.
+- **Frontend.** The session cookie belongs to the API's origin and the page cannot read it. The
+  page asks `GET /auth/me` who is signed in; a 401 from any call ends the session in the page
+  (the gate asks for the login again and says the session ended). Logging out, or another person
+  logging in on the same tab, clears the form drafts of the tab (`sessionStorage`), so the next
+  person does not find them. The `?next=` of the login is only followed if it is a path of the
+  app (no `//host`, no `https://…`).
+- **Tests.** `tests/api/test_security.py` walks the app's routes: every route of user data must
+  answer 401 without a session, and nothing outside it may be open except `/health`, the docs
+  paths and the `/auth` routes, so a new unguarded route fails the test. `test_auth.py` covers
+  sign-up, login, logout, cookie flags, the invite code, the origin check and the limits;
+  `test_owners.py` has a case for every route that takes a run or catalog id (another user gets
+  404); `test_user_budget.py` and `test_legacy_owner.py` cover the per-user budget and the demo
+  owner. In the browser, `frontend/e2e/auth.spec.ts` covers the login pages and the gate in
+  English, German and Korean.
 
 ## Audio similarity (references and model)
 
@@ -85,7 +138,7 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 ## Audio upload
 
 `POST /runs/{run_id}/audio` (multipart, field `file`) is off unless `AUDIO_MODE=full` (404
-`audio_disabled`). Same access code as the other `/runs` routes and its own rate limit per IP
+`audio_disabled`). Same login as the other `/runs` routes and its own rate limit per user
 (`RATE_LIMIT_AUDIO`, default `10/hour`). `AUDIO_MODE` is `off`, `light` or `full`; anything else
 stops the service at start.
 
@@ -111,7 +164,7 @@ stops the service at start.
 ### Light mode
 
 `POST /runs/{run_id}/audio-info` is on only with `AUDIO_MODE=light` (404 `audio_disabled`
-otherwise, and the full route is 404 in light mode). It shares the access code, the per-IP limit
+otherwise, and the full route is 404 in light mode). It shares the login, the per-user limit
 (`RATE_LIMIT_AUDIO`), the size limits while reading, the one-upload-per-run rule (409) and the
 finished-run rule (409) with the route above.
 
@@ -194,20 +247,30 @@ Tracing is **on in the live service** (Railway sets `LANGSMITH_*`, project
 
 ## Known limits
 
-- **One shared access code.** Everyone who has it has the same access and can read every run
-  (run ids are random but not secret per user). It cannot be revoked for a single person; rotate
-  `ACCESS_CODE` for all. `GET /runs` (the history page) makes this plain: it lists **all** runs of
-  the service, newest first, with title, artist, verdicts and cost, so everyone who has the code
-  sees what everybody else checked, including unreleased track titles. There is no per-user
-  history; treat the code like a team password and share it only with people who may see all
-  runs. It is sent in a header, so use HTTPS, and a browser `EventSource` cannot
-  set it (the frontend must stream with `fetch`).
-- **The IP limits can be bypassed** with many IPs, and users behind one NAT share a limit (30
-  requests a minute is generous for one person but not for a large group). The counters are per
-  process and lost on restart. The code is only as strong as its owner makes it: the check
-  enforces 12 characters, not randomness, and does not trim whitespace or fix the encoding of a
-  non-ASCII code (finding 6 of `docs/reviews/2026-12-01-core-review.md`). Failed codes are not
-  logged yet (finding 5).
+- **A logout does not revoke the token.** The session is a signed JWT with no server-side list:
+  logging out clears the cookie in the browser, but a copy of the token stays valid until it
+  expires (`AUTH_SESSION_HOURS`). Switching the account off (`is_active`) works at once; so does
+  rotating `AUTH_SECRET`, which ends every session.
+- **No email, so no verification and no password reset.** An address is not proven to belong to
+  the person who typed it, and a forgotten password is reset by the operator
+  (`auth.admin set-password`). There is no lockout per account: guessing is slowed by the per-IP
+  login limit only (10 a minute per address).
+- **Hashing blocks the event loop** for about 60 ms per login or sign-up (argon2 runs in the
+  request's thread); that is why both have their own per-IP limit.
+- **The invite code is one shared secret.** It lets anyone who has it make an account, and it is
+  not revoked for one person; rotate `ACCESS_CODE` to stop new sign-ups (existing accounts are
+  not affected). The 12-character minimum checks length, not randomness.
+- **Third-party cookies.** The cookie is sent cross-site (Vercel to Railway). Browsers that block
+  third-party cookies (Safari, some privacy settings) will not keep the login; the fix is to
+  serve the frontend and the API from subdomains of one domain and use `SameSite=Lax`. Not done.
+- **Policy checks are shared.** The policy watcher has one result for the whole service; a
+  signed-in user sees it and can mark it reviewed. Only `runs_marked` is filtered to the
+  viewer's own runs.
+- **Run ids are still random strings**, but they are no longer the only protection: another
+  user's id gives 404.
+- **The IP limits can be bypassed** with many IPs, and users behind one NAT share the per-IP
+  limits of the request, login and sign-up counters. The counters are per process and lost on
+  restart.
 - **The daily budget is approximate.** A run counts only once its stream has ended, so runs that
   are in flight (or a process killed mid-stream) are not counted; concurrent starts can overshoot
   it by their cost.

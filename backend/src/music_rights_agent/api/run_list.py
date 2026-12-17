@@ -10,9 +10,10 @@ from music_rights_agent.storage.runs import list_runs
 
 
 async def build_run_list(
-    graph: Any, db: Any, settings: Settings, limit: int, offset: int, status: RunStatus | None
+    graph: Any, db: Any, settings: Settings, owner_id: str, limit: int, offset: int,
+    status: RunStatus | None,
 ) -> RunList:
-    rows, total = await list_runs(db, limit, offset, status)
+    rows, total = await list_runs(db, owner_id, limit, offset, status)
     marked = await rechecked_run_ids(db, [row["run_id"] for row in rows])
     runs: list[RunSummary] = []
     for row in rows:

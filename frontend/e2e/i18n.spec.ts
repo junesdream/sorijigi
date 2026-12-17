@@ -1,6 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import { setupFakeApi } from "./fake-api";
+import { signInAs } from "./helpers";
 import { LOCALES, msg, url, type Locale } from "./i18n-helpers";
 import { makeReport } from "./report-fixture";
 
@@ -9,11 +10,7 @@ const NAV = ["home", "catalog", "history", "policies", "help"] as const;
 const NAV_PATHS = { home: "/", catalog: "/catalog", history: "/history", policies: "/policies", help: "/help" };
 
 // The same flow in every language; the texts come from messages/<locale>/*.json (i18n-helpers.ts).
-async function signIn(page: Page, locale: Locale, route = "/") {
-  await page.goto(url(locale, route));
-  await page.locator("#access-code").fill("any-code-123456");
-  await page.getByRole("button", { name: msg(locale, "gate", "continue"), exact: true }).click();
-}
+const signIn = signInAs;
 
 for (const locale of LOCALES) {
   test.describe(locale, () => {
@@ -72,19 +69,6 @@ for (const locale of LOCALES) {
       await expect(
         page.getByText(msg(locale, "common", "disclaimer"), { exact: true }).first(),
       ).toBeVisible();
-    });
-
-    test("a rejected access code is explained in the language", async ({ page }) => {
-      await setupFakeApi(page);
-      await page.route(`${API}/auth/check`, (route) =>
-        route.fulfill({
-          status: 401, contentType: "application/json", body: JSON.stringify({ detail: "no" }),
-          headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" },
-        }),
-      );
-      await signIn(page, locale);
-      await expect(page.locator("#access-code")).toBeVisible();
-      await expect(page.getByText(msg(locale, "gate", "invalidCode"))).toBeVisible();
     });
 
     test("an unreachable API is reported in the language", async ({ page }) => {

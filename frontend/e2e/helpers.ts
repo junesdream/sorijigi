@@ -1,10 +1,27 @@
 import { expect, type Page } from "@playwright/test";
 
-// Enter the access code once through the gate (the fake API accepts any code).
+import { TEST_EMAIL, TEST_PASSWORD } from "./fake-api";
+import { msg, url, type Locale } from "./i18n-helpers";
+
+// Log in through the login page, then land on `path` (the page's `?next=`): the fake API accepts
+// any email and any password but WRONG_PASSWORD, and every later call of the page is signed in.
 export async function signIn(page: Page, path = "/") {
-  await page.goto(path);
-  await page.locator("#access-code").fill("any-code-123456");
-  await page.getByRole("button", { name: "Continue" }).click();
+  await page.goto(`/login?next=${encodeURIComponent(path)}`);
+  await page.getByLabel("Email").fill(TEST_EMAIL);
+  await page.getByLabel("Password", { exact: true }).fill(TEST_PASSWORD);
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
+  const [pathname] = path.split(/[?#]/);
+  await expect.poll(() => new URL(page.url()).pathname).toBe(pathname);
+}
+
+// The same login in another language: the labels come from messages/<locale>/auth.json, and the
+// page lands on `route` of that language.
+export async function signInAs(page: Page, locale: Locale, route = "/") {
+  await page.goto(`${url(locale, "/login")}?next=${encodeURIComponent(route)}`);
+  await page.getByLabel(msg(locale, "auth", "login.email"), { exact: true }).fill(TEST_EMAIL);
+  await page.getByLabel(msg(locale, "auth", "login.password"), { exact: true }).fill(TEST_PASSWORD);
+  await page.getByRole("button", { name: msg(locale, "auth", "login.submit"), exact: true }).click();
+  await expect.poll(() => new URL(page.url()).pathname).toBe(url(locale, route.split(/[?#]/)[0]));
 }
 
 const MENU_PATHS: Record<string, string> = {

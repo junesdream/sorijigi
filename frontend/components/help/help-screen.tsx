@@ -20,7 +20,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 // The help page: what to do in which order, how to read a result, the questions a newcomer asks
 // and the words of the app. Static text (messages/<locale>/help.json, keys in
-// lib/help-content.ts); it needs no access code.
+// lib/help-content.ts); it needs no login.
 export function HelpScreen() {
   const t = useTranslations("help");
   return (

@@ -67,13 +67,13 @@
         "question": "Prüft ihr mein Audio?",
         "answer": "Nein. Das Ergebnis beruht auf dem, was du eintippst. Der optionale Audio-Upload zeigt nur Länge, Format und Tags der Datei und spielt sie ab; er ändert das Ergebnis nicht, und die Datei wird nicht gespeichert."
       },
-      "accessCode": {
-        "question": "Warum brauche ich einen Zugangscode?",
-        "answer": "Der Code beschränkt den Dienst auf die Personen, für die er gedacht ist."
+      "account": {
+        "question": "Warum brauche ich ein Konto?",
+        "answer": "Das Konto hält deine Prüfungen und deinen Verlauf privat. Zum Registrieren brauchst du einen Einladungscode; so bleibt der Dienst bei den Menschen, für die er gedacht ist."
       },
       "whoSees": {
         "question": "Wer sieht meine Prüfungen?",
-        "answer": "Alle, die denselben Zugangscode haben, sehen alle Prüfungen im Verlauf. Gib nichts ein, was sie nicht sehen sollen. Der Text, den du eintippst, wird an einen KI-Dienst gesendet, der die Antworten erstellt."
+        "answer": "Nur du siehst deine Prüfungen im Verlauf. Gib nichts ein, was der Entwickler nicht lesen können soll: Der Text, den du eintippst, wird auf dem Server gespeichert und an einen KI-Dienst geschickt, um die Antworten zu erzeugen."
       },
       "approve": {
         "question": "Was bewirkt „Freigeben“?",

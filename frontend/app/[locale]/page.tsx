@@ -1,4 +1,4 @@
-import { AccessCodeGate } from "@/components/access-code-gate";
+import { AuthGate } from "@/components/auth/auth-gate";
 import { ApiStatus } from "@/components/api-status";
 import { HomeIntro } from "@/components/home/home-intro";
 import { ModeCards } from "@/components/home/mode-cards";
@@ -13,14 +13,14 @@ export default function Home() {
       <HomeIntro />
       <ModeCards />
       <StepsRow />
-      {/* The anchor of the "Check one track" card; it also holds the access gate. */}
+      {/* The anchor of the "Check one track" card; it also holds the login gate. */}
       <div id="new-check" className="flex w-full scroll-mt-6 flex-col items-center gap-8">
-        <AccessCodeGate>
+        <AuthGate>
           <div className={`${NARROW} flex flex-col gap-8`}>
             <ApiStatus />
             <TrackForm />
           </div>
-        </AccessCodeGate>
+        </AuthGate>
       </div>
     </PageShell>
   );

@@ -9,7 +9,7 @@ once a person accepts a relevant change, it only marks the runs that cite that s
 
 ## Endpoints
 
-All need `X-Access-Code` and count against the per-IP request limit like every `/runs` route.
+All need a signed-in user and count against the per-IP request limit like every `/runs` route. The result is shared by all users (a policy check has no owner).
 
 - `POST /policy-checks` (no body): starts a check in a background task and answers `202` at once
   with the check (`check_id`, `status: "running"`, no `summary` yet). `409` while another check is

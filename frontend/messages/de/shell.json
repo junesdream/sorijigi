@@ -25,6 +25,8 @@
     "catalog": "Katalog",
     "policies": "Richtlinien-Beobachter",
     "report": "Bericht",
-    "check": "Prüfung"
+    "check": "Prüfung",
+    "login": "Anmelden",
+    "signup": "Registrieren"
   }
 }

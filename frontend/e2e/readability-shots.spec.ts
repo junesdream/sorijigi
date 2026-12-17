@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { test, type Page, type Route } from "@playwright/test";
 
-import { setupFakeApi } from "./fake-api";
+import { CORS, setupFakeApi } from "./fake-api";
 import { signIn } from "./helpers";
 import { makeReport } from "./report-fixture";
 
@@ -15,7 +15,6 @@ import { makeReport } from "./report-fixture";
 const PHASE = process.env.READABILITY;
 const OUT = path.join(process.cwd(), "..", "docs", "reviews", "2026-12-16-ui-readability");
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
 
 const verdict = (check: string, v = "allowed") => ({ check, verdict: v, monetization: "allowed" });
 const withLicense = [verdict("license"), verdict("spotify", "allowed_with_conditions"), verdict("youtube_channel")];
@@ -136,7 +135,6 @@ test("readability screenshots", async ({ page }, info) => {
   await setupFakeApi(page);
   await serveExamples(page);
   await signIn(page);
-  await page.locator("#access-code").waitFor({ state: "detached" });
   const audit: Record<string, { size: number; text: string; tag: string }[]> = {};
   const overflow: Record<string, boolean> = {};
   for (const [name, url] of PAGES) {

@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 import aiosqlite
 
 from music_rights_agent.schemas.run import RunStatus
+from music_rights_agent.storage.users import DEMO_OWNER_ID
 
 
 async def init_runs_table(db: aiosqlite.Connection) -> None:
@@ -15,17 +16,22 @@ async def init_runs_table(db: aiosqlite.Connection) -> None:
         "CREATE TABLE IF NOT EXISTS runs ("
         "run_id TEXT PRIMARY KEY, input_json TEXT NOT NULL, "
         "status TEXT NOT NULL, created_at TEXT NOT NULL, total_cost_usd REAL, audio_json TEXT, "
-        "catalog_id TEXT, audio_info_json TEXT)"
+        "catalog_id TEXT, audio_info_json TEXT, owner_id TEXT)"
     )
     async with db.execute("PRAGMA table_info(runs)") as cursor:
         columns = {row[1] for row in await cursor.fetchall()}
     new_columns = (
         ("total_cost_usd", "REAL"), ("audio_json", "TEXT"), ("catalog_id", "TEXT"),
-        ("audio_info_json", "TEXT"),
+        ("audio_info_json", "TEXT"), ("owner_id", "TEXT"),
     )
     for column, kind in new_columns:
         if column not in columns:  # table from an older version
             await db.execute(f"ALTER TABLE runs ADD COLUMN {column} {kind}")
+    # Runs from before the login belong to the demo owner (storage/users.py).
+    await db.execute("UPDATE runs SET owner_id = ? WHERE owner_id IS NULL", (DEMO_OWNER_ID,))
+    await db.execute(
+        "CREATE INDEX IF NOT EXISTS runs_owner ON runs (owner_id, created_at)"
+    )
     await db.commit()
 
 
@@ -34,22 +40,25 @@ async def create_run(
     run_id: str,
     input_json: str,
     status: RunStatus = RunStatus.CREATED,
+    *,
+    owner_id: str,
     catalog_id: str | None = None,
     commit: bool = True,
 ) -> None:
-    """Insert a run. `commit=False` leaves the transaction open (a catalog creates all its
-    runs, and the catalog row, in one transaction: storage/catalogs.py)."""
+    """Insert a run of `owner_id`. `commit=False` leaves the transaction open (a catalog creates
+    all its runs, and the catalog row, in one transaction: storage/catalogs.py)."""
     await db.execute(
-        "INSERT INTO runs (run_id, input_json, status, created_at, catalog_id) "
-        "VALUES (?, ?, ?, ?, ?)",
-        (run_id, input_json, status.value, datetime.now(UTC).isoformat(), catalog_id),
+        "INSERT INTO runs (run_id, input_json, status, created_at, catalog_id, owner_id) "
+        "VALUES (?, ?, ?, ?, ?, ?)",
+        (run_id, input_json, status.value, datetime.now(UTC).isoformat(), catalog_id, owner_id),
     )
     if commit:
         await db.commit()
 
 
 _RUN_KEYS = (
-    "run_id", "input_json", "status", "created_at", "audio_json", "catalog_id", "audio_info_json"
+    "run_id", "input_json", "status", "created_at", "audio_json", "catalog_id", "audio_info_json",
+    "owner_id",
 )
 _RUN_COLUMNS = ", ".join(_RUN_KEYS)  # fixed names, never user input
 
@@ -63,12 +72,16 @@ async def get_run(db: aiosqlite.Connection, run_id: str) -> dict | None:
 
 
 async def list_runs(
-    db: aiosqlite.Connection, limit: int, offset: int, status: RunStatus | None = None
+    db: aiosqlite.Connection, owner_id: str, limit: int, offset: int,
+    status: RunStatus | None = None,
 ) -> tuple[list[dict], int]:
-    """A page of runs, newest first (run_id breaks ties), and how many runs match in all.
+    """A page of the runs of `owner_id`, newest first (run_id breaks ties), and how many runs
+    match in all. There is no way to list the runs of everybody.
 
     Same keys as get_run. `status` keeps only the runs in that status."""
-    where, args = ("WHERE status = ?", (status.value,)) if status else ("", ())
+    where, args = "WHERE owner_id = ?", (owner_id,)
+    if status:
+        where, args = f"{where} AND status = ?", (*args, status.value)
     async with db.execute(f"SELECT COUNT(*) FROM runs {where}", args) as cursor:
         total = (await cursor.fetchone())[0]
     async with db.execute(
@@ -138,12 +151,40 @@ async def add_cost(db: aiosqlite.Connection, run_id: str, cost_usd: float) -> No
     await db.commit()
 
 
-async def todays_cost(db: aiosqlite.Connection) -> float:
-    """Cost of the runs created today (UTC). Runs that have not ended yet count as 0."""
+async def todays_cost(db: aiosqlite.Connection, owner_id: str | None = None) -> float:
+    """Cost of the runs created today (UTC), of one owner or of everybody (`owner_id=None`).
+    Runs that have not ended yet count as 0."""
     midnight = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+    where, args = "created_at >= ?", (midnight.isoformat(),)
+    if owner_id is not None:
+        where, args = f"{where} AND owner_id = ?", (*args, owner_id)
     async with db.execute(
-        "SELECT COALESCE(SUM(total_cost_usd), 0) FROM runs WHERE created_at >= ?",
-        (midnight.isoformat(),),
+        f"SELECT COALESCE(SUM(total_cost_usd), 0) FROM runs WHERE {where}", args
     ) as cursor:
         row = await cursor.fetchone()
     return float(row[0])
+
+
+async def owned_run_ids(
+    db: aiosqlite.Connection, owner_id: str, run_ids: list[str]
+) -> set[str]:
+    """Those of `run_ids` that belong to `owner_id`."""
+    found: set[str] = set()
+    for start in range(0, len(run_ids), 500):  # stay under SQLite's limit on parameters
+        chunk = run_ids[start:start + 500]
+        marks = ", ".join("?" * len(chunk))  # placeholders only, the ids are parameters
+        async with db.execute(
+            f"SELECT run_id FROM runs WHERE owner_id = ? AND run_id IN ({marks})",
+            (owner_id, *chunk),
+        ) as cursor:
+            found.update(row[0] for row in await cursor.fetchall())
+    return found
+
+
+async def reassign_runs(db: aiosqlite.Connection, from_owner: str, to_owner: str) -> int:
+    """Give every run of `from_owner` to `to_owner`; returns how many."""
+    cursor = await db.execute(
+        "UPDATE runs SET owner_id = ? WHERE owner_id = ?", (to_owner, from_owner)
+    )
+    await db.commit()
+    return cursor.rowcount

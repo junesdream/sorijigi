@@ -6,7 +6,7 @@ choices are explained (numbers refer to the steps in [../decisions.md](../decisi
 ```mermaid
 flowchart LR
     U[Browser] --> V[Next.js on Vercel]
-    V -->|"HTTPS, SSE, X-Access-Code"| A[FastAPI on Railway]
+    V -->|"HTTPS, SSE, session cookie"| A[FastAPI on Railway]
     A --> G
 
     subgraph G[LangGraph workflow]
@@ -29,7 +29,7 @@ flowchart LR
 | Component | Role | Detail |
 |---|---|---|
 | Next.js (Vercel) | Form, live run page, review, report | Calls the API directly; `NEXT_PUBLIC_API_URL` is set at build time |
-| FastAPI (Railway) | Routes, access code, rate limit, daily budget, SSE | `api/`; one app, one process, one volume |
+| FastAPI (Railway) | Routes, login, per-user rate limit and daily budget, SSE | `api/`; one app, one process, one volume |
 | LangGraph | The workflow: one node per check, a review interrupt | `graph/`; state in `graph/state.py` |
 | ChromaDB | Policy chunks (cosine, metadata `source`), `data/chroma/` | `rag/`; top 4 per source (2 per source if a node has several) |
 | SQLite `data/app.db` | LangGraph checkpoints and the `runs` table (status, input, cost) | `storage/`; same file, same connection |
@@ -66,7 +66,7 @@ stopped or fails becomes an `unclear` finding with an error, never a crash.
 
 ## API
 
-All `/runs`, `/catalogs` and `/policy-checks` routes need `X-Access-Code`; `/health` and `/docs` are public.
+All `/runs`, `/catalogs` and `/policy-checks` routes need a signed-in user (session cookie from `POST /auth/login`; sign-up needs the invite code) and only show the user's own runs and catalogs; `/health`, `/docs` and the `/auth` routes are public ([security.md](security.md)).
 
 | Endpoint | Purpose |
 |---|---|

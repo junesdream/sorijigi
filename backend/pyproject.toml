@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "chromadb>=1.5.9",
     "fastapi>=0.165.0",
+    "fastapi-users[argon2]>=15.0.5",
     "httpx>=0.28.1",
     "langchain>=1.5.2",
     "langchain-anthropic>=1.9.1",

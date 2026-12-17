@@ -3,8 +3,8 @@ import type { Locale } from "./routing";
 // One JSON file per area and language: messages/<locale>/<namespace>.json. English is the source
 // of truth and types the keys (a missing or misspelled key is a type error); German and Korean
 // must have exactly the same keys and placeholders (e2e/i18n-messages.spec.ts checks it).
-import accessGate from "../messages/en/gate.json";
 import audio from "../messages/en/audio.json";
+import auth from "../messages/en/auth.json";
 import catalog from "../messages/en/catalog.json";
 import check from "../messages/en/check.json";
 import common from "../messages/en/common.json";
@@ -22,7 +22,7 @@ import trackForm from "../messages/en/trackForm.json";
 import uploadPack from "../messages/en/uploadPack.json";
 
 export const EN_MESSAGES = {
-  common, shell, labels, errors, gate: accessGate, home, trackForm, audio, catalog, run, report,
+  common, shell, labels, errors, auth, home, trackForm, audio, catalog, run, report,
   review, uploadPack, history, policies, help, check,
 };
 
