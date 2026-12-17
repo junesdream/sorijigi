@@ -72,9 +72,9 @@ def run(device: str, count: int) -> None:
 
     rows = []
     for index, (path, (wave, rate)) in enumerate(zip(files, tracks, strict=True)):
-        scored, detector_s = timed(lambda: detector.assess(wave, rate))
+        scored, detector_s = timed(lambda w=wave, r=rate: detector.assess(w, r))
         parts, stems_s = timed(
-            lambda: stems.separate(wave[: DEMUCS_MAX_SECONDS * rate], rate, device=device)
+            lambda w=wave, r=rate: stems.separate(w[: DEMUCS_MAX_SECONDS * r], r, device=device)
         )
         assert detector.device == device, "the detector left the device during the run"
         np.save(RUNS / f"{device}_{index}_vocals.npy", parts.vocals)
