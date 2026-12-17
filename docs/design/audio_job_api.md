@@ -42,8 +42,8 @@ the result shape.
 ## The job
 
 `AudioJob`: `job_id`, `run_id`, `status` (`queued | running | done | failed`), `created_at`,
-`finished_at`, `expected_stages` (e.g. `["A", "B", "G"]`: A is absent without the non-commercial
-flag and key), `stages`, `error` (a fixed sentence, never an exception text) and `note` (hints,
+`finished_at`, `expected_stages` (e.g. `["A", "B", "F", "G"]`: A is absent without the
+non-commercial flag and key, F without the flag), `stages`, `error` (a fixed sentence, never an exception text) and `note` (hints,
 not evidence, not legal advice; a stage that finds nothing does not show that a track is
 original). A validator checks that a stage appears once, is expected, and that a failed job says
 why.
@@ -56,6 +56,7 @@ and the card need no cast:
 |---|---|---|
 | `A` AcoustID | `recordings`: `recording_id`, `title`, `artist`, `score`, `band`, `url` (MusicBrainz) | "AcoustID database" |
 | `B` landmark | `hints`: `reference` (title, artist, license, url), `score`, `band`, `query_start_s`/`query_end_s`, `reference_start_s`/`reference_end_s`, `offset_s`; `query_seconds` | "496 tracks", audfprint revision, density |
+| `F` detector (SONICS) | `score`, `flagged`, `threshold`, `window_start_s`/`window_end_s`/`track_seconds` (the one stretch it scored), `rates` (the measured error rates: human tracks flagged, Suno tracks flagged, upper and lower 95 % bounds, what was measured), **`owner_only: true`**; no band | "sonics-spectttra-alpha-120s@094b32a" |
 | `G` style (CLAP) | `similarity`: the existing `AudioSimilarity` (hits with score and band) | "30 tracks", model revision |
 
 Every stage also has `status` (`done | unavailable | failed`), `seconds`, `reason` (required unless
@@ -63,6 +64,18 @@ Every stage also has `status` (`done | unavailable | failed`), `seconds`, `reaso
 run here" (no index, switched off, extra missing); **failed** means it broke or timed out
 (300 s). One stage failing does not stop the others. A job is `done` when every stage has
 answered, even if some are unavailable or failed.
+
+## Stage F and owner-only
+
+F is the SONICS detector ([audio_detector.md](../evaluation/audio_detector.md)): a flag and its
+measured error rates, not a band (the numbers are the held-out run's, in `audio/constants.py`:
+`DETECTOR_THRESHOLD`, `DETECTOR_RATES`). It is `noncommercial` (own flag, `AUDIO_NONCOMMERCIAL`)
+and marked **`owner_only`** (decision 4 of the plan: only the person who owns the run sees it).
+There are no accounts, so the access code is the owner and every read passes `owner=True`;
+`check_bands.banded_job(job, settings, owner=False)` is the single place that drops the stage (and
+removes `F` from `expected_stages`) once login exists. A test pins that behaviour; **nothing else
+enforces it yet**. Runs on the CPU (`AUDIO_DEVICE=auto` tries MPS or CUDA, MPS aborts the process on
+the macOS 14 of the development machine, so it is probed in a child process).
 
 ## Bands
 
@@ -135,6 +148,6 @@ nothing in B, as it should.
 
 ## Not done
 
-Modal worker (step 5, second half); stages C to F; a per-day budget instead of the per-IP limit;
+Modal worker (step 5, second half); stages C, D and E; a per-day budget instead of the per-IP limit;
 a seek from a hint into the player (the player only has the file in light mode); the track form
 does not take the audio in check mode (the run page does); SSE.

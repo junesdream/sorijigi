@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     # AcoustID web service, https://acoustid.org/new-application) and the `fpcalc` binary.
     audio_noncommercial: bool = False
     acoustid_api_key: str = ""
+    # Where the SONICS detector (stage F) runs: auto = Apple MPS or CUDA if there is one, else CPU.
+    # An operation the device lacks falls back to the CPU (audio/detector.py).
+    audio_device: Literal["auto", "cpu", "mps", "cuda"] = "auto"
     data_dir: Path = Path("./data")
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"

@@ -47,6 +47,9 @@ audio-eval = ["matplotlib>=3.8"]  # evals/audio_eval.py draws a chart
 # Stage A (AcoustID, non-commercial service): the client of the web service and the `fpcalc`
 # binary (`brew install chromaprint`, `apt install libchromaprint-tools`).
 audio-acoustid = ["pyacoustid>=1.3"]
+# Stage F (SONICS detector, audio/detector.py): the 16 kHz resampler of the authors' recipe. torch
+# and huggingface_hub come with `audio`. The model code is vendored (audio/vendor/sonics).
+audio-detector = ["soxr>=1.0"]
 # Synthetic cases of the Part 2 eval set (evals/audio_set_synthetic.py) and the pitch/tempo
 # transforms of evals/audio_set_transforms.py. basic-pitch itself is NOT listed: it requires
 # TensorFlow, which has no wheel for Python 3.12 on macOS and makes the lock unsolvable. After

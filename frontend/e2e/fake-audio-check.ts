@@ -1,7 +1,8 @@
 // The audio check job for the fake API (AUDIO_MODE=check): POST /runs/{id}/audio-jobs makes a
 // job; every GET of the job moves it on, as the real worker would between two polls:
-//   queued -> running (stage A done) -> done (A, B and G) or failed (A done, then broke).
-// Stage A is "unavailable" (AcoustID is off), B finds a passage, G finds a similar sound.
+//   queued -> running (stage A done) -> done (A, B, F and G) or failed (A done, then broke).
+// Stage A is "unavailable" (AcoustID is off), B finds a passage, F is the detector (owner only,
+// with its error rates) and G finds a similar sound.
 type Job = Record<string, unknown>;
 
 export type AudioCheckFake = {
@@ -38,6 +39,16 @@ const STAGE_B = {
     reference_end_s: 11, offset_s: -89,
   }],
 };
+const STAGE_F = {
+  stage: "F", status: "done", seconds: 1.2, model_revision: "sonics-spectttra-alpha-120s@094b32a",
+  reference_set: "", reason: "", score: 0.91, flagged: true, threshold: 0.8, window_start_s: 0,
+  window_end_s: 120, track_seconds: 200, owner_only: true,
+  rates: {
+    evaluation: "Measured on the held-out part of our frozen evaluation set.",
+    human_tracks: 688, human_flagged: 2, false_positive_rate: 0.0029, false_positive_upper95: 0.0087,
+    ai_tracks: 97, ai_detected: 3, detection_rate: 0.031, detection_lower95: 0.006,
+  },
+};
 const STAGE_G = {
   stage: "G", status: "done", seconds: 4, model_revision: "laion/clap-htsat-unfused@abc1234",
   reference_set: "30 tracks", reason: "",
@@ -51,7 +62,11 @@ const STAGE_G = {
 };
 
 // `failFirst`: the first job ends failed. `busy`: the first upload is refused (503, audio_busy).
-export function audioCheckFake(options: { failFirst?: boolean; busy?: boolean } = {}): AudioCheckFake {
+// `notFlagged`: the detector does not flag the track.
+export function audioCheckFake(
+  options: { failFirst?: boolean; busy?: boolean; notFlagged?: boolean } = {},
+): AudioCheckFake {
+  const stageF = options.notFlagged ? { ...STAGE_F, score: 0.2, flagged: false } : STAGE_F;
   const jobs = new Map<string, Job & { polls: number; fails: boolean }>();
   const latest = new Map<string, string>();
   let uploads = 0;
@@ -63,7 +78,7 @@ export function audioCheckFake(options: { failFirst?: boolean; busy?: boolean } 
     if (fails) {
       return { ...job, status: "failed", finished_at: "2026-12-17T10:00:09Z", error: "The audio check failed.", stages: [STAGE_A] };
     }
-    return { ...job, status: "done", finished_at: "2026-12-17T10:00:09Z", stages: [STAGE_A, STAGE_B, STAGE_G] };
+    return { ...job, status: "done", finished_at: "2026-12-17T10:00:09Z", stages: [STAGE_A, STAGE_B, stageF, STAGE_G] };
   };
 
   return {
@@ -85,7 +100,7 @@ export function audioCheckFake(options: { failFirst?: boolean; busy?: boolean } 
         const job_id = `job${uploads}`;
         const job = {
           job_id, run_id: post[1], status: "queued", created_at: "2026-12-17T10:00:00Z",
-          finished_at: null, expected_stages: ["A", "B", "G"], stages: [], error: "", note: NOTE,
+          finished_at: null, expected_stages: ["A", "B", "F", "G"], stages: [], error: "", note: NOTE,
           polls: 0, fails: !!options.failFirst && uploads === 1,
         };
         jobs.set(job_id, job);

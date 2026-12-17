@@ -82,7 +82,10 @@ docs/             # design, evaluation, images
   behind the `AudioWorker` Protocol (`audio/worker.py`). One command installs everything:
   `cd backend && scripts/setup_audio.sh` (`--check` only verifies; it also installs basic-pitch,
   which `uv sync` removes). Bands are computed by the backend on read (`audio/check_bands.py`).
-  Contract and limits: `docs/design/audio_job_api.md`.
+  Contract and limits: `docs/design/audio_job_api.md`. Stage F (SONICS detector, owner-only,
+  needs `AUDIO_NONCOMMERCIAL` and `--extra audio-detector`) loads its pickled weights only from the
+  pinned revisions in `audio/constants.py` (hash-checked, `weights_only=True`); its measured
+  error rates are in `docs/evaluation/audio_detector.md`.
 
 ## Commands
 

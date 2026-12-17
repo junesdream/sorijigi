@@ -69,6 +69,11 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   revision and a test fails on a mismatch). Never load weights from user input, another repo or
   `main`. The feature is off by default (`AUDIO_MODE=off`; the weights are only used in `full`) and
   `torch` is only imported when the first embedding is made.
+- **SONICS weights (stage F)** are a pickle too (`pytorch_model.bin`). They come only from the
+  pinned revisions of `audio/constants.py` (`SONICS_VARIANTS`: commit and SHA-256 of each file),
+  the hash is checked **before** loading, and `torch.load(..., weights_only=True)` is used (a
+  checkpoint with anything but tensors fails); the state dict is loaded `strict=True`. The stage
+  runs only with `AUDIO_NONCOMMERCIAL` on.
 - **No redistribution of reference audio.** The reference songs (FMA commercial-only pack) are used
   to compute embeddings and then discarded: audio files and the dataset shard stay in a git-ignored
   cache and are never committed, served or logged. Only the manifest (title, artist, license, url)

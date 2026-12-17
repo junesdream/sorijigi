@@ -16,8 +16,11 @@ from music_rights_agent.audio.worker import LocalWorker
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio import AUDIO_NOTE, AudioSimilarity, SimilarityHit
 from music_rights_agent.schemas.audio_check import (
+    OWNER_ONLY_STAGES,
     AcoustidStage,
     AudioJob,
+    DetectorRates,
+    DetectorStage,
     LandmarkHint,
     LandmarkStage,
     ReferenceInfo,
@@ -212,3 +215,86 @@ async def test_the_worker_hands_each_stage_the_same_bytes_and_settings() -> None
     own = settings()
     await collect(LocalWorker(own, make_functions([], B=spy)))
     assert got == [(b"audio", own)]
+
+
+# ---- stage F: the detector, owner only -----------------------------------------------------------
+
+RATES = DetectorRates(
+    evaluation="test", human_tracks=688, human_flagged=2, false_positive_rate=0.0029,
+    false_positive_upper95=0.0085, ai_tracks=97, ai_detected=3, detection_rate=0.03,
+    detection_lower95=0.006,
+)
+
+
+def detector_stage(score: float = 0.9, **kwargs) -> DetectorStage:
+    values = {"status": "done", "score": score, "flagged": True, "threshold": 0.8,
+              "window_start_s": 0.0, "window_end_s": 120.0, "track_seconds": 200.0,
+              "rates": RATES, **kwargs}
+    return DetectorStage(**values)
+
+
+def test_a_finished_detector_stage_has_everything_a_reader_needs_to_weigh_it() -> None:
+    assert detector_stage().owner_only is True  # the default
+    for missing in ("score", "flagged", "threshold", "rates", "window_start_s", "window_end_s"):
+        with pytest.raises(ValidationError):
+            detector_stage(**{missing: None})
+
+
+def test_a_detector_stage_that_is_not_done_has_a_reason_and_no_score() -> None:
+    with pytest.raises(ValidationError):
+        DetectorStage(status="unavailable")
+    with pytest.raises(ValidationError):
+        DetectorStage(status="failed", reason="broke", score=0.5)
+    assert DetectorStage(status="unavailable", reason="switched off").score is None
+
+
+def test_the_error_rates_are_rates() -> None:
+    with pytest.raises(ValidationError):
+        DetectorRates(**{**RATES.model_dump(), "false_positive_rate": 1.5})
+    with pytest.raises(ValidationError):
+        DetectorRates(**{**RATES.model_dump(), "human_tracks": 0})
+
+
+def test_the_detector_round_trips_in_a_job_and_gets_no_band() -> None:
+    adapter = TypeAdapter(list[StageResult])
+    stages = [LandmarkStage(status="done"), detector_stage()]
+
+    again = adapter.validate_json(adapter.dump_json(stages))
+    banded = banded_job(job(again, expected="BF"), Settings(_env_file=None))
+
+    assert [type(s) for s in banded.stages] == [LandmarkStage, DetectorStage]
+    assert banded.stages[1].rates.human_tracks == 688 and banded.stages[1].flagged is True
+
+
+def test_the_owner_sees_the_detector_and_anyone_else_does_not() -> None:
+    stages = [LandmarkStage(status="done"), detector_stage()]
+    shown = job(stages, expected="BF")
+
+    owner = banded_job(shown, Settings(_env_file=None))
+    other = banded_job(shown, Settings(_env_file=None), owner=False)
+
+    assert [s.stage for s in owner.stages] == ["B", "F"] and owner.expected_stages == ["B", "F"]
+    assert [s.stage for s in other.stages] == ["B"] and other.expected_stages == ["B"]
+    assert OWNER_ONLY_STAGES == {"F"}  # and the stage itself says so
+    assert all(s.owner_only for s in stages if s.stage in OWNER_ONLY_STAGES)
+
+
+def test_stage_f_is_offered_only_with_the_non_commercial_flag() -> None:
+    functions = {**make_functions([]), "F": lambda data, given: detector_stage()}
+
+    assert LocalWorker(settings(), functions).stages == ["B", "G"]
+    assert LocalWorker(settings(audio_noncommercial=True), functions).stages == ["B", "F", "G"]
+    everything = settings(audio_noncommercial=True, acoustid_api_key="k")
+    assert LocalWorker(everything, functions).stages == ["A", "B", "F", "G"]
+
+
+async def test_a_detector_that_breaks_is_a_failed_stage_of_its_own_type() -> None:
+    def broken(data: bytes, given: Settings):
+        raise ValueError("pytorch_model.bin does not match its SHA-256 (private path)")
+
+    worker = LocalWorker(settings(audio_noncommercial=True), {**make_functions([]), "F": broken})
+    results = await collect(worker)
+
+    failed = next(r for r in results if r.stage == "F")
+    assert isinstance(failed, DetectorStage) and failed.status == "failed"
+    assert failed.reason == "The stage failed (ValueError)." and "private" not in failed.reason

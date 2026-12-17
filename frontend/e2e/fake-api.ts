@@ -54,7 +54,7 @@ export type FakeApi = {
 
 // `audioCheck`: the server runs AUDIO_MODE=check. Its runs are still waiting for the review (the
 // audio can only be added to an unfinished run); `failFirst` and `busy` script the audio job.
-export type FakeOptions = { audioCheck?: { failFirst?: boolean; busy?: boolean } };
+export type FakeOptions = { audioCheck?: { failFirst?: boolean; busy?: boolean; notFlagged?: boolean } };
 
 // `report`: every run the fake API serves has this report (a finished run), else no report.
 // `review`: a catalog whose tracks wait for their review (see review-catalog.ts).

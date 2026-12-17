@@ -42,3 +42,34 @@ ACOUSTID_HIGH = 0.90  # the lowest correct exact-copy hit was 0.85, the cut is 0
 # The job API (api/audio_check.py)
 AUDIO_JOB_QUEUE = 2  # jobs that may wait while one runs (each holds its upload in memory)
 AUDIO_STAGE_TIMEOUT_S = 300.0  # one stage; a longer one is failed, not waited for
+
+# Stage F, SONICS (audio/detector.py, docs/evaluation/audio_detector.md). The weights are a pickle
+# (pytorch_model.bin): only these revisions, SHA-256 checked, loaded with weights_only=True.
+# Code and weights are MIT; the dataset (CC BY-NC) is not used.
+SONICS_REPO = "awsaf49/sonics-spectttra-{variant}"
+SONICS_VARIANTS = {  # variant: (model repository revision, SHA-256 of pytorch_model.bin)
+    "alpha-120s": ("094b32a5545098a71c113f6ae9d5c55310564268",
+                   "082df7e387041b654315656efb891c07f831dcb01f9c047b74d33b2777a8373b"),
+    "beta-120s": ("cc49422a98b5b92700876c608d0f9cdf27214a3e",
+                  "4c70035ad28941bd35941a0648b5e49cceefb169734c08386da4c6ea42223d2e"),
+    "gamma-120s": ("57659d8cb04767893537bbeb89da973e2e5a0290",
+                   "bd50a6f2f120d3911470933c0d2d7135f89b451e2446b42b3d96ecf7c8255371"),
+}
+SONICS_RATE = 16_000  # the models' sampling rate (config.json audio.sample_rate)
+VENDORED_SONICS_COMMIT = "9156ffad151f797c71556923c4a02fa01fa8fc91"
+# Chosen on the dev partition and fixed in this file BEFORE the one held-out run of
+# evals/audio_detector_eval.py (docs/evaluation/audio_detector.md): the variant with the best dev
+# AUC in the headline row (all three were near chance), and the lowest threshold at which at most
+# 0.5 % of the 312 dev human tracks are flagged. The rates are those of the held-out run.
+DETECTOR_VARIANT = "alpha-120s"
+DETECTOR_THRESHOLD = 0.78  # a score at or above it is "flagged"
+DETECTOR_RATES = {
+    "evaluation": (
+        "Measured on the held-out part of our frozen test set: 688 human tracks and 97 Suno tracks "
+        "(v3.5 to v5.5), all as 16 kHz mono MP3 at 24 kbps. For better audio quality we have no "
+        "human tracks, so false positives there are not measured."
+    ),
+    "human_tracks": 688, "human_flagged": 2, "false_positive_rate": 0.0029,
+    "false_positive_upper95": 0.0091, "ai_tracks": 97, "ai_detected": 2, "detection_rate": 0.0206,
+    "detection_lower95": 0.0025,
+}

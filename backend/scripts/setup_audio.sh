@@ -17,7 +17,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-EXTRAS=(audio audio-build audio-spike audio-eval audio-synth audio-acoustid)
+EXTRAS=(audio audio-build audio-spike audio-eval audio-synth audio-acoustid audio-detector)
 BASIC_PITCH="basic-pitch==0.4.0"
 INSTALL_FPCALC=0
 CHECK_ONLY=0
@@ -55,7 +55,7 @@ checks=(
   "soundfile:audio" "scipy:audio" "torch:audio" "transformers:audio" "chromadb:core"
   "pyarrow:audio-build" "librosa:audio-spike" "matplotlib:audio-eval"
   "onnxruntime:audio-synth" "pretty_midi:audio-synth" "basic_pitch:basic-pitch (this script)"
-  "acoustid:audio-acoustid"
+  "acoustid:audio-acoustid" "soxr:audio-detector" "huggingface_hub:audio"
 )
 for entry in "${checks[@]}"; do
   module="${entry%%:*}"; source="${entry#*:}"
@@ -78,5 +78,7 @@ echo "Still to do, once:"
 [ -f data/audio_refs/embeddings.npy ] || echo "  - references of the style stage:  python scripts/build_audio_refs.py"
 [ -f data/audio_landmark/index.json ] || echo "  - landmark index (stage B):       python scripts/landmark_index.py build"
 [ -f data/audio_landmark/references.json ] || echo "  - its descriptions:               python scripts/landmark_index.py references"
-echo "  - .env:  AUDIO_MODE=check   AUDIO_NONCOMMERCIAL=true   ACOUSTID_API_KEY=...   (stage A)"
+ls "${HF_HOME:-$HOME/.cache/huggingface}"/hub/models--awsaf49--sonics-spectttra-* >/dev/null 2>&1 \
+  || echo "  - stage F weights (75 MB, hash-checked):  python -m music_rights_agent.audio.detector"
+echo "  - .env:  AUDIO_MODE=check   AUDIO_NONCOMMERCIAL=true   ACOUSTID_API_KEY=...   (stage A; AUDIO_NONCOMMERCIAL also switches on F)"
 exit "$missing"

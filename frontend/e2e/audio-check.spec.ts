@@ -57,11 +57,42 @@ test("an upload becomes a job whose stages show source, offsets and score bands"
   await expect(g.getByRole("link", { name: "Calm Waters" })).toBeVisible();
   await expect(g.getByTestId("audio-band")).toHaveText("medium · 0.82");
 
+  // F: the detector's answer with what it got wrong in our test, only for the owner
+  const f = page.getByTestId("audio-stage-F");
+  await expect(f.getByTestId("audio-detector-answer")).toHaveText(
+    "The detector flags typical Suno or Udio artefacts in this track.",
+  );
+  await expect(f.getByTestId("audio-detector-rates")).toContainText(
+    "flagged 2 of 688 human tracks (0.3 %; at most 0.9 % with 95 % confidence)",
+  );
+  await expect(f.getByTestId("audio-detector-rates")).toContainText("3 of 97 Suno tracks");
+  await expect(f.getByTestId("audio-detector-rates")).toContainText("It misses most Suno tracks");
+  await expect(f.getByTestId("audio-detector-window")).toContainText("Score 0.91 (flagged from 0.80)");
+  await expect(f.getByTestId("audio-detector-window")).toContainText("0:00–2:00 of 3:20 only");
+  await expect(f.getByTestId("audio-owner-only")).toBeVisible();
+  await expect(f.getByTestId("audio-band")).toHaveCount(0); // a flag and error rates, no band
+
   // hints, not verdicts
   await expect(page.getByTestId("audio-note")).toContainText("does not show that a track is original");
   const link = rows.first().getByRole("link", { name: "Drunk" });
   await expect(link).toHaveAttribute("target", "_blank");
   await expect(link).toHaveAttribute("rel", /noopener/);
+});
+
+test("a detector that does not flag says that this is no sign of a human-made track", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: { notFlagged: true } });
+  await startRun(page);
+  await uploadAudio(page);
+  await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
+
+  const f = page.getByTestId("audio-stage-F");
+  await expect(f.getByTestId("audio-detector-answer")).toHaveText(
+    "The detector does not flag typical Suno or Udio artefacts in this track.",
+  );
+  await expect(f.getByTestId("audio-detector-rates")).toContainText(
+    "“not flagged” is no sign that the track was made by a person",
+  );
+  await expect(f.getByTestId("audio-detector-rates")).not.toContainText("a flag can be wrong too");
 });
 
 test("the stored result is there again after a reload and after visiting other pages", async ({ page }) => {

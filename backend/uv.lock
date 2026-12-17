@@ -2652,6 +2652,9 @@ audio-acoustid = [
 audio-build = [
     { name = "pyarrow" },
 ]
+audio-detector = [
+    { name = "soxr" },
+]
 audio-eval = [
     { name = "matplotlib" },
 ]
@@ -2713,13 +2716,14 @@ requires-dist = [
     { name = "slowapi", specifier = ">=0.1.10" },
     { name = "soundfile", marker = "extra == 'audio'", specifier = ">=0.12" },
     { name = "soundfile", marker = "extra == 'audio-synth'", specifier = ">=0.12" },
+    { name = "soxr", marker = "extra == 'audio-detector'", specifier = ">=1.0" },
     { name = "sse-starlette", specifier = ">=3.7.1" },
     { name = "torch", marker = "sys_platform == 'linux' and extra == 'audio'", specifier = ">=2.5", index = "https://download.pytorch.org/whl/cpu" },
     { name = "torch", marker = "sys_platform != 'linux' and extra == 'audio'", specifier = ">=2.5" },
     { name = "transformers", marker = "extra == 'audio'", specifier = ">=4.50" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
 ]
-provides-extras = ["audio", "audio-build", "audio-spike", "audio-eval", "audio-acoustid", "audio-synth"]
+provides-extras = ["audio", "audio-build", "audio-spike", "audio-eval", "audio-acoustid", "audio-detector", "audio-synth"]
 
 [package.metadata.requires-dev]
 dev = [

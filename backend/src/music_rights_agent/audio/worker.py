@@ -23,6 +23,7 @@ from music_rights_agent.audio.stages import allowed
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio_check import (
     AcoustidStage,
+    DetectorStage,
     LandmarkStage,
     StageId,
     StageResult,
@@ -32,7 +33,7 @@ from music_rights_agent.schemas.audio_check import (
 log = logging.getLogger(__name__)
 
 StageFunction = Callable[[bytes, Settings], StageResult]
-RESULT_TYPES = {"A": AcoustidStage, "B": LandmarkStage, "G": StyleStage}
+RESULT_TYPES = {"A": AcoustidStage, "B": LandmarkStage, "F": DetectorStage, "G": StyleStage}
 
 
 class AudioWorker(Protocol):
@@ -51,10 +52,11 @@ class AudioWorker(Protocol):
 def default_stages() -> dict[StageId, StageFunction]:
     """The stage functions, imported only when a worker is made (they pull in the audio extra)."""
     from music_rights_agent.audio.stage_acoustid import acoustid_stage
+    from music_rights_agent.audio.stage_detector import detector_stage
     from music_rights_agent.audio.stage_landmark import landmark_stage
     from music_rights_agent.audio.stage_style import style_stage
 
-    return {"A": acoustid_stage, "B": landmark_stage, "G": style_stage}
+    return {"A": acoustid_stage, "B": landmark_stage, "F": detector_stage, "G": style_stage}
 
 
 class LocalWorker:
@@ -72,11 +74,15 @@ class LocalWorker:
 
     @property
     def stages(self) -> list[StageId]:
-        """A only where the non-commercial flag and a key are set; B and G always (they say
-        `unavailable` themselves when the index or the model is missing)."""
-        offered: list[StageId] = ["A", "B", "G"]
-        a_on = allowed("A", self.settings) and bool(self.settings.acoustid_api_key)
-        return [s for s in offered if s in self._functions and (s != "A" or a_on)]
+        """A only where the non-commercial flag and a key are set, F only where the flag is set
+        (the detector's weights were trained on a non-commercial dataset); B and G always (they
+        say `unavailable` themselves when the index or the model is missing)."""
+        offered: list[StageId] = ["A", "B", "F", "G"]
+        on = {
+            "A": allowed("A", self.settings) and bool(self.settings.acoustid_api_key),
+            "F": allowed("F", self.settings),
+        }
+        return [s for s in offered if s in self._functions and on.get(s, True)]
 
     async def check(self, data: bytes) -> AsyncIterator[StageResult]:
         for stage in self.stages:

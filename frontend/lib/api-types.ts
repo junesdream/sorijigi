@@ -439,9 +439,9 @@ export interface components {
             /** Finished At */
             finished_at?: string | null;
             /** Expected Stages */
-            expected_stages: ("A" | "B" | "G")[];
+            expected_stages: ("A" | "B" | "F" | "G")[];
             /** Stages */
-            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["StyleStage"])[];
+            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["DetectorStage"] | components["schemas"]["StyleStage"])[];
             /**
              * Error
              * @default
@@ -688,6 +688,92 @@ export interface components {
             overridden_by_human: boolean;
             /** Reviewer Note */
             reviewer_note?: string | null;
+        };
+        /**
+         * DetectorRates
+         * @description What the detector got wrong on the frozen evaluation (docs/evaluation/audio_detector.md).
+         *
+         *     Shown in the same sentence as its answer. The numbers are measured on tracks of one format
+         *     (16 kHz mono MP3 24 kbps, human; Suno re-encoded the same way) and say nothing about other
+         *     generators or about audio that was edited, mixed or made with other tools.
+         */
+        DetectorRates: {
+            /** Evaluation */
+            evaluation: string;
+            /** Human Tracks */
+            human_tracks: number;
+            /** Human Flagged */
+            human_flagged: number;
+            /** False Positive Rate */
+            false_positive_rate: number;
+            /** False Positive Upper95 */
+            false_positive_upper95: number;
+            /** Ai Tracks */
+            ai_tracks: number;
+            /** Ai Detected */
+            ai_detected: number;
+            /** Detection Rate */
+            detection_rate: number;
+            /** Detection Lower95 */
+            detection_lower95: number;
+        };
+        /**
+         * DetectorStage
+         * @description F: does the detector flag typical Suno or Udio artefacts? Owner only, with its error rates.
+         *
+         *     Never "AI-generated: yes or no": a flag is a score at or above the threshold on the one
+         *     stretch the model saw. `owner_only` marks what only the person who owns the run may be shown
+         *     (decision 4 of the plan); it is enforced where login exists (audio/check_bands.py).
+         */
+        DetectorStage: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "unavailable" | "failed";
+            /**
+             * Seconds
+             * @default 0
+             */
+            seconds: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Model Revision
+             * @default
+             */
+            model_revision: string;
+            /**
+             * Reference Set
+             * @default
+             */
+            reference_set: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            stage: "F";
+            /** Score */
+            score?: number | null;
+            /** Flagged */
+            flagged?: boolean | null;
+            /** Threshold */
+            threshold?: number | null;
+            /** Window Start S */
+            window_start_s?: number | null;
+            /** Window End S */
+            window_end_s?: number | null;
+            /** Track Seconds */
+            track_seconds?: number | null;
+            rates?: components["schemas"]["DetectorRates"] | null;
+            /**
+             * Owner Only
+             * @default true
+             */
+            owner_only: boolean;
         };
         /**
          * Distributor

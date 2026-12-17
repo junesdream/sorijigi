@@ -1,12 +1,17 @@
 import type { ReactNode } from "react";
 
+import { DetectorBody } from "@/components/audio/audio-detector";
 import { AudioHintRow } from "@/components/audio/audio-hint-row";
 import type { components } from "@/lib/api-types";
 import { formatTrackLength } from "@/lib/format";
 
 type S = components["schemas"];
 type Band = S["LandmarkHint"]["band"];
-export type StageResult = S["AcoustidStage"] | S["LandmarkStage"] | S["StyleStage"];
+export type StageResult =
+  | S["AcoustidStage"]
+  | S["LandmarkStage"]
+  | S["DetectorStage"]
+  | S["StyleStage"];
 export type StageId = S["AudioJob"]["expected_stages"][number];
 
 export const STAGE_TITLES: Record<StageId, { title: string; about: string }> = {
@@ -17,6 +22,10 @@ export const STAGE_TITLES: Record<StageId, { title: string; about: string }> = {
   B: {
     title: "Matching passages",
     about: "Looks for passages that match the licensed reference tracks, and says where.",
+  },
+  F: {
+    title: "AI-music detector",
+    about: "A trained detector for typical Suno and Udio artefacts. Shown only to you.",
   },
   G: {
     title: "Similar sound",
@@ -95,6 +104,7 @@ export function StageHints({ stage }: { stage: StageResult }) {
       </Hints>
     );
   }
+  if (stage.stage === "F") return <DetectorBody stage={stage} />;
   const hits = stage.similarity?.hits ?? [];
   if (!hits.length) return <NothingFound what="No reference sounds similar." />;
   return (

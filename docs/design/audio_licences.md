@@ -54,7 +54,7 @@ written with stage A, the first stage that needs it):
 | A AcoustID | `noncommercial` | service terms; the flag also covers the key |
 | C Demucs | `noncommercial` | weights unclear |
 | D cover (Essentia) | `noncommercial` | AGPL framed as non-commercial, models NC; the `librosa` variant would be `clear` |
-| F SONICS | `noncommercial` | trained on an NC dataset; also owner-only (plan, section 7) |
+| F SONICS | `noncommercial` | trained on an NC dataset; also owner-only (plan, section 7). Built: the code is vendored (`audio/vendor/sonics/`, MIT notice kept), the dataset is not used |
 
 Stage A is the first one built behind it (`audio/acoustid_lookup.py`, `from_settings` returns
 nothing while the flag or `ACOUSTID_API_KEY` is missing; the evaluation script calls the service

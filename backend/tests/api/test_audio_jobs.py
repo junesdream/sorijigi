@@ -1,118 +1,32 @@
 """The audio check job API (AUDIO_MODE=check): upload -> job -> status and results, with a fake
 worker standing in for the stages. Needs soundfile (the upload is validated for real)."""
 
-import asyncio
-import io
-import itertools
 import threading
-import time
-from contextlib import ExitStack
 
-import numpy as np
 import pytest
-from conftest import CODE, VALID
-from fastapi.testclient import TestClient
+from audio_job_helpers import (
+    Apps,
+    FakeWorker,
+    job_of,
+    new_run,
+    upload,
+    wait_for,
+    wav,
+)
 
-sf = pytest.importorskip("soundfile")
+pytest.importorskip("soundfile")
 
-from music_rights_agent.api.main import create_app  # noqa: E402
 from music_rights_agent.audio.constants import AUDIO_JOB_QUEUE  # noqa: E402
-from music_rights_agent.config import Settings  # noqa: E402
-from music_rights_agent.schemas.audio import (  # noqa: E402
-    AUDIO_NOTE,
-    AudioSimilarity,
-    SimilarityHit,
-)
-from music_rights_agent.schemas.audio_check import (  # noqa: E402
-    AUDIO_CHECK_NOTE,
-    LandmarkHint,
-    LandmarkStage,
-    ReferenceInfo,
-    StyleStage,
-)
+from music_rights_agent.schemas.audio_check import AUDIO_CHECK_NOTE  # noqa: E402
 from music_rights_agent.schemas.run import RunStatus  # noqa: E402
 from music_rights_agent.storage.runs import set_status  # noqa: E402
 
-REFERENCE = ReferenceInfo(
-    id="fma-1", title="Drunk", artist="Chamomile", license="CC-BY 3.0", url="http://x.test/drunk"
-)
-
-
-def stage_b(score: int = 30) -> LandmarkStage:
-    return LandmarkStage(status="done", query_seconds=200, seconds=0.5, hints=[LandmarkHint(
-        reference=REFERENCE, score=score, query_start_s=10, query_end_s=40,
-        reference_start_s=5, reference_end_s=35, offset_s=-5)])
-
-
-def stage_g() -> StyleStage:
-    top = SimilarityHit(title="T", artist="A", license="CC0 1.0", url="http://x.test", score=0.95,
-                        band="low")
-    return StyleStage(status="done", similarity=AudioSimilarity(
-        hits=[top], model="m", reference_count=30, top_band="low", note=AUDIO_NOTE))
-
-
-class FakeWorker:
-    """Answers B and G. `gate` holds the job until the test sets it; `error` breaks the job."""
-
-    stages = ["B", "G"]
-
-    def __init__(self, gate: threading.Event | None = None, error: Exception | None = None):
-        self.gate, self.error, self.received = gate, error, []
-
-    async def check(self, data: bytes):
-        self.received.append(data)
-        while self.gate is not None and not self.gate.is_set():
-            await asyncio.sleep(0.01)
-        yield stage_b()
-        if self.error:
-            raise self.error
-        yield stage_g()
-
-
-def wav(seconds: float = 12, rate: int = 8000) -> bytes:
-    noise = np.random.default_rng(1).uniform(-0.5, 0.5, int(seconds * rate)).astype(np.float32)
-    buffer = io.BytesIO()
-    sf.write(buffer, noise, rate, format="WAV")
-    return buffer.getvalue()
-
 
 @pytest.fixture
-def make_app(tmp_path, calls):
-    stack = ExitStack()
-    count = itertools.count()
-
-    def build(worker: FakeWorker | None = None, **settings) -> TestClient:
-        values = {"access_code": CODE, "data_dir": tmp_path / f"app{next(count)}",
-                  "rate_limit_api": "1000/minute", "rate_limit_audio": "1000/hour",
-                  "audio_mode": "check", **settings}
-        app = create_app(Settings(_env_file=None, **values), worker or FakeWorker())
-        return stack.enter_context(TestClient(app, headers={"X-Access-Code": CODE}))
-
-    yield build
-    stack.close()
-
-
-def new_run(client) -> str:
-    return client.post("/runs", json=VALID).json()["run_id"]
-
-
-def upload(client, run_id: str, data: bytes | None = None, **kwargs):
-    files = {"file": ("a.wav", data or wav(), "audio/wav")}
-    return client.post(f"/runs/{run_id}/audio-jobs", files=files, **kwargs)
-
-
-def job_of(client, run_id: str, job_id: str) -> dict:
-    return client.get(f"/runs/{run_id}/audio-jobs/{job_id}").json()
-
-
-def wait_for(client, run_id: str, job_id: str, *statuses: str) -> dict:
-    deadline = time.time() + 5
-    while time.time() < deadline:
-        job = job_of(client, run_id, job_id)
-        if job["status"] in statuses:
-            return job
-        time.sleep(0.02)
-    raise AssertionError(f"job is still {job['status']}")
+def make_app(tmp_path, calls):  # `calls`: the API conftest's fake checks (no LLM)
+    apps = Apps(tmp_path)
+    yield apps.build
+    apps.close()
 
 
 # ---- access and modes ----------------------------------------------------------------------------

@@ -146,7 +146,7 @@ What the set cannot show, in the order it matters:
    bound the rate at about 0.9 % (95 %, rule of three); 0.1 % needs about 3,000 (the whole pack,
    step 2). Stage F's false-positive bar is within reach: zero errors on 688 human tracks bound
    the rate at 0.44 %, but those come from only 105 artists.
-3. **Stage F is confounded by the audio format.** Measured on the files: the pack's human
+3. **Stage F is confounded by the audio format** (measured: [audio_detector.md](../evaluation/audio_detector.md)). Measured on the files: the pack's human
    tracks are MP3, **16 kHz, mono, 24 kbps** (40 of 40 checked); the Suno files are **48 kHz,
    stereo, about 190 kbps** (132 of 132). A detector could separate them by bandwidth or bitrate
    alone. So every AI track has a `pack_like` variant (mono, 16 kHz, MP3 24 kbps) and **the gate

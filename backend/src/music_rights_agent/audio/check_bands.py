@@ -10,6 +10,7 @@ from music_rights_agent.audio.constants import ACOUSTID_HIGH, ACOUSTID_MIN_SCORE
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio import Band
 from music_rights_agent.schemas.audio_check import (
+    OWNER_ONLY_STAGES,
     AcoustidStage,
     AudioJob,
     LandmarkStage,
@@ -52,5 +53,17 @@ def banded_stage(stage: StageResult, settings: Settings) -> StageResult:
     return stage
 
 
-def banded_job(job: AudioJob, settings: Settings) -> AudioJob:
-    return job.model_copy(update={"stages": [banded_stage(s, settings) for s in job.stages]})
+def banded_job(job: AudioJob, settings: Settings, *, owner: bool = True) -> AudioJob:
+    """The job as it is shown: bands computed, and without the stages only the owner may see.
+
+    There are no accounts yet: whoever holds the access code is the owner, so every caller passes
+    the default. When login exists, the one place that knows the viewer passes `owner=False` for
+    anyone else (a reviewer, a shared page) and the owner-only stages are gone from what they get.
+    """
+    stages = [banded_stage(s, settings) for s in job.stages]
+    if owner:
+        return job.model_copy(update={"stages": stages})
+    return job.model_copy(update={
+        "stages": [s for s in stages if s.stage not in OWNER_ONLY_STAGES],
+        "expected_stages": [s for s in job.expected_stages if s not in OWNER_ONLY_STAGES],
+    })

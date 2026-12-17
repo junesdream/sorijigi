@@ -4,7 +4,8 @@ A worker (audio/worker.py: local now, Modal later) answers with `StageResult`s, 
 time ranges. The backend adds the bands on every read from the limits of this app, as for the
 similarity hint (audio/bands.py), so `band` is None only in a worker's raw output. Nothing here
 is a verdict: every stage says what it found, with its source, and what it cannot say.
-Stage ids follow docs/design/audio_check_plan.md: A AcoustID, B landmark, G style (CLAP).
+Stage ids follow docs/design/audio_check_plan.md: A AcoustID, B landmark, F SONICS detector,
+G style (CLAP).
 """
 
 from datetime import datetime
@@ -14,11 +15,13 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from music_rights_agent.schemas.audio import AudioSimilarity, Band, License
 
-StageId = Literal["A", "B", "G"]
+StageId = Literal["A", "B", "F", "G"]
 # done: the stage ran (it may have found nothing). unavailable: it cannot run here (switched off,
 # not installed, no index): not a "no". failed: it broke while running.
 StageStatus = Literal["done", "unavailable", "failed"]
 JobStatus = Literal["queued", "running", "done", "failed"]
+# Stages whose result only the owner of the run may see (decision 4 of the plan): F.
+OWNER_ONLY_STAGES: frozenset[str] = frozenset({"F"})
 
 AUDIO_CHECK_NOTE = (
     "Hints to listen to, not evidence of copying and not legal advice. A stage that finds nothing "
@@ -125,7 +128,59 @@ class StyleStage(_Stage):
         return self
 
 
-StageResult = Annotated[AcoustidStage | LandmarkStage | StyleStage, Field(discriminator="stage")]
+class DetectorRates(BaseModel):
+    """What the detector got wrong on the frozen evaluation (docs/evaluation/audio_detector.md).
+
+    Shown in the same sentence as its answer. The numbers are measured on tracks of one format
+    (16 kHz mono MP3 24 kbps, human; Suno re-encoded the same way) and say nothing about other
+    generators or about audio that was edited, mixed or made with other tools.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    evaluation: str  # where the numbers come from
+    human_tracks: int = Field(gt=0)
+    human_flagged: int = Field(ge=0)
+    false_positive_rate: float = Field(ge=0, le=1)  # human tracks the detector flags
+    false_positive_upper95: float = Field(ge=0, le=1)  # one-sided Clopper-Pearson
+    ai_tracks: int = Field(gt=0)
+    ai_detected: int = Field(ge=0)
+    detection_rate: float = Field(ge=0, le=1)  # Suno tracks the detector flags (same format)
+    detection_lower95: float = Field(ge=0, le=1)  # lower end of the two-sided 95 % interval
+
+
+class DetectorStage(_Stage):
+    """F: does the detector flag typical Suno or Udio artefacts? Owner only, with its error rates.
+
+    Never "AI-generated: yes or no": a flag is a score at or above the threshold on the one
+    stretch the model saw. `owner_only` marks what only the person who owns the run may be shown
+    (decision 4 of the plan); it is enforced where login exists (audio/check_bands.py).
+    """
+
+    stage: Literal["F"] = "F"
+    score: float | None = Field(default=None, ge=0, le=1)  # probability of "synthetic", the crop
+    flagged: bool | None = None  # score >= threshold
+    threshold: float | None = Field(default=None, ge=0, le=1)
+    window_start_s: float | None = Field(default=None, ge=0)  # the stretch the model saw
+    window_end_s: float | None = Field(default=None, ge=0)
+    track_seconds: float | None = Field(default=None, ge=0)
+    rates: DetectorRates | None = None
+    owner_only: bool = True
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "DetectorStage":
+        self._check(self.score is not None)
+        if self.status == "done" and (
+            self.score is None or self.flagged is None or self.threshold is None
+            or self.rates is None or self.window_start_s is None or self.window_end_s is None
+        ):
+            raise ValueError("a finished detector stage has score, flag, threshold, window, rates")
+        return self
+
+
+StageResult = Annotated[
+    AcoustidStage | LandmarkStage | DetectorStage | StyleStage, Field(discriminator="stage")
+]
 
 
 class AudioJob(BaseModel):
