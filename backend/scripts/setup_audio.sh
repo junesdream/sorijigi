@@ -5,7 +5,8 @@
 #
 # 1. uv sync with every audio extra (audio: CLAP and the check; audio-build: pyarrow for the
 #    shards; audio-spike, audio-eval, audio-synth: the spikes, charts and the synthetic eval cases;
-#    audio-acoustid: pyacoustid; audio-detector: soxr; audio-stems: what demucs imports).
+#    audio-acoustid: pyacoustid; audio-detector: soxr; audio-stems: what demucs imports; audio-cover:
+#    essentia, AGPL, stage D).
 # 2. basic-pitch and demucs, installed AFTER the sync and without their dependencies: basic-pitch
 #    requires TensorFlow (no wheel for Python 3.12 on macOS), demucs 4.1 pins numpy<2 on Intel
 #    Macs; either makes the lock unsolvable, so neither is in pyproject.toml. Every later plain `uv sync` removes them again: run this script (or
@@ -17,7 +18,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-EXTRAS=(audio audio-build audio-spike audio-eval audio-synth audio-acoustid audio-detector audio-stems)
+EXTRAS=(audio audio-build audio-spike audio-eval audio-synth audio-acoustid audio-detector audio-stems audio-cover)
 BASIC_PITCH="basic-pitch==0.4.0"
 DEMUCS="demucs==4.1.0"
 INSTALL_FPCALC=0
@@ -61,6 +62,7 @@ checks=(
   "onnxruntime:audio-synth" "pretty_midi:audio-synth" "basic_pitch:basic-pitch (this script)"
   "acoustid:audio-acoustid" "soxr:audio-detector" "huggingface_hub:audio"
   "julius:audio-stems" "einops:audio-stems" "demucs:demucs (this script)"
+  "essentia:audio-cover"
 )
 for entry in "${checks[@]}"; do
   module="${entry%%:*}"; source="${entry#*:}"
@@ -83,8 +85,10 @@ echo "Still to do, once:"
 [ -f data/audio_refs/embeddings.npy ] || echo "  - references of the style stage:  python scripts/build_audio_refs.py"
 [ -f data/audio_landmark/index.json ] || echo "  - landmark index (stage B):       python scripts/landmark_index.py build"
 [ -f data/audio_landmark/references.json ] || echo "  - its descriptions:               python scripts/landmark_index.py references"
+[ -f data/audio_cover/chroma.npz ] || echo "  - stage D index (AUDIO_COVER=true):    python scripts/cover_index.py build"
 ls "${HF_HOME:-$HOME/.cache/huggingface}"/hub/models--awsaf49--sonics-spectttra-* >/dev/null 2>&1 \
   || echo "  - stage F weights (75 MB, hash-checked):  python -m music_rights_agent.audio.detector"
 echo "  - .env:  AUDIO_MODE=check   AUDIO_NONCOMMERCIAL=true   ACOUSTID_API_KEY=...   (stage A)"
-echo "           AUDIO_NONCOMMERCIAL also switches on stage C (Demucs); AUDIO_DETECTOR=true stage F"
+echo "           AUDIO_NONCOMMERCIAL also switches on stage C (Demucs, with AUDIO_STEMS); AUDIO_DETECTOR=true
+           stage F; AUDIO_COVER=true stage D (Essentia)"
 exit "$missing"

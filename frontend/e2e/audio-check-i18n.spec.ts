@@ -13,7 +13,8 @@ const audio = (locale: Locale, key: string) => msg(locale, "audio", key);
 // English phrases of the card that must not show up in another language.
 const ENGLISH = [
   "Audio check", "Matching passages", "Strong match", "Hints to listen to", "Source:",
-  "Not available", "Waiting", "AI-music detector", "Similar sound",
+  "Not available", "Waiting", "AI-music detector", "Similar sound", "Cover and harmony",
+  "chord progression",
 ];
 
 // A run for the fake API (the form of the track is tested elsewhere): create it by the API.
@@ -30,7 +31,7 @@ async function seedRun(page: Page) {
 
 for (const locale of ["de", "ko"] as const) {
   test(`${locale}: the upload card and the finished audio check are in the language`, async ({ page }) => {
-    await setupFakeApi(page, undefined, undefined, { audioCheck: {} });
+    await setupFakeApi(page, undefined, undefined, { audioCheck: { coverMelody: true } });
     await signInAs(page, locale);
     await seedRun(page);
     await page.goto(url(locale, "/runs/run1"));
@@ -43,13 +44,25 @@ for (const locale of ["de", "ko"] as const) {
     const card = page.getByTestId("audio-check");
     await expect(card).toHaveAttribute("data-status", "done", SLOW);
     await expect(card).toContainText(audio(locale, "check.title"));
-    for (const stage of ["A", "B", "F", "G"]) {
+    for (const stage of ["A", "B", "F", "G", "D"]) {
       await expect(page.getByTestId(`audio-stage-${stage}`)).toContainText(
         audio(locale, `check.stages.${stage}.title`),
       );
     }
     await expect(page.getByTestId("audio-detector-answer")).toHaveText(
       audio(locale, "check.detector.flagged"),
+    );
+    const cover = page.getByTestId("audio-stage-D");
+    await expect(cover).toContainText(audio(locale, "check.stages.D.about"));
+    await expect(cover).toContainText(audio(locale, "check.cover.medium"));
+    await expect(cover.getByTestId("audio-cover-melody")).toHaveText(
+      audio(locale, "check.cover.melody").replace("{score}", "3.4"),
+    );
+    await expect(cover.getByTestId("audio-cover-limits")).toHaveText(audio(locale, "check.cover.limits"));
+    await expect(cover.getByTestId("audio-band")).toHaveAttribute(
+      "aria-label",
+      audio(locale, "check.scoreLabel.cover")
+        .replace("{band}", audio(locale, "hint.band.medium")).replace("{score}", "7.2"),
     );
     await expect(page.getByTestId("audio-note")).toHaveText(audio(locale, "check.note"));
     await expect(page.getByTestId("audio-band").first()).toHaveText(

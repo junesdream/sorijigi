@@ -135,7 +135,8 @@ def create_router(
 
             await run_in_threadpool(validate_upload, data, settings)
             if "worker" not in held:
-                held["worker"] = LocalWorker(settings)
+                # off the event loop: the first worker may start the MPS probe (AUDIO_STEMS=auto)
+                held["worker"] = await run_in_threadpool(LocalWorker, settings)
             job = AudioJob(
                 job_id=uuid.uuid4().hex, run_id=run_id, status="queued",
                 created_at=datetime.now(UTC), expected_stages=held["worker"].stages,

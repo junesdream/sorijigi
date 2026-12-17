@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
+import { CoverBody } from "@/components/audio/audio-cover";
 import { DetectorBody } from "@/components/audio/audio-detector";
 import { Hints, LandmarkList, NothingFound, StyleList } from "@/components/audio/audio-hint-lists";
 import { AudioHintRow } from "@/components/audio/audio-hint-row";
@@ -13,6 +14,7 @@ export type StageResult =
   | S["AcoustidStage"]
   | S["LandmarkStage"]
   | S["StemsStage"]
+  | S["CoverStage"]
   | S["DetectorStage"]
   | S["StyleStage"];
 export type StageId = S["AudioJob"]["expected_stages"][number];
@@ -41,6 +43,7 @@ export function StageHints({ stage }: { stage: StageResult }) {
   if (stage.stage === "B") return <LandmarkList hints={stage.hints ?? []} />;
   if (stage.stage === "F") return <DetectorBody stage={stage} />;
   if (stage.stage === "C") return <StemsBody stage={stage} />;
+  if (stage.stage === "D") return <CoverBody stage={stage} />;
   return <StyleList hits={stage.similarity?.hits ?? []} />;
 }
 

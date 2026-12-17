@@ -110,6 +110,10 @@
         "title": "Gesang und Instrumental",
         "about": "Teilt die ersten zwei Minuten in Gesang und Instrumental und durchsucht jeden Teil, um eine Referenz zu finden, die unter einem anderen Titel versteckt ist."
       },
+      "D": {
+        "title": "Cover und Harmonie",
+        "about": "Vergleicht die Akkordfolge vom Anfang des Titels in jeder Tonart mit den lizenzierten Referenztiteln. Sucht nach einem möglichen Cover oder einem Song, der auf einer Referenz aufbaut."
+      },
       "F": {
         "title": "KI-Musik-Detektor",
         "about": "Ein trainierter Detektor für typische Suno- und Udio-Artefakte. Nur für dich sichtbar."
@@ -122,7 +126,8 @@
     "nothing": {
       "recording": "Keine bekannte Aufnahme gefunden. Das zeigt nicht, dass der Titel original ist.",
       "passage": "Keine Passage stimmte mit den Referenzen überein. Das zeigt nicht, dass der Titel original ist.",
-      "sound": "Keine Referenz klingt ähnlich. Das zeigt nicht, dass der Titel original ist."
+      "sound": "Keine Referenz klingt ähnlich. Das zeigt nicht, dass der Titel original ist.",
+      "cover": "Keine Referenz hat dieselben Akkorde. Das zeigt nicht, dass der Titel original ist."
     },
     "recording": {
       "unnamed": "Aufnahme ohne Namen",
@@ -141,7 +146,8 @@
     "scoreLabel": {
       "fingerprint": "{band}, Fingerabdruck-Wert {score}",
       "passage": "{band}, übereinstimmende Fingerabdrücke {score}",
-      "style": "{band}, Stilähnlichkeit {score}"
+      "style": "{band}, Stilähnlichkeit {score}",
+      "cover": "{band}, Harmoniewert {score}"
     },
     "range": "Deine Datei {from}–{to} stimmt mit {referenceFrom}–{referenceTo} in der Referenz überein.",
     "detector": {
@@ -163,6 +169,13 @@
       "similar": "Ähnlicher Klang",
       "firstSplit": "Nur die ersten {length} wurden getrennt.",
       "note": "Die Trennung ist nicht perfekt, und die angezeigte Stärke ist die für ganze Dateien gemessene: Ein Teil hat weniger Fingerabdrücke. Prüfe nach Gehör."
+    },
+    "cover": {
+      "high": "Dieselben Akkorde wie diese Referenz – es könnte ein Cover davon sein oder darauf aufbauen. Vor der Veröffentlichung anhören und vergleichen.",
+      "medium": "Ähnliche Akkordfolge – es könnte ein Cover sein oder nur eine verbreitete Folge. Nach Gehör prüfen.",
+      "low": "Schwache Ähnlichkeit – viele Songs teilen Akkordfolgen.",
+      "melody": "Auch die Melodielinie passt (Melodiewert {score}).",
+      "limits": "Viele Songs teilen Akkordfolgen, und ein Cover mit anderem Arrangement oder Stil kann übersehen werden. Nur an am Computer erzeugten Covern getestet."
     }
   }
 }

@@ -53,7 +53,7 @@ written with stage A, the first stage that needs it):
 | B landmark, E melody, G style | `clear` | MIT, Apache-2.0, Apache-2.0 |
 | A AcoustID | `noncommercial` | service terms; the flag also covers the key |
 | C Demucs | `noncommercial` | weights unclear. Built: `demucs` 4.1.0 (MIT) installed outside the lock, the weights pinned and hash-checked (safetensors, no pickle) |
-| D cover (Essentia) | `noncommercial` | AGPL framed as non-commercial, models NC; the `librosa` variant would be `clear` |
+| D cover (Essentia) | `noncommercial` | AGPL framed as non-commercial; only HPCP and the two cover-similarity algorithms are used, **no model file** (so the NC models do not apply); the `librosa` variant would be `clear`. E (Basic Pitch, Apache-2.0) is `clear` and only adds to D's scores |
 | F SONICS | `noncommercial` | trained on an NC dataset; also owner-only (plan, section 7). Built: the code is vendored (`audio/vendor/sonics/`, MIT notice kept), the dataset is not used |
 
 Stage A is the first one built behind it (`audio/acoustid_lookup.py`, `from_settings` returns

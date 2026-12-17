@@ -9,9 +9,12 @@ import { safeHttpUrl } from "@/lib/safe-url";
 
 type Band = components["schemas"]["LandmarkHint"]["band"];
 
-// What the score counts: a fingerprint score (stage A), matching fingerprints (stage B) or a
-// style similarity (stage G). It picks the screen-reader text and the sentence for the band.
-export type ScoreKind = "fingerprint" | "passage" | "style";
+// What the score counts: a fingerprint score (stage A), matching fingerprints (stage B), a style
+// similarity (stage G) or how far the chords are above chance (stage D). It picks the
+// screen-reader text and the sentence for the band.
+export type ScoreKind = "fingerprint" | "passage" | "style" | "cover";
+
+const MEANING = { fingerprint: "match", passage: "match", style: "sound", cover: "cover" } as const;
 
 // One hint of one stage: what it points to (a link to its source), who and under which license,
 // a score band, and room for the stage's own details (offsets, ...).
@@ -30,7 +33,7 @@ export function AudioHintRow({
   const href = safeHttpUrl(url);
   const bandText = band ? t(`hint.band.${band}`) : "";
   // What a band means, in words that do not claim more than a hint can.
-  const meaning = t(`check.${kind === "style" ? "sound" : "match"}.${band ?? "low"}`);
+  const meaning = t(`check.${MEANING[kind]}.${band ?? "low"}`);
   return (
     <li className="flex flex-col gap-1 py-3" data-testid="audio-hint-row">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

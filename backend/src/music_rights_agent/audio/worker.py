@@ -19,10 +19,11 @@ from typing import Protocol
 from fastapi.concurrency import run_in_threadpool
 
 from music_rights_agent.audio.constants import AUDIO_STAGE_TIMEOUT_S
-from music_rights_agent.audio.stages import allowed
+from music_rights_agent.audio.stages import allowed, stems_wanted
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio_check import (
     AcoustidStage,
+    CoverStage,
     DetectorStage,
     LandmarkStage,
     StageId,
@@ -35,7 +36,8 @@ log = logging.getLogger(__name__)
 
 StageFunction = Callable[[bytes, Settings], StageResult]
 RESULT_TYPES = {
-    "A": AcoustidStage, "B": LandmarkStage, "C": StemsStage, "F": DetectorStage, "G": StyleStage,
+    "A": AcoustidStage, "B": LandmarkStage, "C": StemsStage, "D": CoverStage,
+    "F": DetectorStage, "G": StyleStage,
 }
 
 
@@ -55,13 +57,14 @@ class AudioWorker(Protocol):
 def default_stages() -> dict[StageId, StageFunction]:
     """The stage functions, imported only when a worker is made (they pull in the audio extra)."""
     from music_rights_agent.audio.stage_acoustid import acoustid_stage
+    from music_rights_agent.audio.stage_cover import cover_stage
     from music_rights_agent.audio.stage_detector import detector_stage
     from music_rights_agent.audio.stage_landmark import landmark_stage
     from music_rights_agent.audio.stage_stems import stems_stage
     from music_rights_agent.audio.stage_style import style_stage
 
-    return {"A": acoustid_stage, "B": landmark_stage, "C": stems_stage, "F": detector_stage,
-            "G": style_stage}
+    return {"A": acoustid_stage, "B": landmark_stage, "C": stems_stage, "D": cover_stage,
+            "F": detector_stage, "G": style_stage}
 
 
 class LocalWorker:
@@ -76,18 +79,23 @@ class LocalWorker:
         self.settings = settings
         self.timeout_s = timeout_s
         self._functions = functions if functions is not None else default_stages()
+        # decided once: `auto` may start the MPS probe, so a worker is made off the event loop
+        self._stems = "C" in self._functions and allowed("C", settings) and stems_wanted(settings)
 
     @property
     def stages(self) -> list[StageId]:
         """A only where the non-commercial flag and a key are set; C (Demucs) where the flag is
-        set; F only where AUDIO_DETECTOR is on too (its weights were trained on a non-commercial
-        dataset, and it missed 98 % of the Suno tracks measured); B and G always (they say
-        `unavailable` themselves when the index or the model is missing). C comes after B and G,
-        the cheap stages: it takes about as long as the audio."""
-        offered: list[StageId] = ["A", "B", "F", "G", "C"]
+        set and AUDIO_STEMS allows it (`auto`: only on a GPU, see `stems_wanted`); F only where
+        AUDIO_DETECTOR is on too (its weights were trained on a non-commercial dataset, and it
+        missed 98 % of the Suno tracks measured); D only where AUDIO_COVER is on too (Essentia is
+        AGPL); B and G always (they say `unavailable` themselves when the index or the model is
+        missing). C comes after B and G, the cheap stages: on the CPU it takes about as long as
+        the audio."""
+        offered: list[StageId] = ["A", "B", "F", "G", "D", "C"]
         on = {
             "A": allowed("A", self.settings) and bool(self.settings.acoustid_api_key),
-            "C": allowed("C", self.settings),
+            "C": self._stems,
+            "D": allowed("D", self.settings) and self.settings.audio_cover,
             "F": allowed("F", self.settings) and self.settings.audio_detector,
         }
         return [s for s in offered if s in self._functions and on.get(s, True)]

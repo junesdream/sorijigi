@@ -28,6 +28,8 @@ def stems_stage(data: bytes, settings: Settings) -> StemsStage:
             reason="The stem split is off (the Demucs weights have no clear licence: "
                    "AUDIO_NONCOMMERCIAL).",
         )
+    if settings.audio_stems == "off":
+        return StemsStage(status="unavailable", reason="The stem split is off (AUDIO_STEMS).")
     try:
         from music_rights_agent.audio import stems
         from music_rights_agent.audio.detector import pick_device

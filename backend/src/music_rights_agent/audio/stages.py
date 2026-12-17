@@ -16,11 +16,25 @@ LICENCE_CLASS: dict[str, StageClass] = {
     "A": "noncommercial",  # AcoustID web service: free for non-commercial use only
     "B": "clear",  # landmark fingerprints, audfprint (MIT)
     "C": "noncommercial",  # Demucs weights: no licence text found
-    "D": "noncommercial",  # Essentia: AGPL framed as non-commercial, models NC
+    "D": "noncommercial",  # Essentia: AGPL framed as non-commercial (no model file is used)
     "E": "clear",  # Basic Pitch (Apache-2.0)
     "F": "noncommercial",  # SONICS: trained on a CC BY-NC dataset
     "G": "clear",  # CLAP (Apache-2.0)
 }
+
+
+def stems_wanted(settings: Settings) -> bool:
+    """Whether stage C is offered (on top of `allowed`). `auto` is on only where a GPU does the
+    split: it takes about a minute on the CPU, 10 to 15 s on MPS (docs/evaluation/audio_device.md).
+    It may start the MPS probe (a child process, once per process): call it off the event loop."""
+    if settings.audio_stems != "auto":
+        return settings.audio_stems == "on"
+    try:
+        from music_rights_agent.audio.detector import pick_device
+
+        return pick_device(settings.audio_device) != "cpu"
+    except ModuleNotFoundError:  # no torch: no split either
+        return False
 
 
 def allowed(stage: str, settings: Settings) -> bool:

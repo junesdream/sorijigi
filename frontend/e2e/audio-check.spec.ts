@@ -125,6 +125,65 @@ test("stage C shows what the vocals and the instrumental alone match", async ({ 
   await expect(c.getByTestId("audio-stems-note")).toContainText("Check by ear");
 });
 
+test("stage D shows the reference whose chords the track follows, with its limits", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: { cover: true } });
+  await startRun(page);
+  await uploadAudio(page);
+  await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
+
+  const d = page.getByTestId("audio-stage-D");
+  await expect(d).toContainText("Cover and harmony");
+  const row = d.getByTestId("audio-hint-row");
+  await expect(row.getByRole("link", { name: "Old Tune" })).toHaveAttribute(
+    "href", "https://example.org/o",
+  );
+  await expect(row).toContainText("Cover Band · CC-BY 4.0");
+  await expect(row.getByTestId("audio-band")).toHaveText("medium · 7.2");
+  await expect(row.getByTestId("audio-band")).toHaveAttribute(
+    "aria-label", "medium, harmony score 7.2",
+  );
+  await expect(row).toContainText("Similar chord progression – it could be a cover");
+  await expect(row.getByTestId("audio-cover-melody")).toHaveCount(0); // the melody did not run
+  await expect(d.getByTestId("audio-cover-limits")).toContainText("Tested only on computer-made covers");
+  await expect(d.getByTestId("audio-source")).toContainText("496 tracks · essentia");
+  const order = await page.locator("[data-testid^='audio-stage-']").evaluateAll(
+    (nodes) => nodes.map((n) => n.getAttribute("data-testid")),
+  );
+  expect(order.filter((id) => /^audio-stage-[A-G]$/.test(id ?? ""))).toEqual(
+    ["audio-stage-A", "audio-stage-B", "audio-stage-F", "audio-stage-G", "audio-stage-D"],
+  );
+});
+
+test("stage D names the melody when it ran, and says plainly when it found nothing", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: { coverMelody: true } });
+  await startRun(page);
+  await uploadAudio(page);
+  await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
+  await expect(page.getByTestId("audio-stage-D").getByTestId("audio-cover-melody")).toHaveText(
+    "The melody line also lines up (melody score 3.4).",
+  );
+
+  const other = await page.context().newPage();
+  await setupFakeApi(other, undefined, undefined, { audioCheck: { coverNothing: true } });
+  await startRun(other);
+  await uploadAudio(other);
+  await expect(other.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
+  const d = other.getByTestId("audio-stage-D");
+  await expect(d.getByTestId("audio-nothing")).toHaveText(
+    "No reference has the same chords. This does not show that the track is original.",
+  );
+  await expect(d.getByTestId("audio-hint-row")).toHaveCount(0);
+});
+
+test("without stage D on the server the card has no such section", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: {} });
+  await startRun(page);
+  await uploadAudio(page);
+  await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
+  await expect(page.getByTestId("audio-stage-D")).toHaveCount(0);
+  await expect(page.getByText("Cover and harmony")).toHaveCount(0);
+});
+
 test("the stored result is there again after a reload and after visiting other pages", async ({ page }) => {
   await setupFakeApi(page, undefined, undefined, { audioCheck: {} });
   await startRun(page);

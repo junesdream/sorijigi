@@ -70,6 +70,11 @@ score within about 0.000001 of the threshold.
 - The default is unchanged (`auto`), so on this machine both stages now run on MPS; on a machine
   where the probe fails (macOS 14.7 with PyTorch 2.15 aborts on any `nn.Linear` on MPS) they run
   on the CPU as before. Set `AUDIO_DEVICE=cpu` to force the old behaviour.
+- Stage C is **offered only where the split runs on a GPU** (`AUDIO_STEMS=auto`, the default):
+  `stems_wanted` in `audio/stages.py` asks `pick_device` once, when the worker is made. On the CPU
+  it took 65.5 s for one upload (against 15.2 s on MPS), so a CPU-only machine no longer runs it
+  unless `AUDIO_STEMS=on`; `off` never runs it. An explicit `AUDIO_DEVICE=cpu` therefore also
+  switches C off in `auto`.
 
 ## 5. Limits
 

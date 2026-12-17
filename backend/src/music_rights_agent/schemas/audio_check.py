@@ -5,7 +5,8 @@ time ranges. The backend adds the bands on every read from the limits of this ap
 similarity hint (audio/bands.py), so `band` is None only in a worker's raw output. Nothing here
 is a verdict: every stage says what it found, with its source, and what it cannot say.
 Stage ids follow docs/design/audio_check_plan.md: A AcoustID, B landmark, C Demucs stems (B and
-G on the vocals and on the instrumental), F SONICS detector, G style (CLAP).
+G on the vocals and on the instrumental), D harmony (E, the melody, is evidence inside D), F SONICS
+detector, G style (CLAP).
 """
 
 from datetime import datetime
@@ -15,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from music_rights_agent.schemas.audio import AudioSimilarity, Band, License
 
-StageId = Literal["A", "B", "C", "F", "G"]
+StageId = Literal["A", "B", "C", "D", "F", "G"]
 # done: the stage ran (it may have found nothing). unavailable: it cannot run here (switched off,
 # not installed, no index): not a "no". failed: it broke while running.
 StageStatus = Literal["done", "unavailable", "failed"]
@@ -163,6 +164,37 @@ class StemsStage(_Stage):
         return self
 
 
+class CoverHint(BaseModel):
+    """A reference whose harmony (and, where it ran, melody) a stretch of the upload follows."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    reference: ReferenceInfo
+    score: float  # what the band is judged on: D's z, or D+E's where the melody ran
+    band: Band | None = None  # from the score and the limits of audio/constants.py
+    harmony: float  # D: standard deviations above the other references' median
+    melody: float | None = None  # E: the same for the melody line; None where E did not run
+
+
+class CoverStage(_Stage):
+    """D: does the harmony (and melody) of the track follow that of a reference, as in a cover?
+
+    "May be a cover of it or built on it", never "copy": chords are shared by many songs, and the
+    search was measured only on computer-made covers (docs/evaluation/audio_cover.md).
+    Non-commercial class (Essentia is AGPL; AUDIO_NONCOMMERCIAL and AUDIO_COVER).
+    """
+
+    stage: Literal["D"] = "D"
+    hints: list[CoverHint] = Field(default_factory=list)  # best first
+    query_seconds: float | None = None  # length of the upload that was searched
+    melody_used: bool = False  # E ran and is part of the scores
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "CoverStage":
+        self._check(bool(self.hints))
+        return self
+
+
 class DetectorRates(BaseModel):
     """What the detector got wrong on the frozen evaluation (docs/evaluation/audio_detector.md).
 
@@ -214,7 +246,7 @@ class DetectorStage(_Stage):
 
 
 StageResult = Annotated[
-    AcoustidStage | LandmarkStage | StemsStage | DetectorStage | StyleStage,
+    AcoustidStage | LandmarkStage | StemsStage | CoverStage | DetectorStage | StyleStage,
     Field(discriminator="stage"),
 ]
 

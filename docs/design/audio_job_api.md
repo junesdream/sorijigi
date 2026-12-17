@@ -55,9 +55,13 @@ the result shape.
 ## The job
 
 `AudioJob`: `job_id`, `run_id`, `status` (`queued | running | done | failed`), `created_at`,
-`finished_at`, `expected_stages` (e.g. `["A", "B", "F", "G", "C"]`: A is absent without
-the non-commercial flag and key, F without the flag and `AUDIO_DETECTOR`, C without the flag; the
-card shows a stage only if it is expected, so with F off there is no detector section at all),
+`finished_at`, `expected_stages` (e.g. `["A", "B", "F", "G", "D", "C"]`: A is absent without
+the non-commercial flag and key, F without the flag and `AUDIO_DETECTOR`, D without the flag and
+`AUDIO_COVER`, C without the flag or, with `AUDIO_STEMS=auto` (the default), where the split
+would run on the CPU: it takes about a minute there and 10 to 15 s on a GPU,
+`docs/evaluation/audio_device.md`; `AUDIO_STEMS=on|off` decides regardless. The worker decides
+once, when it is made. The card shows a stage only if it is expected, so with F off there is no
+detector section at all),
 `stages`, `error` (a fixed sentence, never an exception text) and `note` (hints, not evidence, not legal advice; a stage that finds nothing does not show that a track is
 original). A validator checks that a stage appears once, is expected, and that a failed job says
 why.
@@ -72,6 +76,7 @@ and the card need no cast:
 | `B` landmark | `hints`: `reference` (title, artist, license, url), `score`, `band`, `query_start_s`/`query_end_s`, `reference_start_s`/`reference_end_s`, `offset_s`; `query_seconds` | "496 tracks", audfprint revision, density |
 | `F` detector (SONICS) | `score`, `flagged`, `threshold`, `window_start_s`/`window_end_s`/`track_seconds` (the one stretch it scored), `rates` (the measured error rates: human tracks flagged, Suno tracks flagged, upper and lower 95 % bounds, what was measured), **`owner_only: true`**; no band | "sonics-spectttra-alpha-120s@094b32a" |
 | `C` stems (Demucs) | `stems`: one entry per stem (`vocals`, `instrumental`) with `landmark` hints (as B) and `style` (as G); `query_seconds`: what was split (the first 120 s) | "stems against full-mix references", `htdemucs@cbc8a9b` |
+| `D` cover (Essentia) | `hints`: `reference`, `score` (the z the band is judged on), `band`, `harmony` (D's z), `melody` (E's z, only where it ran); `query_seconds` (the first 90 s), `melody_used` | "496 tracks", "essentia 2.1b6 HPCP + ChromaCrossSimilarity + CoverSongSimilarity" |
 | `G` style (CLAP) | `similarity`: the existing `AudioSimilarity` (hits with score and band) | "30 tracks", model revision |
 
 Every stage also has `status` (`done | unavailable | failed`), `seconds`, `reason` (required unless
@@ -174,6 +179,6 @@ nothing in B, as it should.
 
 ## Not done
 
-Modal worker (step 5, second half); stages D and E; a per-day budget instead of the per-IP limit;
+Modal worker (step 5, second half); a per-day budget instead of the per-IP limit;
 a seek from a hint into the player (the player only has the file in light mode); the track form
 does not take the audio in check mode (the run page does); SSE.

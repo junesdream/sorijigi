@@ -79,7 +79,7 @@ export type FakeOptions = {
   signedIn?: boolean; // start with a session (default: signed out)
   audioCheck?: {
     failFirst?: boolean; busy?: boolean; notFlagged?: boolean; noDetector?: boolean;
-    stems?: boolean;
+    stems?: boolean; cover?: boolean; coverMelody?: boolean; coverNothing?: boolean;
   };
 };
 

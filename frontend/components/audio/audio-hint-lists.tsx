@@ -14,7 +14,7 @@ export function Hints({ children }: { children: ReactNode }) {
 }
 
 // What a stage says when it found nothing: plainly, and never as a sign of originality.
-export function NothingFound({ what }: { what: "recording" | "passage" | "sound" }) {
+export function NothingFound({ what }: { what: "recording" | "passage" | "sound" | "cover" }) {
   const t = useTranslations("audio.check.nothing");
   return (
     <p className="text-base text-muted-foreground" data-testid="audio-nothing">

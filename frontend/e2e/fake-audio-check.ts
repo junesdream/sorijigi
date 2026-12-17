@@ -68,6 +68,18 @@ const STAGE_C = {
     style: { hits: [], model: "laion/clap-htsat-unfused", reference_count: 30, top_band: null, note: "Hint." },
   }],
 };
+// Stage D: a reference with the same chords (and, with the melody on, the same melody line).
+const STAGE_D = {
+  stage: "D", status: "done", seconds: 3.1, model_revision: "essentia 2.1b6 HPCP + cross-similarity",
+  reference_set: "496 tracks", reason: "", query_seconds: 90, melody_used: false,
+  hints: [{
+    reference: {
+      id: "fma-4", title: "Old Tune", artist: "Cover Band", license: "CC-BY 4.0",
+      url: "https://example.org/o",
+    },
+    score: 7.2, band: "medium", harmony: 7.2, melody: null,
+  }],
+};
 const STAGE_G = {
   stage: "G", status: "done", seconds: 4, model_revision: "laion/clap-htsat-unfused@abc1234",
   reference_set: "30 tracks", reason: "",
@@ -83,15 +95,25 @@ const STAGE_G = {
 // `failFirst`: the first job ends failed. `busy`: the first upload is refused (503, audio_busy).
 // `notFlagged`: the detector does not flag the track. `noDetector`: stage F is off on the server.
 // `stems`: stage C (vocals and instrumental) is on and finds a reference in the instrumental.
+// `cover`: stage D (same chords) is on and finds one; `coverMelody` adds the melody line to its
+// hint; `coverNothing`: it ran and found nothing.
 export function audioCheckFake(
   options: {
     failFirst?: boolean; busy?: boolean; notFlagged?: boolean; noDetector?: boolean; stems?: boolean;
+    cover?: boolean; coverMelody?: boolean; coverNothing?: boolean;
   } = {},
 ): AudioCheckFake {
+  const withCover = !!(options.cover || options.coverMelody || options.coverNothing);
   const expected = [
     ...(options.noDetector ? ["A", "B", "G"] : ["A", "B", "F", "G"]),
+    ...(withCover ? ["D"] : []),
     ...(options.stems ? ["C"] : []),
   ];
+  const stageD = options.coverNothing
+    ? { ...STAGE_D, hints: [] }
+    : options.coverMelody
+      ? { ...STAGE_D, melody_used: true, hints: [{ ...STAGE_D.hints[0], melody: 3.4 }] }
+      : STAGE_D;
   const stageF = options.notFlagged ? { ...STAGE_F, score: 0.2, flagged: false } : STAGE_F;
   const jobs = new Map<string, Job & { polls: number; fails: boolean }>();
   const latest = new Map<string, string>();
@@ -106,7 +128,7 @@ export function audioCheckFake(
     }
     return { ...job, status: "done", finished_at: "2026-12-17T10:00:09Z", stages: [
       STAGE_A, STAGE_B, ...(options.noDetector ? [] : [stageF]), STAGE_G,
-      ...(options.stems ? [STAGE_C] : []),
+      ...(withCover ? [stageD] : []), ...(options.stems ? [STAGE_C] : []),
     ] };
   };
 

@@ -70,9 +70,19 @@ class Settings(BaseSettings):
     # its probe passes, else CPU. An operation the device lacks falls back to the CPU
     # (audio/detector.py, audio/stems.py).
     audio_device: Literal["auto", "cpu", "mps", "cuda"] = "auto"
+    # Whether the check offers stage C (Demucs stems; it also needs AUDIO_NONCOMMERCIAL). auto: only
+    # where the split runs on a GPU (CUDA or MPS): 10 to 15 s against about a minute on the CPU
+    # (docs/evaluation/audio_device.md). on: always. off: never.
+    audio_stems: Literal["auto", "on", "off"] = "auto"
     # Stage F, the SONICS detector, has its own switch (default off) on top of the flag above: it
     # missed 98 % of Suno tracks in the measured format (docs/evaluation/audio_detector.md).
     audio_detector: bool = False
+    # Stage D (cover and harmony, Essentia: AGPL) has its own switch too, off: on the frozen
+    # synthetic covers it missed its false-alarm bar (docs/evaluation/audio_cover.md). It also
+    # needs AUDIO_NONCOMMERCIAL and the index of scripts/cover_index.py. AUDIO_COVER_MELODY adds
+    # the melody line (Basic Pitch) to its scores; it found no cover and added false alarms.
+    audio_cover: bool = False
+    audio_cover_melody: bool = False
     data_dir: Path = Path("./data")
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"
@@ -168,6 +178,10 @@ class Settings(BaseSettings):
     @property
     def audio_refs_dir(self) -> Path:
         return self.data_dir / "audio_refs"
+
+    @property
+    def audio_cover_dir(self) -> Path:
+        return self.data_dir / "audio_cover"  # scripts/cover_index.py build
 
     @property
     def audio_landmark_dir(self) -> Path:

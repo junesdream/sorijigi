@@ -43,7 +43,7 @@ from music_rights_agent.schemas.audio_check import (  # noqa: E402
 REFERENCE = ReferenceInfo(
     id="fma-1", title="Drunk", artist="Chamomile", license="CC-BY 3.0", url="http://x.test/drunk"
 )
-ON = Settings(_env_file=None, audio_noncommercial=True)
+ON = Settings(_env_file=None, audio_noncommercial=True, audio_stems="on")
 
 
 def hint(score: int = 30) -> LandmarkHint:

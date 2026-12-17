@@ -486,9 +486,9 @@ export interface components {
             /** Finished At */
             finished_at?: string | null;
             /** Expected Stages */
-            expected_stages: ("A" | "B" | "C" | "F" | "G")[];
+            expected_stages: ("A" | "B" | "C" | "D" | "F" | "G")[];
             /** Stages */
-            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["StemsStage"] | components["schemas"]["DetectorStage"] | components["schemas"]["StyleStage"])[];
+            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["StemsStage"] | components["schemas"]["CoverStage"] | components["schemas"]["DetectorStage"] | components["schemas"]["StyleStage"])[];
             /**
              * Error
              * @default
@@ -759,6 +759,70 @@ export interface components {
             overridden_by_human: boolean;
             /** Reviewer Note */
             reviewer_note?: string | null;
+        };
+        /**
+         * CoverHint
+         * @description A reference whose harmony (and, where it ran, melody) a stretch of the upload follows.
+         */
+        CoverHint: {
+            reference: components["schemas"]["ReferenceInfo"];
+            /** Score */
+            score: number;
+            /** Band */
+            band?: ("high" | "medium" | "low") | null;
+            /** Harmony */
+            harmony: number;
+            /** Melody */
+            melody?: number | null;
+        };
+        /**
+         * CoverStage
+         * @description D: does the harmony (and melody) of the track follow that of a reference, as in a cover?
+         *
+         *     "May be a cover of it or built on it", never "copy": chords are shared by many songs, and the
+         *     search was measured only on computer-made covers (docs/evaluation/audio_cover.md).
+         *     Non-commercial class (Essentia is AGPL; AUDIO_NONCOMMERCIAL and AUDIO_COVER).
+         */
+        CoverStage: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "unavailable" | "failed";
+            /**
+             * Seconds
+             * @default 0
+             */
+            seconds: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Model Revision
+             * @default
+             */
+            model_revision: string;
+            /**
+             * Reference Set
+             * @default
+             */
+            reference_set: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            stage: "D";
+            /** Hints */
+            hints?: components["schemas"]["CoverHint"][];
+            /** Query Seconds */
+            query_seconds?: number | null;
+            /**
+             * Melody Used
+             * @default false
+             */
+            melody_used: boolean;
         };
         /**
          * DetectorRates

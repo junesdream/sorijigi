@@ -34,3 +34,4 @@ backend/data/audio_refs/_cache/
 backend/data/audio_eval/_cache/
 # landmark indexes (scripts/landmark_index.py): hashes derived from audio, hundreds of MB
 backend/data/audio_landmark*/
+backend/data/audio_cover*/

@@ -6,13 +6,20 @@ Nothing here imports the audio extra.
 """
 
 from music_rights_agent.audio.bands import with_bands
-from music_rights_agent.audio.constants import ACOUSTID_HIGH, ACOUSTID_MIN_SCORE, LANDMARK_LIMITS
+from music_rights_agent.audio.constants import (
+    ACOUSTID_HIGH,
+    ACOUSTID_MIN_SCORE,
+    COVER_HIGH_MARGIN,
+    COVER_LIMITS,
+    LANDMARK_LIMITS,
+)
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio import Band
 from music_rights_agent.schemas.audio_check import (
     OWNER_ONLY_STAGES,
     AcoustidStage,
     AudioJob,
+    CoverStage,
     LandmarkStage,
     StageResult,
     StemsStage,
@@ -39,6 +46,14 @@ def acoustid_band(score: float) -> Band:
     return "medium" if score >= ACOUSTID_MIN_SCORE else "low"
 
 
+def cover_band(score: float, melody_used: bool) -> Band:
+    """low: not above what unrelated tracks reach (1 % of the negatives did); high: well above."""
+    limit = COVER_LIMITS["D+E" if melody_used else "D"]
+    if score > limit + COVER_HIGH_MARGIN:
+        return "high"
+    return "medium" if score > limit else "low"
+
+
 def banded_stage(stage: StageResult, settings: Settings) -> StageResult:
     """The stage with its bands (re)computed."""
     if isinstance(stage, LandmarkStage):
@@ -54,6 +69,10 @@ def banded_stage(stage: StageResult, settings: Settings) -> StageResult:
                              for h in s.landmark],
                 "style": with_bands(s.style, settings) if s.style else None})
             for s in stage.stems]})
+    if isinstance(stage, CoverStage):
+        hints = [h.model_copy(update={"band": cover_band(h.score, stage.melody_used)})
+                 for h in stage.hints]
+        return stage.model_copy(update={"hints": hints})
     if isinstance(stage, AcoustidStage):
         found = [r.model_copy(update={"band": acoustid_band(r.score)}) for r in stage.recordings]
         return stage.model_copy(update={"recordings": found})

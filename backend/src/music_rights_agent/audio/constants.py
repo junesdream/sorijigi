@@ -86,3 +86,28 @@ DEMUCS_RATE = 44_100  # the model's sampling rate
 # Separating takes about as long as the audio on this CPU (measured: 120 s in 129 s, model load
 # 18 s), and a stage has AUDIO_STAGE_TIMEOUT_S: only the first stretch of a longer upload is split.
 DEMUCS_MAX_SECONDS = 120
+
+# --- Stage E: melody (audio/melody.py) ---------------------------------------------------------
+# Chosen on the dev partition (docs/evaluation/audio_cover.md), before the one held-out run.
+MELODY_GAP_S = 0.08  # notes that start within this of each other are one onset: the top one stays
+MELODY_CLIP = 2  # a step of more than +-2 semitones counts as +-2 (a contour, not exact intervals)
+
+# --- Stage D: cover and harmony (audio/cover.py, docs/evaluation/audio_cover.md) ----------------
+COVER_RATE = 16_000  # the references are a 16 kHz pack
+COVER_FRAME = 4096  # HPCP frame (0.26 s) and hop (0.13 s)
+COVER_HOP = 2048
+COVER_POOL = 4  # frames averaged into one: 0.51 s per chroma frame
+COVER_STACK = 5  # chroma frames stacked into one feature of the cross-similarity (2.6 s)
+COVER_MAX_SECONDS = 90  # the first stretch of an upload that is searched
+# The z (robust standard deviations above the other references' median) that at most 1 % of the
+# negatives exceed, per way (D: harmony; E: melody alone; D+E: the sum of both).
+# COVER_LIMITS_DEV: fixed from the 177 dev negatives (135 references) BEFORE the one held-out run
+# of evals/audio_cover_eval.py, which used these and had 5.5 % false alarms on 327 held-out
+# negatives (361 references): the limit grows with the number of references.
+# COVER_LIMITS: what the bands use, taken from those held-out negatives AFTER that run, so it is
+# calibrated on them and no longer an unbiased estimate (docs/evaluation/audio_cover.md). It is
+# valid for about 361 references; re-derive it at another size. A hit is "high" from
+# COVER_HIGH_MARGIN above it (the best held-out negative reached the limit plus 6.7).
+COVER_LIMITS_DEV = {"D": 6.47, "E": 3.14, "D+E": 6.77}
+COVER_LIMITS = {"D": 7.9, "E": 7.22, "D+E": 13.12}
+COVER_HIGH_MARGIN = 7.0

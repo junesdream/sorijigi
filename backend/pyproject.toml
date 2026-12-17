@@ -56,6 +56,11 @@ audio-detector = ["soxr>=1.0"]
 # lock unsolvable. scripts/setup_audio.sh installs it after the sync, without its dependencies.
 # The htdemucs weights are a safetensors file pinned by revision and SHA-256 (no pickle).
 audio-stems = ["julius>=0.2.3", "einops>=0.8", "safetensors>=0.4", "pyyaml>=6"]
+# Stage D (cover and harmony, audio/cover.py): Essentia, AGPL-3.0, so the stage is `noncommercial`
+# (docs/design/audio_licences.md). Only its chroma and cover-similarity algorithms are used (no
+# model file). The version is a pre-release on PyPI. Stage E (audio/melody.py) needs `audio-synth`
+# and basic-pitch (installed by scripts/setup_audio.sh).
+audio-cover = ["essentia>=2.1b6.dev1389"]
 # Synthetic cases of the Part 2 eval set (evals/audio_set_synthetic.py) and the pitch/tempo
 # transforms of evals/audio_set_transforms.py. basic-pitch itself is NOT listed: it requires
 # TensorFlow, which has no wheel for Python 3.12 on macOS and makes the lock unsolvable. After
