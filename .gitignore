@@ -30,3 +30,4 @@ backend/data/policies_raw/
 backend/data/audio_spike/
 # Audio reference build cache (dataset shard); manifest + embeddings are committed
 backend/data/audio_refs/_cache/
+.claude/worktrees/
