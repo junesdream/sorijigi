@@ -8,20 +8,13 @@ from pydantic import ValidationError
 
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.run import RecheckReason
-from music_rights_agent.storage.catalogs import create_catalog, init_catalogs_table
+from music_rights_agent.storage.catalogs import create_catalog
 from music_rights_agent.storage.checkpoints import open_checkpointer
-from music_rights_agent.storage.rechecks import (
-    init_rechecks_table,
-    mark_rechecks,
-    rechecked_run_ids,
-)
+from music_rights_agent.storage.rechecks import mark_rechecks, rechecked_run_ids
 from music_rights_agent.storage.retention import purge_old_runs
-from music_rights_agent.storage.runs import create_run, get_run, init_runs_table
-from music_rights_agent.storage.upload_packs import (
-    get_pack_json,
-    init_upload_packs_table,
-    save_pack_json,
-)
+from music_rights_agent.storage.runs import create_run, get_run
+from music_rights_agent.storage.schema import init_tables
+from music_rights_agent.storage.upload_packs import get_pack_json, save_pack_json
 
 NOW = datetime(2026, 12, 17, 12, tzinfo=UTC)
 OLD = NOW - timedelta(days=91)
@@ -54,9 +47,7 @@ async def add_run(saver, run_id: str, created: datetime, catalog_id: str | None 
 async def saver(tmp_path):
     async with open_checkpointer(tmp_path / "app.db") as saver:
         await saver.setup()
-        for init in (init_runs_table, init_catalogs_table, init_upload_packs_table,
-                     init_rechecks_table):
-            await init(saver.conn)
+        await init_tables(saver.conn)
         yield saver
 
 

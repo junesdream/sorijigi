@@ -30,15 +30,9 @@ from music_rights_agent.auth.manager import PASSWORD_HELPER
 from music_rights_agent.config import Settings, get_settings
 from music_rights_agent.graph.builder import build_graph
 from music_rights_agent.schemas.health import Health
-from music_rights_agent.storage.catalogs import init_catalogs_table
-from music_rights_agent.storage.policy_checks import (
-    fail_interrupted_checks,
-    init_policy_checks_table,
-)
-from music_rights_agent.storage.rechecks import init_rechecks_table
-from music_rights_agent.storage.runs import init_runs_table
-from music_rights_agent.storage.upload_packs import init_upload_packs_table
-from music_rights_agent.storage.users import ensure_demo_user, init_users_table
+from music_rights_agent.storage.policy_checks import fail_interrupted_checks
+from music_rights_agent.storage.schema import init_tables
+from music_rights_agent.storage.users import ensure_demo_user
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -61,13 +55,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.policy_tasks = set()  # the background tasks of the policy checks
             app.state.policy_review_lock = asyncio.Lock()  # one policy review at a time
             app.state.audio_lock = asyncio.Semaphore(1)  # one audio analysis at a time
-            await init_users_table(app.state.db)
+            await init_tables(app.state.db)
             await ensure_demo_user(app.state.db, PASSWORD_HELPER.hash)
-            await init_runs_table(app.state.db)  # after the users: legacy runs go to the demo user
-            await init_catalogs_table(app.state.db)
-            await init_upload_packs_table(app.state.db)
-            await init_policy_checks_table(app.state.db)
-            await init_rechecks_table(app.state.db)
             await fail_interrupted_checks(app.state.db)  # a restart killed their tasks
             yield
             tasks = list(app.state.policy_tasks)  # end running checks while the database is open

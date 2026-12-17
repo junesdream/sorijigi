@@ -19,12 +19,12 @@ import aiosqlite
 from music_rights_agent.auth.manager import PASSWORD_HELPER
 from music_rights_agent.config import get_settings
 from music_rights_agent.schemas.auth import PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH
-from music_rights_agent.storage.catalogs import init_catalogs_table, reassign_catalogs
-from music_rights_agent.storage.runs import init_runs_table, reassign_runs
+from music_rights_agent.storage.catalogs import reassign_catalogs
+from music_rights_agent.storage.runs import reassign_runs
+from music_rights_agent.storage.schema import init_tables
 from music_rights_agent.storage.users import (
     DEMO_OWNER_ID,
     get_user_by_email,
-    init_users_table,
     update_user,
 )
 
@@ -57,9 +57,7 @@ async def set_password(db: aiosqlite.Connection, email: str, password: str) -> N
 
 async def _run(args: argparse.Namespace) -> None:
     async with aiosqlite.connect(get_settings().checkpoint_db) as db:
-        await init_users_table(db)  # a first start of the server would do the same
-        await init_runs_table(db)
-        await init_catalogs_table(db)
+        await init_tables(db)  # a first start of the server would do the same
         if args.command == "claim-demo":
             runs, catalogs = await claim_demo(db, args.email)
             print(f"{runs} runs and {catalogs} catalogs now belong to {args.email}")

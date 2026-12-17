@@ -18,7 +18,8 @@ from music_rights_agent.schemas.report import Finding
 from music_rights_agent.schemas.run import RunStatus
 from music_rights_agent.schemas.track import TrackInput
 from music_rights_agent.schemas.usage import NodeUsage
-from music_rights_agent.storage.runs import create_run, get_run, init_runs_table
+from music_rights_agent.storage.runs import create_run, get_run
+from music_rights_agent.storage.schema import init_tables
 
 RUN_ID = "disconnect-test"
 TRACK = TrackInput(title="Song", artist="Artist", ai_tool="suno",
@@ -54,7 +55,7 @@ def node_log(monkeypatch) -> dict:
 async def test_disconnect_cancels_the_running_node_and_the_run_can_resume(tmp_path, node_log):
     async with builder.build_graph(tmp_path / "app.db") as graph:
         db, active = graph.checkpointer.conn, set()
-        await init_runs_table(db)
+        await init_tables(db)  # the same tables as the app: the stream reads upload_packs
         await create_run(db, RUN_ID, TRACK.model_dump_json(), owner_id="owner-1")
         run = await get_run(db, RUN_ID)
 

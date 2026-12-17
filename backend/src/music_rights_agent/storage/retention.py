@@ -21,11 +21,8 @@ from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from pydantic import BaseModel
 
 from music_rights_agent.config import get_settings
-from music_rights_agent.storage.catalogs import init_catalogs_table
 from music_rights_agent.storage.checkpoints import open_checkpointer
-from music_rights_agent.storage.rechecks import init_rechecks_table
-from music_rights_agent.storage.runs import init_runs_table
-from music_rights_agent.storage.upload_packs import init_upload_packs_table
+from music_rights_agent.storage.schema import init_tables
 
 
 class PurgeResult(BaseModel):
@@ -63,9 +60,7 @@ async def purge_old_runs(
         raise ValueError("the retention needs at least 1 day (the daily budgets sum today's runs)")
     cutoff = (now or datetime.now(UTC)) - timedelta(days=days)
     db = saver.conn
-    for init in (init_runs_table, init_catalogs_table, init_upload_packs_table,
-                 init_rechecks_table):
-        await init(db)  # a database that never saw a server start has no tables yet
+    await init_tables(db)  # a database that never saw a server start has no tables yet
     await saver.setup()
     run_ids = await _old_run_ids(saver, cutoff)
     catalog_ids = await _emptied_catalog_ids(saver, cutoff)
