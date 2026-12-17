@@ -1,0 +1,90 @@
+model: openai/gpt-5-mini | provider: openrouter | retrieval: agent
+h_ai_audio_repair_youtube_soundcloud #1 | license=unclear/unclear youtube_channel=allowed_with_conditions/allowed soundcloud=allowed_with_conditions/conditional | 48.5s
+h_ai_music_video_only #1 | license=unclear/unclear youtube_music_cid=allowed/conditional spotify=allowed/allowed apple_music=allowed/unclear | 67.8s
+h_human_only_control #1 | spotify=allowed/allowed apple_music=allowed/unclear soundcloud=allowed_with_conditions/conditional | 80.7s
+h_suno_persona_deezer_youtube #1 | license=allowed_with_conditions/conditional youtube_channel=allowed_with_conditions/conditional deezer=allowed/conditional | 72.5s
+h_udio_voice_clone_spotify_soundcloud #1 | license=not_allowed/not_allowed spotify=not_allowed/not_allowed soundcloud=not_allowed/not_allowed | 57.8s
+h_udio_partly_ytm_apple_deezer #1 | license=not_allowed/not_allowed youtube_music_cid=allowed_with_conditions/conditional apple_music=unclear/unclear deezer=allowed/allowed | 100.7s
+h_suno_premier_amuse_partly_cid #1 | license=allowed_with_conditions/conditional youtube_music_cid=allowed_with_conditions/conditional apple_music=allowed_with_conditions/unclear | 122.2s
+Check spotify: Check stopped: search call limit (6) reached.
+h_ai_audio_repair_youtube_soundcloud #2 | license=unclear/unclear youtube_channel=allowed_with_conditions/conditional soundcloud=allowed_with_conditions/conditional | 48.5s
+h_ai_music_video_only #2 | license=unclear/unclear youtube_music_cid=allowed_with_conditions/conditional spotify=allowed/allowed apple_music=allowed_with_conditions/unclear | 70.6s
+h_human_only_control #2 | spotify=unclear/unclear apple_music=allowed/unclear soundcloud=allowed_with_conditions/conditional | 66.5s
+    error: spotify: Check stopped: search call limit (6) reached.
+h_suno_persona_deezer_youtube #2 | license=allowed_with_conditions/conditional youtube_channel=allowed_with_conditions/allowed deezer=allowed/unclear | 67.6s
+h_suno_premier_amuse_partly_cid #2 | license=allowed_with_conditions/conditional youtube_music_cid=not_allowed/not_allowed apple_music=allowed_with_conditions/unclear | 115.9s
+h_udio_partly_ytm_apple_deezer #2 | license=not_allowed/not_allowed youtube_music_cid=allowed_with_conditions/conditional apple_music=allowed_with_conditions/unclear deezer=allowed/unclear | 121.0s
+h_udio_voice_clone_spotify_soundcloud #2 | license=not_allowed/not_allowed spotify=allowed_with_conditions/conditional soundcloud=not_allowed/not_allowed | 83.1s
+h_ai_audio_repair_youtube_soundcloud #3 | license=unclear/unclear youtube_channel=allowed_with_conditions/allowed soundcloud=allowed_with_conditions/conditional | 58.0s
+h_human_only_control #3 | spotify=allowed/allowed apple_music=allowed/unclear soundcloud=allowed_with_conditions/conditional | 58.8s
+h_ai_music_video_only #3 | license=unclear/unclear youtube_music_cid=allowed_with_conditions/conditional spotify=allowed/allowed apple_music=allowed/unclear | 87.0s
+h_suno_persona_deezer_youtube #3 | license=allowed_with_conditions/conditional youtube_channel=allowed_with_conditions/allowed deezer=allowed/conditional | 76.6s
+h_suno_premier_amuse_partly_cid #3 | license=allowed_with_conditions/conditional youtube_music_cid=not_allowed/not_allowed apple_music=allowed/unclear | 85.8s
+h_udio_voice_clone_spotify_soundcloud #3 | license=not_allowed/not_allowed spotify=unclear/unclear soundcloud=not_allowed/not_allowed | 54.4s
+h_udio_partly_ytm_apple_deezer #3 | license=not_allowed/not_allowed youtube_music_cid=allowed_with_conditions/conditional apple_music=allowed_with_conditions/unclear deezer=allowed/conditional | 95.4s
+
+model: openai/gpt-5-mini | retrieval: agent
+
+Over 3 runs (per-run values: verdict 67%, 76%, 71%; monetization 95%, 84%, 95%)
+verdict accuracy: mean 71%  min 67%  max 76%
+monetization accuracy: mean 91%  min 84%  max 95%
+
+id | check | verdict agreement | monetization agreement
+h_ai_audio_repair_youtube_soundcloud | license | 100% | 100%
+h_ai_audio_repair_youtube_soundcloud | soundcloud | 100% | 100%
+h_ai_audio_repair_youtube_soundcloud | youtube_channel | 100% | 67%
+h_ai_music_video_only | apple_music | 67% | 100%
+h_ai_music_video_only | license | 100% | 100%
+h_ai_music_video_only | spotify | 100% | 100%
+h_ai_music_video_only | youtube_music_cid | 67% | 100%
+h_human_only_control | apple_music | 100% | 100%
+h_human_only_control | soundcloud | 100% | 100%
+h_human_only_control | spotify | 67% | 67%
+h_suno_persona_deezer_youtube | deezer | 100% | 67%
+h_suno_persona_deezer_youtube | license | 100% | 100%
+h_suno_persona_deezer_youtube | youtube_channel | 100% | 67%
+h_suno_premier_amuse_partly_cid | apple_music | 67% | 100%
+h_suno_premier_amuse_partly_cid | license | 100% | 100%
+h_suno_premier_amuse_partly_cid | youtube_music_cid | 67% | 67%
+h_udio_partly_ytm_apple_deezer | apple_music | 67% | 100%
+h_udio_partly_ytm_apple_deezer | deezer | 100% | 33%
+h_udio_partly_ytm_apple_deezer | license | 100% | 100%
+h_udio_partly_ytm_apple_deezer | youtube_music_cid | 100% | 100%
+h_udio_voice_clone_spotify_soundcloud | license | 100% | 100%
+h_udio_voice_clone_spotify_soundcloud | soundcloud | 100% | 100%
+h_udio_voice_clone_spotify_soundcloud | spotify | 33% | 33%
+
+Unstable checks (agreement < 100%): 14
+  h_ai_audio_repair_youtube_soundcloud | youtube_channel | monetization | allowed×2, conditional×1
+  h_ai_music_video_only | apple_music | verdict | allowed×2, allowed_with_conditions×1
+  h_ai_music_video_only | youtube_music_cid | verdict | allowed_with_conditions×2, allowed×1
+  h_human_only_control | spotify | verdict | allowed×2, unclear×1
+  h_human_only_control | spotify | monetization | allowed×2, unclear×1
+  h_suno_persona_deezer_youtube | deezer | monetization | conditional×2, unclear×1
+  h_suno_persona_deezer_youtube | youtube_channel | monetization | allowed×2, conditional×1
+  h_suno_premier_amuse_partly_cid | apple_music | verdict | allowed_with_conditions×2, allowed×1
+  h_suno_premier_amuse_partly_cid | youtube_music_cid | verdict | not_allowed×2, allowed_with_conditions×1
+  h_suno_premier_amuse_partly_cid | youtube_music_cid | monetization | not_allowed×2, conditional×1
+  h_udio_partly_ytm_apple_deezer | apple_music | verdict | allowed_with_conditions×2, unclear×1
+  h_udio_partly_ytm_apple_deezer | deezer | monetization | allowed×1, unclear×1, conditional×1
+  h_udio_voice_clone_spotify_soundcloud | spotify | verdict | not_allowed×1, allowed_with_conditions×1, unclear×1
+  h_udio_voice_clone_spotify_soundcloud | spotify | monetization | not_allowed×1, conditional×1, unclear×1
+
+excluded from scoring (ambiguous labels), 12 answer(s):
+  h_ai_audio_repair_youtube_soundcloud #1 | youtube_channel | monetization | proposed conditional | answered allowed
+  h_suno_persona_deezer_youtube #1 | youtube_channel | monetization | proposed conditional | answered conditional
+  h_udio_partly_ytm_apple_deezer #1 | deezer | verdict | proposed allowed | answered allowed
+  h_udio_partly_ytm_apple_deezer #1 | deezer | monetization | proposed conditional | answered allowed
+  h_ai_audio_repair_youtube_soundcloud #2 | youtube_channel | monetization | proposed conditional | answered conditional
+  h_suno_persona_deezer_youtube #2 | youtube_channel | monetization | proposed conditional | answered allowed
+  h_udio_partly_ytm_apple_deezer #2 | deezer | verdict | proposed allowed | answered allowed
+  h_udio_partly_ytm_apple_deezer #2 | deezer | monetization | proposed conditional | answered unclear
+  h_ai_audio_repair_youtube_soundcloud #3 | youtube_channel | monetization | proposed conditional | answered allowed
+  h_suno_persona_deezer_youtube #3 | youtube_channel | monetization | proposed conditional | answered allowed
+  h_udio_partly_ytm_apple_deezer #3 | deezer | verdict | proposed allowed | answered allowed
+  h_udio_partly_ytm_apple_deezer #3 | deezer | monetization | proposed conditional | answered conditional
+total cost: $0.4833
+total tokens: 516224 in / 200004 out
+total time: 560.0s
+result written to evals/results/exp/e2e/base_held.json
+manifest written to evals/results/exp/e2e/base_held.manifest/manifest.json

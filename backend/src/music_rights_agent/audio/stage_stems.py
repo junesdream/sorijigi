@@ -30,10 +30,13 @@ def stems_stage(data: bytes, settings: Settings) -> StemsStage:
         )
     try:
         from music_rights_agent.audio import stems
+        from music_rights_agent.audio.detector import pick_device
         from music_rights_agent.audio.similarity import find_similar_wave
 
         wave, rate = embed.decode_mono(io.BytesIO(data))
-        parts = stems.separate(wave[: DEMUCS_MAX_SECONDS * rate], rate)
+        parts = stems.separate(
+            wave[: DEMUCS_MAX_SECONDS * rate], rate, device=pick_device(settings.audio_device)
+        )
     except ModuleNotFoundError:  # demucs, julius, einops or torch: scripts/setup_audio.sh
         return StemsStage(
             status="unavailable",

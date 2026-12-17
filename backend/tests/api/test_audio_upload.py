@@ -58,8 +58,8 @@ def upload(client, run_id: str, data: bytes = b"audio" * 100, **kwargs):
     )
 
 
-def test_no_access_code_is_401(make_client, analysis) -> None:
-    client = make_client(headers={}, audio_mode="full")
+def test_no_session_is_401(make_client, analysis) -> None:
+    client = make_client(user=None, audio_mode="full")
 
     assert upload(client, "any").status_code == 401
     assert analysis.calls == []

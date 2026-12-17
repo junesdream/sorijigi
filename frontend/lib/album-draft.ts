@@ -3,7 +3,7 @@ import {
   type AlbumValues,
 } from "@/lib/album-values";
 import {
-  AI_TOOL_LABELS, DISTRIBUTOR_LABELS, PLAN_LABELS, PLATFORM_LABELS,
+  AI_TOOL_VALUES, DISTRIBUTOR_VALUES, PLAN_VALUES, PLATFORM_ORDER,
 } from "@/lib/labels";
 import { clearDraft, readDraft, writeDraft } from "@/lib/session-draft";
 
@@ -28,9 +28,9 @@ function toTrack(raw: unknown, id: number): AlbumTrack {
   return newTrack(id, {
     title: text(r.title, ""),
     ai,
-    tool: oneOf<AlbumTrack["tool"]>(r.tool, Object.keys(AI_TOOL_LABELS), ""),
+    tool: oneOf<AlbumTrack["tool"]>(r.tool, AI_TOOL_VALUES, ""),
     tool_other_name: text(r.tool_other_name, ""),
-    plan: oneOf<AlbumTrack["plan"]>(r.plan, Object.keys(PLAN_LABELS), ""),
+    plan: oneOf<AlbumTrack["plan"]>(r.plan, PLAN_VALUES, ""),
     voice_clone: r.voice_clone === true,
   });
 }
@@ -45,18 +45,18 @@ export function parseAlbumDraft(raw: unknown): AlbumValues | null {
   return {
     artist: text(raw.artist, e.artist),
     artist_is_ai_persona: raw.artist_is_ai_persona === true,
-    ai_tool: oneOf<AlbumValues["ai_tool"]>(raw.ai_tool, Object.keys(AI_TOOL_LABELS), e.ai_tool),
+    ai_tool: oneOf<AlbumValues["ai_tool"]>(raw.ai_tool, AI_TOOL_VALUES, e.ai_tool),
     ai_tool_other_name: text(raw.ai_tool_other_name, e.ai_tool_other_name),
     plan_at_generation: oneOf<AlbumValues["plan_at_generation"]>(
-      raw.plan_at_generation, Object.keys(PLAN_LABELS), "unknown",
+      raw.plan_at_generation, PLAN_VALUES, "unknown",
     ),
     official_download: oneOf<AlbumValues["official_download"]>(
       raw.official_download, ["yes", "no", "unknown"], "unknown",
     ),
     distributor: oneOf<AlbumValues["distributor"]>(
-      raw.distributor, Object.keys(DISTRIBUTOR_LABELS), "none",
+      raw.distributor, DISTRIBUTOR_VALUES, "none",
     ),
-    target_platforms: Object.keys(PLATFORM_LABELS).filter((p) => platforms.includes(p)) as
+    target_platforms: PLATFORM_ORDER.filter((p) => platforms.includes(p)) as
       AlbumValues["target_platforms"],
     monetize: raw.monetize === true,
     tracks: tracks.length ? tracks.map((t, i) => toTrack(t, i + 1)) : e.tracks,

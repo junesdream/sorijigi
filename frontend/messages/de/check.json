@@ -1,0 +1,23 @@
+{
+  "screen": {
+    "noReportTitle": "Noch kein Bericht",
+    "noReportBody": "Dieser Durchlauf hat noch keinen Bericht, daher gibt es keine Prüfung zum Anzeigen.",
+    "notFoundTitle": "Prüfung nicht gefunden",
+    "notFoundBody": "Dieser Bericht enthält keine solche Prüfung.",
+    "backToRun": "Zurück zum Durchlauf",
+    "position": "Prüfung {index} von {total}"
+  },
+  "nav": {
+    "label": "Prüfungen",
+    "backToReport": "Zurück zum Bericht",
+    "previous": "Vorherige Prüfung:",
+    "next": "Nächste Prüfung:"
+  },
+  "checklist": {
+    "title": "Checkliste",
+    "progress": "{done} von {total} erledigt",
+    "empty": "Keine Aufgaben für diese Prüfung.",
+    "actions": "Erforderliche Maßnahmen",
+    "conditions": "Bedingungen für Einnahmen"
+  }
+}

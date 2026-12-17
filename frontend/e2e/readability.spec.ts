@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { setupFakeApi } from "./fake-api";
+import { CORS, setupFakeApi } from "./fake-api";
 import { makeDraftReport, makeReport } from "./report-fixture";
 import { reviewCatalog } from "./review-catalog";
 import { signIn } from "./helpers";
@@ -65,7 +65,7 @@ test("catalog: a track without an AI tool says so before it is checked", async (
   // registered later, so it answers before the fake API's own catalog
   await page.route(`${API}/catalogs/cat1`, (route) =>
     route.fulfill({
-      headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" },
+      headers: CORS,
       json: {
         catalog_id: "cat1", created_at: "2026-12-05T10:00:00Z", budget_usd: 1, total_cost_usd: 0,
         cost_complete: true,
@@ -83,7 +83,6 @@ test("catalog: a track without an AI tool says so before it is checked", async (
 test("home form and report: no text under 14 px, no sideways scroll", async ({ page }) => {
   await setupFakeApi(page, makeReport("allowed"));
   await signIn(page);
-  await page.locator("#access-code").waitFor({ state: "detached" });
   await page.getByRole("button", { name: "Load example" }).click();
   await expect(page.getByRole("button", { name: "Check track" })).toBeVisible();
   expect(await smallText(page)).toEqual([]);

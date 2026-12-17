@@ -1,11 +1,14 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { getPathname, useRouter } from "@/i18n/navigation";
+import { useProblemText, type ApiProblem } from "@/lib/api-problem";
 import { forgetCatalog, recallCatalog, rememberCatalog } from "@/lib/catalog-draft";
-import { fetchCatalog, type CatalogViewData } from "@/lib/fetch-catalog";
+import { fetchCatalog, type CatalogLoadError, type CatalogViewData } from "@/lib/fetch-catalog";
 import { openRunStream, type StreamOutcome } from "@/lib/run-stream";
+import { useCatalogErrorText } from "@/lib/use-catalog-error";
 
 type Stream = ReturnType<typeof openRunStream>;
 
@@ -16,11 +19,13 @@ const SETTLE_DELAY_MS = 300;
 // running elsewhere, waiting for its review, finished or failed (open it to resume).
 const STARTABLE = new Set(["created", "interrupted"]);
 
-function failureNote(outcome: Extract<StreamOutcome, { kind: "failed" }>): string {
-  if (outcome.status === 429) {
-    return "Stopped: the catalog budget or a rate limit is used up. The remaining tracks were not started.";
-  }
-  return `Stopped: ${outcome.message}`;
+// Why the queue stopped, as data: the hook turns it into text in the language of the page.
+type QueueNote = { kind: "budget" } | { kind: "stopped"; problem: ApiProblem };
+
+function failureNote(outcome: Extract<StreamOutcome, { kind: "failed" }>): QueueNote {
+  return outcome.status === 429
+    ? { kind: "budget" }
+    : { kind: "stopped", problem: outcome.problem };
 }
 
 // State of the catalog page: the stored catalog (GET /catalogs/{id}) and a queue that streams
@@ -35,12 +40,24 @@ function failureNote(outcome: Extract<StreamOutcome, { kind: "failed" }>): strin
 // the browser (access gate), so reading it in the initial state is safe.
 export function useCatalog(initialId: string | null) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("catalog.queue");
+  const errorText = useCatalogErrorText();
+  const problemText = useProblemText();
+  // The URL of this page for a catalog, with the language prefix (/de/catalog?id=...).
+  const catalogUrl = useCallback(
+    (id?: string) => {
+      const path = getPathname({ href: "/catalog", locale });
+      return id ? `${path}?id=${id}` : path;
+    },
+    [locale],
+  );
   const [catalogId, setCatalogId] = useState(() => initialId ?? recallCatalog());
   const [view, setView] = useState<CatalogViewData | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<CatalogLoadError | null>(null);
   const [running, setRunning] = useState(false);
   const [currentRunId, setCurrentRunId] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNote] = useState<QueueNote | null>(null);
   const stream = useRef<Stream | null>(null);
   const busy = useRef(false);
   const stopRequested = useRef(false);
@@ -102,8 +119,8 @@ export function useCatalog(initialId: string | null) {
     setLoadError(null);
     setNote(null);
     setCatalogId(id);
-    window.history.replaceState(null, "", `/catalog?id=${id}`);
-  }, []);
+    window.history.replaceState(null, "", catalogUrl(id));
+  }, [catalogUrl]);
 
   const reset = useCallback(() => {
     if (busy.current) return;
@@ -112,8 +129,8 @@ export function useCatalog(initialId: string | null) {
     setView(null);
     setLoadError(null);
     setNote(null);
-    window.history.replaceState(null, "", "/catalog");
-  }, []);
+    window.history.replaceState(null, "", catalogUrl());
+  }, [catalogUrl]);
 
   const runQueue = useCallback(async () => {
     if (!catalogId || busy.current) return;
@@ -157,5 +174,20 @@ export function useCatalog(initialId: string | null) {
     if (catalogId) void refresh(catalogId);
   }, [catalogId, refresh]);
 
-  return { catalogId, view, loadError, running, currentRunId, note, open, reset, runQueue, stop, reload };
+  let noteText: string | null = null;
+  if (note?.kind === "budget") noteText = t("budget");
+  else if (note) noteText = t("stopped", { message: problemText(note.problem) });
+  return {
+    catalogId,
+    view,
+    loadError: loadError ? errorText(loadError) : null,
+    running,
+    currentRunId,
+    note: noteText,
+    open,
+    reset,
+    runQueue,
+    stop,
+    reload,
+  };
 }

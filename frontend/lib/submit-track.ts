@@ -1,10 +1,12 @@
 import { api } from "@/lib/api";
+import type { components } from "@/lib/api-types";
+import { problemFromStatus, UNREACHABLE, type ApiProblem } from "@/lib/api-problem";
 import { FIELD_NAMES, toRequest, type FormValues, type TrackInput } from "@/lib/track-form-values";
 
 export type SubmitResult =
   | { kind: "created"; runId: string }
   | { kind: "invalid"; fieldErrors: Partial<Record<keyof FormValues, string>>; otherErrors: string[] }
-  | { kind: "error"; message: string };
+  | { kind: "error"; problem: ApiProblem };
 
 type ValidationItem = { loc: (string | number)[]; msg: string };
 
@@ -21,26 +23,23 @@ function mapValidation(items: ValidationItem[]) {
   return { kind: "invalid", fieldErrors, otherErrors } as const;
 }
 
-export async function submitTrack(values: FormValues): Promise<SubmitResult> {
+// `language`: the language of the page; the report's own words come back in it.
+export async function submitTrack(
+  values: FormValues, language: components["schemas"]["Language"],
+): Promise<SubmitResult> {
   try {
     const { data, error, response } = await api.POST("/runs", {
       // The generated type is the full TrackInput; toRequest leaves an unchosen ai_tool out
       // on purpose, so the backend (the single source of validation) reports it.
-      body: toRequest(values) as TrackInput,
+      body: { ...toRequest(values), language } as TrackInput,
     });
     if (data) return { kind: "created", runId: data.run_id };
     if (response.status === 422) {
       const items = (error as unknown as { detail?: ValidationItem[] }).detail ?? [];
       return mapValidation(items);
     }
-    if (response.status === 429) {
-      return { kind: "error", message: (error as unknown as { detail: string }).detail };
-    }
-    if (response.status === 401) {
-      return { kind: "error", message: "The access code was rejected." };
-    }
-    return { kind: "error", message: `Unexpected error (HTTP ${response.status}).` };
+    return { kind: "error", problem: problemFromStatus(response.status) };
   } catch {
-    return { kind: "error", message: "API unreachable" };
+    return { kind: "error", problem: UNREACHABLE };
   }
 }

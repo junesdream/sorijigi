@@ -1,0 +1,39 @@
+{
+  "section": {
+    "title": "Upload pack",
+    "description": "A disclosure text and a checklist for each platform you chose, written from the approved report only. Checklist items are entries of the report, copied word for word, and name the check they come from. Informational only, not legal advice.",
+    "prepare": "Prepare upload pack",
+    "preparing": "Preparing…",
+    "writing": "Writing the pack from the report… this can take a few seconds.",
+    "download": "Download .md",
+    "copyAll": "Copy all as Markdown",
+    "whatNow": "What now: use each text when you upload to that platform, and go through its checklist.",
+    "skippedTitle": "Not included",
+    "skippedItem": "{platform}: {reason}",
+    "removed": "{count, plural, one {# cited item was left out because its source is not in the report.} other {# cited items were left out because their source is not in the report.}}"
+  },
+  "card": {
+    "aiDisclosure": "AI disclosure",
+    "copyDisclosure": "Copy disclosure",
+    "checklist": "Upload checklist",
+    "copyChecklist": "Copy checklist",
+    "origin": "{check} check, {kind}",
+    "originQuote": "{check} check, {kind}: “{text}”",
+    "kind": {
+      "obligation": "required action",
+      "monetization_condition": "monetization condition",
+      "evidence": "policy quote"
+    }
+  },
+  "copy": {
+    "copied": "Copied",
+    "failed": "Copy failed",
+    "copiedStatus": "Copied to the clipboard.",
+    "failedStatus": "Copying failed."
+  },
+  "problem": {
+    "notFound": "Run not found.",
+    "refused": "The upload pack was refused.",
+    "refusedDetail": "The upload pack was refused: {detail}"
+  }
+}

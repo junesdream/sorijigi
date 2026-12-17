@@ -1,0 +1,39 @@
+{
+  "section": {
+    "title": "업로드 팩",
+    "description": "선택한 각 플랫폼용 공개 문구와 체크리스트이며, 승인된 보고서만을 바탕으로 작성됩니다. 체크리스트 항목은 보고서의 항목을 그대로 옮긴 것이며, 어느 점검에서 왔는지 표시합니다. 참고용이며 법률 자문이 아닙니다.",
+    "prepare": "업로드 팩 준비",
+    "preparing": "준비 중…",
+    "writing": "보고서를 바탕으로 팩을 작성하고 있습니다… 몇 초 걸릴 수 있습니다.",
+    "download": ".md 다운로드",
+    "copyAll": "전체를 Markdown으로 복사",
+    "whatNow": "다음 단계: 각 플랫폼에 업로드할 때 해당 문구를 사용하고 체크리스트를 하나씩 확인하세요.",
+    "skippedTitle": "포함되지 않음",
+    "skippedItem": "{platform}: {reason}",
+    "removed": "{count, plural, other {인용 항목 #개가 보고서에 출처가 없어 제외되었습니다.}}"
+  },
+  "card": {
+    "aiDisclosure": "AI 공개 문구",
+    "copyDisclosure": "공개 문구 복사",
+    "checklist": "업로드 체크리스트",
+    "copyChecklist": "체크리스트 복사",
+    "origin": "{check} 점검, {kind}",
+    "originQuote": "{check} 점검, {kind}: “{text}”",
+    "kind": {
+      "obligation": "필수 조치",
+      "monetization_condition": "수익화 조건",
+      "evidence": "정책 인용문"
+    }
+  },
+  "copy": {
+    "copied": "복사됨",
+    "failed": "복사 실패",
+    "copiedStatus": "클립보드에 복사했습니다.",
+    "failedStatus": "복사하지 못했습니다."
+  },
+  "problem": {
+    "notFound": "실행을 찾을 수 없습니다.",
+    "refused": "업로드 팩이 거부되었습니다.",
+    "refusedDetail": "업로드 팩이 거부되었습니다: {detail}"
+  }
+}

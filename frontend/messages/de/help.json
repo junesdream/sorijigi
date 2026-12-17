@@ -1,0 +1,209 @@
+{
+  "title": "Hilfe",
+  "how": {
+    "title": "So funktioniert es",
+    "steps": {
+      "describe": {
+        "title": "Beschreibe deinen Track",
+        "text": "Titel, Künstler:in, welches KI-Tool du mit welchem Tarif benutzt hast, was mit KI entstanden ist und was von dir, wo du ihn veröffentlichen willst und ob du damit Geld verdienen möchtest."
+      },
+      "check": {
+        "title": "Wir prüfen ihn",
+        "text": "Für die Lizenz des KI-Tools und für jede gewählte Plattform sucht der Agent die offiziellen Regeln heraus (gespeicherte Kopien, jeweils mit Datum) und antwortet: Darfst du das veröffentlichen, und darfst du damit Geld verdienen? Jede Antwort zitiert die Regel, auf der sie beruht."
+      },
+      "decide": {
+        "title": "Du entscheidest",
+        "text": "Lies das Ergebnis. Du kannst jede Antwort übernehmen, eine ändern (mit Begründung) oder den ganzen Bericht ablehnen. Wenn du freigibst, ist der Bericht endgültig."
+      },
+      "upload": {
+        "title": "Nutze das Upload-Paket",
+        "text": "Nach der Freigabe bekommst du für jede Plattform einen Text und eine To-do-Liste, die du beim Hochladen verwenden kannst."
+      }
+    },
+    "more": "Mehrere Tracks einer Veröffentlichung: Nutze den Katalog (das Album-Formular). Der Verlauf listet frühere Prüfungen auf. Der Richtlinien-Beobachter zeigt dir, ob die gespeicherten Regeln noch aktuell sind."
+  },
+  "results": {
+    "title": "Das Ergebnis lesen",
+    "terms": {
+      "allowed": {
+        "term": "Erlaubt",
+        "meaning": "Die Regeln, die wir gefunden haben, erlauben das."
+      },
+      "conditional": {
+        "term": "Erlaubt mit Auflagen",
+        "meaning": "Erlaubt, aber du musst etwas tun, zum Beispiel den Track als KI-erzeugt kennzeichnen."
+      },
+      "notAllowed": {
+        "term": "Nicht erlaubt",
+        "meaning": "Die Regeln, die wir gefunden haben, erlauben es nicht."
+      },
+      "unclear": {
+        "term": "Unklar",
+        "meaning": "Die Regeln sagen dazu nichts, oder die Prüfung konnte nicht abgeschlossen werden. Frag die Plattform oder deinen Distributor."
+      },
+      "monetization": {
+        "term": "Monetarisierung (Geld verdienen)",
+        "meaning": "Eine zweite Frage neben dem Ergebnis. Ein Track kann auf einer Plattform erlaubt sein und trotzdem nicht zum Geldverdienen genutzt werden dürfen, zum Beispiel wegen des Tarifs des KI-Tools."
+      },
+      "requiredActions": {
+        "term": "Erforderliche Maßnahmen",
+        "meaning": "Dinge, die du vor oder beim Hochladen tun musst."
+      },
+      "conditions": {
+        "term": "Bedingungen fürs Geldverdienen",
+        "meaning": "Dinge, die gelten müssen, solange du Geld verdienst."
+      }
+    },
+    "blocked": "Ein rotes Banner „Die Monetarisierung wird durch die Lizenz des KI-Tools blockiert“ bedeutet: Die Bedingungen des Tools selbst erlauben dir mit deinem Tarif nicht, mit diesem Track Geld zu verdienen. Die Plattform-Ergebnisse darunter ändern daran nichts."
+  },
+  "faq": {
+    "title": "Fragen",
+    "items": {
+      "legalAdvice": {
+        "question": "Ist das eine Rechtsberatung?",
+        "answer": "Nein. Es vergleicht deine Beschreibung mit veröffentlichten Regeln und zitiert sie. Regeln lassen sich unterschiedlich auslegen und ändern sich mit der Zeit; frag eine Anwältin oder einen Anwalt, wenn viel davon abhängt."
+      },
+      "audio": {
+        "question": "Prüft ihr mein Audio?",
+        "answer": "Nein. Das Ergebnis beruht auf dem, was du eintippst. Der optionale Audio-Upload zeigt nur Länge, Format und Tags der Datei und spielt sie ab; er ändert das Ergebnis nicht, und die Datei wird nicht gespeichert."
+      },
+      "account": {
+        "question": "Warum brauche ich ein Konto?",
+        "answer": "Das Konto hält deine Prüfungen und deinen Verlauf privat. Zum Registrieren brauchst du einen Einladungscode; so bleibt der Dienst bei den Menschen, für die er gedacht ist."
+      },
+      "whoSees": {
+        "question": "Wer sieht meine Prüfungen?",
+        "answer": "Nur du siehst deine Prüfungen im Verlauf. Gib nichts ein, was der Entwickler nicht lesen können soll: Der Text, den du eintippst, wird auf dem Server gespeichert und an einen KI-Dienst geschickt, um die Antworten zu erzeugen."
+      },
+      "approve": {
+        "question": "Was bewirkt „Freigeben“?",
+        "answer": "Es macht den Bericht endgültig und schaltet das Upload-Paket frei. Es bedeutet „Ich habe das gelesen“, nicht „Ich bin sicher, dass es stimmt“."
+      },
+      "override": {
+        "question": "Was bewirkt „Überschreiben“?",
+        "answer": "Es ändert die Antwort für eine Plattform auf die, die du wählst, mit deiner Begründung daneben. Nutze es nur, wenn du etwas weißt, das die Regeln nicht sagen, zum Beispiel weil dein Distributor es dir mitgeteilt hat. Die Lizenz des KI-Tools lässt sich nicht ändern."
+      },
+      "reject": {
+        "question": "Was bewirkt „Ablehnen“?",
+        "answer": "Es markiert den Bericht mit deiner Begründung als abgelehnt. Für einen abgelehnten Bericht gibt es kein Upload-Paket."
+      },
+      "unclear": {
+        "question": "Was, wenn die Antwort „Unklar“ lautet?",
+        "answer": "Das ist eine gültige Antwort: Die gespeicherten Regeln entscheiden deinen Fall nicht. Frag die Plattform oder deinen Distributor und bewahre dann ihre Antwort auf."
+      },
+      "licenseBlock": {
+        "question": "Warum blockiert die Lizenz das Geldverdienen?",
+        "answer": "Viele KI-Tools erlauben die kommerzielle Nutzung nur in bezahlten Tarifen oder nur, wenn du die Datei im Tool selbst heruntergeladen hast. Prüfe den Tarif und das Download-Feld, die du angegeben hast."
+      },
+      "uploadPack": {
+        "question": "Was ist das Upload-Paket?",
+        "answer": "Für jede gewählte Plattform: ein kurzer Text zur KI-Nutzung, den du dort einfügen kannst, wo die Plattform danach fragt, und eine Checkliste der Maßnahmen aus deinem Bericht."
+      },
+      "album": {
+        "question": "Kann ich ein ganzes Album prüfen?",
+        "answer": "Ja: Gehe zum Katalog, fülle das Album einmal aus, füge die Tracks hinzu, hake an, was mit KI entstanden ist, und lege das Album an. Die Prüfungen starten auf dem nächsten Bildschirm; jeder Track braucht trotzdem seine eigene Freigabe."
+      },
+      "rules": {
+        "question": "Woher stammen die Regeln?",
+        "answer": "Aus gespeicherten Kopien der offiziellen Seiten der Plattformen und Tools, jeweils mit Datum. Der Richtlinien-Beobachter vergleicht sie mit den Live-Seiten und sagt dir, wenn eine Änderung wichtig aussieht. Er meldet nur; er ändert die gespeicherten Regeln nicht."
+      }
+    }
+  },
+  "glossary": {
+    "title": "Glossar",
+    "entries": {
+      "aiPersona": {
+        "term": "KI-Persona",
+        "definition": "Eine Künstlerfigur, die erfunden ist und keine echte Person."
+      },
+      "allowedWithConditions": {
+        "term": "Erlaubt mit Auflagen",
+        "definition": "Erlaubt, wenn du tust, was der Bericht auflistet."
+      },
+      "approve": {
+        "term": "Freigeben",
+        "definition": "Du übernimmst den Bericht; er wird endgültig."
+      },
+      "catalog": {
+        "term": "Katalog",
+        "definition": "Mehrere Tracks, die zusammen geprüft werden (ein Album oder eine Veröffentlichung)."
+      },
+      "composition": {
+        "term": "Komposition",
+        "definition": "Die musikalische Idee: Melodie, Harmonie, Struktur."
+      },
+      "contentId": {
+        "term": "Content ID",
+        "definition": "Das System von YouTube, das hochgeladene Musik findet, die zur Musik eines Rechteinhabers passt."
+      },
+      "disclosure": {
+        "term": "Kennzeichnung (KI-Hinweis)",
+        "definition": "Der Plattform oder den Hörenden mitteilen, dass KI verwendet wurde."
+      },
+      "distributor": {
+        "term": "Distributor",
+        "definition": "Der Dienst, der deine Musik an Streaming-Plattformen liefert, zum Beispiel Amuse."
+      },
+      "draftReport": {
+        "term": "Berichtsentwurf",
+        "definition": "Der Bericht, bevor du entschieden hast."
+      },
+      "instrumental": {
+        "term": "Instrumental",
+        "definition": "Die gespielte oder produzierte Begleitmusik ohne Gesang."
+      },
+      "monetization": {
+        "term": "Monetarisierung",
+        "definition": "Mit dem Track Geld verdienen (Streams, Werbung, Lizenzierung)."
+      },
+      "officialDownload": {
+        "term": "Offizieller Download",
+        "definition": "Eine Datei, die du über den eigenen Download des KI-Tools bekommen hast, nicht über eine Bildschirmaufnahme."
+      },
+      "override": {
+        "term": "Überschreiben",
+        "definition": "Eine Antwort des Berichts ändern, mit Begründung."
+      },
+      "plan": {
+        "term": "Tarif",
+        "definition": "Deine Abo-Stufe beim KI-Tool, als du den Track gemacht hast (Free, Pro, Premier)."
+      },
+      "policySnapshot": {
+        "term": "Richtlinien-Schnappschuss",
+        "definition": "Eine datierte, gespeicherte Kopie einer offiziellen Regelseite."
+      },
+      "policyWatcher": {
+        "term": "Richtlinien-Beobachter",
+        "definition": "Die Seite, die prüft, ob die gespeicherten Kopien noch aktuell sind."
+      },
+      "remix": {
+        "term": "Remix",
+        "definition": "Ein Track, der aus dem Track einer anderen Person gemacht wurde."
+      },
+      "requiredAction": {
+        "term": "Erforderliche Maßnahme",
+        "definition": "Etwas, das du vor oder beim Hochladen tun musst."
+      },
+      "run": {
+        "term": "Durchlauf",
+        "definition": "Eine Prüfung eines Tracks."
+      },
+      "unclear": {
+        "term": "Unklar",
+        "definition": "Die Regeln entscheiden den Fall nicht."
+      },
+      "uploadPack": {
+        "term": "Upload-Paket",
+        "definition": "Texte und eine Checkliste für jede Plattform, erstellt aus deinem freigegebenen Bericht."
+      },
+      "voiceClone": {
+        "term": "Stimmklon",
+        "definition": "Eine KI-Stimme, die wie eine echte Person klingen soll."
+      },
+      "ypp": {
+        "term": "YPP (YouTube-Partnerprogramm)",
+        "definition": "Das YouTube-Programm, mit dem Kanäle Geld verdienen können."
+      }
+    }
+  }
+}

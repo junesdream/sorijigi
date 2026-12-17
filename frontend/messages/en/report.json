@@ -1,0 +1,70 @@
+{
+  "view": {
+    "finalReport": "Final report",
+    "draftReport": "Draft report",
+    "basis": "Based on your description – the audio itself is not analysed.",
+    "rejectedByReviewer": "Rejected by reviewer",
+    "reviewedByHuman": "Reviewed by a human",
+    "reviewedAt": "Reviewed {time}",
+    "reasonLine": "Reason: {text}",
+    "commentLine": "Comment: {text}",
+    "snapshotsUsed": "Policy snapshots used: {list}"
+  },
+  "print": {"button": "Print / Save as PDF"},
+  "card": {
+    "conditionsTitle": "Conditions for earning money",
+    "actionsTitle": "Required actions",
+    "overridden": "Overridden by reviewer",
+    "overrideNote": "Model verdict: {original} → reviewer verdict: {verdict}",
+    "overrideReason": "— reason: {note}",
+    "verdictAdjusted": "The model first answered “{verdict}”. The verdict was adjusted automatically because required actions are listed.",
+    "monetization": "Monetization:",
+    "planMonetize": "(you plan to monetize)",
+    "noPlanMonetize": "(you do not plan to monetize)",
+    "monetizationAdjusted": "The model first answered “{value}”. The result was adjusted automatically (see the note above).",
+    "sources": "Sources ({count})",
+    "noQuote": "No quote from a policy supports this result."
+  },
+  "evidence": {"snapshot": "snapshot {date}"},
+  "licenseBanner": {
+    "title": "Monetization is blocked by the AI tool license",
+    "body": "The license does not allow earning money with this track, so the platform results below do not change that.",
+    "whatNow": "What now: check the tool's plan and terms, use another tool, or release without earning money.",
+    "readWhy": "Read why"
+  },
+  "licenseReason": {
+    "monetization": "Monetization: {value}",
+    "fallback": "The license does not allow earning money with this track.",
+    "plan": "You plan to monetize this track.",
+    "noPlan": "You do not plan to monetize this track."
+  },
+  "monetizationIcon": {
+    "label": "Monetization: {value}",
+    "blockedByLicense": "Blocked by license"
+  },
+  "glance": {
+    "title": "Result at a glance",
+    "unclearWhatNow": "Unclear means the rules do not say. What now: ask the platform or your distributor.",
+    "noAction": "No required action",
+    "tileAria": "{check}: {verdict}. Open the check",
+    "tileAriaBlocked": "{check}: {verdict}. Blocked by license. Open the check"
+  },
+  "charts": {
+    "showTable": "Show as table",
+    "check": "Check",
+    "na": "n/a",
+    "actions": "Required actions",
+    "conditions": "Conditions for earning money",
+    "todoTitle": "To-dos per check",
+    "todoDescription": "Required actions plus conditions for earning money.",
+    "todoAria": "Stacked bar chart of to-dos per check; the table has the numbers.",
+    "timeTitle": "Time per check",
+    "timeSeries": "Time",
+    "timeDescription": "Seconds the model took.",
+    "timeAria": "Bar chart of the time per check; the table has the numbers.",
+    "costTitle": "Cost per check",
+    "costSeries": "Cost",
+    "costDescription": "Model cost in US dollars.",
+    "costAria": "Bar chart of the cost per check; the table has the numbers."
+  }
+}

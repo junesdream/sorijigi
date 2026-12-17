@@ -1,0 +1,27 @@
+{
+  "intro": "Prüfe, ob du einen mit KI-Tools erstellten Titel veröffentlichen und damit Geld verdienen darfst – auf Grundlage der offiziellen Regeln des Tools und der Plattformen.",
+  "modes": {
+    "label": "Prüfung starten",
+    "track": {
+      "title": "Einen Titel prüfen",
+      "description": "Beschreibe einen einzelnen Titel und erhalte eine Antwort für das KI-Tool und für jede Plattform.",
+      "cta": "Zum Formular ↓"
+    },
+    "album": {
+      "title": "Ein ganzes Album prüfen",
+      "description": "Trage einmal ein, was die Titel gemeinsam haben, füge die Titel hinzu und prüfe sie zusammen.",
+      "cta": "Albumformular öffnen →"
+    }
+  },
+  "steps": {
+    "label": "So funktioniert es",
+    "describe": "Beschreibe deinen Titel",
+    "check": "Wir prüfen die Lizenz des KI-Tools und jede Plattform",
+    "read": "Du liest das Ergebnis und entscheidest",
+    "pack": "Hol dir dein Upload-Paket",
+    "newHere": "Neu hier? <help>Lies die Hilfeseite</help>"
+  },
+  "apiStatus": {
+    "unreachable": "Der Dienst ist gerade nicht erreichbar. Versuche es gleich noch einmal."
+  }
+}

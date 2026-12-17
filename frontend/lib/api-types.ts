@@ -13,9 +13,8 @@ export interface paths {
         };
         /**
          * List Run History
-         * @description The run history, newest first: title, artist, status, a verdict per check and the cost.
-         *
-         *     Everyone with the shared access code sees every run (docs/design/security.md).
+         * @description The signed-in user's run history, newest first: title, artist, status, a verdict per
+         *     check and the cost. Nobody sees the runs of somebody else.
          */
         get: operations["list_run_history_runs_get"];
         put?: never;
@@ -166,26 +165,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/check": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Check Access Code
-         * @description 200 when the X-Access-Code header is right (or auth is disabled); 401 otherwise.
-         */
-        get: operations["check_access_code_auth_check_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/catalogs": {
         parameters: {
             query?: never;
@@ -302,6 +281,82 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register
+         * @description Create an account. `invite_code` is the service's ACCESS_CODE; the account can log in
+         *     right away (POST /auth/login).
+         */
+        post: operations["register_auth_register_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Me
+         * @description The signed-in user (401 without a session). The frontend asks this to know whether to
+         *     show the login.
+         */
+        get: operations["me_auth_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Auth:Cookie.Login */
+        post: operations["auth_cookie_login_auth_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Auth:Cookie.Logout */
+        post: operations["auth_cookie_logout_auth_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -323,14 +378,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** AccessCheck */
-        AccessCheck: {
-            /**
-             * Ok
-             * @default true
-             */
-            ok: boolean;
-        };
         /**
          * AcoustidStage
          * @description A: is this a released recording? Non-commercial service (AUDIO_NONCOMMERCIAL).
@@ -489,6 +536,30 @@ export interface components {
             artist?: string | null;
             /** Album */
             album?: string | null;
+        };
+        /** Body_auth_cookie_login_auth_login_post */
+        Body_auth_cookie_login_auth_login_post: {
+            /** Grant Type */
+            grant_type?: string | null;
+            /** Username */
+            username: string;
+            /**
+             * Password
+             * Format: password
+             */
+            password: string;
+            /**
+             * Scope
+             * @default
+             */
+            scope: string;
+            /** Client Id */
+            client_id?: string | null;
+            /**
+             * Client Secret
+             * Format: password
+             */
+            client_secret?: string | null;
         };
         /** CatalogCreated */
         CatalogCreated: {
@@ -796,6 +867,13 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** ErrorModel */
+        ErrorModel: {
+            /** Detail */
+            detail: string | {
+                [key: string]: string;
+            };
+        };
         /**
          * Evidence
          * @description One verified quote, with the snapshot it comes from (taken from the index metadata).
@@ -902,6 +980,14 @@ export interface components {
             /** Query Seconds */
             query_seconds?: number | null;
         };
+        /**
+         * Language
+         * @description Language of the report's own words (reasoning, notes, required actions) and the upload
+         *     pack. Policy quotes are never translated: they stay in the original language of the policy.
+         *     Evals use the default, English.
+         * @enum {string}
+         */
+        Language: "en" | "de" | "ko";
         /** NodeFinished */
         NodeFinished: {
             /** Node */
@@ -1092,6 +1178,21 @@ export interface components {
             license: "CC0 1.0" | "Public Domain Mark 1.0" | "CC-BY 1.0" | "CC-BY 2.0" | "CC-BY 2.5" | "CC-BY 3.0" | "CC-BY 4.0";
             /** Url */
             url: string;
+        };
+        /**
+         * RegisterRequest
+         * @description Sign-up: the address, a password and the invite code (the service's ACCESS_CODE).
+         */
+        RegisterRequest: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Password */
+            password: string;
+            /** Invite Code */
+            invite_code: string;
         };
         /**
          * ReleasedHint
@@ -1550,6 +1651,11 @@ export interface components {
              * @default
              */
             notes: string;
+            /**
+             * @description Language of the report's notes and explanations (en, de or ko). Quotes from the policies stay in their original language.
+             * @default en
+             */
+            language: components["schemas"]["Language"];
         };
         /** UploadPack */
         UploadPack: {
@@ -1581,6 +1687,21 @@ export interface components {
              * @constant
              */
             disclaimer: "Not legal advice.";
+        };
+        /**
+         * UserRead
+         * @description The signed-in user: what the frontend shows and nothing it could misuse.
+         */
+        UserRead: {
+            /** Id */
+            id: string;
+            /** Email */
+            email: string;
+            /**
+             * Is Demo
+             * @default false
+             */
+            is_demo: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -1641,8 +1762,17 @@ export interface operations {
                     "application/json": components["schemas"]["RunList"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1692,8 +1822,17 @@ export interface operations {
                     "application/json": components["schemas"]["RunCreated"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1708,7 +1847,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Too many runs from this IP, or the daily budget is used up. */
+            /** @description Too many requests from this user, or the user's or the service's daily budget is used up. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -1746,8 +1885,17 @@ export interface operations {
                     "application/json": components["schemas"]["AudioSimilarity"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1800,7 +1948,7 @@ export interface operations {
                     "application/json": components["schemas"]["AudioError"];
                 };
             };
-            /** @description Too many runs from this IP, or the daily budget is used up. */
+            /** @description Too many requests from this user, or the user's or the service's daily budget is used up. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -1849,8 +1997,17 @@ export interface operations {
                     "application/json": components["schemas"]["AudioFileInfo"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1903,7 +2060,7 @@ export interface operations {
                     "application/json": components["schemas"]["AudioError"];
                 };
             };
-            /** @description Too many runs from this IP, or the daily budget is used up. */
+            /** @description Too many requests from this user, or the user's or the service's daily budget is used up. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -1941,8 +2098,17 @@ export interface operations {
                     "application/json": components["schemas"]["AudioJob"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1995,7 +2161,7 @@ export interface operations {
                     "application/json": components["schemas"]["AudioError"];
                 };
             };
-            /** @description Too many runs from this IP, or the daily budget is used up. */
+            /** @description Too many requests from this user, or the user's or the service's daily budget is used up. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2038,8 +2204,17 @@ export interface operations {
                     "application/json": components["schemas"]["AudioJob"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2096,7 +2271,7 @@ export interface operations {
                     "application/json": components["schemas"]["RunView"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2105,7 +2280,16 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Unknown run_id. */
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run_id, or a run of another user. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -2158,7 +2342,7 @@ export interface operations {
                     "application/json": components["schemas"]["Report"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2167,7 +2351,16 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Unknown run_id. */
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run_id, or a run of another user. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -2223,7 +2416,7 @@ export interface operations {
                     "application/json": components["schemas"]["UploadPack"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2232,7 +2425,16 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Unknown run_id. */
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run_id, or a run of another user. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -2259,7 +2461,7 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
-            /** @description Too many requests from this IP, or the daily budget is used up. */
+            /** @description Too many requests from this IP, or a daily budget is used up. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2299,7 +2501,7 @@ export interface operations {
                     "text/event-stream": components["schemas"]["RunStreamEvents"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2308,7 +2510,16 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Unknown run_id. */
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown run_id, or a run of another user. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -2335,45 +2546,7 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
-            /** @description Too many requests from this IP, or the run's catalog has used up its budget. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorDetail"];
-                };
-            };
-        };
-    };
-    check_access_code_auth_check_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccessCheck"];
-                };
-            };
-            /** @description Missing or wrong X-Access-Code header. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorDetail"];
-                };
-            };
-            /** @description Too many requests from this IP. */
+            /** @description Too many requests from this user, or the run's catalog has used up its budget. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2386,7 +2559,9 @@ export interface operations {
     };
     post_catalog_catalogs_post: {
         parameters: {
-            query?: never;
+            query?: {
+                language?: components["schemas"]["Language"];
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2409,8 +2584,17 @@ export interface operations {
                     "application/json": components["schemas"]["CatalogCreated"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2436,7 +2620,7 @@ export interface operations {
                     "application/json": components["schemas"]["CatalogRejected"];
                 };
             };
-            /** @description Too many runs from this IP, or the daily budget is used up. */
+            /** @description Too many requests from this user, or the user's or the service's daily budget is used up. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2467,7 +2651,7 @@ export interface operations {
                     "application/json": components["schemas"]["CatalogView"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2476,7 +2660,16 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Unknown catalog_id. */
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Unknown catalog_id, or a catalog of another user. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -2523,8 +2716,17 @@ export interface operations {
                     "application/json": components["schemas"]["PolicyCheck"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2541,7 +2743,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Too many requests from this IP, or the daily budget is used up. */
+            /** @description Too many requests from this user, or the daily budget is used up. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2570,8 +2772,17 @@ export interface operations {
                     "application/json": components["schemas"]["PolicyCheck"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2619,8 +2830,17 @@ export interface operations {
                     "application/json": components["schemas"]["PolicyCheck"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2681,8 +2901,17 @@ export interface operations {
                     "application/json": components["schemas"]["PolicyCheck"];
                 };
             };
-            /** @description Missing or wrong X-Access-Code header. */
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2714,6 +2943,230 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Too many requests from this IP. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    register_auth_register_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserRead"];
+                };
+            };
+            /** @description An account with this address exists (`REGISTER_USER_ALREADY_EXISTS`). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Wrong invite code (`INVALID_INVITE_CODE`). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request body does not match the schema. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many sign-ups or logins from this IP. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    me_auth_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserRead"];
+                };
+            };
+            /** @description Not signed in: no session cookie, or it expired (POST /auth/login). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Too many requests from this IP. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    auth_cookie_login_auth_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/x-www-form-urlencoded": components["schemas"]["Body_auth_cookie_login_auth_login_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorModel"];
+                };
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too many requests from this IP. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
+            };
+        };
+    };
+    auth_cookie_logout_auth_logout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing token or inactive user. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request comes from an origin that is not in CORS_ORIGINS. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorDetail"];
+                };
             };
             /** @description Too many requests from this IP. */
             429: {

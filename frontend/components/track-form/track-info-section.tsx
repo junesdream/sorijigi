@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 
 import { CheckboxField } from "@/components/track-form/checkbox-field";
@@ -27,12 +28,13 @@ function TextField({
 }
 
 export function TrackInfoSection() {
+  const t = useTranslations("trackForm.info");
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-medium">Track</h2>
-      <TextField name="title" label="Title" maxLength={TRACK_LIMITS.titleMax} />
-      <TextField name="artist" label="Artist" maxLength={TRACK_LIMITS.artistMax} />
-      <CheckboxField name="is_remix" label="This track is a remix" />
+      <h2 className="text-lg font-medium">{t("heading")}</h2>
+      <TextField name="title" label={t("title")} maxLength={TRACK_LIMITS.titleMax} />
+      <TextField name="artist" label={t("artist")} maxLength={TRACK_LIMITS.artistMax} />
+      <CheckboxField name="is_remix" label={t("remix")} />
     </section>
   );
 }

@@ -1,0 +1,209 @@
+{
+  "title": "Help",
+  "how": {
+    "title": "How it works",
+    "steps": {
+      "describe": {
+        "title": "Describe your track",
+        "text": "Title, artist, which AI tool you used and on which plan, what was made with AI and what by you, where you want to release it, and whether you want to earn money."
+      },
+      "check": {
+        "title": "We check it",
+        "text": "For the AI tool's license and for each platform you chose, the agent looks up the official rules (saved copies, each with a date) and answers: may you release this, and may you earn money with it? Every answer quotes the rule it is based on."
+      },
+      "decide": {
+        "title": "You decide",
+        "text": "Read the result. You can accept each answer, change one (with a reason), or reject the whole report. When you approve, the report is final."
+      },
+      "upload": {
+        "title": "Use the upload pack",
+        "text": "After you approve, you can get a text and a to-do list for each platform to use when you upload."
+      }
+    },
+    "more": "Several tracks of one release: use Catalog (the album form). History lists earlier checks. The Policy watcher tells you whether the saved rules are still the current ones."
+  },
+  "results": {
+    "title": "Reading the result",
+    "terms": {
+      "allowed": {
+        "term": "Allowed",
+        "meaning": "The rules we found allow this."
+      },
+      "conditional": {
+        "term": "Allowed with conditions",
+        "meaning": "Allowed, but you must do something, for example label the track as AI-made."
+      },
+      "notAllowed": {
+        "term": "Not allowed",
+        "meaning": "The rules we found do not allow it."
+      },
+      "unclear": {
+        "term": "Unclear",
+        "meaning": "The rules do not say, or the check could not finish. Ask the platform or your distributor."
+      },
+      "monetization": {
+        "term": "Monetization (earning money)",
+        "meaning": "A second question next to the verdict. A track can be allowed on a platform and still not allowed to earn money, for example because of the AI tool's plan."
+      },
+      "requiredActions": {
+        "term": "Required actions",
+        "meaning": "Things to do before or when you upload."
+      },
+      "conditions": {
+        "term": "Conditions for earning money",
+        "meaning": "Things that must stay true while you earn money."
+      }
+    },
+    "blocked": "A red banner \"Monetization is blocked by the AI tool license\" means: the tool's own terms do not let you earn money with this track on your plan. The platform results below do not change that."
+  },
+  "faq": {
+    "title": "Questions",
+    "items": {
+      "legalAdvice": {
+        "question": "Is this legal advice?",
+        "answer": "No. It compares your description with published rules and quotes them. Rules can be read in different ways and change over time; ask a lawyer if a lot depends on it."
+      },
+      "audio": {
+        "question": "Do you check my audio?",
+        "answer": "No. The result is based on what you type. The optional audio upload only shows the file's length, format and tags and plays it back; it does not change the result, and the file is not saved."
+      },
+      "account": {
+        "question": "Why do I need an account?",
+        "answer": "The account keeps your checks and your history private. Signing up needs an invite code, which keeps the service to the people it is meant for."
+      },
+      "whoSees": {
+        "question": "Who sees my checks?",
+        "answer": "Only you can see your checks in History. Do not enter anything you do not want the developer to be able to read: the text you type is stored on the server and sent to an AI service to produce the answers."
+      },
+      "approve": {
+        "question": "What does \"Approve\" do?",
+        "answer": "It makes the report final and unlocks the upload pack. It means \"I have read this\", not \"I am sure it is right\"."
+      },
+      "override": {
+        "question": "What does \"Override\" do?",
+        "answer": "It changes one platform's answer to the one you choose, with your reason written next to it. Use it only if you know something the rules do not say, for example your distributor told you. The AI tool's license cannot be changed."
+      },
+      "reject": {
+        "question": "What does \"Reject\" do?",
+        "answer": "It marks the report as rejected, with your reason. There is no upload pack for a rejected report."
+      },
+      "unclear": {
+        "question": "What if the answer is \"Unclear\"?",
+        "answer": "It is a valid answer: the saved rules do not decide your case. Ask the platform or your distributor, then keep their answer."
+      },
+      "licenseBlock": {
+        "question": "Why does the license block earning money?",
+        "answer": "Many AI tools allow commercial use only on paid plans, or only if you downloaded the file from the tool itself. Check the plan and the download field you entered."
+      },
+      "uploadPack": {
+        "question": "What is the upload pack?",
+        "answer": "For each platform you chose: a short text about the AI use that you can paste where the platform asks, and a checklist of the actions from your report."
+      },
+      "album": {
+        "question": "Can I check a whole album?",
+        "answer": "Yes: Catalog, fill in the album once, add the tracks, tick what was made with AI, and create the album. The checks start on the next screen; each track still needs its own approval."
+      },
+      "rules": {
+        "question": "Where do the rules come from?",
+        "answer": "From saved copies of the official pages of the platforms and tools, each with a date. The Policy watcher compares them with the live pages and tells you when a change looks important. It only reports; it does not change the saved rules."
+      }
+    }
+  },
+  "glossary": {
+    "title": "Glossary",
+    "entries": {
+      "aiPersona": {
+        "term": "AI persona",
+        "definition": "An artist that is a made-up character, not a real person."
+      },
+      "allowedWithConditions": {
+        "term": "Allowed with conditions",
+        "definition": "Allowed if you do what the report lists."
+      },
+      "approve": {
+        "term": "Approve",
+        "definition": "You accept the report; it becomes final."
+      },
+      "catalog": {
+        "term": "Catalog",
+        "definition": "Several tracks checked together (an album or release)."
+      },
+      "composition": {
+        "term": "Composition",
+        "definition": "The musical idea: melody, harmony, structure."
+      },
+      "contentId": {
+        "term": "Content ID",
+        "definition": "YouTube's system that finds uploaded music that matches a rights holder's music."
+      },
+      "disclosure": {
+        "term": "Disclosure (AI label)",
+        "definition": "Telling the platform or listeners that AI was used."
+      },
+      "distributor": {
+        "term": "Distributor",
+        "definition": "The service that delivers your music to streaming platforms, for example Amuse."
+      },
+      "draftReport": {
+        "term": "Draft report",
+        "definition": "The report before you decided."
+      },
+      "instrumental": {
+        "term": "Instrumental",
+        "definition": "The played or produced backing music without vocals."
+      },
+      "monetization": {
+        "term": "Monetization",
+        "definition": "Earning money with the track (streams, ads, licensing)."
+      },
+      "officialDownload": {
+        "term": "Official download",
+        "definition": "A file you got through the AI tool's own download, not a screen recording."
+      },
+      "override": {
+        "term": "Override",
+        "definition": "Change one answer of the report, with a reason."
+      },
+      "plan": {
+        "term": "Plan",
+        "definition": "Your subscription level at the AI tool when you made the track (Free, Pro, Premier)."
+      },
+      "policySnapshot": {
+        "term": "Policy snapshot",
+        "definition": "A dated saved copy of an official rules page."
+      },
+      "policyWatcher": {
+        "term": "Policy watcher",
+        "definition": "The page that checks whether the saved copies are still current."
+      },
+      "remix": {
+        "term": "Remix",
+        "definition": "A track made from someone else's track."
+      },
+      "requiredAction": {
+        "term": "Required action",
+        "definition": "Something you must do before or when you upload."
+      },
+      "run": {
+        "term": "Run",
+        "definition": "One check of one track."
+      },
+      "unclear": {
+        "term": "Unclear",
+        "definition": "The rules do not decide the case."
+      },
+      "uploadPack": {
+        "term": "Upload pack",
+        "definition": "Texts and a checklist for each platform, made from your approved report."
+      },
+      "voiceClone": {
+        "term": "Voice clone",
+        "definition": "An AI voice made to sound like a real person."
+      },
+      "ypp": {
+        "term": "YPP (YouTube Partner Program)",
+        "definition": "The YouTube program that lets channels earn money."
+      }
+    }
+  }
+}

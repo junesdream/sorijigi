@@ -27,7 +27,7 @@ final. Run locally, it can also compare the sound of a track with reference song
 embeddings.
 </p>
 
-- **Live:** https://sorijigi.vercel.app (the access code is available on request)
+- **Live:** https://sorijigi.vercel.app (sign-up needs an invite code, available on request)
 - **Showcase:** https://showcase.turingcollege.com/project/0e4c2b21-e9cf-4ba7-ace0-ba0cd50a6358
 - **Case 5 – agent harness:** the check graph is a harness around the model: checkpoints and
   resume, execution limits, human approval, traces; measured against a simple loop.
@@ -82,7 +82,7 @@ _Screenshots use example data from a fake API, not real model output._
 ```mermaid
 flowchart LR
     U[Browser] --> V[Next.js on Vercel]
-    V -->|"HTTPS, SSE, X-Access-Code"| A[FastAPI on Railway]
+    V -->|"HTTPS, SSE, session cookie"| A[FastAPI on Railway]
     A --> G
 
     subgraph G[LangGraph workflow]
@@ -128,7 +128,7 @@ Needs Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 22 and an OpenRout
 # Backend (http://localhost:8000, Swagger at /docs)
 cd backend
 uv sync
-cp .env.example .env        # set OPENROUTER_API_KEY and ACCESS_CODE (12+ chars; or AUTH_DISABLED=true)
+cp .env.example .env        # set OPENROUTER_API_KEY, ACCESS_CODE (the invite code, 12+ chars) and AUTH_SECRET (32+ chars); or AUTH_DISABLED=true
 uv run python -m music_rights_agent.rag.ingest      # builds the policy index (skips if current)
 uv run uvicorn music_rights_agent.api.main:app --reload
 
@@ -153,7 +153,7 @@ Audio embeddings (local): `uv sync --extra audio` and `AUDIO_MODE=full` in `.env
 |---|---|
 | [docs/decisions.md](docs/decisions.md) | The decision log: what, why, alternative and what was learned, one step each |
 | [docs/design/architecture.md](docs/design/architecture.md) | Components, graph nodes, state and resume, API endpoints, key design choices |
-| [docs/design/security.md](docs/design/security.md) | PII masking, access code, rate limit, budget, audio upload, prompt injection |
+| [docs/design/security.md](docs/design/security.md) | PII masking, login, invite code, rate limit, budget, audio upload, prompt injection |
 | [docs/design/deployment.md](docs/design/deployment.md) | Railway and Vercel setup, CORS, release, rollback, failure cases |
 | [docs/design/catalog.md](docs/design/catalog.md), [upload_pack.md](docs/design/upload_pack.md), [policy_watch.md](docs/design/policy_watch.md) | Catalog mode, upload pack, policy watcher |
 | [docs/design/observability.md](docs/design/observability.md) | What is recorded where (LangSmith, usage, logs), debugging a run |

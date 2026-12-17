@@ -1,0 +1,123 @@
+{
+  "manifest_version": 1,
+  "run_id": "20261216T122855-base-retrieval",
+  "started_at": "2026-12-16T12:28:46.961351Z",
+  "finished_at": "2026-12-16T12:28:55.088772Z",
+  "plan": {
+    "path": "docs/evaluation/retrieval_experiment_plan.md",
+    "sha256": "1792761f5bcd91a11022c7f40b064341a727961672bdaa628382de8d46bc40e5"
+  },
+  "stage": "retrieval",
+  "variant": "base",
+  "baseline_run_id": null,
+  "note": "pilot, 10 questions of v2",
+  "code": {
+    "commit": "79374eed678b2b3b92f7172d1e23dcb01b359e0a",
+    "branch": "feat/retrieval-experiment",
+    "dirty": true,
+    "diff_sha256": null,
+    "uv_lock_sha256": "05204996e2dc5d5b1008499c86b6922e5fa6c5f83a3eb59e03079f49289a1578",
+    "python": "3.12.7",
+    "packages": {
+      "chromadb": "1.5.9",
+      "langchain": "1.5.2",
+      "langchain-core": "1.9.4",
+      "langchain-chroma": "1.2.0",
+      "langchain-openai": "1.8.5",
+      "langchain-text-splitters": "1.2.0",
+      "langgraph": "1.2.24",
+      "pydantic": "2.14.4",
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "langchain-experimental": "0.4.2",
+      "langchain-anthropic": "1.9.1",
+      "ragas": "0.4.4"
+    }
+  },
+  "datasets": [
+    {
+      "id": "v2",
+      "path": "backend/evals/retrieval_cases_v2.json",
+      "sha256": "a5bab9d140c280d9fd76595d81956a3756bf5964acde24e130e32d10e9b2bc0f",
+      "n": 10,
+      "label_status": null,
+      "frozen": null
+    }
+  ],
+  "index": {
+    "collection": "policies",
+    "chunking": "section",
+    "chunker": "",
+    "embedding_model": "openai/text-embedding-3-small",
+    "distance": "cosine",
+    "corpus_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "stored_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "chunk_count": 93,
+    "chunk_stats": {
+      "count": 93,
+      "chars_min": 125,
+      "chars_median": 598,
+      "chars_p90": 1927,
+      "chars_max": 3276,
+      "boundary_share": 0.0,
+      "sections_total": 93,
+      "sections_with_main_chunk": 93
+    },
+    "build_seconds": null
+  },
+  "retrieval": {
+    "modes": [
+      "filtered",
+      "unfiltered"
+    ],
+    "candidate_depth": 20,
+    "k_single_source": 4,
+    "k_per_source": 2,
+    "retrieval_mode": "agent",
+    "rerank": "off",
+    "rewrite": "off"
+  },
+  "reranker": null,
+  "rewriter": null,
+  "agent": null,
+  "judge": null,
+  "env": {
+    "os": "macOS-14.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "ram_gb": 8.0,
+    "idle_machine": null
+  },
+  "timing": {
+    "wall_seconds": 7.93,
+    "stages": {
+      "search": {
+        "n": 20,
+        "p50_ms": 388.77,
+        "p95_ms": 502.67
+      }
+    },
+    "per_check_seconds": null
+  },
+  "cost": {
+    "total_usd": 0.0,
+    "nodes_without_cost": 0,
+    "tokens_in": null,
+    "tokens_out": null,
+    "local_cpu_seconds": null,
+    "peak_rss_mb": 200.3,
+    "note": "query embeddings are not included (a few cents at most)"
+  },
+  "outcome": {
+    "files": [
+      {
+        "path": "backend/evals/results/pilot/base/retrieval_rows.csv",
+        "sha256": "a0c5ce0afd2524314c27c65287d4da8b911bc071e2557751246a509f6ec53a66"
+      }
+    ],
+    "errors": 0,
+    "timeouts": 0,
+    "stopped_checks": 0
+  },
+  "decision": null
+}

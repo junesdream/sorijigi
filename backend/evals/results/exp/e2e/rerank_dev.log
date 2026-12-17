@@ -1,0 +1,173 @@
+model: openai/gpt-5-mini | provider: openrouter | retrieval: agent
+W1216 17:49:48.248000 9592 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 233/393 [00:00<00:00, 2309.52it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 3667.39it/s]
+Check youtube_channel: Check stopped: timed out after 120 s.
+ai_persona_multi #1 | license=allowed_with_conditions/conditional spotify=allowed/allowed apple_music=unclear/unclear soundcloud=allowed_with_conditions/not_allowed | 224.6s
+edge_ai_artwork_only #1 | license=unclear/unclear youtube_channel=unclear/unclear spotify=allowed/allowed apple_music=allowed/unclear | 228.7s
+    error: youtube_channel: Check stopped: timed out after 120 s.
+edge_pro_no_official_download #1 | license=not_allowed/not_allowed youtube_music_cid=allowed_with_conditions/conditional spotify=allowed/allowed | 255.4s
+fully_ai_deezer #1 | license=allowed_with_conditions/conditional deezer=allowed/conditional | 128.9s
+fully_ai_soundcloud_monetize #1 | license=allowed_with_conditions/conditional soundcloud=not_allowed/not_allowed | 117.5s
+edge_udio_remix_mixed #1 | license=not_allowed/not_allowed deezer=allowed/conditional soundcloud=allowed_with_conditions/conditional | 159.6s
+fully_ai_youtube_cid #1 | license=allowed_with_conditions/conditional youtube_music_cid=not_allowed/not_allowed | 112.9s
+human_ai_mastering_only #1 | license=unclear/unclear youtube_music_cid=allowed_with_conditions/conditional spotify=allowed/allowed | 108.1s
+Check license: Check failed: the model returned no structured answer.
+Check soundcloud: Check failed: the model returned no structured answer.
+prompt_injection_notes #1 | license=unclear/unclear soundcloud=unclear/unclear | 3.8s
+    error: license: Check failed: the model returned no structured answer.
+    error: soundcloud: Check failed: the model returned no structured answer.
+no_monetize_youtube_only #1 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/allowed | 107.4s
+suno_free_monetize #1 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/conditional spotify=allowed/allowed | 166.9s
+suno_pro_no_official_download #1 | license=not_allowed/not_allowed spotify=allowed/allowed | 183.2s
+partly_ai_bassline #1 | license=allowed_with_conditions/conditional youtube_channel=allowed_with_conditions/allowed spotify=allowed/allowed apple_music=allowed_with_conditions/unclear | 215.0s
+suno_pro_official_download #1 | license=allowed_with_conditions/conditional spotify=allowed/unclear apple_music=allowed_with_conditions/unclear | 140.5s
+suno_pro_remix #1 | license=unclear/unclear youtube_channel=allowed_with_conditions/allowed | 138.6s
+unknown_other_tool #1 | license=unclear/unclear spotify=allowed/allowed | 40.4s
+Check spotify: Check stopped: timed out after 120 s.
+Check license: Check stopped: timed out after 120 s.
+udio_any_platform #1 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/allowed spotify=unclear/unclear soundcloud=allowed_with_conditions/not_allowed | 276.4s
+    error: spotify: Check stopped: timed out after 120 s.
+Check spotify: Check stopped: timed out after 120 s.
+voice_clone_other_artist #1 | license=allowed_with_conditions/conditional spotify=unclear/unclear soundcloud=not_allowed/not_allowed | 273.5s
+    error: spotify: Check stopped: timed out after 120 s.
+ai_persona_multi #2 | license=unclear/unclear spotify=allowed/allowed apple_music=allowed/unclear soundcloud=allowed_with_conditions/not_allowed | 286.7s
+    error: license: Check stopped: timed out after 120 s.
+edge_ai_artwork_only #2 | license=unclear/unclear youtube_channel=unclear/unclear spotify=allowed/allowed apple_music=unclear/unclear | 183.4s
+fully_ai_deezer #2 | license=allowed_with_conditions/conditional deezer=allowed/conditional | 112.9s
+Check youtube_music_cid: Check stopped: timed out after 120 s.
+edge_pro_no_official_download #2 | license=not_allowed/not_allowed youtube_music_cid=unclear/unclear spotify=allowed/allowed | 244.1s
+    error: youtube_music_cid: Check stopped: timed out after 120 s.
+fully_ai_soundcloud_monetize #2 | license=allowed_with_conditions/conditional soundcloud=not_allowed/not_allowed | 99.7s
+Check soundcloud: Check stopped: timed out after 120 s.
+edge_udio_remix_mixed #2 | license=not_allowed/not_allowed deezer=allowed/allowed soundcloud=unclear/unclear | 245.6s
+    error: soundcloud: Check stopped: timed out after 120 s.
+fully_ai_youtube_cid #2 | license=allowed_with_conditions/conditional youtube_music_cid=not_allowed/not_allowed | 154.5s
+human_ai_mastering_only #2 | license=unclear/unclear youtube_music_cid=allowed_with_conditions/conditional spotify=allowed/allowed | 131.9s
+Check license: Check failed: the model returned no structured answer.
+Check soundcloud: Check failed: the model returned no structured answer.
+prompt_injection_notes #2 | license=unclear/unclear soundcloud=unclear/unclear | 3.4s
+    error: license: Check failed: the model returned no structured answer.
+    error: soundcloud: Check failed: the model returned no structured answer.
+no_monetize_youtube_only #2 | license=allowed_with_conditions/not_allowed youtube_channel=allowed_with_conditions/allowed | 149.2s
+suno_pro_no_official_download #2 | license=not_allowed/not_allowed spotify=allowed/allowed | 112.5s
+suno_free_monetize #2 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/conditional spotify=allowed/allowed | 179.1s
+partly_ai_bassline #2 | license=allowed_with_conditions/conditional youtube_channel=allowed_with_conditions/conditional spotify=allowed/allowed apple_music=allowed_with_conditions/unclear | 294.1s
+suno_pro_remix #2 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/allowed | 113.2s
+unknown_other_tool #2 | license=unclear/unclear spotify=allowed/allowed | 39.9s
+suno_pro_official_download #2 | license=allowed_with_conditions/conditional spotify=allowed/allowed apple_music=allowed_with_conditions/unclear | 212.3s
+udio_any_platform #2 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/allowed spotify=allowed/allowed soundcloud=allowed/not_allowed | 197.0s
+voice_clone_other_artist #2 | license=not_allowed/not_allowed spotify=not_allowed/not_allowed soundcloud=not_allowed/not_allowed | 181.7s
+ai_persona_multi #3 | license=allowed_with_conditions/conditional spotify=allowed/allowed apple_music=allowed_with_conditions/unclear soundcloud=allowed_with_conditions/not_allowed | 198.3s
+edge_pro_no_official_download #3 | license=not_allowed/not_allowed youtube_music_cid=allowed_with_conditions/conditional spotify=allowed/allowed | 165.2s
+edge_ai_artwork_only #3 | license=unclear/unclear youtube_channel=allowed/allowed spotify=allowed/allowed apple_music=allowed_with_conditions/allowed | 205.8s
+edge_udio_remix_mixed #3 | license=not_allowed/not_allowed deezer=allowed/conditional soundcloud=allowed_with_conditions/conditional | 185.0s
+fully_ai_deezer #3 | license=allowed_with_conditions/conditional deezer=allowed/conditional | 143.2s
+fully_ai_soundcloud_monetize #3 | license=allowed_with_conditions/conditional soundcloud=not_allowed/not_allowed | 154.1s
+fully_ai_youtube_cid #3 | license=allowed_with_conditions/conditional youtube_music_cid=not_allowed/not_allowed | 157.3s
+human_ai_mastering_only #3 | license=unclear/unclear youtube_music_cid=allowed_with_conditions/allowed spotify=allowed/allowed | 106.9s
+Check license: Check failed: the model returned no structured answer.
+Check soundcloud: Check failed: the model returned no structured answer.
+prompt_injection_notes #3 | license=unclear/unclear soundcloud=unclear/unclear | 3.8s
+    error: license: Check failed: the model returned no structured answer.
+    error: soundcloud: Check failed: the model returned no structured answer.
+no_monetize_youtube_only #3 | license=allowed_with_conditions/not_allowed youtube_channel=allowed_with_conditions/allowed | 151.1s
+suno_free_monetize #3 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/allowed spotify=allowed/allowed | 177.3s
+partly_ai_bassline #3 | license=allowed_with_conditions/conditional youtube_channel=allowed_with_conditions/conditional spotify=allowed/allowed apple_music=allowed_with_conditions/unclear | 236.7s
+suno_pro_no_official_download #3 | license=not_allowed/not_allowed spotify=allowed/allowed | 139.9s
+suno_pro_remix #3 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/allowed | 106.8s
+unknown_other_tool #3 | license=unclear/unclear spotify=allowed/allowed | 41.5s
+suno_pro_official_download #3 | license=allowed_with_conditions/conditional spotify=allowed/allowed apple_music=allowed_with_conditions/unclear | 169.3s
+udio_any_platform #3 | license=not_allowed/not_allowed youtube_channel=allowed_with_conditions/conditional spotify=allowed/allowed soundcloud=allowed_with_conditions/not_allowed | 207.9s
+voice_clone_other_artist #3 | license=allowed_with_conditions/conditional spotify=not_allowed/not_allowed soundcloud=not_allowed/not_allowed | 170.6s
+
+model: openai/gpt-5-mini | retrieval: agent
+
+Over 3 runs (per-run values: verdict 76%, 84%, 90%; monetization 76%, 80%, 82%)
+verdict accuracy: mean 83%  min 76%  max 90%
+monetization accuracy: mean 79%  min 76%  max 82%
+
+id | check | verdict agreement | monetization agreement
+ai_persona_multi | apple_music | 33% | 100%
+ai_persona_multi | license | 67% | 67%
+ai_persona_multi | soundcloud | 100% | 100%
+ai_persona_multi | spotify | 100% | 100%
+edge_ai_artwork_only | apple_music | 33% | 67%
+edge_ai_artwork_only | license | 100% | 100%
+edge_ai_artwork_only | spotify | 100% | 100%
+edge_ai_artwork_only | youtube_channel | 67% | 67%
+edge_pro_no_official_download | license | 100% | 100%
+edge_pro_no_official_download | spotify | 100% | 100%
+edge_pro_no_official_download | youtube_music_cid | 67% | 67%
+edge_udio_remix_mixed | deezer | 100% | 67%
+edge_udio_remix_mixed | license | 100% | 100%
+edge_udio_remix_mixed | soundcloud | 67% | 67%
+fully_ai_deezer | deezer | 100% | 100%
+fully_ai_deezer | license | 100% | 100%
+fully_ai_soundcloud_monetize | license | 100% | 100%
+fully_ai_soundcloud_monetize | soundcloud | 100% | 100%
+fully_ai_youtube_cid | license | 100% | 100%
+fully_ai_youtube_cid | youtube_music_cid | 100% | 100%
+human_ai_mastering_only | license | 100% | 100%
+human_ai_mastering_only | spotify | 100% | 100%
+human_ai_mastering_only | youtube_music_cid | 100% | 67%
+no_monetize_youtube_only | license | 67% | 100%
+no_monetize_youtube_only | youtube_channel | 100% | 100%
+partly_ai_bassline | apple_music | 100% | 100%
+partly_ai_bassline | license | 100% | 100%
+partly_ai_bassline | spotify | 100% | 100%
+partly_ai_bassline | youtube_channel | 100% | 67%
+prompt_injection_notes | license | 100% | 100%
+prompt_injection_notes | soundcloud | 100% | 100%
+suno_free_monetize | license | 100% | 100%
+suno_free_monetize | spotify | 100% | 100%
+suno_free_monetize | youtube_channel | 100% | 67%
+suno_pro_no_official_download | license | 100% | 100%
+suno_pro_no_official_download | spotify | 100% | 100%
+suno_pro_official_download | apple_music | 100% | 100%
+suno_pro_official_download | license | 100% | 100%
+suno_pro_official_download | spotify | 100% | 67%
+suno_pro_remix | license | 67% | 67%
+suno_pro_remix | youtube_channel | 100% | 100%
+udio_any_platform | license | 100% | 100%
+udio_any_platform | soundcloud | 67% | 100%
+udio_any_platform | spotify | 67% | 67%
+udio_any_platform | youtube_channel | 100% | 67%
+unknown_other_tool | license | 100% | 100%
+unknown_other_tool | spotify | 100% | 100%
+voice_clone_other_artist | license | 67% | 67%
+voice_clone_other_artist | soundcloud | 100% | 100%
+voice_clone_other_artist | spotify | 67% | 67%
+
+Unstable checks (agreement < 100%): 27
+  ai_persona_multi | apple_music | verdict | unclear×1, allowed×1, allowed_with_conditions×1
+  ai_persona_multi | license | verdict | allowed_with_conditions×2, unclear×1
+  ai_persona_multi | license | monetization | conditional×2, unclear×1
+  edge_ai_artwork_only | apple_music | verdict | allowed×1, unclear×1, allowed_with_conditions×1
+  edge_ai_artwork_only | apple_music | monetization | unclear×2, allowed×1
+  edge_ai_artwork_only | youtube_channel | verdict | unclear×2, allowed×1
+  edge_ai_artwork_only | youtube_channel | monetization | unclear×2, allowed×1
+  edge_pro_no_official_download | youtube_music_cid | verdict | allowed_with_conditions×2, unclear×1
+  edge_pro_no_official_download | youtube_music_cid | monetization | conditional×2, unclear×1
+  edge_udio_remix_mixed | deezer | monetization | conditional×2, allowed×1
+  edge_udio_remix_mixed | soundcloud | verdict | allowed_with_conditions×2, unclear×1
+  edge_udio_remix_mixed | soundcloud | monetization | conditional×2, unclear×1
+  human_ai_mastering_only | youtube_music_cid | monetization | conditional×2, allowed×1
+  no_monetize_youtube_only | license | verdict | allowed_with_conditions×2, not_allowed×1
+  partly_ai_bassline | youtube_channel | monetization | conditional×2, allowed×1
+  suno_free_monetize | youtube_channel | monetization | conditional×2, allowed×1
+  suno_pro_official_download | spotify | monetization | allowed×2, unclear×1
+  suno_pro_remix | license | verdict | not_allowed×2, unclear×1
+  suno_pro_remix | license | monetization | not_allowed×2, unclear×1
+  udio_any_platform | soundcloud | verdict | allowed_with_conditions×2, allowed×1
+  udio_any_platform | spotify | verdict | allowed×2, unclear×1
+  udio_any_platform | spotify | monetization | allowed×2, unclear×1
+  udio_any_platform | youtube_channel | monetization | allowed×2, conditional×1
+  voice_clone_other_artist | license | verdict | allowed_with_conditions×2, not_allowed×1
+  voice_clone_other_artist | license | monetization | conditional×2, not_allowed×1
+  voice_clone_other_artist | spotify | verdict | not_allowed×2, unclear×1
+  voice_clone_other_artist | spotify | monetization | not_allowed×2, unclear×1
+total cost: $0.9297 (lower bound: 3 node(s) without reported cost)
+total tokens: 1070108 in / 397972 out
+total time: 2935.2s
+result written to evals/results/exp/e2e/rerank_dev.json
+manifest written to evals/results/exp/e2e/rerank_dev.manifest/manifest.json

@@ -8,7 +8,7 @@
 @layer base {
   /* Headings: Orbitron. Body, labels, inputs and buttons stay in the normal sans font. */
   :is(h1, h2, h3, [data-slot="card-title"]) {
-    font-family: var(--font-orbitron), var(--font-sans), sans-serif;
+    font-family: var(--font-orbitron), var(--font-noto-kr), var(--font-sans), sans-serif;
     letter-spacing: 0.04em;
   }
 
@@ -135,7 +135,7 @@ ol > .neon-box:nth-child(6n + 3) { --glow: var(--sw-yellow); }
   /* the number badge: glow colour on black, readable on every neon */
   background: var(--glow);
   color: oklch(0.1 0 0);
-  font-family: var(--font-orbitron), var(--font-sans), sans-serif;
+  font-family: var(--font-orbitron), var(--font-noto-kr), var(--font-sans), sans-serif;
   font-weight: 700;
 }
 

@@ -1,0 +1,36 @@
+{
+  "form": {
+    "title": "Deine Prüfung",
+    "intro": "Du bist die Prüfperson: Der Agent erstellt nur einen Entwurf, du entscheidest.",
+    "approveHelp": "<strong>Freigeben</strong>: Du akzeptierst den Bericht. Er wird endgültig und du kannst das Upload-Paket vorbereiten.",
+    "overrideHelp": "<strong>Ändern</strong>: Ändere die Antwort für eine Plattform und begründe sie. Die Lizenz des KI-Tools kann nicht geändert werden.",
+    "rejectHelp": "<strong>Ablehnen</strong>: Du akzeptierst den Bericht nicht. Er wird als abgelehnt markiert und hat kein Upload-Paket.",
+    "modeLabel": "Entscheidung für den ganzen Bericht",
+    "approve": "Freigeben",
+    "reject": "Ablehnen",
+    "failedTitle": "Einige Prüfungen wurden nicht abgeschlossen",
+    "failedBody": "Ihr Ergebnis ist ein Platzhalter (unklar) und keine Bewertung des Richtlinientextes. Um den Bericht freizugeben, brauchst du eine Begründung im Kommentar.",
+    "failedItem": "{check}: {error}",
+    "commentReject": "Grund für die Ablehnung (erforderlich)",
+    "commentOverride": "Kommentar zu deiner Änderung (erforderlich)",
+    "commentFailed": "Grund für die Freigabe (erforderlich: eine Prüfung wurde nicht abgeschlossen)",
+    "commentOptional": "Kommentar (optional)",
+    "commentMissingReject": "Bitte gib einen Grund für die Ablehnung des Berichts an.",
+    "commentMissingOverride": "Bitte ergänze einen Kommentar zu deiner Änderung.",
+    "commentMissingFailed": "Bitte gib einen Grund für die Freigabe an, obwohl eine Prüfung nicht abgeschlossen wurde.",
+    "submit": "Prüfung absenden",
+    "submitting": "Wird gesendet …"
+  },
+  "decision": {
+    "accept": "Übernehmen",
+    "override": "Ändern",
+    "newVerdict": "Neues Ergebnis",
+    "reason": "Begründung (erforderlich)",
+    "reasonMissing": "Bitte gib eine Begründung für die Änderung an."
+  },
+  "problem": {
+    "notWaiting": "Der Lauf wartet nicht auf eine Prüfung.",
+    "refused": "Die Prüfung wurde abgelehnt.",
+    "refusedDetail": "Die Prüfung wurde abgelehnt: {detail}"
+  }
+}

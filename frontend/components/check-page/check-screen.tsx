@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
 import { CheckNav } from "@/components/check-page/check-nav";
@@ -11,17 +11,20 @@ import { PrintControls } from "@/components/report/print-controls";
 import { RunLoadError } from "@/components/run/run-error";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { APP_FULL_NAME } from "@/lib/brand";
-import { checkLabel } from "@/lib/labels";
+import { Link } from "@/i18n/navigation";
+import { useLabels } from "@/lib/use-labels";
 import { useRunView } from "@/lib/use-run-view";
 
-function Missing({ runId, title, text }: { runId: string; title: string; text: string }) {
+function Missing({
+  runId, title, text, backLabel,
+}: { runId: string; title: string; text: string; backLabel: string }) {
   return (
     <Alert className="w-full" data-testid="check-missing">
       <AlertTitle>{title}</AlertTitle>
       <AlertDescription className="flex flex-col items-start gap-2">
         <p>{text}</p>
         <Link href={`/runs/${runId}`} className="underline underline-offset-4">
-          Back to the run
+          {backLabel}
         </Link>
       </AlertDescription>
     </Alert>
@@ -30,22 +33,34 @@ function Missing({ runId, title, text }: { runId: string; title: string; text: s
 
 // One check of a run on its own page: verdict, monetization, to-do checklist, text and sources.
 export function CheckScreen({ runId, check }: { runId: string; check: string }) {
+  const t = useTranslations("check.screen");
+  const disclaimer = useTranslations("common")("disclaimer");
+  const reportTitle = useTranslations("shell.pageTitle")("report");
+  const labels = useLabels();
   const { view, error, retry } = useRunView(runId);
   const checks = view?.report?.checks ?? [];
   const index = checks.findIndex((result) => result.check === check);
   const result = index >= 0 ? checks[index] : undefined;
 
-  const title = result ? checkLabel(result.check) : null;
+  const title = result ? labels.check(result.check) : null;
   useEffect(() => {
-    if (title) document.title = `${title} · Report · ${APP_FULL_NAME}`;
-  }, [title]);
+    if (title) document.title = `${title} · ${reportTitle} · ${APP_FULL_NAME}`;
+  }, [title, reportTitle]);
 
   if (!view) return error ? <RunLoadError error={error} onRetry={retry} /> : <Loading />;
   if (!view.report) {
-    return <Missing runId={runId} title="No report yet" text="This run has no report, so there is no check to show." />;
+    return (
+      <Missing
+        runId={runId} title={t("noReportTitle")} text={t("noReportBody")} backLabel={t("backToRun")}
+      />
+    );
   }
   if (!result) {
-    return <Missing runId={runId} title="Check not found" text="This report has no such check." />;
+    return (
+      <Missing
+        runId={runId} title={t("notFoundTitle")} text={t("notFoundBody")} backLabel={t("backToRun")}
+      />
+    );
   }
 
   const nav = (
@@ -53,7 +68,7 @@ export function CheckScreen({ runId, check }: { runId: string; check: string }) 
       runId={runId}
       previous={checks[index - 1]?.check ?? null}
       next={checks[index + 1]?.check ?? null}
-      position={`Check ${index + 1} of ${checks.length}`}
+      position={t("position", { index: index + 1, total: checks.length })}
     />
   );
   return (
@@ -73,7 +88,7 @@ export function CheckScreen({ runId, check }: { runId: string; check: string }) 
           />
         }
       />
-      <p className="text-base font-medium">{view.report.disclaimer}</p>
+      <p className="text-base font-medium">{disclaimer}</p>
       {nav}
     </div>
   );

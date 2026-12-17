@@ -7,8 +7,8 @@ and not legal advice.
 
 ## Endpoints
 
-Both use the same guards as the other `/runs` routes: the `X-Access-Code` header and the
-per-IP request limit (`RATE_LIMIT_API`, one counter for all routes).
+Both use the same guards as the other `/runs` routes: a signed-in user (a catalog belongs
+to its owner) and the per-IP request limit (`RATE_LIMIT_API`, one counter for all routes).
 
 - `POST /catalogs` (multipart, field `file`): validates the whole CSV, then creates the catalog
   and one run per row in one transaction. It never starts the graph. Answers 201 with the

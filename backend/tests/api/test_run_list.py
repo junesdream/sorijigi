@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 from catalog_helpers import ROW, create
-from conftest import CODE, VALID
+from conftest import VALID, sign_in
 
 from music_rights_agent.schemas.run import RecheckReason
 from music_rights_agent.storage.rechecks import mark_rechecks
@@ -123,12 +123,13 @@ def test_a_marked_run_needs_a_recheck_and_the_others_do_not(client) -> None:
     assert flags == {marked: True, plain: False}
 
 
-def test_the_history_needs_the_access_code(make_client) -> None:
-    client = make_client(headers={})
+def test_the_history_needs_a_session(make_client) -> None:
+    client = make_client(user=None)
 
     assert client.get("/runs").status_code == 401
-    assert client.get("/runs", headers={"X-Access-Code": "wrong"}).status_code == 401
-    assert client.get("/runs", headers={"X-Access-Code": CODE}).status_code == 200
+    assert client.get("/runs", headers={"X-Access-Code": "anything"}).status_code == 401
+    sign_in(client)
+    assert client.get("/runs").status_code == 200
 
 
 def test_the_history_counts_against_the_request_limit(make_client) -> None:

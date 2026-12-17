@@ -20,6 +20,7 @@ backend/
     rag/          # document loading, chunking, ChromaDB retrieval
     graph/        # LangGraph nodes, state, workflow
     api/          # FastAPI app and routes
+    auth/         # users, login (fastapi-users), operator CLI (claim-demo, set-password)
     storage/      # persistence (checkpoints, SQLite)
   evals/          # evaluation datasets and scripts
   tests/          # pytest tests
@@ -45,18 +46,28 @@ docs/             # design, evaluation, images
 ## Frontend
 
 - Next.js (App Router, TypeScript, Tailwind, shadcn/ui) in `frontend/`; no `src/` dir. Folders:
-  `app/` routes, `components/` (`ui/` = shadcn), `lib/` (API client, access code, utils).
+  `app/` routes, `components/` (`ui/` = shadcn), `lib/` (API client, session, utils).
 - The Next.js version has breaking changes: read `frontend/node_modules/next/dist/docs/` first.
+- Three languages (en default, de, ko) with next-intl: routes are under `app/[locale]/`, every
+  text is in `messages/<locale>/<namespace>.json` (no English in JSX, `aria-label`, `title`,
+  `document.title`), internal links and routers come from `@/i18n/navigation`, enum labels from
+  `useLabels()`, API failures are data (`ApiProblem`, `useProblemText()`). A text added to
+  English needs de and ko with the same `{placeholders}` (`e2e/i18n-messages.spec.ts`). The
+  backend takes `language` in the run request; policy quotes stay in the original and evals stay
+  English. Details and glossary: `docs/design/i18n.md`.
 - API types are generated, never hand-written: with the backend running, `npm run gen:api`
   rewrites `lib/api-types.ts` from `http://localhost:8000/openapi.json`. Commit the result (the
   Vercel build must not need the backend). Re-run it whenever the backend schema changes.
-- Calls to the API go through the typed client in `lib/api.ts` (adds `X-Access-Code`; a 401
-  clears the stored code). Streaming uses `@microsoft/fetch-event-source`, not `EventSource`
-  (it cannot send headers).
+- Calls to the API go through the typed client in `lib/api.ts` (it sends the session cookie,
+  `credentials: "include"`; a 401 ends the session in the page and the gate asks for the login).
+  Streaming uses `@microsoft/fetch-event-source`, not `EventSource` (it cannot send
+  `credentials: "include"` and headers the same way). Login is email + password; sign-up needs the
+  invite code (`ACCESS_CODE`); every route of user data is owner-scoped (`docs/design/security.md`).
+  Pages of user data sit inside `AuthGate`; `login` and `signup` pages and `help` do not.
 - Keep files under ~300 lines (generated `lib/api-types.ts` and `components/ui/` excepted).
 - What the person typed survives leaving a page: forms keep a draft in sessionStorage
   (`lib/session-draft.ts`) until they are sent. Files cannot be kept: say so and ask again.
-- Internal links are Next `Link`s in the same tab (the access code lives in sessionStorage, which
+- Internal links are Next `Link`s in the same tab (the form drafts live in sessionStorage, which
   a new tab does not share); only external links use `target="_blank"`.
 - Browser behaviour is tested in `frontend/e2e/` (Playwright, `e2e/fake-api.ts` stands in for the
   backend: no LLM, no cost).
@@ -78,7 +89,8 @@ docs/             # design, evaluation, images
   Results: `docs/evaluation/audio_eval.md`. Re-run it after changing the model or the references.
 
 - Audio check (step 5, local): `AUDIO_MODE=check` runs a job (`POST /runs/{id}/audio-jobs`, poll
-  `GET .../{job_id}`) with stages A (AcoustID), B (landmark) and G (CLAP) in a local worker
+  `GET .../{job_id}`; owner-scoped like the run: somebody else's run answers 404; the card's texts
+  are in `messages/<locale>/audio.json` under `check`) with stages A (AcoustID), B (landmark) and G (CLAP) in a local worker
   behind the `AudioWorker` Protocol (`audio/worker.py`). One command installs everything:
   `cd backend && scripts/setup_audio.sh` (`--check` only verifies; it also installs basic-pitch,
   which `uv sync` removes). Bands are computed by the backend on read (`audio/check_bands.py`).
@@ -88,7 +100,23 @@ docs/             # design, evaluation, images
   error rates are in `docs/evaluation/audio_detector.md`. Stage C (Demucs stems, `noncommercial`,
   `audio/stems.py`): `demucs` 4.1.0 is installed by `setup_audio.sh` outside the lock (extra
   `audio-stems` holds the rest); its weights (safetensors) load only from the pinned revision in
-  `audio/constants.py`, hash-checked. What it gained: `docs/evaluation/audio_stems.md`.
+  `audio/constants.py`, hash-checked. What it gained: `docs/evaluation/audio_stems.md`. Stages C and F
+  run on `AUDIO_DEVICE` (`auto`: CUDA, else Apple MPS if the child-process probe passes, else CPU;
+  a failure on the device falls back to the CPU). Timings and the CPU/MPS comparison:
+  `docs/evaluation/audio_device.md` (`cd backend && uv run --no-sync python
+  evals/audio_device_bench.py --device cpu|mps`, then `--report`).
+
+## Retrieval experiment (optional)
+
+- `RERANK=off|cross`, `REWRITE=off|llm`, `CHUNKING=section|overlap|heading|semantic`; the
+  defaults are the live behaviour. Another chunking has its own Chroma collection
+  (`policies__<name>`), the live `policies` is never touched. Extras: `rerank`, `chunk-semantic`,
+  `ragas` (not in CI). Plan: `docs/evaluation/retrieval_experiment_plan.md`; harness, commands
+  and differences from the plan: `docs/evaluation/retrieval_harness.md`.
+- Held-out sets run only after `evals/freeze.py write`; a run writes a manifest. Result of the
+  full retrieval stage: `docs/evaluation/retrieval_experiment_results.md` (no variant passed).
+- `RERANK_MODEL` picks one of two pinned rerankers (the default is bge; Jina is non-commercial and
+  runs its own code). Ambiguous held-out labels are skipped with `--exclusions <label sidecar>`.
 
 ## Commands
 

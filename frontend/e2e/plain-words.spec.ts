@@ -1,15 +1,13 @@
-import { expect, test, type Page, type Route } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { setupFakeApi } from "./fake-api";
+import { fakeJson, setupFakeApi } from "./fake-api";
 import { signIn } from "./helpers";
 import { makeDraftReport, makeReport } from "./report-fixture";
 
 // The texts a newcomer needs (docs/reviews/2026-12-08-novice-ux.md): who reviews, what now, how
 // long, what the cost and the audio are. The fake API serves one run, "run1", in the state asked.
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
-const json = (route: Route, body: unknown, status = 200) =>
-  route.fulfill({ status, headers: CORS, contentType: "application/json", body: JSON.stringify(body) });
+const json = fakeJson;
 
 function runView(status: string, report: { track: object } | null) {
   return {
@@ -28,10 +26,10 @@ async function openRun(page: Page, status: string, report: { track: object } | n
   await page.goto("/runs/run1");
 }
 
-test("the access code card tells a newcomer whom to ask", async ({ page }) => {
+test("the sign-up tells a newcomer whom to ask for the invite code", async ({ page }) => {
   await setupFakeApi(page);
-  await page.goto("/");
-  await expect(page.getByText("Ask the developer for an access code")).toBeVisible();
+  await page.goto("/signup");
+  await expect(page.getByText("Ask the developer if you do not have one.")).toBeVisible();
 });
 
 test("the review is explained and the banner leads to it", async ({ page }) => {
@@ -114,11 +112,11 @@ test("the audio field of the form says it does not change the result", async ({ 
   await expect(page.getByTestId("audio-section")).not.toContainText("full mode");
 });
 
-test("the history says who sees the runs and what the cost is", async ({ page }) => {
+test("the history says only you see the runs, and what the cost is", async ({ page }) => {
   await setupFakeApi(page);
   await signIn(page, "/history");
   await expect(page.getByTestId("history-note")).toContainText(
-    "Everyone who has the access code sees these runs",
+    "Only you see these runs",
   );
 });
 

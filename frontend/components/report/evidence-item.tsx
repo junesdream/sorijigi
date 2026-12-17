@@ -1,3 +1,7 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 import { SafeMarkdown } from "@/components/safe-markdown";
 import type { components } from "@/lib/api-types";
 import { safeHttpUrl } from "@/lib/safe-url";
@@ -6,6 +10,7 @@ type Evidence = components["schemas"]["Evidence"];
 
 // The quote is snapshot text: safe markdown only. The source link only for http(s).
 export function EvidenceItem({ evidence }: { evidence: Evidence }) {
+  const t = useTranslations("report.evidence");
   const href = safeHttpUrl(evidence.url);
   const source = evidence.source ? `${evidence.source} · ${evidence.file}` : evidence.file;
   return (
@@ -21,7 +26,7 @@ export function EvidenceItem({ evidence }: { evidence: Evidence }) {
         ) : (
           source
         )}
-        {evidence.as_of && ` · snapshot ${evidence.as_of}`}
+        {evidence.as_of && ` · ${t("snapshot", { date: evidence.as_of })}`}
       </p>
     </li>
   );

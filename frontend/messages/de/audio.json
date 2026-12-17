@@ -1,0 +1,168 @@
+{
+  "player": {
+    "unsupported": "Dein Browser kann diese Datei nicht abspielen."
+  },
+  "problem": {
+    "tooLarge": "Die Datei ist zu groß. Das Limit liegt bei 20 MB.",
+    "unsupportedFormat": "Dieser Dateityp wird nicht unterstützt. Bitte lade eine WAV-, FLAC- oder MP3-Datei hoch.",
+    "lengthRange": "Die Länge des Titels liegt außerhalb des erlaubten Bereichs.",
+    "lengthRangeDetail": "Die Länge des Titels liegt außerhalb des erlaubten Bereichs. Meldung des Servers: {detail}",
+    "unreadable": "Die Datei konnte nicht gelesen werden. Probiere eine andere Datei oder exportiere sie noch einmal.",
+    "runFinished": "Dieser Durchlauf ist bereits abgeschlossen, daher kann kein Audio mehr hinzugefügt werden.",
+    "alreadyAnalysed": "Für diesen Durchlauf gibt es bereits eine Audioanalyse.",
+    "busyIn": "Gerade wird ein anderer Titel analysiert. Bitte versuche es in {seconds, plural, one {# Sekunde} other {# Sekunden}} erneut.",
+    "busy": "Gerade wird ein anderer Titel analysiert. Bitte versuche es gleich noch einmal.",
+    "unavailable": "Die Audioanalyse ist auf diesem Server nicht verfügbar.",
+    "disabled": "Die Audioanalyse ist auf diesem Server ausgeschaltet.",
+    "tooManyUploads": "Zu viele Uploads. Bitte versuche es später erneut.",
+    "tooManyUploadsDetail": "Zu viele Uploads. Meldung des Servers: {detail}",
+    "runNotFound": "Durchlauf nicht gefunden."
+  },
+  "hint": {
+    "title": "Klingt ähnlich wie",
+    "description": "Stilähnlichkeit von 0 bis 1 (höher = ähnlicherer Klang), verglichen mit {count, plural, one {# lizenzierten Referenzsong} other {# lizenzierten Referenzsongs}}.",
+    "summary": {
+      "high": "Sehr ähnlicher Klang – höre vor der Veröffentlichung hinein und vergleiche.",
+      "medium": "Gewisse Ähnlichkeit im Klang – allein am Wert lässt sich ein gemeinsamer Stil nicht von einer veränderten Kopie unterscheiden.",
+      "low": "Keine enge Übereinstimmung unter {count, plural, one {# Referenz} other {# Referenzen}} – das beweist keine Originalität."
+    },
+    "band": {
+      "high": "hoch",
+      "medium": "mittel",
+      "low": "niedrig"
+    },
+    "bandLabel": "Stilähnlichkeit {band} {score}",
+    "evaluation": "Die Bereiche stammen aus einer Auswertung mit 130 veränderten Kopien und 47 nicht verwandten Titeln."
+  },
+  "file": {
+    "title": "Audiodatei",
+    "description": "Aus der hochgeladenen Datei gelesen. Die Datei selbst wird nicht gespeichert.",
+    "rows": {
+      "format": "Format",
+      "length": "Länge",
+      "sampleRate": "Abtastrate",
+      "channels": "Kanäle",
+      "bitrate": "Bitrate",
+      "size": "Größe",
+      "tagTitle": "Tag: Titel",
+      "tagArtist": "Tag: Künstler",
+      "tagAlbum": "Tag: Album"
+    },
+    "mono": "Mono",
+    "stereo": "Stereo",
+    "playingPicked": "Die ausgewählte Datei wird abgespielt. Sie wird nicht hochgeladen.",
+    "pickAgainHint": "Das Audio wird nicht gespeichert, daher braucht der Player die Datei noch einmal. Wähle sie aus, um sie hier abzuspielen; sie bleibt in diesem Browser und wird nicht hochgeladen.",
+    "pickAgainLabel": "Audiodatei zum Abspielen noch einmal auswählen",
+    "differs": "Diese Datei hat eine andere Größe als die gelesene ({size}), es könnte also eine andere Datei sein."
+  },
+  "upload": {
+    "fileLabel": "Audiodatei",
+    "full": {
+      "title": "Mit lizenzierten Songs vergleichen (optional)",
+      "description": "Optional. Das ändert die Ergebnisse nicht. Es zeigt, welche lizenzierten Referenzsongs ähnlich klingen, als Hinweis für dich. WAV, FLAC oder MP3, bis 20 MB. Das Audio wird im Arbeitsspeicher analysiert und nicht gespeichert.",
+      "action": "Audio analysieren",
+      "working": "Wird analysiert…",
+      "busy": "Audio wird analysiert… (der erste Upload kann ca. 5 s dauern)"
+    },
+    "light": {
+      "title": "Audiodatei hinzufügen (optional)",
+      "description": "Optional. Das ändert das Ergebnis nicht. Wir zeigen Länge, Format und Tags der Datei im Bericht und lassen dich sie hier abspielen. Die Datei wird nicht gespeichert. WAV, FLAC oder MP3, bis 20 MB.",
+      "action": "Audio einlesen",
+      "working": "Wird gelesen…",
+      "busy": "Audio wird gelesen…"
+    },
+    "check": {
+      "title": "Audio prüfen (optional)",
+      "description": "Optional. Das ändert die Ergebnisse nicht. Es sucht nach bekannten Aufnahmen, übereinstimmenden Passagen und ähnlichem Klang und zeigt jeden Fund als Hinweis zum Anhören. WAV, FLAC oder MP3, bis 20 MB. Das Audio wird im Arbeitsspeicher analysiert und nicht gespeichert; an den Dienst AcoustID wird höchstens ein kurzer Fingerabdruck gesendet, nie das Audio.",
+      "action": "Audio prüfen",
+      "working": "Wird gestartet…",
+      "busy": "Die Audioprüfung wird gestartet…"
+    }
+  },
+  "check": {
+    "title": "Audioprüfung",
+    "description": "Unabhängige Prüfungen der hochgeladenen Datei. Das ändert die Ergebnisse nicht.",
+    "status": {
+      "queued": "Wartet in der Schlange",
+      "running": "Wird geprüft"
+    },
+    "failed": "Die Audioprüfung ist fehlgeschlagen. Bitte versuche es noch einmal mit der Datei.",
+    "stalled": "Der Fortschritt konnte nicht gelesen werden. Lade die Seite neu, um den aktuellen Stand zu sehen.",
+    "state": {
+      "waiting": "Wartet",
+      "running": "Läuft…",
+      "notRun": "Nicht ausgeführt."
+    },
+    "unavailable": "Nicht verfügbar. Meldung des Servers: {reason}",
+    "stageFailed": "Fehlgeschlagen. Meldung des Servers: {reason}",
+    "source": "Quelle: {source}",
+    "note": "Hinweise zum Anhören, kein Beleg für ein Kopieren und keine Rechtsberatung. Wenn eine Stufe nichts findet, zeigt das nicht, dass ein Titel original ist.",
+    "stages": {
+      "A": {
+        "title": "Bekannte Aufnahmen",
+        "about": "Sucht die ganze Datei in der AcoustID-Datenbank veröffentlichter Aufnahmen."
+      },
+      "B": {
+        "title": "Übereinstimmende Passagen",
+        "about": "Sucht Passagen, die mit den lizenzierten Referenztiteln übereinstimmen, und sagt, wo."
+      },
+      "C": {
+        "title": "Gesang und Instrumental",
+        "about": "Teilt die ersten zwei Minuten in Gesang und Instrumental und durchsucht jeden Teil, um eine Referenz zu finden, die unter einem anderen Titel versteckt ist."
+      },
+      "F": {
+        "title": "KI-Musik-Detektor",
+        "about": "Ein trainierter Detektor für typische Suno- und Udio-Artefakte. Nur für dich sichtbar."
+      },
+      "G": {
+        "title": "Ähnlicher Klang",
+        "about": "Vergleicht den Gesamtklang (Stil) mit den lizenzierten Referenztiteln."
+      }
+    },
+    "nothing": {
+      "recording": "Keine bekannte Aufnahme gefunden. Das zeigt nicht, dass der Titel original ist.",
+      "passage": "Keine Passage stimmte mit den Referenzen überein. Das zeigt nicht, dass der Titel original ist.",
+      "sound": "Keine Referenz klingt ähnlich. Das zeigt nicht, dass der Titel original ist."
+    },
+    "recording": {
+      "unnamed": "Aufnahme ohne Namen",
+      "unknownArtist": "Interpret unbekannt"
+    },
+    "match": {
+      "high": "Starke Übereinstimmung – vor der Veröffentlichung anhören und vergleichen.",
+      "medium": "Mögliche Übereinstimmung – nach Gehör prüfen.",
+      "low": "Schwache Übereinstimmung – kann Zufall sein."
+    },
+    "sound": {
+      "high": "Sehr ähnlicher Klang – vor der Veröffentlichung anhören und vergleichen.",
+      "medium": "Eine gewisse Ähnlichkeit – ein gemeinsamer Stil lässt sich allein am Wert nicht von einer Kopie unterscheiden.",
+      "low": "Kaum Ähnlichkeit."
+    },
+    "scoreLabel": {
+      "fingerprint": "{band}, Fingerabdruck-Wert {score}",
+      "passage": "{band}, übereinstimmende Fingerabdrücke {score}",
+      "style": "{band}, Stilähnlichkeit {score}"
+    },
+    "range": "Deine Datei {from}–{to} stimmt mit {referenceFrom}–{referenceTo} in der Referenz überein.",
+    "detector": {
+      "flagged": "Der Detektor erkennt in diesem Titel typische Suno- oder Udio-Artefakte.",
+      "notFlagged": "Der Detektor erkennt in diesem Titel keine typischen Suno- oder Udio-Artefakte.",
+      "rates": "In unserem Test hat derselbe Detektor {humanFlagged} von {humanTracks} menschlichen Titeln markiert ({falsePositive}; höchstens {falsePositiveUpper} mit 95 % Sicherheit) und {aiDetected} von {aiTracks} Suno-Titeln im selben Audioformat ({detectionRate}).",
+      "weakNotFlagged": "„Nicht markiert“ ist also kein Zeichen dafür, dass der Titel von einem Menschen gemacht wurde.",
+      "weakFlagged": "Er übersieht die meisten Suno-Titel, und eine Markierung kann ebenfalls falsch sein.",
+      "window": "Wert {score} (markiert ab {threshold}). Er hat nur {from}–{to} angesehen.",
+      "windowOf": "Wert {score} (markiert ab {threshold}). Er hat nur {from}–{to} von {total} angesehen.",
+      "limits": "KI-Anteile, die bearbeitet, eingemischt oder mit anderen Werkzeugen erzeugt wurden, erkennt er nicht.",
+      "evaluation": "Gemessen am zurückgehaltenen Teil unseres eingefrorenen Testsatzes, alle Titel als 16-kHz-Mono-MP3 mit 24 kbit/s. Für bessere Audioqualität haben wir keine menschlichen Titel, daher sind Fehlalarme dort nicht gemessen.",
+      "ownerOnly": "Nur du siehst dieses Ergebnis. Es ändert die Ergebnisse der Prüfungen nicht und wird nicht geteilt."
+    },
+    "stems": {
+      "vocals": "Gesang",
+      "instrumental": "Instrumental",
+      "matching": "Übereinstimmende Passagen",
+      "similar": "Ähnlicher Klang",
+      "firstSplit": "Nur die ersten {length} wurden getrennt.",
+      "note": "Die Trennung ist nicht perfekt, und die angezeigte Stärke ist die für ganze Dateien gemessene: Ein Teil hat weniger Fingerabdrücke. Prüfe nach Gehör."
+    }
+  }
+}

@@ -74,8 +74,11 @@ sign test gives p = 0.06. This is an indication on a dev subset, not a held-out 
 - **The bands of a stem are borrowed.** They are the limits measured for full mixes, by the length
   that was searched. The card says that a part has fewer fingerprints and to check by ear.
 - **The cost is real.** About one minute of CPU per minute of audio, 600 MB to 900 MB of RAM while
-  it runs, 18 s to load. Fine on a 8 GB Mac for one job at a time (the job queue already runs one),
-  too slow for a hosted CPU container for long uploads; the plan's GPU class would make it seconds.
+  it runs, 18 s to load (all on the M1 CPU). Fine on a 8 GB Mac for one job at a time (the job
+  queue already runs one), too slow for a hosted CPU container for long uploads; the plan's GPU
+  class would make it seconds. Apple's GPU (MPS) does help: on a Mac mini M4 the 120 s split took
+  10.5 s against 54 s on its CPU, with the same stems to 94 dB
+  ([audio_device.md](audio_device.md)); the stage follows `AUDIO_DEVICE` since then.
 - **Weights.** Their licence is unclear (MUSDB), so the stage is `noncommercial`; see
   `docs/design/audio_licences.md`.
 

@@ -1,3 +1,7 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 import { PrintControls } from "@/components/report/print-controls";
 import { CheckCard } from "@/components/report/check-card";
 import { TodoChart } from "@/components/report/charts/todo-chart";
@@ -10,7 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { components } from "@/lib/api-types";
 import { checkMetrics } from "@/lib/check-metrics";
 import { blockingLicense } from "@/lib/license-block";
-import { REPORT_STATUS_LABELS } from "@/lib/labels";
+import { useLabels } from "@/lib/use-labels";
 
 type Report = components["schemas"]["Report"];
 type NodeUsage = components["schemas"]["NodeUsage"];
@@ -28,16 +32,19 @@ export function ReportView({
   report: Report;
   usage?: NodeUsage[];
 }) {
+  const t = useTranslations("report.view");
+  const disclaimer = useTranslations("common")("disclaimer");
+  const labels = useLabels();
   const final = report.status !== "draft";
   const checks = report.checks ?? [];
-  const metrics = checkMetrics(report, usage);
+  const metrics = checkMetrics(report, usage, labels);
   const blocked = blockingLicense(checks) !== null;
   const snapshots = Object.entries(report.policy_as_of ?? {});
   return (
     <Card className="w-full" data-testid="report">
       <CardHeader className="flex-row flex-wrap items-center gap-3">
-        <CardTitle className="flex-1">{final ? "Final report" : "Draft report"}</CardTitle>
-        <Badge variant="secondary">{REPORT_STATUS_LABELS[report.status]}</Badge>
+        <CardTitle className="flex-1">{final ? t("finalReport") : t("draftReport")}</CardTitle>
+        <Badge variant="secondary">{labels.reportStatus(report.status)}</Badge>
         {final && <PrintControls />}
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -45,7 +52,7 @@ export function ReportView({
           {report.track.title} — {report.track.artist}
         </p>
         <p className="text-base text-muted-foreground" data-testid="report-basis">
-          Based on your description – the audio itself is not analysed.
+          {t("basis")}
         </p>
         {final && (
           <Alert
@@ -54,11 +61,15 @@ export function ReportView({
           >
             <AlertDescription>
               <p className="font-medium">
-                {report.status === "rejected" ? "Rejected by reviewer" : "Reviewed by a human"}
+                {report.status === "rejected" ? t("rejectedByReviewer") : t("reviewedByHuman")}
               </p>
-              {report.reviewed_at && <p>Reviewed {formatReviewedAt(report.reviewed_at)}</p>}
+              {report.reviewed_at && <p>{t("reviewedAt", { time: formatReviewedAt(report.reviewed_at) })}</p>}
               {report.reviewer_comment && (
-                <p>{report.status === "rejected" ? "Reason" : "Comment"}: {report.reviewer_comment}</p>
+                <p>
+                  {t(report.status === "rejected" ? "reasonLine" : "commentLine", {
+                    text: report.reviewer_comment,
+                  })}
+                </p>
               )}
             </AlertDescription>
           </Alert>
@@ -88,10 +99,12 @@ export function ReportView({
         </div>
         {snapshots.length > 0 && (
           <p className="text-base text-muted-foreground">
-            Policy snapshots used: {snapshots.map(([file, asOf]) => `${file} (${asOf})`).join(", ")}
+            {t("snapshotsUsed", {
+              list: snapshots.map(([file, asOf]) => `${file} (${asOf})`).join(", "),
+            })}
           </p>
         )}
-        <p className="text-base font-medium">{report.disclaimer}</p>
+        <p className="text-base font-medium">{disclaimer}</p>
       </CardContent>
     </Card>
   );

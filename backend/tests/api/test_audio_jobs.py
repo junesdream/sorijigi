@@ -13,6 +13,7 @@ from audio_job_helpers import (
     wait_for,
     wav,
 )
+from conftest import EMAIL, OTHER_EMAIL, sign_in
 
 pytest.importorskip("soundfile")
 
@@ -31,12 +32,26 @@ def make_app(tmp_path, calls):  # `calls`: the API conftest's fake checks (no LL
 
 # ---- access and modes ----------------------------------------------------------------------------
 
-def test_no_access_code_is_401(make_app) -> None:
-    client = make_app()
-    client.headers.pop("X-Access-Code")
+def test_signed_out_is_401(make_app) -> None:
+    client = make_app(user=None)
 
     assert upload(client, "any").status_code == 401
     assert client.get("/runs/any/audio-jobs/x").status_code == 401
+
+
+def test_the_jobs_of_a_run_belong_to_its_owner(make_app) -> None:
+    client = make_app()
+    run_id = new_run(client)
+    job_id = upload(client, run_id).json()["job_id"]
+    wait_for(client, run_id, job_id, "done")
+    sign_in(client, OTHER_EMAIL)
+
+    unknown = {"detail": "unknown run"}  # exactly what a run that does not exist answers
+    assert upload(client, run_id).json() == unknown
+    assert client.get(f"/runs/{run_id}/audio-jobs/{job_id}").json() == unknown
+    assert client.get(f"/runs/{run_id}").json() == unknown  # nor does the run view carry the job
+    sign_in(client, EMAIL)
+    assert job_of(client, run_id, job_id)["status"] == "done"
 
 
 @pytest.mark.parametrize("mode", ["off", "light", "full"])

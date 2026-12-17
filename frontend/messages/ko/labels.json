@@ -1,0 +1,66 @@
+{
+  "aiTool": {"suno": "Suno", "udio": "Udio", "other": "기타 AI 도구", "none": "AI 도구 없음"},
+  "plan": {"free": "Free", "pro": "Pro", "premier": "Premier", "unknown": "잘 모르겠어요"},
+  "distributor": {"none": "없음(직접 업로드)", "amuse": "Amuse", "other": "다른 유통사"},
+  "part": {
+    "composition": "작곡",
+    "lyrics": "가사",
+    "vocals": "보컬",
+    "instrumental": "연주(인스트루멘털)",
+    "mixing_mastering": "믹싱·마스터링",
+    "artwork": "아트워크",
+    "video": "영상"
+  },
+  "platform": {
+    "youtube_channel": "YouTube(채널)",
+    "youtube_music_cid": "YouTube Music / Content ID",
+    "spotify": "Spotify",
+    "apple_music": "Apple Music",
+    "deezer": "Deezer",
+    "soundcloud": "SoundCloud"
+  },
+  "platformShort": {
+    "youtube_channel": "YT 채널",
+    "youtube_music_cid": "YT Music",
+    "spotify": "Spotify",
+    "apple_music": "Apple",
+    "deezer": "Deezer",
+    "soundcloud": "SoundCloud"
+  },
+  "verdict": {
+    "allowed": "허용",
+    "allowed_with_conditions": "조건부 허용",
+    "not_allowed": "허용 안 됨",
+    "unclear": "불명확"
+  },
+  "monetization": {
+    "allowed": "허용",
+    "conditional": "조건부 허용",
+    "not_allowed": "허용 안 됨",
+    "unclear": "불명확"
+  },
+  "reportStatus": {
+    "draft": "초안",
+    "approved": "승인됨",
+    "edited": "검토자가 수정함",
+    "rejected": "반려됨"
+  },
+  "runStatus": {
+    "created": "대기 중",
+    "running": "점검 중…",
+    "interrupted": "중단됨",
+    "review_required": "검토 대기 중",
+    "done": "완료",
+    "error": "오류",
+    "rejected": "반려됨"
+  },
+  "snapshotStatus": {
+    "unchanged": "변경 없음",
+    "changed": "변경됨",
+    "not_comparable": "비교 불가",
+    "error": "오류"
+  },
+  "topic": {"ai_disclosure": "AI 공개 표시", "monetization": "수익화"},
+  "check": {"license": "AI 도구 라이선스"},
+  "checkShort": {"license": "AI 라이선스"}
+}

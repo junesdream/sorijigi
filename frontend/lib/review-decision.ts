@@ -1,5 +1,5 @@
 import type { components } from "@/lib/api-types";
-import { VERDICT_LABELS } from "@/lib/labels";
+import { VERDICT_VALUES } from "@/lib/labels";
 
 type S = components["schemas"];
 export type ReviewDecision = S["ReviewDecision"];
@@ -13,10 +13,8 @@ export type Choices = Partial<Record<Platform, CheckChoice>>;
 
 type CheckResult = S["CheckResult"];
 
-export const VERDICTS = Object.keys(VERDICT_LABELS) as Verdict[];
-
 export function otherVerdicts(current: Verdict): Verdict[] {
-  return VERDICTS.filter((verdict) => verdict !== current);
+  return VERDICT_VALUES.filter((verdict) => verdict !== current);
 }
 
 export function initialChoices(report: S["Report"]): Choices {

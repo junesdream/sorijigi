@@ -1,17 +1,17 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 import { LandmarkList, StyleList } from "@/components/audio/audio-hint-lists";
 import type { components } from "@/lib/api-types";
 import { formatTrackLength } from "@/lib/format";
 
 type S = components["schemas"];
 
-const STEM_TITLES: Record<S["StemHints"]["stem"], string> = {
-  vocals: "Vocals",
-  instrumental: "Instrumental",
-};
-
 // Stage C: the same two searches as for the whole file, run on the vocals and on the instrumental
 // alone, so a passage that another track covers in the full mix can still show up.
 export function StemsBody({ stage }: { stage: S["StemsStage"] }) {
+  const t = useTranslations("audio.check.stems");
   const stems = stage.stems ?? [];
   return (
     <div className="flex flex-col gap-4" data-testid="audio-stems">
@@ -21,12 +21,12 @@ export function StemsBody({ stage }: { stage: S["StemsStage"] }) {
           className="flex flex-col gap-2"
           data-testid={`audio-stem-${stem.stem}`}
         >
-          <h4 className="text-base font-semibold">{STEM_TITLES[stem.stem]}</h4>
-          <p className="text-sm font-medium text-muted-foreground">Matching passages</p>
+          <h4 className="text-base font-semibold">{t(stem.stem)}</h4>
+          <p className="text-sm font-medium text-muted-foreground">{t("matching")}</p>
           <LandmarkList hints={stem.landmark ?? []} />
           {stem.style && (
             <>
-              <p className="text-sm font-medium text-muted-foreground">Similar sound</p>
+              <p className="text-sm font-medium text-muted-foreground">{t("similar")}</p>
               <StyleList hits={stem.style.hits} />
             </>
           )}
@@ -34,9 +34,8 @@ export function StemsBody({ stage }: { stage: S["StemsStage"] }) {
       ))}
       <p className="text-sm text-muted-foreground" data-testid="audio-stems-note">
         {stage.query_seconds != null &&
-          `Only the first ${formatTrackLength(stage.query_seconds)} were split. `}
-        The splitting is imperfect, and the strength shown is the one measured for whole files: a
-        part has fewer fingerprints. Check by ear.
+          `${t("firstSplit", { length: formatTrackLength(stage.query_seconds) })} `}
+        {t("note")}
       </p>
     </div>
   );

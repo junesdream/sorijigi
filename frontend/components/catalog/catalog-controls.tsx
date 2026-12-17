@@ -1,3 +1,7 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 import { Equalizer } from "@/components/equalizer";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -18,6 +22,7 @@ export function CatalogControls({
   onStop: () => void;
   onNew: () => void;
 }) {
+  const t = useTranslations("catalog.controls");
   const queued = view.tracks.filter((t) => STARTABLE.has(t.status)).length;
   const untouched = view.tracks.every((t) => t.status === "created");
   const waiting = view.tracks.filter((t) => t.status === "review_required").length;
@@ -26,32 +31,33 @@ export function CatalogControls({
       <div className="flex w-full flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1 text-base">
           <p data-testid="catalog-cost">
-            Total cost: <span className="font-medium">{formatCost(view.total_cost_usd)}</span> of{" "}
-            {formatCost(view.budget_usd)} budget
-            {!view.cost_complete && <span className="text-muted-foreground"> (incomplete)</span>}
+            {t.rich("totalCost", {
+              cost: formatCost(view.total_cost_usd),
+              budget: formatCost(view.budget_usd),
+              b: (chunks) => <span className="font-medium">{chunks}</span>,
+            })}
+            {!view.cost_complete && (
+              <span className="text-muted-foreground"> {t("incomplete")}</span>
+            )}
           </p>
-          <p className="text-base text-muted-foreground">
-            Cost is what the AI answers cost. The budget is the most this catalog may spend: when it
-            is used up, the remaining tracks are not checked.
-          </p>
+          <p className="text-base text-muted-foreground">{t("costHelp")}</p>
           <p className="text-muted-foreground" data-testid="catalog-counts">
-            {view.tracks.length} tracks · {queued} to check · {waiting} waiting for review
+            {t("counts", { tracks: view.tracks.length, queued, waiting })}
           </p>
         </div>
         <div className="flex gap-2">
           {running ? (
             <Button variant="outline" onClick={onStop}>
-              Stop
+              {t("stop")}
             </Button>
           ) : (
             <>
               <Button variant="outline" onClick={onNew}>
-                New catalog
+                {t("newCatalog")}
               </Button>
               {queued > 0 && (
                 <Button onClick={onRun}>
-                  Check {untouched ? "all" : "remaining"} {queued} track
-                  {queued === 1 ? "" : "s"}
+                  {t(untouched ? "checkAll" : "checkRemaining", { count: queued })}
                 </Button>
               )}
             </>
@@ -62,8 +68,7 @@ export function CatalogControls({
         <Alert>
           <AlertDescription className="flex items-center gap-3">
             <Equalizer size="md" tone="neon" />
-            Checking the tracks one after another. You can leave this page open; Stop keeps the
-            finished checks.
+            {t("running")}
           </AlertDescription>
         </Alert>
       )}

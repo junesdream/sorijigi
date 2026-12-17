@@ -1,0 +1,428 @@
+[
+  {
+    "id": "apple-persona-spec-version",
+    "question": "Which version of the Apple Music Specification added the Persona value for the AI transparency tag?",
+    "expected_source": "apple_music_spec.md",
+    "expected_section": "What’s New in Apple Music Specification 5.3.27.1",
+    "why": "Only the what's-new note names the spec version that introduced the Persona value; the annotated metadata defines the value but not when it arrived.",
+    "wording": "clause"
+  },
+  {
+    "id": "apple-ai-video-standalone",
+    "question": "I made the music video for my song with an AI video generator and I am delivering it as a video on its own, not inside an album. What do I tell Apple Music about it?",
+    "expected_source": "apple_music_spec.md",
+    "expected_section": "Music Video Single Metadata Annotations",
+    "why": "The single-video annotation defines the Music Video value for AI-generated visuals of a standalone video.",
+    "wording": "creator"
+  },
+  {
+    "id": "apple-video-tag-value",
+    "question": "For a music video delivered as standalone content, which ai_transparency value says AI generated the visuals, and what is assumed if it is left out?",
+    "expected_source": "apple_music_spec.md",
+    "expected_section": "Music Video Single Metadata Annotations",
+    "why": "Same section as the previous question in clause wording: it names the Music Video value and says none is assumed if omitted.",
+    "wording": "clause"
+  },
+  {
+    "id": "distributor-shorts-without-cid",
+    "question": "Can my song be used in YouTube Shorts if it never got into Content ID?",
+    "expected_source": "distributor_amuse_ugc.md",
+    "expected_section": "Good to know",
+    "why": "The closing section says tracks without Content ID are not available in YouTube Shorts.",
+    "wording": "creator"
+  },
+  {
+    "id": "udio-streaming-platforms-named",
+    "question": "Does Udio forbid me from publishing Output on a streaming or user generated content platform such as Spotify, SoundCloud or TikTok, and are shared links an exception?",
+    "expected_source": "udio_terms.md",
+    "expected_section": "1.2 No downloads, no distribution",
+    "why": "Only this clause names the platforms and the exception for approved sharing of hyperlinks.",
+    "wording": "clause"
+  },
+  {
+    "id": "udio-bot-plays",
+    "question": "Can I use a bot to push up the play and like numbers of my songs made on Udio?",
+    "expected_source": "udio_terms.md",
+    "expected_section": "5.2 Restrictions on your use of the Services (excerpt)",
+    "why": "The restrictions list forbids manipulating plays, likes or other metrics, and names bots.",
+    "wording": "creator"
+  },
+  {
+    "id": "udio-my-input-mine",
+    "question": "I wrote my own lyrics and typed them into Udio. Does Udio claim to own the lyrics I put in?",
+    "expected_source": "udio_terms.md",
+    "expected_section": "6.3 Your Content (excerpt)",
+    "why": "The section says the company does not claim ownership of Your Content (the input), unlike the Output.",
+    "wording": "creator"
+  },
+  {
+    "id": "multi-udio-ad-use",
+    "question": "Can I use a song I made on Udio in an advert or in a paid product?",
+    "expected_source": "udio_terms.md",
+    "expected_section": "6.3 Your Content (excerpt)",
+    "why": "Suno and SoundCloud also limit commercial use, but at Udio the two sections that decide it are 6.3 (personal, non-commercial use only) and 5.2 (no commercial exploitation).",
+    "wording": "creator",
+    "also_acceptable_sections": [
+      "5.2 Restrictions on your use of the Services (excerpt)"
+    ]
+  },
+  {
+    "id": "ytm-no-declaration-signals",
+    "question": "If my label says nothing about AI when it delivers a track to YouTube Music, can YouTube still decide on its own that the track is AI-made?",
+    "expected_source": "youtube_music_genai_disclosure.md",
+    "expected_section": "Disclose Gen AI usage for music content",
+    "why": "The opening note says YouTube relies on its own signals when no Gen AI information is given and may label the content fully or partly Gen AI.",
+    "wording": "creator"
+  },
+  {
+    "id": "ytm-ddex-xml-example",
+    "question": "Where do I find an XML example that signals AI contribution for individual tracks of an album in a DDEX message?",
+    "expected_source": "youtube_music_genai_disclosure.md",
+    "expected_section": "Disclose Gen AI using DDEX",
+    "why": "The DDEX section points to the reference resources article with that XML example.",
+    "wording": "clause"
+  },
+  {
+    "id": "ytm-csv-values",
+    "question": "What values can the contains_ai column of the YouTube GenAI declaration CSV take, and which one resets a wrongly declared value?",
+    "expected_source": "youtube_music_genai_disclosure.md",
+    "expected_section": "Disclose Gen AI with CSV",
+    "why": "Only the CSV section lists all, partly, none and unknown, with unknown as the reset.",
+    "wording": "clause"
+  },
+  {
+    "id": "cid-visual-only-claim",
+    "question": "Does YouTube prohibit placing a visual-only claim on a creator's video to share the revenue when a music partner claims the audio?",
+    "expected_source": "youtube_cid_7037712.md",
+    "expected_section": "Policy: Claiming individual videos as a third party",
+    "why": "The policy section names the visual-only claim as circumvention and says claiming privileges can be disabled.",
+    "wording": "clause"
+  },
+  {
+    "id": "cid-due-diligence",
+    "question": "I am about to manage the rights of a video creator's footage for a fee. What should I check about them first?",
+    "expected_source": "youtube_cid_7037712.md",
+    "expected_section": "FAQ",
+    "why": "The FAQ lists the due-diligence questions: all rights incl. music, permissions given to others, proof of ownership.",
+    "wording": "creator"
+  },
+  {
+    "id": "cid-album-as-one-file",
+    "question": "Can I upload my whole album as one single file to be used as one Content ID reference?",
+    "expected_source": "youtube_cid_eligibility.md",
+    "expected_section": "Individual references for each piece of intellectual property",
+    "why": "Full album recordings, DJ mixes and mashups are ineligible as one reference, even if everything in them is owned.",
+    "wording": "creator"
+  },
+  {
+    "id": "cid-royalty-free-library",
+    "question": "Which kind of content must be routed to manual review before a Content ID claim because it is sold or licensed at scale for use in other works?",
+    "expected_source": "youtube_cid_eligibility.md",
+    "expected_section": "Content that is sold or licensed at scale for incorporation into other works",
+    "why": "The section gives royalty-free production music libraries as the example for manual review.",
+    "wording": "clause"
+  },
+  {
+    "id": "soundcloud-tiktok-youtube-removal",
+    "question": "If I join SoundCloud's monetization, my music may show up on YouTube or TikTok. Can SoundCloud take it down from there if I hate how it is used?",
+    "expected_source": "soundcloud_monetization_terms.md",
+    "expected_section": "6. Distribution to UGC platforms for Off-Platform Distribution",
+    "why": "The section says SoundCloud does not control UGC platforms and cannot remove content there; objections go to the platform.",
+    "wording": "creator"
+  },
+  {
+    "id": "soundcloud-monetization-data-owner",
+    "question": "Who exclusively owns the user and usage data generated under SoundCloud's monetization program, and is any ownership of my Music Content transferred?",
+    "expected_source": "soundcloud_monetization_terms.md",
+    "expected_section": "21. Ownership",
+    "why": "The ownership clause gives the program the data and states that no ownership of the creator's materials passes to it.",
+    "wording": "clause"
+  },
+  {
+    "id": "soundcloud-upload-ownership",
+    "question": "Does SoundCloud own the songs I upload to my profile, and whose problem is it if a track infringes someone's rights?",
+    "expected_source": "soundcloud_terms_of_use.md",
+    "expected_section": "Your Content",
+    "why": "Content is owned, controlled and the sole responsibility of the user; SoundCloud claims no ownership.",
+    "wording": "creator"
+  },
+  {
+    "id": "multi-soundcloud-terms-ai-voice-account",
+    "question": "Do SoundCloud's Terms of Use prohibit using the output of generative AI to impersonate a person's voice or likeness without authorization?",
+    "expected_source": "soundcloud_terms_of_use.md",
+    "expected_section": "Your use of the Platform",
+    "why": "The AI Abuse guideline, Suno and Udio say similar things, but the account and upload rules (xi), (xvii) and (xix) are in this Terms of Use section.",
+    "wording": "clause"
+  },
+  {
+    "id": "soundcloud-friend-voice-permission",
+    "question": "I recorded my friend singing and used it in my track. Do I need their OK before posting it on SoundCloud?",
+    "expected_source": "soundcloud_terms_of_use.md",
+    "expected_section": "Representations and warranties",
+    "why": "The warranty (iii) says the user has all consents from persons whose name, voice, performance or likeness is in the content.",
+    "wording": "creator"
+  },
+  {
+    "id": "deezer-wrongly-flagged",
+    "question": "What are the odds that Deezer's detector marks a song I made entirely by myself as AI?",
+    "expected_source": "deezer_newsroom_2026_07.md",
+    "expected_section": "How accurate is the detection tool?",
+    "why": "The section gives the false-positive rate: fewer than 1 in 10,000 human-made tracks.",
+    "wording": "creator"
+  },
+  {
+    "id": "deezer-toggle-when",
+    "question": "When will Deezer's switch for hiding AI music be available to listeners?",
+    "expected_source": "deezer_newsroom_2026_10.md",
+    "expected_section": "Deezer will let you fully exclude AI-generated music from your streaming experience",
+    "why": "The announcement says the toggle comes before the end of 2026; the detect-and-label section repeats the timing for the new measures.",
+    "wording": "creator",
+    "also_acceptable_sections": [
+      "How does Deezer detect and label AI-generated music?"
+    ]
+  },
+  {
+    "id": "deezer-ipsos-share",
+    "question": "What share of streaming users did the Deezer and Ipsos study say would like to filter out 100% AI-generated music, and do the related artists disappear from search as well?",
+    "expected_source": "deezer_newsroom_2026_10.md",
+    "expected_section": "Why is Deezer giving users more control over AI-generated music?",
+    "why": "Only this section gives the 45 % figure and says related artists leave the search results; the FAQ repeats the 'nearly half' part.",
+    "wording": "clause"
+  },
+  {
+    "id": "multi-deezer-which-generators",
+    "question": "Does Deezer's AI detector only recognise Suno and Udio, or can it spot music from other generators too?",
+    "expected_source": "deezer_newsroom_2026_10.md",
+    "expected_section": "Notes to editors",
+    "why": "The label page also names Suno and Udio, and YouTube and Spotify detect AI too, but only the notes to editors name Rifussion and the extension to other tools.",
+    "wording": "creator"
+  },
+  {
+    "id": "deezer-label-page-daily-uploads",
+    "question": "How many AI-generated songs per day did Deezer say it received as of April 2026, and are they left out of Flow and playlists?",
+    "expected_source": "deezer_ai_labelling.md",
+    "expected_section": "Labeling AI-generated music",
+    "why": "The label page has the 75,000 per day (April 2026) figure and the exclusion from Flow; the newsroom pieces use the 90,000 figure.",
+    "wording": "clause"
+  },
+  {
+    "id": "deezer-2025-songs-count",
+    "question": "Roughly how many AI-generated songs did Deezer report for 2025?",
+    "expected_source": "deezer_ai_labelling.md",
+    "expected_section": "FAQ",
+    "why": "The FAQ gives the 13.4 million reported in 2025; the main section has a similar '+13 million tagged in 2025' line.",
+    "wording": "creator",
+    "also_acceptable_sections": [
+      "Labeling AI-generated music"
+    ]
+  },
+  {
+    "id": "deezer-fraud-vs-catalog",
+    "question": "How does streaming fraud on fully AI-generated tracks compare with fraud across Deezer's entire catalogue in 2025?",
+    "expected_source": "deezer_newsroom_2026_07.md",
+    "expected_section": "How many of those streams are fraudulent?",
+    "why": "Only this section compares up to 85 % fraud on fully AI tracks with 8 % on the whole catalogue.",
+    "wording": "clause"
+  },
+  {
+    "id": "spotify-partly-ai-role",
+    "question": "Can a provider in the AI credits beta send a credit for a role that was only partly generated by AI?",
+    "expected_source": "spotify_ai_credits_provider.md",
+    "expected_section": "What you can send",
+    "why": "Providers can send AI credits for any role that was fully AI-generated, at the contributor and role level.",
+    "wording": "clause"
+  },
+  {
+    "id": "spotify-artist-messaging-tone",
+    "question": "What tone does Spotify recommend when a provider asks artists for their AI credits, and is the disclosure mandatory?",
+    "expected_source": "spotify_ai_credits_provider.md",
+    "expected_section": "Artist messaging",
+    "why": "The section recommends a neutral and supportive tone and says disclosure is currently optional.",
+    "wording": "clause"
+  },
+  {
+    "id": "spotify-cover-art-credit",
+    "question": "Can I mark my AI-made cover art as AI on Spotify the same way as AI vocals?",
+    "expected_source": "spotify_ai_credits_provider.md",
+    "expected_section": "Scope (beta)",
+    "why": "In the beta, credits apply to audio only and do not include artwork or video.",
+    "wording": "creator"
+  },
+  {
+    "id": "multi-spotify-persona-recommendations",
+    "question": "Will Spotify's algorithm or editors push the songs of my AI artist to listeners who do not already follow it?",
+    "expected_source": "spotify_ai_persona_2026.md",
+    "expected_section": "Introducing a New Label for AI-Generated Artist Identities on Spotify",
+    "why": "Deezer also keeps AI tracks out of recommendations, but only this section says AI Personas are excluded from editorial and algorithmic recommendations by default.",
+    "wording": "creator"
+  },
+  {
+    "id": "spotify-approve-releases-protection",
+    "question": "Is there a tool on Spotify where I approve every release before it appears on my artist page, so nobody can slip in music under my name?",
+    "expected_source": "spotify_ai_persona_2026.md",
+    "expected_section": "Building trust and transparency on Spotify",
+    "why": "The list of trust features includes Artist Profile Protection, which lets artists review and approve deliveries.",
+    "wording": "creator"
+  },
+  {
+    "id": "multi-spotify-spam-filter",
+    "question": "Is Spotify rolling out a filter that tags spammy uploaders and stops recommending them?",
+    "expected_source": "spotify_ai_protections_2025.md",
+    "expected_section": "Music spam filter",
+    "why": "SoundCloud and Deezer also act against mass uploads, but only this section describes Spotify's spam filter that tags uploaders and stops recommending them.",
+    "wording": "creator"
+  },
+  {
+    "id": "multi-spotify-disclose-downrank",
+    "question": "If I tell Spotify that my song used AI, will it be ranked lower or punished for that?",
+    "expected_source": "spotify_ai_protections_2025.md",
+    "expected_section": "AI disclosures for music with industry-standard credits",
+    "why": "YouTube also says a label does not change reach, but only this Spotify section says disclosure is not about punishing artists or down-ranking tracks.",
+    "wording": "creator"
+  },
+  {
+    "id": "spotify-ai-royalties-same",
+    "question": "Does Spotify pay a lower royalty for songs that were made with AI tools?",
+    "expected_source": "spotify_ai_protections_2025.md",
+    "expected_section": "Spotify Strengthens AI Protections for Artists, Songwriters, and Producers",
+    "why": "The closing paragraph says royalties follow listener engagement and all music is treated equally regardless of the tools.",
+    "wording": "creator"
+  },
+  {
+    "id": "suno-downloads-per-tier",
+    "question": "How many downloads per month are included in the Pro and Premier tiers, and how many lifetime trial downloads does Free get?",
+    "expected_source": "suno_faq_commercial.md",
+    "expected_section": "How many downloads does each tier get?",
+    "why": "The tier section lists Free 7 lifetime, Pro 20 and Premier 60 per month.",
+    "wording": "clause"
+  },
+  {
+    "id": "suno-trial-download-monetize",
+    "question": "I am on the free plan and used one of my free downloads. Can I put that song on a monetized channel?",
+    "expected_source": "suno_faq_commercial.md",
+    "expected_section": "How do trial downloads work?",
+    "why": "The trial section says there are no commercial rights to trial downloaded songs; the tier list says free downloads are non-commercial.",
+    "wording": "creator",
+    "also_acceptable_sections": [
+      "How many downloads does each tier get?"
+    ]
+  },
+  {
+    "id": "suno-why-limits",
+    "question": "Why is Suno limiting how many songs I can download?",
+    "expected_source": "suno_faq_commercial.md",
+    "expected_section": "Why do downloads matter?",
+    "why": "The section gives the reason: making it harder to mass-export music.",
+    "wording": "creator"
+  },
+  {
+    "id": "multi-suno-conduct-misattribution",
+    "question": "Does Suno forbid labelling Output in a way that suggests that someone other than the creator made it?",
+    "expected_source": "suno_terms.md",
+    "expected_section": "User Conduct",
+    "why": "Udio 5.2 and the SoundCloud Terms have almost the same bullet; the Suno one is in this section.",
+    "wording": "clause"
+  },
+  {
+    "id": "multi-suno-license-to-my-uploads",
+    "question": "What rights do I hand to Suno when I upload my own recording, and does it get my voice or likeness too?",
+    "expected_source": "suno_terms.md",
+    "expected_section": "Content",
+    "why": "SoundCloud's grant and Udio 6.3 cover uploads too, but only this section includes the likeness and voice rights and the moral-rights waiver.",
+    "wording": "creator"
+  },
+  {
+    "id": "multi-suno-pro-copyright",
+    "question": "If I subscribe to Pro, do I become the copyright owner of what Suno generates for me?",
+    "expected_source": "suno_terms.md",
+    "expected_section": "Pro and Premier Accounts",
+    "why": "Udio says the company owns the Output; this Suno section assigns rights to Pro and Premier subscribers but gives no warranty that copyright vests.",
+    "wording": "creator"
+  },
+  {
+    "id": "suno-remix-owner",
+    "question": "Someone used the remix feature on my Suno song. Who owns the result and can either of us sell it?",
+    "expected_source": "suno_terms.md",
+    "expected_section": "Remixes",
+    "why": "A remix is a joint work and may only be used for personal, non-commercial purposes, on every tier.",
+    "wording": "creator"
+  },
+  {
+    "id": "suno-commercial-verbs",
+    "question": "Which actions with Suno Output does the commercial use restriction forbid: selling, reselling, licensing, granting access?",
+    "expected_source": "suno_terms.md",
+    "expected_section": "Commercial Use Restriction",
+    "why": "The section lists the forbidden commercial actions, with the exception handled in the next section.",
+    "wording": "clause"
+  },
+  {
+    "id": "multi-youtube-label-reach",
+    "question": "In YouTube's post about better AI labels: does a disclosure label change how a video is recommended or whether it can earn money?",
+    "expected_source": "youtube_ai_labels_blog.md",
+    "expected_section": "Our commitment to responsibility",
+    "why": "Spotify says similar about disclosure and the altered-content page has a note, but this closing section of the post is the passage on recommendation and earning.",
+    "wording": "clause"
+  },
+  {
+    "id": "multi-youtube-auto-label-cant-change",
+    "question": "YouTube put an AI label on my song video on its own and I think that is wrong. Can I get it removed in Studio, and will I be told about it?",
+    "expected_source": "youtube_altered_content.md",
+    "expected_section": "Automatic detection of AI content",
+    "why": "Deezer and Spotify also detect AI themselves, and the blog covers detection, but only this section says the Studio notification stays until the survey is updated and which labels cannot be adjusted.",
+    "wording": "creator"
+  },
+  {
+    "id": "youtube-auto-detect-since-may",
+    "question": "From which month in 2026 does YouTube apply AI labels on its own when the creator did not say anything, and what must its systems detect?",
+    "expected_source": "youtube_ai_labels_blog.md",
+    "expected_section": "Introducing automatic AI detection",
+    "why": "Only the blog post gives the May 2026 start and the significant photorealistic AI use condition.",
+    "wording": "clause"
+  },
+  {
+    "id": "youtube-own-voice-dub",
+    "question": "I cloned my own voice with AI to record voice-overs. Do I have to tick the AI box on YouTube?",
+    "expected_source": "youtube_altered_content.md",
+    "expected_section": "Examples of content creators don’t have to disclose",
+    "why": "Cloning one's own voice for voice-overs is on the list of minor uses that need no disclosure.",
+    "wording": "creator"
+  },
+  {
+    "id": "youtube-ai-song-focus",
+    "question": "Do I have to flag a YouTube video whose main attraction is a song an AI composed?",
+    "expected_source": "youtube_altered_content.md",
+    "expected_section": "Disclosing use of GenAI content",
+    "why": "The first section lists music that is the main focus of the video as content that must be disclosed; the examples list has AI generated music.",
+    "wording": "creator",
+    "also_acceptable_sections": [
+      "Examples of content creators need to disclose"
+    ]
+  },
+  {
+    "id": "youtube-where-ai-use",
+    "question": "Where exactly in YouTube Studio do I tell YouTube that my upload used AI?",
+    "expected_source": "youtube_altered_content.md",
+    "expected_section": "How to disclose GenAI content",
+    "why": "The steps name the Attributes section and the AI use setting.",
+    "wording": "creator",
+    "also_acceptable_sections": [
+      "AI disclosure requirements and examples"
+    ]
+  },
+  {
+    "id": "youtube-label-player-vs-description",
+    "question": "When does the AI label show up in the video player and when only in the expanded description?",
+    "expected_source": "youtube_altered_content.md",
+    "expected_section": "Labels for AI content",
+    "why": "Music and photorealistic content can get a player label; non-music audio and animated content get the expanded description.",
+    "wording": "creator"
+  },
+  {
+    "id": "youtube-labelling-since",
+    "question": "Since which year does YouTube label content when creators disclose that they used AI tools?",
+    "expected_source": "youtube_ai_labels_blog.md",
+    "expected_section": "Improving AI labels for viewers and creators",
+    "why": "The opening section says the labelling has been in place since 2024.",
+    "wording": "clause"
+  }
+]

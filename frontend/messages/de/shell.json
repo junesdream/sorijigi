@@ -1,0 +1,32 @@
+{
+  "tabTitle": "Prüfung von KI-Musik vor der Veröffentlichung",
+  "metaDescription": "Prüft Musik-Nutzungsszenarien anhand ausgewählter Richtliniendokumente. Nur zur Information.",
+  "subtitle": "KI-Musikrechte- und Release-Compliance-Agent",
+  "meaning": "Hüter des Klangs",
+  "nav": {
+    "label": "Hauptmenü",
+    "home": "Start",
+    "catalog": "Katalog",
+    "history": "Verlauf",
+    "policies": "Richtlinien-Beobachter",
+    "help": "Hilfe"
+  },
+  "language": {
+    "label": "Sprache"
+  },
+  "footer": {
+    "notLegalAdvice": "Keine Rechtsberatung",
+    "builtBy": "Entwickelt von <author>{name}</author>",
+    "reminder": "Die Ergebnisse beruhen auf datierten Richtlinien-Schnappschüssen und müssen von einem Menschen geprüft werden."
+  },
+  "pageTitle": {
+    "help": "Hilfe",
+    "history": "Verlauf",
+    "catalog": "Katalog",
+    "policies": "Richtlinien-Beobachter",
+    "report": "Bericht",
+    "check": "Prüfung",
+    "login": "Anmelden",
+    "signup": "Registrieren"
+  }
+}

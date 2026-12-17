@@ -17,14 +17,28 @@ def _error(description: str) -> dict[str, Any]:
     return {"model": ErrorDetail, "description": description}
 
 
-UNAUTHORIZED = {401: _error("Missing or wrong X-Access-Code header.")}
-NOT_FOUND = {404: _error("Unknown run_id.")}
-RATE_LIMITED = {429: _error("Too many runs from this IP, or the daily budget is used up.")}
-RATE_LIMITED_STREAM = {
-    429: _error("Too many requests from this IP, or the run's catalog has used up its budget.")
+UNAUTHORIZED = {401: _error("Not signed in: no session cookie, or it expired (POST /auth/login).")}
+NOT_FOUND = {404: _error("Unknown run_id, or a run of another user.")}
+RATE_LIMITED = {
+    429: _error("Too many requests from this user, or the user's or the service's daily budget "
+                "is used up.")
 }
-# Documented on every /runs route (router level): the per-IP limit counts wrong codes too.
+RATE_LIMITED_STREAM = {
+    429: _error("Too many requests from this user, or the run's catalog has used up its budget.")
+}
+# Documented on every route (router level): the per-IP limit counts before the login is checked.
 RATE_LIMITED_API = {429: _error("Too many requests from this IP.")}
+# A request that changes something from a page of an origin outside CORS_ORIGINS (the session
+# cookie is only used for the app's own pages); documented on every route.
+FORBIDDEN_ORIGIN = {403: _error("The request comes from an origin that is not in CORS_ORIGINS.")}
+
+
+# POST /auth/register, /auth/login
+FORBIDDEN_INVITE = {403: _error("Wrong invite code (`INVALID_INVITE_CODE`).")}
+ALREADY_REGISTERED = {
+    400: _error("An account with this address exists (`REGISTER_USER_ALREADY_EXISTS`).")
+}
+RATE_LIMITED_AUTH = {429: _error("Too many sign-ups or logins from this IP.")}
 # 422 from request validation keeps FastAPI's default schema; only the text is added.
 UNPROCESSABLE_INPUT = {422: {"description": "The request body does not match the schema."}}
 UNPROCESSABLE_REVIEW = {
@@ -43,7 +57,7 @@ CONFLICT_PACK = {
     )
 }
 RATE_LIMITED_PACK = {
-    429: _error("Too many requests from this IP, or the daily budget is used up.")
+    429: _error("Too many requests from this IP, or a daily budget is used up.")
 }
 BAD_GATEWAY_PACK = {
     502: _error("The model call failed or timed out. Nothing was stored; try again.")
@@ -53,7 +67,7 @@ BAD_GATEWAY_PACK = {
 # /policy-checks routes
 CONFLICT_POLICY_CHECK = {409: _error("A policy check is already running.")}
 RATE_LIMITED_POLICY_CHECK = {
-    429: _error("Too many requests from this IP, or the daily budget is used up.")
+    429: _error("Too many requests from this user, or the daily budget is used up.")
 }
 NOT_FOUND_POLICY_CHECK = {404: _error("No policy check has been run yet.")}
 UNKNOWN_POLICY_CHECK = {404: _error("Unknown check_id.")}
@@ -68,7 +82,7 @@ UNPROCESSABLE_POLICY_REVIEW = {
 
 
 # POST /catalogs and GET /catalogs/{catalog_id}
-CATALOG_NOT_FOUND = {404: _error("Unknown catalog_id.")}
+CATALOG_NOT_FOUND = {404: _error("Unknown catalog_id, or a catalog of another user.")}
 CATALOG_TOO_LARGE = {
     413: {"model": CatalogRejected, "description": "The CSV is larger than 128 KiB."}
 }

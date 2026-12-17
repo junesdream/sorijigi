@@ -12,9 +12,8 @@ export async function fetchRun(runId: string): Promise<LoadResult> {
       params: { path: { run_id: runId } },
     });
     if (data) return { view: data };
-    const status = response.status;
-    return { error: errorFromStatus(status, `Could not load the run (HTTP ${status}).`) };
+    return { error: errorFromStatus(response.status, "load") };
   } catch {
-    return { error: errorFromStatus(undefined, "") };
+    return { error: errorFromStatus(undefined, "load") };
   }
 }

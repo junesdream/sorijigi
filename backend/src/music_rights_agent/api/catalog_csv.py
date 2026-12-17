@@ -17,7 +17,7 @@ from collections.abc import Iterator
 from pydantic import ValidationError
 
 from music_rights_agent.schemas.catalog import MAX_CATALOG_TRACKS, CatalogRowError
-from music_rights_agent.schemas.track import TrackInput
+from music_rights_agent.schemas.track import Language, TrackInput
 
 LIST_SEPARATOR = "|"
 LIST_FIELDS = {"ai_parts", "human_parts", "target_platforms"}
@@ -100,8 +100,10 @@ def _validate(
         ]
 
 
-def parse_catalog_csv(data: bytes) -> list[TrackInput]:
-    """The tracks of the CSV in file order. Raises CatalogCsvError (nothing is partly accepted)."""
+def parse_catalog_csv(data: bytes, language: Language = Language.EN) -> list[TrackInput]:
+    """The tracks of the CSV in file order. Raises CatalogCsvError (nothing is partly accepted).
+
+    `language` is the one of a row without its own `language` cell (the page the CSV came from)."""
     reader = _reader(data)
     try:
         names = _check_header(next(reader, None))
@@ -121,7 +123,9 @@ def parse_catalog_csv(data: bytes) -> list[TrackInput]:
             if len(cells) > len(names):
                 errors.append(CatalogRowError(row=number, message="More cells than columns."))
                 continue
-            track, row_errors = _validate(number, _cell_values(names, cells))
+            track, row_errors = _validate(
+                number, {"language": language.value} | _cell_values(names, cells)
+            )
             errors += row_errors
             if track is not None:
                 tracks.append(track)

@@ -1,8 +1,13 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Suspense, type ReactNode } from "react";
 
+import { AccountBar } from "@/components/auth/account-bar";
+import { LanguageSwitch, LanguageSwitchFallback } from "@/components/language-switch";
 import { Logo } from "@/components/logo";
 import { SiteNav, SiteNavFallback } from "@/components/site-nav";
-import { APP_MEANING, APP_NAME, APP_SUBTITLE, APP_WORDMARK } from "@/lib/brand";
+import { APP_NAME, APP_WORDMARK } from "@/lib/brand";
 
 // Both seals have the same size; it shrinks with the screen so seals and title fit at 390 px.
 const SEAL_SIZE = "size-[clamp(2rem,10vw,3.25rem)] shrink-0";
@@ -24,6 +29,7 @@ export function PageShell({
   children: ReactNode;
   width?: keyof typeof WIDTHS;
 }) {
+  const t = useTranslations("shell");
   return (
     <main
       className={`mx-auto flex w-full flex-1 flex-col items-center gap-8 py-10 ${WIDTHS[width]}`}
@@ -42,14 +48,18 @@ export function PageShell({
             {/* Two lines, not one with a dot: the name and its meaning, then what the app is. */}
             <p className="flex flex-col text-base text-muted-foreground" data-testid="header-subtitle">
               <span className="neon-sign mx-auto text-xl tracking-wide">
-                {APP_WORDMARK} ({APP_MEANING})
+                {APP_WORDMARK} ({t("meaning")})
               </span>
-              <span>{APP_SUBTITLE}</span>
+              <span>{t("subtitle")}</span>
             </p>
           </div>
           <Suspense fallback={<SiteNavFallback />}>
             <SiteNav />
           </Suspense>
+          <Suspense fallback={<LanguageSwitchFallback />}>
+            <LanguageSwitch />
+          </Suspense>
+          <AccountBar />
         </div>
         <div className="neon-rainbow mt-2" aria-hidden="true" />
       </header>

@@ -1,0 +1,39 @@
+{
+  "section": {
+    "title": "Upload-Paket",
+    "description": "Ein Kennzeichnungstext und eine Checkliste für jede gewählte Plattform, ausschließlich aus dem freigegebenen Bericht erstellt. Die Punkte der Checkliste sind Einträge des Berichts, wörtlich übernommen, und nennen die Prüfung, aus der sie stammen. Nur zur Information, keine Rechtsberatung.",
+    "prepare": "Upload-Paket vorbereiten",
+    "preparing": "Wird vorbereitet …",
+    "writing": "Das Paket wird aus dem Bericht erstellt … das kann ein paar Sekunden dauern.",
+    "download": ".md herunterladen",
+    "copyAll": "Alles als Markdown kopieren",
+    "whatNow": "Und jetzt: Verwende jeden Text beim Hochladen auf die jeweilige Plattform und gehe die zugehörige Checkliste durch.",
+    "skippedTitle": "Nicht enthalten",
+    "skippedItem": "{platform}: {reason}",
+    "removed": "{count, plural, one {# zitierter Punkt wurde weggelassen, weil seine Quelle nicht im Bericht steht.} other {# zitierte Punkte wurden weggelassen, weil ihre Quelle nicht im Bericht steht.}}"
+  },
+  "card": {
+    "aiDisclosure": "KI-Kennzeichnung",
+    "copyDisclosure": "Kennzeichnung kopieren",
+    "checklist": "Upload-Checkliste",
+    "copyChecklist": "Checkliste kopieren",
+    "origin": "Prüfung {check}, {kind}",
+    "originQuote": "Prüfung {check}, {kind}: „{text}“",
+    "kind": {
+      "obligation": "erforderliche Maßnahme",
+      "monetization_condition": "Bedingung der Monetarisierung",
+      "evidence": "Richtlinienzitat"
+    }
+  },
+  "copy": {
+    "copied": "Kopiert",
+    "failed": "Kopieren fehlgeschlagen",
+    "copiedStatus": "In die Zwischenablage kopiert.",
+    "failedStatus": "Kopieren fehlgeschlagen."
+  },
+  "problem": {
+    "notFound": "Lauf nicht gefunden.",
+    "refused": "Das Upload-Paket wurde abgelehnt.",
+    "refusedDetail": "Das Upload-Paket wurde abgelehnt: {detail}"
+  }
+}

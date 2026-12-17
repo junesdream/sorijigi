@@ -41,11 +41,14 @@ held-out run: `backend/data/audio_eval/heldout_runs/detector.json` (every score 
   zero-padded at the end if shorter, else the stretch starting at 3/4 of the slack); divided by
   its standard deviation; sigmoid of the logit = probability of "synthetic". The rest of a long
   track is **not scored**; the result says which stretch was.
-- **Where it runs.** **CPU.** MPS is tried first but this machine (macOS 14.7, PyTorch 2.15)
-  **aborts the whole process on any `nn.Linear` on MPS** (an Objective-C exception that no
-  `try/except` sees; the probe is in a child process, `detector.mps_usable`). CPU: 0.4 s for a
-  200 s track once loaded, 1.8 s to load, about 520 MB peak process size. The held-out run took
-  17 minutes for 1,329 cases including the audio transforms.
+- **Where it runs.** **CPU** for every measurement here (the held-out run too). MPS is tried first
+  (`AUDIO_DEVICE=auto`) but the machine of this evaluation (macOS 14.7, PyTorch 2.15) **aborts the
+  whole process on any `nn.Linear` on MPS** (an Objective-C exception that no `try/except` sees;
+  the probe is in a child process, `detector.mps_usable`). CPU there: 0.4 s for a 200 s track once
+  loaded, 1.8 s to load, about 520 MB peak process size. The held-out run took 17 minutes for
+  1,329 cases including the audio transforms. On a Mac mini M4 with macOS 15.3 MPS works: 0.08 s
+  against 0.25 s per track, scores equal to the sixth decimal, so these error rates hold there
+  too ([audio_device.md](audio_device.md)).
 - **Cases** (frozen, `cases.csv`): human `f_human` (688 held-out, 312 dev; as they are: MP3 24
   kbps, 16 kHz mono), `f_human_codec` (MP3 128, 150 each), Suno `f_ai` (original), `f_ai_codec`
   (MP3 128 and `pack_like`: mono, 16 kHz, MP3 24 kbps; 97 held-out, 35 dev), and the 100 / 40

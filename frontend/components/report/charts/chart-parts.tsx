@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import "@/components/report/charts/neon-chart.css";
@@ -41,6 +44,7 @@ export function ChartCard({
   table: ReactNode;
   testId: string;
 }) {
+  const t = useTranslations("report.charts");
   return (
     <figure className="neon-box neon-chart flex min-w-0 flex-col gap-2 rounded-lg p-4" data-chart={testId}>
       <figcaption>
@@ -50,7 +54,7 @@ export function ChartCard({
       {chart}
       <details className="text-base">
         <summary className="cursor-pointer rounded text-neon-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-          Show as table
+          {t("showTable")}
         </summary>
         <div className="mt-2 overflow-x-auto">{table}</div>
       </details>

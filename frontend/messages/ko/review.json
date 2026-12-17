@@ -1,0 +1,36 @@
+{
+  "form": {
+    "title": "사용자 검토",
+    "intro": "검토자는 사용자입니다. 에이전트는 초안만 작성하고, 결정은 사용자가 합니다.",
+    "approveHelp": "<strong>승인</strong>: 보고서를 받아들입니다. 보고서가 확정되며 업로드 팩을 준비할 수 있습니다.",
+    "overrideHelp": "<strong>변경</strong>: 한 플랫폼의 답변을 사유와 함께 바꿉니다. AI 도구 라이선스는 변경할 수 없습니다.",
+    "rejectHelp": "<strong>반려</strong>: 보고서를 받아들이지 않습니다. 보고서는 반려됨으로 표시되며 업로드 팩이 없습니다.",
+    "modeLabel": "보고서 전체에 대한 결정",
+    "approve": "승인",
+    "reject": "반려",
+    "failedTitle": "완료되지 않은 점검이 있습니다",
+    "failedBody": "해당 점검의 판정은 정책 문서에 대한 판단이 아니라 자리표시자(불명확)입니다. 보고서를 승인하려면 의견에 사유를 적어야 합니다.",
+    "failedItem": "{check}: {error}",
+    "commentReject": "반려 사유 (필수)",
+    "commentOverride": "변경에 대한 의견 (필수)",
+    "commentFailed": "승인 사유 (필수: 완료되지 않은 점검이 있음)",
+    "commentOptional": "의견 (선택)",
+    "commentMissingReject": "보고서를 반려하는 사유를 입력해 주세요.",
+    "commentMissingOverride": "변경에 대한 의견을 입력해 주세요.",
+    "commentMissingFailed": "완료되지 않은 점검이 있어도 승인하는 사유를 입력해 주세요.",
+    "submit": "검토 제출",
+    "submitting": "제출 중…"
+  },
+  "decision": {
+    "accept": "그대로 수락",
+    "override": "변경",
+    "newVerdict": "새 판정",
+    "reason": "사유 (필수)",
+    "reasonMissing": "변경 사유를 입력해 주세요."
+  },
+  "problem": {
+    "notWaiting": "이 실행은 검토를 기다리고 있지 않습니다.",
+    "refused": "검토가 거부되었습니다.",
+    "refusedDetail": "검토가 거부되었습니다: {detail}"
+  }
+}

@@ -1,23 +1,26 @@
-"""Access code, rate limit, daily budget, input limits and the documented errors."""
+"""Login required, invite code, startup checks, request limits, budgets, input limits and the
+documented errors. The login routes themselves are in test_auth.py, ownership in test_owners.py."""
 
 import logging
 
 import pytest
-from conftest import CODE, VALID
+from conftest import CODE, EMAIL, OTHER_EMAIL, VALID, sign_in
 from fastapi.testclient import TestClient
 
-from music_rights_agent.api.main import create_app
-from music_rights_agent.config import Settings
+from music_rights_agent.api.security import invite_code_ok
 
-BAD_CODE = {"X-Access-Code": "wrong"}
-GUARDED_PREFIXES = ("/runs", "/catalogs", "/policy-checks", "/auth")  # all need the code
-PUBLIC_PATHS = {"/health", "/docs", "/openapi.json", "/redoc", "/docs/oauth2-redirect"}
+GUARDED_PREFIXES = ("/runs", "/catalogs", "/policy-checks", "/auth/me")  # all need a session
+PUBLIC_PATHS = {
+    "/health", "/docs", "/openapi.json", "/redoc", "/docs/oauth2-redirect",
+    "/auth/login", "/auth/logout", "/auth/register",  # they sign in, out and up (see test_auth)
+}
 
 
-def test_no_code_is_401(make_client) -> None:
-    client = make_client(headers={})
+def test_no_session_is_401(make_client) -> None:
+    client = make_client(user=None)
 
     assert client.post("/runs", json=VALID).status_code == 401
+    assert client.get("/runs").status_code == 401
     assert client.get("/runs/anything").status_code == 401
     assert client.get("/runs/anything/stream").status_code == 401
     assert client.post("/runs/anything/review", json={"action": "approve"}).status_code == 401
@@ -27,40 +30,36 @@ def test_no_code_is_401(make_client) -> None:
     assert client.get("/policy-checks/latest").status_code == 401
     assert client.get("/policy-checks/anything").status_code == 401
     assert client.post("/policy-checks/anything/review", json={}).status_code == 401
-    assert client.get("/auth/check").status_code == 401
+    assert client.get("/auth/me").status_code == 401
+    assert client.get("/runs").json() == {"detail": "not signed in"}
 
 
-def test_wrong_code_is_401(make_client) -> None:
-    response = make_client(headers=BAD_CODE).post("/runs", json=VALID)
+def test_the_access_code_header_no_longer_opens_anything(make_client) -> None:
+    client = make_client(user=None, headers={"X-Access-Code": CODE})
 
-    assert response.status_code == 401
-    assert response.json() == {"detail": "missing or wrong access code"}
-
-
-def test_non_ascii_code_is_401_not_a_crash(make_client) -> None:
-    client = make_client(headers={})
-
-    response = client.post("/runs", json=VALID, headers={"X-Access-Code": "kod-é".encode()})
-
-    assert response.status_code == 401
+    assert client.post("/runs", json=VALID).status_code == 401
 
 
-def test_right_code_creates_a_run(make_client) -> None:
-    client = make_client(headers={"X-Access-Code": CODE})
+def test_a_garbled_session_cookie_is_401(make_client) -> None:
+    client = make_client(user=None)
 
-    assert client.post("/runs", json=VALID).status_code == 201
+    for token in ("garbage", "a.b.c", ""):
+        client.cookies.set("session", token)
+        assert client.get("/runs").status_code == 401, token
 
 
-def test_auth_check_tells_a_right_code_from_a_wrong_one(make_client) -> None:
-    right = make_client(headers={"X-Access-Code": CODE}).get("/auth/check")
-    wrong = make_client(headers=BAD_CODE).get("/auth/check")
+def test_a_token_signed_with_another_secret_is_401(make_client) -> None:
+    other = make_client(auth_secret="another-secret-of-more-than-32-characters")
+    forged = other.cookies.get("session")
+    client = make_client(user=None)
 
-    assert (right.status_code, right.json()) == (200, {"ok": True})
-    assert (wrong.status_code, wrong.json()) == (401, {"detail": "missing or wrong access code"})
+    client.cookies.set("session", forged)
+
+    assert client.get("/runs").status_code == 401
 
 
 def test_health_and_docs_are_public(make_client) -> None:
-    client = make_client(headers={})
+    client = make_client(user=None)
 
     assert client.get("/health").status_code == 200
     assert client.get("/docs").status_code == 200
@@ -69,7 +68,7 @@ def test_health_and_docs_are_public(make_client) -> None:
 
 def test_auth_is_off_only_with_auth_disabled_and_no_code(make_client, caplog) -> None:
     with caplog.at_level(logging.WARNING):
-        client = make_client(headers={}, access_code="", auth_disabled=True)
+        client = make_client(access_code="", auth_disabled=True)  # no login: the demo owner
 
         assert client.post("/runs", json=VALID).status_code == 201
     assert "AUTH_DISABLED=true and no ACCESS_CODE" in caplog.text
@@ -88,30 +87,41 @@ def test_short_code_refuses_startup_and_does_not_print_the_code(make_client, cod
     assert code not in str(error.value)
 
 
-def test_a_code_of_the_minimum_length_starts(make_client) -> None:
+@pytest.mark.parametrize("secret", ["", "too-short-secret"])
+def test_a_missing_or_short_session_secret_refuses_startup(make_client, secret) -> None:
+    with pytest.raises(RuntimeError, match="AUTH_SECRET"):
+        make_client(auth_secret=secret)
+
+
+def test_the_session_secret_is_not_needed_without_a_login(make_client) -> None:
+    client = make_client(access_code="", auth_disabled=True, auth_secret="")
+
+    assert client.get("/runs").status_code == 200
+
+
+def test_a_code_and_a_secret_of_the_minimum_length_start(make_client) -> None:
     code = "twelve-chars"
     assert len(code) == 12
 
-    client = make_client(headers={"X-Access-Code": code}, access_code=code)
+    client = make_client(access_code=code, auth_secret="s" * 32)
 
     assert client.post("/runs", json=VALID).status_code == 201
 
 
 def test_a_set_code_is_enforced_even_with_auth_disabled(make_client, caplog) -> None:
     with caplog.at_level(logging.WARNING):
-        client = make_client(headers={}, auth_disabled=True)
+        client = make_client(user=None, auth_disabled=True)
 
         assert client.post("/runs", json=VALID).status_code == 401
     assert "AUTH_DISABLED is ignored" in caplog.text
 
 
-def test_an_empty_code_without_auth_disabled_lets_nobody_in_even_without_startup(tmp_path) -> None:
-    # No `with`: the startup check does not run here, the dependency has to hold by itself.
-    app = create_app(Settings(_env_file=None, access_code="", data_dir=tmp_path))
-    client = TestClient(app)
-
-    assert client.post("/runs", json=VALID).status_code == 401
-    assert client.post("/runs", json=VALID, headers={"X-Access-Code": ""}).status_code == 401
+def test_an_empty_setting_never_accepts_an_empty_invite_code() -> None:
+    assert not invite_code_ok("", "")
+    assert not invite_code_ok("anything", "")
+    assert invite_code_ok(CODE, CODE)
+    assert not invite_code_ok(CODE + "x", CODE)
+    assert not invite_code_ok("kod-é", CODE)  # a code with other text is a no, not a crash
 
 
 def _operations(client: TestClient) -> set[tuple[str, str]]:
@@ -125,8 +135,8 @@ def _operations(client: TestClient) -> set[tuple[str, str]]:
     }
 
 
-def test_every_runs_route_needs_the_code(make_client) -> None:
-    client = make_client(headers={})  # no default code: the client would send the right one
+def test_every_route_of_user_data_needs_a_session(make_client) -> None:
+    client = make_client(user=None)
     # app.routes holds the included routers, not the routes: the OpenAPI paths list them all.
     runs = {(m, p) for m, p in _operations(client) if p.startswith(GUARDED_PREFIXES)}
     assert runs >= {
@@ -143,43 +153,44 @@ def test_every_runs_route_needs_the_code(make_client) -> None:
         ("GET", "/policy-checks/latest"),
         ("GET", "/policy-checks/{check_id}"),
         ("POST", "/policy-checks/{check_id}/review"),
-        ("GET", "/auth/check"),
+        ("GET", "/auth/me"),
     }  # the walk below must not pass because it found nothing
 
     for method, path in sorted(runs):
         url = path.replace("{run_id}", "anything").replace("{catalog_id}", "anything")
         url = url.replace("{check_id}", "anything")
-        for headers in ({}, BAD_CODE):
-            response = client.request(method, url, headers=headers, json={})
-            assert response.status_code == 401, (method, path, headers)
+        response = client.request(method, url, json={})
+        assert response.status_code == 401, (method, path)
 
 
-def test_nothing_outside_runs_is_open_except_the_public_paths(client) -> None:
+def test_nothing_outside_user_data_is_open_except_the_public_paths(client) -> None:
     paths = {p for _, p in _operations(client) if not p.startswith(GUARDED_PREFIXES)}
 
     assert paths <= PUBLIC_PATHS, paths - PUBLIC_PATHS
 
 
-def test_wrong_codes_use_up_the_ip_limit_on_every_runs_route(make_client) -> None:
-    client = make_client(headers={}, rate_limit_api="3/minute")
+def test_anonymous_requests_use_up_the_ip_limit_on_every_route(make_client) -> None:
+    client = make_client(user=None, rate_limit_api="3/minute")
 
-    codes = [client.get("/runs/anything", headers=BAD_CODE).status_code for _ in range(3)]
-    over = client.post("/runs", json=VALID, headers=BAD_CODE)
+    codes = [client.get("/runs/anything").status_code for _ in range(3)]
+    over = client.post("/runs", json=VALID)
 
     assert codes == [401, 401, 401]
     assert over.status_code == 429
     assert "Rate limit exceeded" in over.json()["detail"]
     assert int(over.headers["Retry-After"]) > 0
-    # The right code does not help while the limit is used up, on any /runs route.
-    assert client.get("/runs/anything", headers={"X-Access-Code": CODE}).status_code == 429
-    assert client.get("/runs/anything/stream", headers={"X-Access-Code": CODE}).status_code == 429
+    # Signing in does not help while the limit is used up, on any route.
+    sign_in(client)
+    assert client.get("/runs/anything").status_code == 429
+    assert client.get("/runs/anything/stream").status_code == 429
+    assert client.post("/auth/login", data={"username": EMAIL, "password": "x"}).status_code == 429
 
 
 def test_the_ip_limit_does_not_touch_health_and_docs(make_client) -> None:
-    client = make_client(headers={}, rate_limit_api="1/minute")
-    client.get("/runs/anything", headers=BAD_CODE)
+    client = make_client(user=None, rate_limit_api="1/minute")
+    client.get("/runs/anything")
 
-    assert client.get("/runs/anything", headers=BAD_CODE).status_code == 429
+    assert client.get("/runs/anything").status_code == 429
     assert client.get("/health").status_code == 200
     assert client.get("/openapi.json").status_code == 200
 
@@ -204,10 +215,23 @@ def test_rate_limit_comes_from_the_settings(make_client) -> None:
     assert [client.post("/runs", json=VALID).status_code for _ in range(3)] == [201, 201, 429]
 
 
-def test_requests_without_the_code_do_not_use_up_the_limit(make_client) -> None:
+def test_the_run_limit_is_per_user_not_per_ip(make_client) -> None:
+    client = make_client(rate_limit_runs="1/hour")  # both users come from the same address
+    assert [client.post("/runs", json=VALID).status_code for _ in range(2)] == [201, 429]
+
+    sign_in(client, OTHER_EMAIL)
+    assert client.post("/runs", json=VALID).status_code == 201
+    assert client.post("/runs", json=VALID).status_code == 429
+    sign_in(client, EMAIL)  # the first user is still over their own limit
+    assert client.post("/runs", json=VALID).status_code == 429
+
+
+def test_requests_without_a_session_do_not_use_up_the_run_limit(make_client) -> None:
     client = make_client(rate_limit_runs="1/hour")
+    client.cookies.clear()
     for _ in range(3):
-        assert client.post("/runs", json=VALID, headers=BAD_CODE).status_code == 401
+        assert client.post("/runs", json=VALID).status_code == 401
+    sign_in(client)
 
     assert client.post("/runs", json=VALID).status_code == 201
 
@@ -254,7 +278,7 @@ def test_too_many_list_items_are_422(client) -> None:
     assert client.post("/runs", json={**VALID, "target_platforms": platforms}).status_code == 422
 
 
-def test_openapi_documents_the_errors_and_the_access_code(client) -> None:
+def test_openapi_documents_the_errors_and_the_session_cookie(client) -> None:
     spec = client.get("/openapi.json").json()
     paths = spec["paths"]
 
@@ -272,4 +296,5 @@ def test_openapi_documents_the_errors_and_the_access_code(client) -> None:
     stream = paths["/runs/{run_id}/stream"]["get"]["responses"]
     assert set(stream) >= {"200", "401", "404", "409", "429"}
     schemes = spec["components"]["securitySchemes"].values()
-    assert any(s["type"] == "apiKey" and s["name"] == "X-Access-Code" for s in schemes)
+    assert any(s["type"] == "apiKey" and s["in"] == "cookie" for s in schemes)
+    assert not any(s.get("name") == "X-Access-Code" for s in schemes)

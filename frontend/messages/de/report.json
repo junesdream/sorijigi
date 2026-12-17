@@ -1,0 +1,70 @@
+{
+  "view": {
+    "finalReport": "Endgültiger Bericht",
+    "draftReport": "Berichtsentwurf",
+    "basis": "Basiert auf deiner Beschreibung – das Audio selbst wird nicht analysiert.",
+    "rejectedByReviewer": "Von der Prüfperson abgelehnt",
+    "reviewedByHuman": "Von einem Menschen geprüft",
+    "reviewedAt": "Geprüft am {time}",
+    "reasonLine": "Begründung: {text}",
+    "commentLine": "Kommentar: {text}",
+    "snapshotsUsed": "Verwendete Richtlinien-Schnappschüsse: {list}"
+  },
+  "print": {"button": "Drucken / Als PDF speichern"},
+  "card": {
+    "conditionsTitle": "Bedingungen für Einnahmen",
+    "actionsTitle": "Erforderliche Maßnahmen",
+    "overridden": "Von der Prüfperson geändert",
+    "overrideNote": "Ergebnis des Modells: {original} → Ergebnis der Prüfperson: {verdict}",
+    "overrideReason": "— Begründung: {note}",
+    "verdictAdjusted": "Das Modell hat zuerst „{verdict}“ geantwortet. Das Ergebnis wurde automatisch angepasst, weil erforderliche Maßnahmen aufgeführt sind.",
+    "monetization": "Monetarisierung:",
+    "planMonetize": "(du planst, damit Geld zu verdienen)",
+    "noPlanMonetize": "(du planst nicht, damit Geld zu verdienen)",
+    "monetizationAdjusted": "Das Modell hat zuerst „{value}“ geantwortet. Das Ergebnis wurde automatisch angepasst (siehe Hinweis oben).",
+    "sources": "Quellen ({count})",
+    "noQuote": "Kein Zitat aus einer Richtlinie stützt dieses Ergebnis."
+  },
+  "evidence": {"snapshot": "Schnappschuss {date}"},
+  "licenseBanner": {
+    "title": "Die Monetarisierung ist durch die Lizenz des KI-Tools blockiert",
+    "body": "Die Lizenz erlaubt es nicht, mit diesem Track Geld zu verdienen, daher ändern die Plattform-Ergebnisse unten daran nichts.",
+    "whatNow": "Wie geht es weiter: Prüfe den Tarif und die Bedingungen des Tools, nutze ein anderes Tool oder veröffentliche ohne Einnahmen.",
+    "readWhy": "Begründung lesen"
+  },
+  "licenseReason": {
+    "monetization": "Monetarisierung: {value}",
+    "fallback": "Die Lizenz erlaubt es nicht, mit diesem Track Geld zu verdienen.",
+    "plan": "Du planst, mit diesem Track Geld zu verdienen.",
+    "noPlan": "Du planst nicht, mit diesem Track Geld zu verdienen."
+  },
+  "monetizationIcon": {
+    "label": "Monetarisierung: {value}",
+    "blockedByLicense": "Durch die Lizenz blockiert"
+  },
+  "glance": {
+    "title": "Ergebnisse im Überblick",
+    "unclearWhatNow": "Unklar heißt: Die Regeln sagen es nicht. Wie geht es weiter: Frag bei der Plattform oder deinem Distributor nach.",
+    "noAction": "Keine erforderliche Maßnahme",
+    "tileAria": "{check}: {verdict}. Prüfung öffnen",
+    "tileAriaBlocked": "{check}: {verdict}. Durch die Lizenz blockiert. Prüfung öffnen"
+  },
+  "charts": {
+    "showTable": "Als Tabelle anzeigen",
+    "check": "Prüfung",
+    "na": "k. A.",
+    "actions": "Erforderliche Maßnahmen",
+    "conditions": "Bedingungen für Einnahmen",
+    "todoTitle": "Aufgaben pro Prüfung",
+    "todoDescription": "Erforderliche Maßnahmen plus Bedingungen für Einnahmen.",
+    "todoAria": "Gestapeltes Balkendiagramm der Aufgaben pro Prüfung; die Tabelle enthält die Zahlen.",
+    "timeTitle": "Zeit pro Prüfung",
+    "timeSeries": "Zeit",
+    "timeDescription": "Sekunden, die das Modell gebraucht hat.",
+    "timeAria": "Balkendiagramm der Zeit pro Prüfung; die Tabelle enthält die Zahlen.",
+    "costTitle": "Kosten pro Prüfung",
+    "costSeries": "Kosten",
+    "costDescription": "Modellkosten in US-Dollar.",
+    "costAria": "Balkendiagramm der Kosten pro Prüfung; die Tabelle enthält die Zahlen."
+  }
+}

@@ -1,6 +1,8 @@
 "use client";
 
-import { StageHints, STAGE_TITLES, stageSource, type StageId, type StageResult } from "@/components/audio/audio-stage";
+import { useTranslations } from "next-intl";
+
+import { StageHints, stageSource, type StageId, type StageResult } from "@/components/audio/audio-stage";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,22 +20,26 @@ function state(job: AudioJob, id: StageId, done: StageResult[]): StageResult | W
 }
 
 function StageBody({ result }: { result: StageResult | Waiting }) {
+  const t = useTranslations("audio.check");
   if (result === "waiting" || result === "running") {
     return (
       <p className="flex items-center gap-2 text-base text-muted-foreground" data-testid="audio-stage-state">
         {result === "running" && <Equalizer size="xs" />}
-        {result === "running" ? "Running…" : "Waiting"}
+        {t(`state.${result}`)}
       </p>
     );
   }
   if (result === "not run") {
-    return <p className="text-base text-muted-foreground" data-testid="audio-stage-state">Not run.</p>;
+    return (
+      <p className="text-base text-muted-foreground" data-testid="audio-stage-state">
+        {t("state.notRun")}
+      </p>
+    );
   }
   if (result.status !== "done") {
     return (
       <p className="text-base text-muted-foreground" data-testid="audio-stage-state">
-        {result.status === "failed" ? "Failed: " : "Not available: "}
-        {result.reason}
+        {t(result.status === "failed" ? "stageFailed" : "unavailable", { reason: result.reason })}
       </p>
     );
   }
@@ -41,7 +47,7 @@ function StageBody({ result }: { result: StageResult | Waiting }) {
     <>
       <StageHints stage={result} />
       <p className="text-sm text-muted-foreground" data-testid="audio-source">
-        Source: {stageSource(result)}
+        {t("source", { source: stageSource(result) })}
       </p>
     </>
   );
@@ -57,45 +63,42 @@ export function AudioCheckCard({
   initial: AudioJob;
   onFinished?: () => void; // the job ended while the card watched it
 }) {
+  const t = useTranslations("audio.check");
   const { job, stalled } = useAudioJob(initial, onFinished);
   const done = job.stages ?? [];
   return (
     <Card className="w-full" data-testid="audio-check" data-status={job.status}>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-3">
-          Audio check
+          {t("title")}
           {isActive(job) && (
             <Badge variant="outline" data-testid="audio-job-status">
               <Equalizer size="xs" />
-              {job.status === "queued" ? "Waiting in line" : "Checking"}
+              {t(job.status === "queued" ? "status.queued" : "status.running")}
             </Badge>
           )}
         </CardTitle>
-        <CardDescription>
-          Independent checks of the uploaded file. This does not change the verdicts.
-        </CardDescription>
+        <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         {job.status === "failed" && (
           <Alert variant="destructive" data-testid="audio-job-error">
-            <AlertDescription>{job.error} Please try again with the file.</AlertDescription>
+            <AlertDescription>{t("failed")}</AlertDescription>
           </Alert>
         )}
         {stalled && (
           <Alert data-testid="audio-job-stalled">
-            <AlertDescription>
-              The progress could not be read. Reload the page to see the latest state.
-            </AlertDescription>
+            <AlertDescription>{t("stalled")}</AlertDescription>
           </Alert>
         )}
         {job.expected_stages.map((id) => (
           <section key={id} className="flex flex-col gap-2" data-testid={`audio-stage-${id}`}>
-            <h3 className="text-lg font-semibold">{STAGE_TITLES[id].title}</h3>
-            <p className="text-sm text-muted-foreground">{STAGE_TITLES[id].about}</p>
+            <h3 className="text-lg font-semibold">{t(`stages.${id}.title`)}</h3>
+            <p className="text-sm text-muted-foreground">{t(`stages.${id}.about`)}</p>
             <StageBody result={state(job, id, done)} />
           </section>
         ))}
-        <p className="text-base text-muted-foreground" data-testid="audio-note">{job.note}</p>
+        <p className="text-base text-muted-foreground" data-testid="audio-note">{t("note")}</p>
       </CardContent>
     </Card>
   );

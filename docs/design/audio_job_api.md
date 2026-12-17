@@ -31,8 +31,21 @@ Errors (the body has `detail` and, for audio, `code`): 404 `audio_disabled` (oth
 `unknown run`, `unknown job` (also when the job belongs to another run); 409 `run_finished`,
 `audio_already_analysed` (one job per run while it is queued, running or done; a **failed** job
 can be followed by another); 413, 415, 422 as for the other audio modes (size, format, length);
-429 (10 per hour per IP, `RATE_LIMIT_AUDIO`); 503 `audio_busy` with `Retry-After: 60` (one job
+429 (10 per hour per user, `RATE_LIMIT_AUDIO`); 503 `audio_busy` with `Retry-After: 60` (one job
 runs, two wait, no more) and 503 `audio_unavailable` (the `audio` extra is not installed).
+
+**Owner-scoped.** Both job routes need the login, like every route of a run: the run must be the
+signed-in user's, else the answer is 404 `unknown run`, the same as for a run that does not exist
+(`api/owner.py`; a job is its run's, so a job id alone reveals nothing). The upload limit is per user.
+
+**Language.** The card's texts are the frontend's (`messages/<locale>/audio.json`, `audio.check`),
+in en, de and ko. The job's `note` and `error` are fixed English sentences that the card does not
+show: it has its own translation of the note, and says "the audio check failed" without the
+server's words. A stage's `reason` is an operator message in English (it can name a command or a
+setting); the card shows it behind a translated sentence ("Not available. Message of the server:
+...", as for other server details, `docs/design/i18n.md`). The detector's `rates.evaluation` is
+likewise replaced by a translated sentence on the card (the numbers come from the job), so a change
+of what was measured (`DETECTOR_RATES` in `audio/constants.py`) needs its message changed too.
 
 **Polling, not a stream.** A job takes 5 to 20 s here and minutes later; a poll every 1.5 s is
 cheap, needs no open connection through Railway and survives a reload. The stage results arrive one
@@ -74,11 +87,15 @@ measured error rates, not a band (the numbers are the held-out run's, in `audio/
 `DETECTOR_THRESHOLD`, `DETECTOR_RATES`). It is `noncommercial` (`AUDIO_NONCOMMERCIAL`) **and off by default behind its own switch
 `AUDIO_DETECTOR`** (it missed 98 % of the Suno tracks measured)
 and marked **`owner_only`** (decision 4 of the plan: only the person who owns the run sees it).
-There are no accounts, so the access code is the owner and every read passes `owner=True`;
-`check_bands.banded_job(job, settings, owner=False)` is the single place that drops the stage (and
-removes `F` from `expected_stages`) once login exists. A test pins that behaviour; **nothing else
-enforces it yet**. Runs on the CPU (`AUDIO_DEVICE=auto` tries MPS or CUDA, MPS aborts the process on
-the macOS 14 of the development machine, so it is probed in a child process).
+Both job routes and the run view are owner-scoped ("Owner-scoped" above), so only the run's owner ever reads
+a job and every read passes `owner=True`. `check_bands.banded_job(job, settings, owner=False)` is
+the single place that drops the stage (and removes `F` from `expected_stages`) for any other viewer
+(a reviewer, a shared page); a test pins that behaviour. **No route shows a job to anyone but the
+owner today**, so nothing needs to call it with `owner=False` yet.
+
+F and C run on `AUDIO_DEVICE` (`auto`: CUDA, else MPS if its probe passes, else the CPU; MPS aborts
+the process on some macOS versions, so it is probed in a child process). Measured per track:
+[audio_device.md](../evaluation/audio_device.md).
 
 ## Bands
 

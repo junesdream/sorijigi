@@ -17,6 +17,8 @@ from music_rights_agent.storage.runs import (
     set_audio_info,
 )
 
+OWNER = "owner-1"
+
 
 async def test_an_old_table_without_audio_json_still_works_and_gets_the_column(tmp_path):
     async with aiosqlite.connect(tmp_path / "old.db") as db:
@@ -61,8 +63,9 @@ async def test_the_light_audio_result_is_stored_once_in_its_own_column(tmp_path)
 
 async def _insert(db, run_id: str, created_at: str, status: str = "created") -> None:
     await db.execute(
-        "INSERT INTO runs (run_id, input_json, status, created_at) VALUES (?, '{}', ?, ?)",
-        (run_id, status, created_at),
+        "INSERT INTO runs (run_id, input_json, status, created_at, owner_id) "
+        "VALUES (?, '{}', ?, ?, ?)",
+        (run_id, status, created_at, OWNER),
     )
 
 
@@ -74,8 +77,8 @@ async def test_list_runs_is_newest_first_with_the_run_id_breaking_ties(tmp_path)
         await _insert(db, "c", "2026-12-03T10:00:00")  # same moment as b
         await _insert(db, "d", "2026-12-02T10:00:00")
 
-        runs, total = await list_runs(db, limit=10, offset=0)
-        page, _ = await list_runs(db, limit=2, offset=1)
+        runs, total = await list_runs(db, OWNER, limit=10, offset=0)
+        page, _ = await list_runs(db, OWNER, limit=2, offset=1)
 
         assert [r["run_id"] for r in runs] == ["c", "b", "d", "a"] and total == 4
         assert [r["run_id"] for r in page] == ["b", "d"]
@@ -85,12 +88,14 @@ async def test_list_runs_is_newest_first_with_the_run_id_breaking_ties(tmp_path)
 async def test_list_runs_filters_by_status_and_counts_the_matches(tmp_path):
     async with aiosqlite.connect(tmp_path / "app.db") as db:
         await init_runs_table(db)
-        await create_run(db, "r1", "{}")
-        await create_run(db, "r2", "{}", RunStatus.DONE)
-        await create_run(db, "r3", "{}", RunStatus.DONE, catalog_id="cat")
+        await create_run(db, "r1", "{}", owner_id=OWNER)
+        await create_run(db, "r2", "{}", RunStatus.DONE, owner_id=OWNER)
+        await create_run(db, "r3", "{}", RunStatus.DONE, owner_id=OWNER, catalog_id="cat")
 
-        done, total = await list_runs(db, limit=1, offset=0, status=RunStatus.DONE)
-        none, none_total = await list_runs(db, limit=5, offset=0, status=RunStatus.ERROR)
+        done, total = await list_runs(db, OWNER, limit=1, offset=0, status=RunStatus.DONE)
+        none, none_total = await list_runs(
+            db, OWNER, limit=5, offset=0, status=RunStatus.ERROR
+        )
 
         assert [r["run_id"] for r in done] == ["r3"] and total == 2
         assert done[0]["catalog_id"] == "cat"

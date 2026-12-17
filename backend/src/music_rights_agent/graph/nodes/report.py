@@ -8,6 +8,7 @@ from music_rights_agent.config import get_settings
 from music_rights_agent.graph.routing import PLATFORM_ORDER
 from music_rights_agent.graph.state import GraphState
 from music_rights_agent.money import format_usd
+from music_rights_agent.notes import text
 from music_rights_agent.rag.store import get_chunk_metadata
 from music_rights_agent.schemas.report import (
     CheckResult,
@@ -19,7 +20,7 @@ from music_rights_agent.schemas.report import (
 )
 from music_rights_agent.schemas.track import TrackInput
 
-NOT_CHECKED_NOTE = "not checked: budget limit"
+NOT_CHECKED_NOTE = text("not_checked")  # English; _not_checked uses the run's language
 
 
 def _evidence(citation: Citation, metadata: dict) -> Evidence:
@@ -63,14 +64,15 @@ def _check_result(
 
 
 def _not_checked(platform: str, track: TrackInput) -> CheckResult:
+    note = text("not_checked", track.language)
     return CheckResult(
         check=platform,
         verdict=Verdict.UNCLEAR,
         monetization="unclear",
-        monetization_note=NOT_CHECKED_NOTE,
+        monetization_note=note,
         intended_monetization=track.monetize,
-        reasoning=NOT_CHECKED_NOTE,
-        error=NOT_CHECKED_NOTE,
+        reasoning=note,
+        error=note,
     )
 
 
@@ -89,10 +91,10 @@ def build_report(state: GraphState) -> dict:
     new_errors = []
     if skipped:
         cost, limit = state.get("total_cost_usd", 0.0), get_settings().max_cost_usd
-        new_errors.append(
-            f"budget limit reached ({format_usd(cost)} >= {format_usd(limit)}); "
-            f"not checked: {', '.join(skipped)}"
-        )
+        new_errors.append(text(
+            "budget", track.language,
+            cost=format_usd(cost), limit=format_usd(limit), names=", ".join(skipped),
+        ))
         checks += [_not_checked(name, track) for name in skipped]
 
     usage = state.get("usage", [])

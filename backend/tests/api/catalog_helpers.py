@@ -2,7 +2,6 @@
 
 HEADER = "title,artist,ai_tool,target_platforms,monetize"
 ROW = "Song A,Artist,suno,spotify|youtube_channel,true"
-BAD_CODE = {"X-Access-Code": "wrong"}
 
 
 def csv_bytes(*rows: str, header: str = HEADER) -> bytes:

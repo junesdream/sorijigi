@@ -1,0 +1,33 @@
+{
+  "screen": {
+    "note": "Nur du siehst diese Läufe. Die Kosten sind das, was die KI-Antworten für einen Lauf gekostet haben.",
+    "status": "Status",
+    "allRuns": "Alle Läufe",
+    "count": "{first}–{last} von {total, plural, one {# Lauf} other {# Läufen}}",
+    "retry": "Erneut versuchen",
+    "empty": "Noch keine Läufe. Prüfe einen Track auf der Startseite.",
+    "emptyFiltered": "Keine Läufe mit diesem Status.",
+    "newer": "Neuer",
+    "older": "Älter"
+  },
+  "table": {
+    "track": "Track",
+    "status": "Status",
+    "verdicts": "Ergebnisse",
+    "cost": "Kosten",
+    "created": "Erstellt",
+    "run": "Lauf",
+    "fromCatalog": "Aus einem Katalog",
+    "needsRecheck": "Neu prüfen",
+    "recheckTitle": "Eine Richtlinie, die dieser Bericht zitiert, hat sich geändert. Starte eine neue Prüfung für diesen Track.",
+    "incomplete": "(unvollständig)",
+    "review": "Prüfen",
+    "open": "Öffnen"
+  },
+  "problem": {
+    "signedOut": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+    "rateLimited": "Zu viele Anfragen. Warte einen Moment und versuche es erneut.",
+    "unreachable": "API nicht erreichbar",
+    "loadFailed": "Der Verlauf konnte nicht geladen werden (HTTP {status})."
+  }
+}

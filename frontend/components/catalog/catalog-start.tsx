@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { AlbumForm } from "@/components/catalog/album-form";
@@ -10,6 +11,7 @@ import { NARROW } from "@/lib/layout";
 // Where a catalog starts: the album form, and the CSV upload folded away as "Advanced". A CSV that
 // was picked earlier (a draft) keeps the fold open, so it is not hidden when the person comes back.
 export function CatalogStart({ onCreated }: { onCreated: (catalogId: string) => void }) {
+  const t = useTranslations("catalog.start");
   const [csvOpen, setCsvOpen] = useState(() => loadCsvDraft() !== null);
   return (
     <div className={`${NARROW} flex flex-col gap-6`}>
@@ -21,7 +23,7 @@ export function CatalogStart({ onCreated }: { onCreated: (catalogId: string) => 
         className="w-full"
       >
         <summary className="cursor-pointer text-base underline underline-offset-4">
-          Advanced: upload a CSV
+          {t("advanced")}
         </summary>
         <div className="mt-4">
           <CatalogUploadCard onCreated={onCreated} />

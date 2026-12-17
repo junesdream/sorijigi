@@ -1,10 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState, type ChangeEvent } from "react";
 
 import { AudioPlayer } from "@/components/audio/audio-player";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useAudioProblemText, type AudioProblem } from "@/lib/audio-errors";
 import { formatBytes } from "@/lib/format";
 import type { AudioMeta } from "@/lib/track-draft";
 
@@ -23,19 +25,21 @@ export function AudioSection({
   onChange: (file: File | null) => void;
   disabled: boolean;
 }) {
-  const [error, setError] = useState<string | null>(null);
+  const t = useTranslations("trackForm.audio");
+  const problemText = useAudioProblemText();
+  const [error, setError] = useState<AudioProblem | null>(null);
 
   function pick(event: ChangeEvent<HTMLInputElement>) {
     const picked = event.target.files?.[0] ?? null;
     const tooLarge = picked !== null && picked.size > AUDIO_MAX_BYTES;
-    setError(tooLarge ? "The file is too large. The limit is 20 MB." : null);
+    setError(tooLarge ? { code: "tooLarge" } : null);
     onChange(tooLarge ? null : picked);
     if (tooLarge) event.target.value = "";
   }
 
   return (
     <section className="flex flex-col gap-2" data-testid="audio-section">
-      <Label htmlFor="track-audio">Audio file (optional)</Label>
+      <Label htmlFor="track-audio">{t("label")}</Label>
       <Input
         id="track-audio"
         type="file"
@@ -43,19 +47,15 @@ export function AudioSection({
         onChange={pick}
         disabled={disabled}
       />
-      <p className="text-base text-muted-foreground">
-        Optional. This does not change the result. We show the file&apos;s length, format and tags in
-        the report and let you play it. The file is not saved. WAV, FLAC or MP3, up to 20 MB.
-      </p>
+      <p className="text-base text-muted-foreground">{t("description")}</p>
       {error && (
         <p role="alert" className="text-base text-destructive">
-          {error}
+          {problemText(error)}
         </p>
       )}
       {!file && previous && (
         <p className="text-base text-muted-foreground" data-testid="audio-draft-note">
-          Your saved draft had “{previous.name}” ({formatBytes(previous.size)}). A draft does not
-          keep the file: pick it again to include it.
+          {t("draftNote", { name: previous.name, size: formatBytes(previous.size) })}
         </p>
       )}
       {file && <AudioPlayer file={file} />}

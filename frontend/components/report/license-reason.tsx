@@ -1,8 +1,11 @@
+"use client";
+
 import { Ban } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { SafeMarkdown } from "@/components/safe-markdown";
 import type { components } from "@/lib/api-types";
-import { MONETIZATION_LABELS } from "@/lib/labels";
+import { useLabels } from "@/lib/use-labels";
 
 type CheckResult = components["schemas"]["CheckResult"];
 
@@ -10,6 +13,8 @@ type CheckResult = components["schemas"]["CheckResult"];
 // answer and the model's reason, instead of the monetization line, the note and the "first
 // answered" hint side by side. The reason is the model's own monetization note.
 export function LicenseReason({ result }: { result: CheckResult }) {
+  const t = useTranslations("report.licenseReason");
+  const labels = useLabels();
   const note = result.monetization_note.trim();
   return (
     <div
@@ -18,13 +23,13 @@ export function LicenseReason({ result }: { result: CheckResult }) {
     >
       <p className="flex items-center gap-2 font-semibold text-destructive">
         <Ban className="size-5 shrink-0" aria-hidden />
-        Monetization: {MONETIZATION_LABELS[result.monetization]}
+        {t("monetization", { value: labels.monetization(result.monetization) })}
       </p>
       <div>
-        <SafeMarkdown>{note || "The license does not allow earning money with this track."}</SafeMarkdown>
+        <SafeMarkdown>{note || t("fallback")}</SafeMarkdown>
       </div>
       <p className="text-base text-muted-foreground">
-        You {result.intended_monetization ? "plan" : "do not plan"} to monetize this track.
+        {result.intended_monetization ? t("plan") : t("noPlan")}
       </p>
     </div>
   );

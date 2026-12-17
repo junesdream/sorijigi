@@ -1,0 +1,36 @@
+{
+  "form": {
+    "title": "Your review",
+    "intro": "You are the reviewer: the agent only drafts, you decide.",
+    "approveHelp": "<strong>Approve</strong>: you accept the report. It becomes final and you can prepare the upload pack.",
+    "overrideHelp": "<strong>Override</strong>: change one platform's answer, with a reason. The AI tool license cannot be changed.",
+    "rejectHelp": "<strong>Reject</strong>: you do not accept the report. It is marked rejected and has no upload pack.",
+    "modeLabel": "Decision for the whole report",
+    "approve": "Approve",
+    "reject": "Reject",
+    "failedTitle": "Some checks did not finish",
+    "failedBody": "Their verdict is a placeholder (unclear), not a judgement of the policy text. Approving the report needs a reason in the comment.",
+    "failedItem": "{check}: {error}",
+    "commentReject": "Reason for rejecting (required)",
+    "commentOverride": "Comment on your override (required)",
+    "commentFailed": "Reason for approving (required: a check did not finish)",
+    "commentOptional": "Comment (optional)",
+    "commentMissingReject": "Please give a reason for rejecting the report.",
+    "commentMissingOverride": "Please add a comment on your override.",
+    "commentMissingFailed": "Please give a reason for approving although a check did not finish.",
+    "submit": "Submit review",
+    "submitting": "Submitting…"
+  },
+  "decision": {
+    "accept": "Accept",
+    "override": "Override",
+    "newVerdict": "New verdict",
+    "reason": "Reason (required)",
+    "reasonMissing": "Please give a reason for the override."
+  },
+  "problem": {
+    "notWaiting": "The run is not waiting for a review.",
+    "refused": "The review was refused.",
+    "refusedDetail": "The review was refused: {detail}"
+  }
+}

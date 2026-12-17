@@ -1,0 +1,63 @@
+{
+  "id": "h_ai_music_video_only",
+  "description": "Human audio, only the music video is AI generated. Aimed at Apple Music 'Music Video Single Metadata Annotations', a section no retrieval label has used",
+  "input": {
+    "title": "AI Video Single",
+    "artist": "Test Artist",
+    "ai_tool": "other",
+    "ai_tool_other_name": "text-to-video generator",
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "distributor": "none",
+    "is_remix": false,
+    "ai_parts": [
+      "video"
+    ],
+    "human_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental",
+      "mixing_mastering"
+    ],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "apple_music",
+      "youtube_music_cid",
+      "spotify"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "unclear",
+      "key_action": "Check the tool's own terms for commercial rights (not in corpus)",
+      "evidence_file": null,
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
+    },
+    "apple_music": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Deliver the ai_transparency tag Music Video",
+      "evidence_file": "apple_music_spec.md",
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
+    },
+    "youtube_music_cid": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Declare 'Partly Gen AI' (AI video visuals, human audio) and hold exclusive rights to the reference",
+      "evidence_file": "youtube_music_genai_disclosure.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
+    },
+    "spotify": {
+      "verdict": "allowed",
+      "key_action": "No action needed: AI credits cover audio only, not video",
+      "evidence_file": "spotify_ai_credits_provider.md",
+      "expected_monetization": "allowed",
+      "monetization_label_status": "confirmed"
+    }
+  }
+}

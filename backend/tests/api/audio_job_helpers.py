@@ -10,7 +10,7 @@ from contextlib import ExitStack
 
 import numpy as np
 import pytest
-from conftest import CODE, VALID
+from conftest import CODE, EMAIL, SECRET, VALID, sign_in
 from fastapi.testclient import TestClient
 
 sf = pytest.importorskip("soundfile")
@@ -102,12 +102,20 @@ class Apps:
     def __init__(self, tmp_path) -> None:
         self.tmp_path, self.stack, self.count = tmp_path, ExitStack(), itertools.count()
 
-    def build(self, worker: FakeWorker | None = None, **settings) -> TestClient:
-        values = {"access_code": CODE, "data_dir": self.tmp_path / f"app{next(self.count)}",
+    def build(
+        self, worker: FakeWorker | None = None, user: str | None = EMAIL, **settings
+    ) -> TestClient:
+        """`user`: the address of the signed-in account (None: nobody is signed in)."""
+        values = {"access_code": CODE, "auth_secret": SECRET,
+                  "data_dir": self.tmp_path / f"app{next(self.count)}",
                   "rate_limit_api": "1000/minute", "rate_limit_audio": "1000/hour",
+                  "rate_limit_login": "1000/minute", "rate_limit_register": "1000/hour",
                   "audio_mode": "check", **settings}
         app = create_app(Settings(_env_file=None, **values), worker or FakeWorker())
-        return self.stack.enter_context(TestClient(app, headers={"X-Access-Code": CODE}))
+        client = self.stack.enter_context(TestClient(app))
+        if user is not None:
+            sign_in(client, user)
+        return client
 
     def close(self) -> None:
         self.stack.close()

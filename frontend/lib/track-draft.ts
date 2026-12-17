@@ -1,5 +1,5 @@
 import {
-  AI_TOOL_LABELS, DISTRIBUTOR_LABELS, PART_LABELS, PLAN_LABELS, PLATFORM_LABELS,
+  AI_TOOL_VALUES, DISTRIBUTOR_VALUES, PART_VALUES, PLAN_VALUES, PLATFORM_ORDER,
 } from "@/lib/labels";
 import { clearDraft, readDraft, writeDraft } from "@/lib/session-draft";
 import { EMPTY_VALUES, type FormValues } from "@/lib/track-form-values";
@@ -34,17 +34,17 @@ function toValues(raw: Record<string, unknown>): FormValues {
   return {
     title: text(raw.title, e.title),
     artist: text(raw.artist, e.artist),
-    ai_tool: oneOf(raw.ai_tool, Object.keys(AI_TOOL_LABELS), e.ai_tool),
+    ai_tool: oneOf(raw.ai_tool, AI_TOOL_VALUES, e.ai_tool),
     ai_tool_other_name: text(raw.ai_tool_other_name, e.ai_tool_other_name),
-    plan_at_generation: oneOf(raw.plan_at_generation, Object.keys(PLAN_LABELS), e.plan_at_generation),
+    plan_at_generation: oneOf(raw.plan_at_generation, PLAN_VALUES, e.plan_at_generation),
     official_download: oneOf(raw.official_download, ["yes", "no", "unknown"], e.official_download),
-    distributor: oneOf(raw.distributor, Object.keys(DISTRIBUTOR_LABELS), e.distributor),
+    distributor: oneOf(raw.distributor, DISTRIBUTOR_VALUES, e.distributor),
     is_remix: flag(raw.is_remix, e.is_remix),
-    ai_parts: listOf(raw.ai_parts, Object.keys(PART_LABELS)),
-    human_parts: listOf(raw.human_parts, Object.keys(PART_LABELS)),
+    ai_parts: listOf(raw.ai_parts, PART_VALUES),
+    human_parts: listOf(raw.human_parts, PART_VALUES),
     voice_clone_of_other_person: flag(raw.voice_clone_of_other_person, e.voice_clone_of_other_person),
     artist_is_ai_persona: flag(raw.artist_is_ai_persona, e.artist_is_ai_persona),
-    target_platforms: listOf(raw.target_platforms, Object.keys(PLATFORM_LABELS)),
+    target_platforms: listOf(raw.target_platforms, PLATFORM_ORDER),
     monetize: flag(raw.monetize, e.monetize),
     notes: text(raw.notes, e.notes),
   };

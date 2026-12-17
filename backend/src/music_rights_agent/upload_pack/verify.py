@@ -8,8 +8,9 @@ listed once (not counted: the step is still on the list). The disclosure text is
 (from the track facts) and is required for every platform.
 """
 
+from music_rights_agent.notes import text
 from music_rights_agent.schemas.report import CheckResult
-from music_rights_agent.schemas.track import Platform
+from music_rights_agent.schemas.track import Language, Platform
 from music_rights_agent.schemas.upload_pack import (
     EntryKind,
     PackEntry,
@@ -19,7 +20,7 @@ from music_rights_agent.schemas.upload_pack import (
 )
 from music_rights_agent.upload_pack.entries import entry_index
 
-NO_ENTRY = "the model returned no pack for this platform"
+NO_ENTRY = text("pack_no_entry")  # English; verify_draft writes the run's language
 CHECKLIST_KINDS: set[EntryKind] = {"obligation", "monetization_condition"}
 ANY_KIND: set[EntryKind] = {"obligation", "monetization_condition", "evidence"}
 
@@ -62,7 +63,8 @@ def drop_repeated_texts(entries: list[PackEntry]) -> list[PackEntry]:
 
 
 def verify_draft(
-    draft: UploadPackDraft, eligible: list[Platform], usable: dict[str, CheckResult]
+    draft: UploadPackDraft, eligible: list[Platform], usable: dict[str, CheckResult],
+    language: Language = Language.EN,
 ) -> tuple[list[PlatformPack], list[SkippedPlatform], int]:
     """The verified platform packs, the platforms left without one, and the dropped count."""
     index = entry_index(usable)
@@ -76,7 +78,9 @@ def verify_draft(
     for platform in eligible:
         entry = entries.get(platform)
         if entry is None:
-            skipped.append(SkippedPlatform(platform=platform, reason=NO_ENTRY))
+            skipped.append(
+                SkippedPlatform(platform=platform, reason=text("pack_no_entry", language))
+            )
             continue
         checklist, lost_items = resolve_ids(entry.checklist_entry_ids, platform, index,
                                             CHECKLIST_KINDS)

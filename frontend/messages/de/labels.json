@@ -1,0 +1,70 @@
+{
+  "aiTool": {"suno": "Suno", "udio": "Udio", "other": "Anderes KI-Tool", "none": "Kein KI-Tool"},
+  "plan": {"free": "Free", "pro": "Pro", "premier": "Premier", "unknown": "Weiß ich nicht"},
+  "distributor": {
+    "none": "Keiner (ich lade es selbst hoch)",
+    "amuse": "Amuse",
+    "other": "Anderer Distributor"
+  },
+  "part": {
+    "composition": "Komposition",
+    "lyrics": "Songtext",
+    "vocals": "Gesang",
+    "instrumental": "Instrumental",
+    "mixing_mastering": "Mixing & Mastering",
+    "artwork": "Artwork",
+    "video": "Video"
+  },
+  "platform": {
+    "youtube_channel": "YouTube (Kanal)",
+    "youtube_music_cid": "YouTube Music / Content ID",
+    "spotify": "Spotify",
+    "apple_music": "Apple Music",
+    "deezer": "Deezer",
+    "soundcloud": "SoundCloud"
+  },
+  "platformShort": {
+    "youtube_channel": "YT-Kanal",
+    "youtube_music_cid": "YT Music",
+    "spotify": "Spotify",
+    "apple_music": "Apple",
+    "deezer": "Deezer",
+    "soundcloud": "SoundCloud"
+  },
+  "verdict": {
+    "allowed": "Erlaubt",
+    "allowed_with_conditions": "Erlaubt mit Auflagen",
+    "not_allowed": "Nicht erlaubt",
+    "unclear": "Unklar"
+  },
+  "monetization": {
+    "allowed": "Erlaubt",
+    "conditional": "Erlaubt mit Auflagen",
+    "not_allowed": "Nicht erlaubt",
+    "unclear": "Unklar"
+  },
+  "reportStatus": {
+    "draft": "Entwurf",
+    "approved": "Freigegeben",
+    "edited": "Von der Prüfperson bearbeitet",
+    "rejected": "Abgelehnt"
+  },
+  "runStatus": {
+    "created": "In der Warteschlange",
+    "running": "Wird geprüft …",
+    "interrupted": "Gestoppt",
+    "review_required": "Wartet auf Prüfung",
+    "done": "Fertig",
+    "error": "Fehler",
+    "rejected": "Abgelehnt"
+  },
+  "snapshotStatus": {
+    "unchanged": "Unverändert",
+    "changed": "Geändert",
+    "not_comparable": "Nicht vergleichbar",
+    "error": "Fehler"
+  },
+  "topic": {"ai_disclosure": "KI-Kennzeichnung", "monetization": "Monetarisierung"},
+  "check": {"license": "Lizenz des KI-Tools"},
+  "checkShort": {"license": "KI-Lizenz"}
+}

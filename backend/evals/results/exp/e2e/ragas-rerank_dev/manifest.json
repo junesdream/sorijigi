@@ -1,0 +1,133 @@
+{
+  "manifest_version": 1,
+  "run_id": "20261216T181859-rerank-ragas",
+  "started_at": "2026-12-16T18:12:46.029500Z",
+  "finished_at": "2026-12-16T18:18:59.032079Z",
+  "plan": {
+    "path": "docs/evaluation/retrieval_experiment_plan.md",
+    "sha256": "9d58510aff919dcd980c2a0d570a024875262528e06d03a8503a8149201a5fce"
+  },
+  "stage": "ragas",
+  "variant": "rerank",
+  "baseline_run_id": null,
+  "note": "EXPLORATORY, outside the gate; paired with the same-day baseline; first N findings in (run, case, check) order",
+  "code": {
+    "commit": "f2d9d0f5f7b2281d89c8950d7343615f2b0b9e84",
+    "branch": "feat/retrieval-experiment",
+    "dirty": true,
+    "diff_sha256": "78b720863bebce769f402e3d866e31e537e3e1cdd1c1b76c6d1e5331c569cb84",
+    "uv_lock_sha256": "d8128dce7476c41c0de9e06487e1b8d1b3fa92311978368773eeab3b13f5cb82",
+    "python": "3.12.7",
+    "packages": {
+      "chromadb": "1.5.9",
+      "langchain": "1.5.2",
+      "langchain-core": "1.9.4",
+      "langchain-chroma": "1.2.0",
+      "langchain-openai": "1.8.5",
+      "langchain-text-splitters": "1.2.0",
+      "langgraph": "1.2.24",
+      "pydantic": "2.14.4",
+      "torch": "2.14.1",
+      "transformers": "5.24.1",
+      "langchain-experimental": "0.4.2",
+      "langchain-anthropic": "1.9.1",
+      "ragas": "0.4.4"
+    }
+  },
+  "datasets": [
+    {
+      "id": "input:rerank_dev.json",
+      "path": "backend/evals/results/exp/e2e/rerank_dev.json",
+      "sha256": "c1d6df64a0f2b2033f759b4f8e7db3955f9f02dada4d7c2e7f90ddd57b58da4e",
+      "n": 150,
+      "label_status": null,
+      "frozen": null
+    },
+    {
+      "id": "input:rerank_dev_searches.json",
+      "path": "backend/evals/results/exp/e2e/rerank_dev_searches.json",
+      "sha256": "eaf870113d24a38e0e66e8f876d23deea127c70f22e5062900443d730103567f",
+      "n": 307,
+      "label_status": null,
+      "frozen": null
+    }
+  ],
+  "index": {
+    "collection": "policies",
+    "chunking": "section",
+    "chunker": "",
+    "embedding_model": "openai/text-embedding-3-small",
+    "distance": "cosine",
+    "corpus_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "stored_hash": "817efb9f9c392c67c2b651b4c6a47f10e176c90108d192cccb5ea97e77568245",
+    "chunk_count": 93,
+    "chunk_stats": {
+      "count": 93,
+      "chars_min": 125,
+      "chars_median": 598,
+      "chars_p90": 1927,
+      "chars_max": 3276,
+      "boundary_share": 0.0,
+      "sections_total": 93,
+      "sections_with_main_chunk": 93
+    },
+    "build_seconds": null
+  },
+  "retrieval": null,
+  "reranker": null,
+  "rewriter": null,
+  "agent": null,
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "temperature": null,
+    "ragas_version": "0.4.4",
+    "metrics": [
+      "context_precision",
+      "context_recall",
+      "faithfulness"
+    ],
+    "samples": 50,
+    "scores_missing": 0,
+    "calls": 412,
+    "tokens_in": 1058032,
+    "tokens_out": 463221,
+    "price_per_mtok_in": 0.1,
+    "price_per_mtok_out": 0.5,
+    "cost_usd": 0.337414,
+    "cost_note": "computed from the prices given on the command line, not reported"
+  },
+  "env": {
+    "os": "macOS-14.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "ram_gb": 8.0,
+    "idle_machine": null
+  },
+  "timing": {
+    "wall_seconds": 373.0,
+    "stages": {},
+    "per_check_seconds": null
+  },
+  "cost": {
+    "total_usd": 0.0,
+    "nodes_without_cost": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "local_cpu_seconds": null,
+    "peak_rss_mb": 325.8,
+    "note": "OpenRouter: no calls in this run; the Anthropic judge is in `judge`"
+  },
+  "outcome": {
+    "files": [
+      {
+        "path": "backend/evals/results/exp/e2e/ragas-rerank_dev/ragas_scores.json",
+        "sha256": "00377104429df97a9d2e5f729465b4cfe2a7b82e89d654e099763177e0789e2d"
+      }
+    ],
+    "errors": 0,
+    "timeouts": 0,
+    "stopped_checks": 0
+  },
+  "decision": null
+}

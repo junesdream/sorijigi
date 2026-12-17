@@ -15,7 +15,14 @@ torch = pytest.importorskip("torch")
 import numpy as np  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
 
-from music_rights_agent.audio import constants, embed, similarity, stage_stems, stems  # noqa: E402
+from music_rights_agent.audio import (  # noqa: E402
+    constants,
+    detector,
+    embed,
+    similarity,
+    stage_stems,
+    stems,
+)
 from music_rights_agent.audio.check_bands import banded_job, landmark_limit  # noqa: E402
 from music_rights_agent.audio.worker import RESULT_TYPES, LocalWorker  # noqa: E402
 from music_rights_agent.config import Settings  # noqa: E402
@@ -91,6 +98,39 @@ def test_the_instrumental_is_the_sum_of_the_other_stems_and_both_are_mono(monkey
     assert options["device"] == "cpu" and options["split"] is True
 
 
+def refusing(monkeypatch, seen: list, device: str) -> None:
+    """The fake model, but a call on `device` raises like an operation the device lacks."""
+    fake_demucs(monkeypatch, seen)
+    module = sys.modules["demucs.apply"]
+    answer = module.apply_model
+
+    def apply_model(model, mix, **kwargs):
+        if kwargs["device"] == device:
+            raise RuntimeError(f"an operation that {device} does not have")
+        return answer(model, mix, **kwargs)
+
+    monkeypatch.setattr(module, "apply_model", apply_model)
+
+
+def test_a_device_that_lacks_an_operation_hands_the_split_to_the_cpu(monkeypatch) -> None:
+    seen: list = []
+    refusing(monkeypatch, seen, "mps")
+    wave = np.random.default_rng(0).normal(0, 0.1, 16_000).astype(np.float32)
+
+    parts = stems.separate(wave, 16_000, device="mps")
+
+    assert [options["device"] for _, options in seen] == ["cpu"]  # only the CPU call got through
+    assert len(parts.vocals) == len(parts.instrumental) > 0
+
+
+def test_a_failure_on_the_cpu_is_not_swallowed(monkeypatch) -> None:
+    refusing(monkeypatch, [], "cpu")
+    wave = np.zeros(16_000, np.float32)
+
+    with pytest.raises(RuntimeError, match="cpu"):  # nowhere left to fall back to
+        stems.separate(wave, 16_000)
+
+
 # ---- the weights' pins ---------------------------------------------------------------------------
 
 def test_weights_that_do_not_match_their_hash_are_refused(monkeypatch, tmp_path) -> None:
@@ -114,10 +154,11 @@ def test_the_model_is_pinned_to_a_commit_and_a_hash_and_the_file_is_safetensors(
 
 def fake_stage(monkeypatch, *, hints=True, style=True):
     """Fake split and fake searches; returns what the split and the searches were given."""
-    seen = {"split": [], "searched": []}
+    seen = {"split": [], "searched": [], "device": []}
 
-    def separate(wave, rate):
+    def separate(wave, rate, device="cpu"):
         seen["split"].append(len(wave) / rate)
+        seen["device"].append(device)
         return stems.Stems(np.ones(1000, np.float32), np.full(1000, 2, np.float32), 44_100)
 
     def search(wave, rate, settings):
@@ -133,6 +174,7 @@ def fake_stage(monkeypatch, *, hints=True, style=True):
                                note=AUDIO_NOTE)
 
     monkeypatch.setattr(stems, "separate", separate)
+    monkeypatch.setattr(detector, "pick_device", lambda wanted="auto": f"picked-{wanted}")
     monkeypatch.setattr(stage_stems, "landmark_search", search)
     monkeypatch.setattr(similarity, "find_similar_wave", find)
     return seen
@@ -158,6 +200,15 @@ def test_each_stem_gets_the_landmark_and_the_style_search(monkeypatch) -> None:
     assert [s.landmark[0].score for s in result.stems] == [20, 40]
     assert all(s.style is not None for s in result.stems)
     assert result.query_seconds == pytest.approx(1000 / 44_100, abs=0.01)
+
+
+def test_the_split_runs_on_the_device_of_the_settings(monkeypatch) -> None:
+    seen = fake_stage(monkeypatch)
+
+    stage_stems.stems_stage(wav(12), ON)
+    stage_stems.stems_stage(wav(12), ON.model_copy(update={"audio_device": "cpu"}))
+
+    assert seen["device"] == ["picked-auto", "picked-cpu"]  # what `pick_device` made of each
 
 
 def test_only_the_first_stretch_of_a_long_upload_is_split(monkeypatch) -> None:
@@ -192,7 +243,7 @@ def test_without_index_and_style_model_the_stage_is_unavailable_not_empty(monkey
 def test_a_missing_package_or_weights_make_the_stage_unavailable(monkeypatch, error, word) -> None:
     fake_stage(monkeypatch)
 
-    def broken(wave, rate):
+    def broken(wave, rate, device="cpu"):
         raise error
 
     monkeypatch.setattr(stems, "separate", broken)
@@ -205,7 +256,7 @@ def test_a_missing_package_or_weights_make_the_stage_unavailable(monkeypatch, er
 def test_a_hash_mismatch_is_not_swallowed(monkeypatch) -> None:
     fake_stage(monkeypatch)
 
-    def refused(wave, rate):
+    def refused(wave, rate, device="cpu"):
         raise ValueError("weights do not match their SHA-256")
 
     monkeypatch.setattr(stems, "separate", refused)

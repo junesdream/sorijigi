@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ const RESET_MS = 2000;
 
 // Copies `text` to the clipboard and says so for a moment (also to screen readers).
 export function CopyButton({ text, label }: { text: string; label: string }) {
+  const t = useTranslations("uploadPack.copy");
   const [state, setState] = useState<State>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -28,10 +30,10 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <>
       <Button type="button" variant="outline" size="sm" onClick={copy}>
-        {state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : label}
+        {state === "copied" ? t("copied") : state === "failed" ? t("failed") : label}
       </Button>
       <span role="status" className="sr-only">
-        {state === "copied" ? "Copied to the clipboard." : state === "failed" ? "Copying failed." : ""}
+        {state === "copied" ? t("copiedStatus") : state === "failed" ? t("failedStatus") : ""}
       </span>
     </>
   );

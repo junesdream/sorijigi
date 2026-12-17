@@ -65,9 +65,10 @@ def banded_stage(stage: StageResult, settings: Settings) -> StageResult:
 def banded_job(job: AudioJob, settings: Settings, *, owner: bool = True) -> AudioJob:
     """The job as it is shown: bands computed, and without the stages only the owner may see.
 
-    There are no accounts yet: whoever holds the access code is the owner, so every caller passes
-    the default. When login exists, the one place that knows the viewer passes `owner=False` for
-    anyone else (a reviewer, a shared page) and the owner-only stages are gone from what they get.
+    Both job routes and the run view are owner-scoped (`api/owner.py`: somebody else's run, and so
+    its jobs, answers 404), so the only caller that ever gets a job is the owner and passes the
+    default. A route that would show a job to anyone else (a reviewer, a shared page) must pass
+    `owner=False`; the owner-only stages are then gone from what they get.
     """
     stages = [banded_stage(s, settings) for s in job.stages]
     if owner:

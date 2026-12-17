@@ -54,8 +54,8 @@ def _verified_weights() -> str:
 
 @lru_cache(maxsize=1)
 def load_model():
-    """The htdemucs model on the CPU (MPS aborts the process on some macOS versions, see
-    audio/detector.py; the model is only used for inference)."""
+    """The htdemucs model, on the CPU: `apply_model` moves it to the device of the call (and
+    back), so one loaded model serves every device."""
     from demucs.apply import BagOfModels
     from demucs.hf import load_safetensors_model
 
@@ -63,9 +63,13 @@ def load_model():
     return model.eval()
 
 
-def separate(wave: np.ndarray, rate: int, shifts: int = 0) -> Stems:
+def separate(wave: np.ndarray, rate: int, shifts: int = 0, device: str = "cpu") -> Stems:
     """Vocals and instrumental of a mono waveform, as the demucs command line does it: the mix
-    is normalised by the mean and std of its channel mean, and scaled back afterwards."""
+    is normalised by the mean and std of its channel mean, and scaled back afterwards.
+
+    `device` is one that works here (`detector.pick_device`: MPS is probed in a child process,
+    because on some macOS versions it aborts the process). An operation that device lacks, or
+    its memory running out, is a RuntimeError or NotImplementedError: the CPU then does the job."""
     import torch
     from demucs.apply import apply_model
 
@@ -74,9 +78,17 @@ def separate(wave: np.ndarray, rate: int, shifts: int = 0) -> Stems:
     tensor = torch.from_numpy(mix)[None].repeat(model.audio_channels, 1)
     reference = tensor.mean(0)
     tensor = (tensor - reference.mean()) / (reference.std() + 1e-8)
-    with torch.no_grad():
-        out = apply_model(model, tensor[None], device="cpu", shifts=shifts, split=True,
-                          overlap=OVERLAP, progress=False)[0]
+    def run(where: str):
+        with torch.no_grad():
+            return apply_model(model, tensor[None], device=where, shifts=shifts, split=True,
+                               overlap=OVERLAP, progress=False)[0]
+
+    try:
+        out = run(device)
+    except (RuntimeError, NotImplementedError):
+        if device == "cpu":
+            raise
+        out = run("cpu")
     out = out * (reference.std() + 1e-8) + reference.mean()
     sources = list(model.sources)
     vocals = out[sources.index("vocals")]

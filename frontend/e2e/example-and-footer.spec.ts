@@ -80,11 +80,13 @@ test("the footer shows 소리지기 like the header title, and RainbowDev in rai
 test("the header names the app in two lines, also on a phone", async ({ page }) => {
   await setupFakeApi(page);
   await signIn(page);
-  const lines = page.getByTestId("header-subtitle").locator("span");
+  // (Next keeps the hidden login page in the DOM too, so only the visible header counts)
+  const subtitle = page.locator('[data-testid="header-subtitle"]:visible');
+  const lines = subtitle.locator("span");
   await expect(lines).toHaveText([
     "SORIJIGI (keeper of sound)", "AI Music Rights & Release Compliance Agent",
   ]);
-  await expect(page.getByTestId("header-subtitle")).not.toContainText("·"); // no dot between them
+  await expect(subtitle).not.toContainText("·"); // no dot between them
   const [first, second] = await lines.evaluateAll(
     (spans) => spans.map((span) => span.getBoundingClientRect().toJSON()),
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useCallback, useRef, useState } from "react";
 
 import {
@@ -18,6 +19,7 @@ export type BulkState =
 // "Approve all clean tracks": look at the draft reports, ask for a confirmation with the number,
 // then approve one track after another. `onDone` reloads the catalog.
 export function useBulkApprove(tracks: CatalogTrackData[], onDone: () => void) {
+  const t = useTranslations("catalog.bulk");
   const [state, setState] = useState<BulkState>({ phase: "idle" });
   const busy = useRef(false);
 
@@ -43,7 +45,7 @@ export function useBulkApprove(tracks: CatalogTrackData[], onDone: () => void) {
     const { clean } = state;
     setState({ phase: "approving", done: 0, total: clean.length });
     try {
-      const outcome = await approveTracks(clean, (done) =>
+      const outcome = await approveTracks(clean, t("comment"), (done) =>
         setState({ phase: "approving", done, total: clean.length }),
       );
       setState({ phase: "result", ...outcome });
@@ -51,7 +53,7 @@ export function useBulkApprove(tracks: CatalogTrackData[], onDone: () => void) {
     } finally {
       busy.current = false;
     }
-  }, [state, onDone]);
+  }, [state, onDone, t]);
 
   const dismiss = useCallback(() => setState({ phase: "idle" }), []);
 

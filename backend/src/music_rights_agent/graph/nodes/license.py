@@ -2,6 +2,7 @@
 
 from music_rights_agent.graph.agent import run_check
 from music_rights_agent.graph.state import GraphState
+from music_rights_agent.notes import text
 from music_rights_agent.schemas.report import Finding, Verdict
 from music_rights_agent.schemas.track import AiTool
 
@@ -17,9 +18,9 @@ async def license_check(state: GraphState) -> dict:
         finding = Finding(
             check="license",
             verdict=Verdict.UNCLEAR,
-            reasoning="No terms for this tool in the knowledge base",
+            reasoning=text("no_terms", track.language),
             monetization="unclear",
-            monetization_note="No terms for this tool in the knowledge base",
+            monetization_note=text("no_terms", track.language),
         )
         return {"findings": [finding]}
     return await run_check("license", [track.ai_tool.value], track)

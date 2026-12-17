@@ -15,9 +15,18 @@ from music_rights_agent.storage.policy_checks import policy_cost_today
 from music_rights_agent.storage.runs import todays_cost
 
 
-async def ensure_daily_budget(db: Any, settings: Settings) -> None:
-    """429 once today's (UTC) runs and policy checks cost DAILY_BUDGET_USD. Used by every route
-    that spends on a model: POST /runs, /catalogs, /runs/{id}/upload-pack and /policy-checks."""
+async def ensure_daily_budget(db: Any, settings: Settings, owner_id: str | None) -> None:
+    """429 once the user's share of the day (USER_DAILY_BUDGET_USD) or the whole service's
+    (DAILY_BUDGET_USD) is spent, UTC. Used by every route that spends on a model: POST /runs,
+    /catalogs, /runs/{id}/upload-pack and /policy-checks. The user's share is their runs; a
+    policy check is nobody's (`owner_id=None`) and only counts for the service."""
+    mine = 0.0 if owner_id is None else await todays_cost(db, owner_id)
+    if owner_id is not None and mine >= settings.user_daily_budget_usd:
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            f"Your daily budget of {format_usd(settings.user_daily_budget_usd)} is used up "
+            f"({format_usd(mine)} spent today, UTC). Try again tomorrow.",
+        )
     spent = await todays_cost(db) + await policy_cost_today(db)
     if spent >= settings.daily_budget_usd:
         raise HTTPException(

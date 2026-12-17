@@ -1,0 +1,12 @@
+{
+  "problem": {
+    "signedOut": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+    "rateLimited": "Zu viele Anfragen. Bitte versuche es später noch einmal.",
+    "unreachable": "API nicht erreichbar",
+    "unexpected": "Unerwarteter Fehler (HTTP {status}).",
+    "badCredentials": "E-Mail oder Passwort ist falsch.",
+    "wrongInviteCode": "Der Einladungscode ist falsch.",
+    "emailTaken": "Mit dieser E-Mail gibt es schon ein Konto.",
+    "invalidInput": "Bitte prüfe die E-Mail und die Länge des Passworts."
+  }
+}

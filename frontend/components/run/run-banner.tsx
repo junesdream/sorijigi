@@ -1,3 +1,8 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
+import { useRunErrorText } from "@/components/run/use-run-error-text";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import type { RunError } from "@/lib/run-error";
@@ -12,16 +17,18 @@ export function RunBanner({
   error: RunError | null;
   onReload: () => void;
 }) {
+  const t = useTranslations("run.banner");
+  const errorText = useRunErrorText();
   return (
     <div className="flex w-full flex-col gap-4">
       {error && (
         <Alert variant="destructive">
-          <AlertTitle>{error.kind === "conflict" ? "Already streaming" : "Error"}</AlertTitle>
+          <AlertTitle>{error.kind === "conflict" ? t("conflictTitle") : t("errorTitle")}</AlertTitle>
           <AlertDescription className="flex flex-col items-start gap-3">
-            <p>{error.message}</p>
+            <p>{errorText(error)}</p>
             {error.kind === "conflict" && (
               <Button variant="outline" size="sm" onClick={onReload}>
-                Reload
+                {t("reload")}
               </Button>
             )}
           </AlertDescription>
@@ -29,34 +36,32 @@ export function RunBanner({
       )}
       {!streaming && status === "interrupted" && (
         <Alert>
-          <AlertDescription>The run was stopped. Finished steps are kept; Resume continues.</AlertDescription>
+          <AlertDescription>{t("interrupted")}</AlertDescription>
         </Alert>
       )}
       {!streaming && status === "running" && (
         <Alert>
-          <AlertDescription>This run is streaming in another tab.</AlertDescription>
+          <AlertDescription>{t("streamingElsewhere")}</AlertDescription>
         </Alert>
       )}
       {status === "done" && reportStatus && reportStatus !== "draft" && (
         <Alert data-testid="what-now">
-          <AlertTitle>What now?</AlertTitle>
+          <AlertTitle>{t("whatNowTitle")}</AlertTitle>
           <AlertDescription>
-            {reportStatus === "rejected"
-              ? "You rejected this report. Start a new check when you are ready."
-              : "The report is final. Prepare your upload pack below, then use it when you upload."}
+            {reportStatus === "rejected" ? t("whatNowRejected") : t("whatNowFinal")}
           </AlertDescription>
         </Alert>
       )}
       {status === "review_required" && (
         <Alert>
-          <AlertTitle>Ready for your review</AlertTitle>
+          <AlertTitle>{t("reviewTitle")}</AlertTitle>
           <AlertDescription className="flex flex-col items-start gap-2">
-            <p>The draft report is complete and waits for your decision.</p>
+            <p>{t("reviewBody")}</p>
             <a
               href="#review"
               className="rounded font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              Go to your review
+              {t("reviewLink")}
             </a>
           </AlertDescription>
         </Alert>

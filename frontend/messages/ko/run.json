@@ -1,0 +1,61 @@
+{
+  "header": {"runLabel": "실행 {id}", "newCheck": "새 점검"},
+  "inputSummary": {
+    "title": "트랙",
+    "rowTitle": "제목",
+    "rowArtist": "아티스트",
+    "rowAiTool": "AI 도구",
+    "rowPlatforms": "플랫폼",
+    "rowDistributor": "유통사",
+    "toolWithPlan": "{tool}({plan})"
+  },
+  "recheck": {
+    "title": "재점검이 필요합니다: 이 보고서가 인용한 정책이 변경되었습니다",
+    "body": "아래 보고서는 그대로이며 최신 내용이 아닐 수 있습니다. 정책 스냅샷을 업데이트한 다음 이 트랙의 새 점검을 시작해 주세요.",
+    "marked": "{time}에 표시됨 · <link>정책 감시</link>"
+  },
+  "banner": {
+    "conflictTitle": "이미 스트리밍 중입니다",
+    "errorTitle": "오류",
+    "reload": "새로고침",
+    "interrupted": "실행이 중단되었습니다. 완료된 단계는 유지되며, ‘계속’을 누르면 이어서 진행합니다.",
+    "streamingElsewhere": "이 실행은 다른 탭에서 스트리밍 중입니다.",
+    "whatNowTitle": "다음에 할 일",
+    "whatNowRejected": "이 보고서를 반려했습니다. 준비되면 새 점검을 시작해 주세요.",
+    "whatNowFinal": "보고서가 확정되었습니다. 아래에서 업로드 팩을 준비한 다음 업로드할 때 사용해 주세요.",
+    "reviewTitle": "검토할 차례입니다",
+    "reviewBody": "보고서 초안이 완성되어 결정을 기다리고 있습니다.",
+    "reviewLink": "검토로 이동"
+  },
+  "controls": {
+    "totalCost": "총 비용: <cost>{amount}</cost>",
+    "incomplete": "(일부 누락)",
+    "costHint": "이 점검에서 AI 응답에 든 비용입니다.",
+    "stop": "중지",
+    "resume": "계속"
+  },
+  "loadError": {
+    "notFoundTitle": "실행을 찾을 수 없습니다",
+    "notFoundBody": "이 ID의 실행이 없습니다.",
+    "startNew": "새 점검 시작",
+    "retry": "다시 시도"
+  },
+  "error": {
+    "notFound": "실행을 찾을 수 없습니다.",
+    "conflict": "이 실행은 다른 탭에서 스트리밍 중입니다.",
+    "loadFailed": "실행을 불러오지 못했습니다(HTTP {status}).",
+    "streamFailed": "스트림을 열지 못했습니다(HTTP {status}).",
+    "failed": "실행에 실패했습니다. 서버 메시지: {detail}"
+  },
+  "timeline": {
+    "title": "진행 상황",
+    "buildReport": "보고서 작성",
+    "humanReview": "사람의 검토",
+    "waitingForReview": "검토 대기 중",
+    "notRun": "실행 안 됨",
+    "iconRunning": "진행 중",
+    "iconDone": "완료",
+    "iconPending": "대기",
+    "duration": "각 점검에는 약 23–90초가 걸립니다."
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import {
@@ -7,18 +8,18 @@ import {
 } from "@/components/report/charts/chart-parts";
 import type { CheckMetrics } from "@/lib/check-metrics";
 
-const ACTIONS = "Required actions";
-const CONDITIONS = "Conditions for earning money";
-
 // To-dos per check: required actions and monetization conditions, stacked.
 export function TodoChart({ metrics }: { metrics: CheckMetrics[] }) {
+  const t = useTranslations("report.charts");
+  const ACTIONS = t("actions");
+  const CONDITIONS = t("conditions");
   return (
     <ChartCard
       testId="todos"
-      title="To-dos per check"
-      description="Required actions plus conditions for earning money."
+      title={t("todoTitle")}
+      description={t("todoDescription")}
       chart={
-        <div role="img" aria-label="Stacked bar chart of to-dos per check; the table has the numbers.">
+        <div role="img" aria-label={t("todoAria")}>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={metrics} margin={{ top: 8, right: 4, left: -16, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={GRID_STROKE} />
@@ -64,7 +65,7 @@ export function TodoChart({ metrics }: { metrics: CheckMetrics[] }) {
       }
       table={
         <DataTable
-          headers={["Check", ACTIONS, CONDITIONS]}
+          headers={[t("check"), ACTIONS, CONDITIONS]}
           rows={metrics.map((m) => [m.name, String(m.actions), String(m.conditions)])}
         />
       }

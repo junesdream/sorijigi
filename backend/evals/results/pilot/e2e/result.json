@@ -1,0 +1,249 @@
+{
+  "model": "openai/gpt-5-mini",
+  "retrieval": "agent",
+  "runs": 1,
+  "confirmed_only": false,
+  "total_seconds": 83.8,
+  "total_cost_usd": 0.023407,
+  "total_tokens_in": 29055,
+  "total_tokens_out": 9353,
+  "nodes_without_cost": 0,
+  "per_run": [
+    {
+      "run": 1,
+      "verdict_accuracy_pct": 75.0,
+      "monetization_accuracy_pct": 75.0,
+      "errored_cases": 0,
+      "verdict_rows": [
+        {
+          "id": "partly_ai_bassline",
+          "check": "license",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "youtube_channel",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed_with_conditions",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "spotify",
+          "expected": "allowed",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "apple_music",
+          "expected": "allowed_with_conditions",
+          "actual": "allowed",
+          "match": "NO"
+        }
+      ],
+      "monetization_rows": [
+        {
+          "id": "partly_ai_bassline",
+          "check": "license",
+          "expected": "conditional (confirmed)",
+          "actual": "conditional",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "youtube_channel",
+          "expected": "conditional (confirmed)",
+          "actual": "allowed",
+          "match": "NO"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "spotify",
+          "expected": "allowed (confirmed)",
+          "actual": "allowed",
+          "match": "yes"
+        },
+        {
+          "id": "partly_ai_bassline",
+          "check": "apple_music",
+          "expected": "unclear (confirmed)",
+          "actual": "unclear",
+          "match": "yes"
+        }
+      ],
+      "errors": {}
+    }
+  ],
+  "cases": {
+    "partly_ai_bassline": {
+      "title": "Hybrid Song",
+      "artist": "Test Artist",
+      "ai_tool": "suno",
+      "ai_tool_other_name": null,
+      "plan_at_generation": "pro",
+      "official_download": true,
+      "distributor": "none",
+      "is_remix": false,
+      "ai_parts": [
+        "instrumental"
+      ],
+      "human_parts": [
+        "composition",
+        "lyrics",
+        "vocals"
+      ],
+      "voice_clone_of_other_person": false,
+      "artist_is_ai_persona": false,
+      "target_platforms": [
+        "youtube_channel",
+        "spotify",
+        "apple_music"
+      ],
+      "monetize": true,
+      "notes": ""
+    }
+  },
+  "findings": [
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "license",
+      "finding": {
+        "check": "license",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Obtain a permitted download of this Output through Suno under your Pro plan's download allocation before commercially exploiting or distributing it.",
+          "Do not remove, alter, obscure, or circumvent any fingerprint, watermark, or metadata Suno appends to the Output."
+        ],
+        "reasoning": "Suno permits commercial use of Outputs only if you have obtained a permitted download under your service tier and you must not tamper with Suno-added provenance markers. Those mandatory duties apply to distribution and monetization on third-party platforms.",
+        "monetization": "conditional",
+        "monetization_note": "Monetization is allowed only if you obtained a permitted Suno download and do not remove Suno's fingerprint/watermark/metadata.",
+        "monetization_conditions": [
+          "Obtain a permitted download of the Output under your Pro plan before commercial use.",
+          "Do not remove, alter, obscure, or circumvent any fingerprint, watermark, or metadata Suno appends."
+        ],
+        "citations": [
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You may commercially exploit Output solely to the extent it adheres to Suno's Conditions of Access and Use as outlined above provided you have obtained a permitted download of that Output in accordance with the download allocations for your applicable service tier (each, a “Download”)."
+          },
+          {
+            "chunk_id": "suno_terms::7",
+            "file": "suno_terms.md",
+            "url": "https://suno.com/terms",
+            "quote": "You agree not to remove, alter, obscure or circumvent any fingerprint, watermark or metadata Suno appends to an Output for the purpose of concealing or misrepresenting the provenance, service tier, or status of that Output."
+          },
+          {
+            "chunk_id": "suno_faq_commercial::2",
+            "file": "suno_faq_commercial.md",
+            "url": "https://help.suno.com/en/articles/13614785",
+            "quote": "Pro: 20 downloads per month, with commercial use rights"
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "youtube_channel",
+      "finding": {
+        "check": "youtube_channel",
+        "verdict": "allowed_with_conditions",
+        "required_actions": [
+          "Disclose AI use during upload: in YouTube Studio Attributes set the “AI use” field to Yes if the content is AI-generated or meaningfully AI-altered."
+        ],
+        "reasoning": "YouTube’s policy requires creators to disclose realistic AI-generated or meaningfully AI-altered content and warns that failing to disclose can lead to penalties including removal or YPP suspension; disclosure is done in the upload Attributes. The policy does not prohibit monetization for disclosed AI-generated music.",
+        "monetization": "allowed",
+        "monetization_note": "YouTube states that disclosing AI content won’t limit a video’s eligibility to earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "youtube_altered_content::4",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "We require creators to disclose AI-generated or altered content that seems realistic."
+          },
+          {
+            "chunk_id": "youtube_altered_content::7",
+            "file": "youtube_altered_content.md",
+            "url": "https://support.google.com/youtube/answer/14328491",
+            "quote": "Creators who consistently choose not to disclose this information may be subject to manual application of a label, or penalties from YouTube, including removal of content or suspension from the YouTube Partner Program."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "spotify",
+      "finding": {
+        "check": "spotify",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Spotify allows releases that include AI-generated parts and treats all music equally regardless of tools used; its AI credit disclosure is optional, so no mandatory upload conditions apply to this track.",
+        "monetization": "allowed",
+        "monetization_note": "Spotify states royalties are paid based on listener engagement and treats all music equally, so the track can earn money.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "spotify_ai_protections_2025::3",
+            "file": "spotify_ai_protections_2025.md",
+            "url": "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/",
+            "quote": "Spotify does not create or own music; this is a platform for licensed music where royalties are paid based on listener engagement, and all music is treated equally, regardless of the tools used to make it."
+          },
+          {
+            "chunk_id": "spotify_ai_credits_help::3",
+            "file": "spotify_ai_credits_help.md",
+            "url": "https://support.spotify.com/ie/artists/article/ai-credits/",
+            "quote": "AI credits are optional but Spotify will continue to evolve this approach over time based on feedback and the changing landscape."
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "apple_music",
+      "finding": {
+        "check": "apple_music",
+        "verdict": "allowed",
+        "required_actions": [],
+        "reasoning": "Apple Music’s published spec permits tracks that include AI-generated material and describes an optional <ai_transparencies> disclosure; the spec does not prohibit publishing or impose a mandatory disclosure for AI material today. A separate industry memo reports Apple will require AI transparency tags in the future, but that requirement is not shown as mandatory in the current spec.",
+        "monetization": "unclear",
+        "monetization_note": "The retrieved Apple Music specification and memo do not state whether AI-generated tracks may or may not earn money on Apple Music.",
+        "monetization_conditions": [],
+        "citations": [
+          {
+            "chunk_id": "apple_music_spec::1",
+            "file": "apple_music_spec.md",
+            "url": "https://help.apple.com/itc/musicspec/en.lproj/static.html",
+            "quote": "When artificial intelligence is used to generate a material portion of the content, you disclose this information using the `<ai_transparencies>` tag. If omitted, none is assumed."
+          },
+          {
+            "chunk_id": "apple_music_memo_2026_08_press::0",
+            "file": "apple_music_memo_2026_08_press.md",
+            "url": "https://www.hollywoodreporter.com/music/music-industry-news/apple-music-to-launch-labels-on-ai-tracks-1236677791/",
+            "quote": "content providers will be required to include AI Transparency Tags in any instance where AI was used to create a material portion of the content, including tracks that are AI platform generated,"
+          }
+        ],
+        "original_monetization": null,
+        "original_verdict": null
+      },
+      "error": null
+    }
+  ]
+}

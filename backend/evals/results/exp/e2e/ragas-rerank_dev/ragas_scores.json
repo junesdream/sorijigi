@@ -1,0 +1,435 @@
+{
+  "judge": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "temperature": null,
+    "ragas_version": "0.4.4",
+    "metrics": [
+      "context_precision",
+      "context_recall",
+      "faithfulness"
+    ],
+    "samples": 50,
+    "scores_missing": 0,
+    "calls": 412,
+    "tokens_in": 1058032,
+    "tokens_out": 463221,
+    "price_per_mtok_in": 0.1,
+    "price_per_mtok_out": 0.5,
+    "cost_usd": 0.337414,
+    "cost_note": "computed from the prices given on the command line, not reported"
+  },
+  "n": 50,
+  "skipped": {
+    "stopped_or_error": 6,
+    "no_label": 0,
+    "no_chunks": 4
+  },
+  "means": {
+    "context_precision": 0.7364,
+    "context_recall": 0.6627,
+    "faithfulness": 0.5642
+  },
+  "rows": [
+    {
+      "case_id": "ai_persona_multi",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.9999999999666667,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.36363636363636365
+    },
+    {
+      "case_id": "ai_persona_multi",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.94999999997625,
+      "context_recall": 1.0,
+      "faithfulness": 0.3333333333333333
+    },
+    {
+      "case_id": "ai_persona_multi",
+      "run": 1,
+      "check": "soundcloud",
+      "context_precision": 0.8055555555287036,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.5909090909090909
+    },
+    {
+      "case_id": "ai_persona_multi",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.47777777776185176,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.6842105263157895
+    },
+    {
+      "case_id": "edge_ai_artwork_only",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.99999999995,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.7272727272727273
+    },
+    {
+      "case_id": "edge_ai_artwork_only",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.19999999998,
+      "context_recall": 0.0,
+      "faithfulness": 0.6785714285714286
+    },
+    {
+      "case_id": "edge_pro_no_official_download",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.21428571428571427
+    },
+    {
+      "case_id": "edge_pro_no_official_download",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.4499999999775,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.7058823529411765
+    },
+    {
+      "case_id": "edge_pro_no_official_download",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "context_precision": 0.11111111109999999,
+      "context_recall": 0.25,
+      "faithfulness": 0.6842105263157895
+    },
+    {
+      "case_id": "edge_udio_remix_mixed",
+      "run": 1,
+      "check": "deezer",
+      "context_precision": 0.99999999998,
+      "context_recall": 0.8,
+      "faithfulness": 0.7037037037037037
+    },
+    {
+      "case_id": "edge_udio_remix_mixed",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.999999999975,
+      "context_recall": 1.0,
+      "faithfulness": 0.8
+    },
+    {
+      "case_id": "edge_udio_remix_mixed",
+      "run": 1,
+      "check": "soundcloud",
+      "context_precision": 0.9999999999666667,
+      "context_recall": 0.75,
+      "faithfulness": 0.5405405405405406
+    },
+    {
+      "case_id": "fully_ai_deezer",
+      "run": 1,
+      "check": "deezer",
+      "context_precision": 0.8541666666453125,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.6111111111111112
+    },
+    {
+      "case_id": "fully_ai_deezer",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.94999999997625,
+      "context_recall": 1.0,
+      "faithfulness": 0.6923076923076923
+    },
+    {
+      "case_id": "fully_ai_soundcloud_monetize",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.9166666666361111,
+      "context_recall": 1.0,
+      "faithfulness": 0.6666666666666666
+    },
+    {
+      "case_id": "fully_ai_soundcloud_monetize",
+      "run": 1,
+      "check": "soundcloud",
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.5333333333333333
+    },
+    {
+      "case_id": "fully_ai_youtube_cid",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.8333333332916666,
+      "context_recall": 1.0,
+      "faithfulness": 0.2777777777777778
+    },
+    {
+      "case_id": "fully_ai_youtube_cid",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "context_precision": 0.19999999998,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.5625
+    },
+    {
+      "case_id": "human_ai_mastering_only",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.36666666664833336,
+      "context_recall": 1.0,
+      "faithfulness": 0.5263157894736842
+    },
+    {
+      "case_id": "human_ai_mastering_only",
+      "run": 1,
+      "check": "youtube_music_cid",
+      "context_precision": 0.9999999999,
+      "context_recall": 0.0,
+      "faithfulness": 0.7894736842105263
+    },
+    {
+      "case_id": "no_monetize_youtube_only",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.6333333333122222,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.4
+    },
+    {
+      "case_id": "no_monetize_youtube_only",
+      "run": 1,
+      "check": "youtube_channel",
+      "context_precision": 0.6791666666496875,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.4
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0,
+      "faithfulness": 0.4166666666666667
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.9999999999666667,
+      "context_recall": 1.0,
+      "faithfulness": 0.7272727272727273
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.32499999998375,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.2222222222222222
+    },
+    {
+      "case_id": "partly_ai_bassline",
+      "run": 1,
+      "check": "youtube_channel",
+      "context_precision": 0.9999999999833333,
+      "context_recall": 1.0,
+      "faithfulness": 0.8333333333333334
+    },
+    {
+      "case_id": "suno_free_monetize",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.19999999998,
+      "context_recall": 1.0,
+      "faithfulness": 0.5555555555555556
+    },
+    {
+      "case_id": "suno_free_monetize",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.6666666666444444,
+      "context_recall": 1.0,
+      "faithfulness": 0.75
+    },
+    {
+      "case_id": "suno_free_monetize",
+      "run": 1,
+      "check": "youtube_channel",
+      "context_precision": 0.9999999999833333,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.7142857142857143
+    },
+    {
+      "case_id": "suno_pro_no_official_download",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.8333333332916666,
+      "context_recall": 1.0,
+      "faithfulness": 0.6875
+    },
+    {
+      "case_id": "suno_pro_no_official_download",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.4166666666458333,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.631578947368421
+    },
+    {
+      "case_id": "suno_pro_official_download",
+      "run": 1,
+      "check": "apple_music",
+      "context_precision": 0.99999999995,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.47619047619047616
+    },
+    {
+      "case_id": "suno_pro_official_download",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.999999999975,
+      "context_recall": 1.0,
+      "faithfulness": 0.21739130434782608
+    },
+    {
+      "case_id": "suno_pro_official_download",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.499999999975,
+      "context_recall": 0.0,
+      "faithfulness": 0.42857142857142855
+    },
+    {
+      "case_id": "suno_pro_remix",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.9999999999,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.23076923076923078
+    },
+    {
+      "case_id": "suno_pro_remix",
+      "run": 1,
+      "check": "youtube_channel",
+      "context_precision": 0.9305555555400462,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.4
+    },
+    {
+      "case_id": "udio_any_platform",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.999999999975,
+      "context_recall": 1.0,
+      "faithfulness": 0.75
+    },
+    {
+      "case_id": "udio_any_platform",
+      "run": 1,
+      "check": "soundcloud",
+      "context_precision": 0.3333333333,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.6206896551724138
+    },
+    {
+      "case_id": "udio_any_platform",
+      "run": 1,
+      "check": "youtube_channel",
+      "context_precision": 0.7099999999858001,
+      "context_recall": 1.0,
+      "faithfulness": 0.7647058823529411
+    },
+    {
+      "case_id": "unknown_other_tool",
+      "run": 1,
+      "check": "spotify",
+      "context_precision": 0.32499999998375,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.3333333333333333
+    },
+    {
+      "case_id": "voice_clone_other_artist",
+      "run": 1,
+      "check": "license",
+      "context_precision": 0.5833333333041666,
+      "context_recall": 0.0,
+      "faithfulness": 0.35294117647058826
+    },
+    {
+      "case_id": "voice_clone_other_artist",
+      "run": 1,
+      "check": "soundcloud",
+      "context_precision": 0.94999999997625,
+      "context_recall": 1.0,
+      "faithfulness": 0.7391304347826086
+    },
+    {
+      "case_id": "ai_persona_multi",
+      "run": 2,
+      "check": "apple_music",
+      "context_precision": 0.9999999999666667,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.8571428571428571
+    },
+    {
+      "case_id": "ai_persona_multi",
+      "run": 2,
+      "check": "soundcloud",
+      "context_precision": 0.9999999999666667,
+      "context_recall": 0.6666666666666666,
+      "faithfulness": 0.6086956521739131
+    },
+    {
+      "case_id": "ai_persona_multi",
+      "run": 2,
+      "check": "spotify",
+      "context_precision": 0.499999999975,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.7619047619047619
+    },
+    {
+      "case_id": "edge_ai_artwork_only",
+      "run": 2,
+      "check": "apple_music",
+      "context_precision": 0.99999999995,
+      "context_recall": 0.3333333333333333,
+      "faithfulness": 0.6666666666666666
+    },
+    {
+      "case_id": "edge_ai_artwork_only",
+      "run": 2,
+      "check": "spotify",
+      "context_precision": 0.49999999995,
+      "context_recall": 0.0,
+      "faithfulness": 0.42857142857142855
+    },
+    {
+      "case_id": "edge_ai_artwork_only",
+      "run": 2,
+      "check": "youtube_channel",
+      "context_precision": 0.4166666666458333,
+      "context_recall": 0.0,
+      "faithfulness": 0.2222222222222222
+    },
+    {
+      "case_id": "edge_pro_no_official_download",
+      "run": 2,
+      "check": "license",
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.6190476190476191
+    },
+    {
+      "case_id": "edge_pro_no_official_download",
+      "run": 2,
+      "check": "spotify",
+      "context_precision": 0.19999999998,
+      "context_recall": 1.0,
+      "faithfulness": 0.7058823529411765
+    }
+  ]
+}

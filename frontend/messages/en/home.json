@@ -1,0 +1,27 @@
+{
+  "intro": "Check whether you may release and earn money with a track made with AI tools, based on the official rules of the tool and the platforms.",
+  "modes": {
+    "label": "Start a check",
+    "track": {
+      "title": "Check one track",
+      "description": "Describe a single track and get an answer for the AI tool and for each platform.",
+      "cta": "Fill in the form ↓"
+    },
+    "album": {
+      "title": "Check a whole album",
+      "description": "Fill in what the tracks share once, add the tracks, and check them together.",
+      "cta": "Open the album form →"
+    }
+  },
+  "steps": {
+    "label": "How it works",
+    "describe": "Describe your track",
+    "check": "We check the AI tool's license and each platform",
+    "read": "You read the result and decide",
+    "pack": "Get your upload pack",
+    "newHere": "New here? <help>Read the help page</help>"
+  },
+  "apiStatus": {
+    "unreachable": "The service is not reachable right now. Try again in a moment."
+  }
+}

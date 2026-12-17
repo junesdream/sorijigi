@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
 // A browser player for a file the person picked. The object URL points at the file in this
@@ -7,6 +8,7 @@ import { useEffect, useRef } from "react";
 // through the ref and released in the cleanup, so a second run of the effect (StrictMode) or a
 // new file never leaves a URL behind. Not printed.
 export function AudioPlayer({ file }: { file: File }) {
+  const t = useTranslations("audio.player");
   const ref = useRef<HTMLAudioElement>(null);
   useEffect(() => {
     const element = ref.current;
@@ -27,7 +29,7 @@ export function AudioPlayer({ file }: { file: File }) {
       className="w-full print:hidden"
       data-testid="audio-player"
     >
-      Your browser cannot play this file.
+      {t("unsupported")}
     </audio>
   );
 }

@@ -1,0 +1,144 @@
+{
+  "select": {
+    "placeholder": "선택…"
+  },
+  "start": {
+    "advanced": "고급: CSV 업로드"
+  },
+  "screen": {
+    "catalogId": "카탈로그 {id}",
+    "startNew": "새 카탈로그 시작"
+  },
+  "loadError": {
+    "notFound": "카탈로그를 찾을 수 없습니다.",
+    "failed": "카탈로그를 불러오지 못했습니다(HTTP {status})."
+  },
+  "queue": {
+    "budget": "중단됨: 카탈로그 예산 또는 요청 한도를 모두 사용했습니다. 나머지 트랙은 시작되지 않았습니다.",
+    "stopped": "중단됨: {message}"
+  },
+  "problem": {
+    "rejected": "카탈로그가 거부되었습니다.",
+    "serverMessage": "서버 메시지: {message}",
+    "tooLarge": "파일이 너무 큽니다. 한도는 128 KiB입니다.",
+    "file": "파일",
+    "row": "{row}행"
+  },
+  "album": {
+    "form": {
+      "title": "앨범 점검",
+      "description": "모든 트랙이 공통으로 갖는 내용을 한 번만 입력한 다음 트랙을 추가하세요. AI로 만든 부분에 체크하세요. 체크하지 않은 부분은 사람이 만든 것으로 간주되며, 아무것도 체크하지 않은 트랙은 완전히 사람이 만든 트랙으로 점검됩니다. 최대 {max}개 트랙.",
+      "tracksHeading": "트랙",
+      "addTrack": "트랙 추가",
+      "loadExample": "예시 앨범 불러오기",
+      "submit": "앨범 점검",
+      "creating": "생성 중…",
+      "download": "CSV로 다운로드",
+      "hint": "카탈로그가 만들어집니다. 점검은 다음 화면에서 시작됩니다."
+    },
+    "fields": {
+      "albumHeading": "앨범",
+      "artist": "아티스트",
+      "persona": "아티스트는 AI 페르소나입니다",
+      "aiToolHeading": "AI 도구와 요금제",
+      "aiTool": "AI 도구",
+      "aiToolPlaceholder": "도구를 선택하세요",
+      "toolName": "도구 이름",
+      "plan": "트랙을 생성했을 때의 요금제",
+      "officialDownload": "도구에서 공식적으로 다운로드했나요?",
+      "download": {
+        "yes": "예, 도구의 공식 다운로드로 받았습니다",
+        "no": "아니요",
+        "unknown": "모르겠습니다"
+      },
+      "platformsHeading": "대상 플랫폼",
+      "platformsLegend": "앨범을 어디에 발매할 예정인가요?",
+      "distributor": "유통사 (Content ID용)",
+      "monetize": "이 앨범으로 수익을 내고 싶습니다"
+    },
+    "track": {
+      "heading": "트랙 {number}",
+      "remove": "삭제",
+      "removeLabel": "트랙 {number} 삭제",
+      "title": "제목",
+      "madeWithAi": "AI로 제작 (체크 없음 = 사람)",
+      "parts": {
+        "composition": "작곡",
+        "instrumental": "연주",
+        "vocals": "보컬",
+        "lyrics": "가사",
+        "mastering": "마스터링",
+        "artwork": "아트워크"
+      },
+      "voiceClone": "실존 인물의 목소리를 복제함",
+      "different": "이 트랙에만 다른 도구 또는 요금제 사용",
+      "toolOf": "이 트랙의 AI 도구",
+      "planOf": "이 트랙의 요금제",
+      "toolName": "도구 이름",
+      "same": "앨범과 동일"
+    },
+    "errors": {
+      "artistRequired": "아티스트를 입력하세요.",
+      "aiToolRequired": "AI 도구를 선택하세요(또는 ‘AI 도구 없음’).",
+      "platformRequired": "플랫폼을 하나 이상 선택하세요.",
+      "titleRequired": "제목을 입력하세요.",
+      "aiWithoutTool": "AI가 체크되어 있지만 AI 도구가 선택되지 않았습니다. 앨범 또는 이 트랙의 도구를 선택하거나 AI 부분의 체크를 해제하세요.",
+      "toolNameRequired": "다른 도구의 이름을 입력하세요."
+    }
+  },
+  "upload": {
+    "title": "CSV 업로드",
+    "description": "릴리스 전체를 한 번에 점검합니다. 트랙당 한 행씩, 최대 20개 트랙의 CSV입니다. 열은 단일 트랙 양식의 항목입니다. 한 셀에 여러 값을 넣을 때는 <code>|</code>로 구분하세요. 예: <code>spotify|deezer</code>. 파일 전체를 먼저 검사하며, 한 행이라도 잘못되면 아무것도 만들어지지 않습니다.",
+    "fileLabel": "CSV 파일",
+    "selected": "선택됨: {name} ({size})",
+    "remove": "삭제",
+    "create": "카탈로그 만들기",
+    "creating": "생성 중…",
+    "example": "예시 CSV 다운로드",
+    "exampleNotes": {
+      "first": "가사와 보컬은 직접 만들었습니다.",
+      "third": "비교를 위한, 완전히 사람이 만든 트랙입니다."
+    }
+  },
+  "controls": {
+    "totalCost": "총 비용: <b>{cost}</b> / 예산 {budget}",
+    "incomplete": "(불완전)",
+    "costHelp": "비용은 AI 답변에 드는 비용입니다. 예산은 이 카탈로그가 쓸 수 있는 최대 금액으로, 모두 사용하면 남은 트랙은 점검되지 않습니다.",
+    "counts": "트랙 {tracks}개 · 점검 대기 {queued}개 · 검토 대기 {waiting}개",
+    "stop": "중지",
+    "newCatalog": "새 카탈로그",
+    "checkAll": "트랙 {count}개 모두 점검",
+    "checkRemaining": "남은 트랙 {count}개 점검",
+    "running": "트랙을 하나씩 차례로 점검하고 있습니다. 이 페이지를 열어 두어도 됩니다. ‘중지’를 눌러도 끝난 점검은 유지됩니다."
+  },
+  "table": {
+    "track": "트랙",
+    "status": "상태",
+    "aiToolLicense": "AI 도구 라이선스",
+    "cost": "비용",
+    "run": "실행",
+    "notSelected": "이 트랙에는 선택되지 않음",
+    "noLicenseCheck": "AI 도구가 없는 트랙은 라이선스 점검을 하지 않습니다",
+    "noAiTool": "AI 도구 없음",
+    "pending": "대기 중",
+    "checking": "점검 중…",
+    "incomplete": "(불완전)",
+    "review": "검토",
+    "open": "열기"
+  },
+  "bulk": {
+    "button": "문제없는 트랙 모두 승인",
+    "looking": "보고서를 확인하는 중…",
+    "none": "해당하는 트랙이 없습니다. 검토를 기다리는 트랙 {waiting}개는 판정이 ‘허용’이 아니거나, 점검에 실패했거나, 수익화를 막는 라이선스가 있거나, 수익을 낼 수 없게 하는(또는 불명확하게 남기는) 플랫폼이 있습니다. 하나씩 검토해 주세요.",
+    "close": "닫기",
+    "cancel": "취소",
+    "confirmTitle": "트랙 {count}개를 승인할까요?",
+    "confirmBody": "트랙 {count}개의 모든 점검이 허용이고, 실패한 점검이 없으며, AI 도구 라이선스가 수익화를 막지 않고, 수익을 내려는 경우 이를 불가능하게 하거나 불명확하게 남기는 플랫폼이 없습니다. 각 트랙에 검토 코멘트 “{comment}”가 남습니다.",
+    "confirmOthers": "검토를 기다리는 나머지 트랙 {others}개는 개별 검토를 위해 그대로 남습니다.",
+    "confirmButton": "트랙 {count}개 승인",
+    "approving": "{total}개 중 {done}개 승인 중…",
+    "approved": "트랙 {count}개를 승인했습니다.",
+    "stopped": "중단됨: 이 트랙 이후의 트랙은 승인되지 않았습니다.",
+    "comment": "일괄 승인: 모든 점검 허용"
+  }
+}

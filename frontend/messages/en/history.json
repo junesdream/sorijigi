@@ -1,0 +1,33 @@
+{
+  "screen": {
+    "note": "Only you see these runs. Cost is what the AI answers for a run cost.",
+    "status": "Status",
+    "allRuns": "All runs",
+    "count": "{first}–{last} of {total, plural, one {# run} other {# runs}}",
+    "retry": "Retry",
+    "empty": "No runs yet. Check a track on the home page.",
+    "emptyFiltered": "No runs with this status.",
+    "newer": "Newer",
+    "older": "Older"
+  },
+  "table": {
+    "track": "Track",
+    "status": "Status",
+    "verdicts": "Verdicts",
+    "cost": "Cost",
+    "created": "Created",
+    "run": "Run",
+    "fromCatalog": "From a catalog",
+    "needsRecheck": "Needs re-check",
+    "recheckTitle": "A policy this report cites has changed. Start a new check for this track.",
+    "incomplete": "(incomplete)",
+    "review": "Review",
+    "open": "Open"
+  },
+  "problem": {
+    "signedOut": "Your session has ended. Please log in again.",
+    "rateLimited": "Too many requests. Wait a moment and retry.",
+    "unreachable": "API unreachable",
+    "loadFailed": "Could not load the history (HTTP {status})."
+  }
+}

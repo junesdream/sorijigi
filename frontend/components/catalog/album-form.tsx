@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { AlbumFields } from "@/components/catalog/album-fields";
@@ -14,6 +15,7 @@ import { clearAlbumDraft, loadAlbumDraft, saveAlbumDraft } from "@/lib/album-dra
 import {
   emptyAlbum, exampleAlbum, MAX_ALBUM_TRACKS, newTrack, sameAlbum, type AlbumTrack, type AlbumValues,
 } from "@/lib/album-values";
+import type { components } from "@/lib/api-types";
 import { downloadText } from "@/lib/download-text";
 import { submitCatalog } from "@/lib/submit-catalog";
 
@@ -22,6 +24,8 @@ import { submitCatalog } from "@/lib/submit-catalog";
 // the server checks it like any file. It is a draft (sessionStorage) until the catalog exists.
 // The gate renders this only in the browser, so reading the draft in the initial state is safe.
 export function AlbumForm({ onCreated }: { onCreated: (catalogId: string) => void }) {
+  const t = useTranslations("catalog.album.form");
+  const language = useLocale() as components["schemas"]["Language"];
   const [values, setValues] = useState<AlbumValues>(() => loadAlbumDraft() ?? emptyAlbum());
   const nextId = useRef(Math.max(0, ...values.tracks.map((t) => t.id)) + 1);
   const [attempted, setAttempted] = useState(false);
@@ -83,7 +87,7 @@ export function AlbumForm({ onCreated }: { onCreated: (catalogId: string) => voi
     if (csv === null) return;
     setBusy(true);
     const file = new File([csv], "album.csv", { type: "text/csv" });
-    const result = await submitCatalog(file);
+    const result = await submitCatalog(file, language);
     if (result.kind === "created") {
       clearAlbumDraft(); // the catalog exists: sending the same form again would make a second one
       onCreated(result.catalogId); // this form is replaced by the overview
@@ -96,19 +100,15 @@ export function AlbumForm({ onCreated }: { onCreated: (catalogId: string) => voi
   return (
     <Card className="w-full" data-testid="album-form">
       <CardHeader>
-        <CardTitle>Check an album</CardTitle>
-        <CardDescription>
-          Fill in what every track shares once, then add the tracks. Tick what was made with AI;
-          everything not ticked counts as human, and a track with nothing ticked is checked as a
-          fully human track. Up to {MAX_ALBUM_TRACKS} tracks.
-        </CardDescription>
+        <CardTitle>{t("title")}</CardTitle>
+        <CardDescription>{t("description", { max: MAX_ALBUM_TRACKS })}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
           {problem && <CatalogProblem problem={problem} />}
           <AlbumFields values={values} errors={shown} onChange={change} />
           <section className="flex flex-col gap-3">
-            <h2 className="text-lg font-medium">Tracks</h2>
+            <h2 className="text-lg font-medium">{t("tracksHeading")}</h2>
             <ul className="flex flex-col gap-3">
               {values.tracks.map((track, index) => (
                 <AlbumTrackRow
@@ -131,21 +131,19 @@ export function AlbumForm({ onCreated }: { onCreated: (catalogId: string) => voi
               disabled={busy || values.tracks.length >= MAX_ALBUM_TRACKS}
               onClick={addTrack}
             >
-              Add track
+              {t("addTrack")}
             </Button>
             <Button type="button" variant="outline" disabled={busy} onClick={loadExample}>
-              Load example album
+              {t("loadExample")}
             </Button>
             <Button type="submit" disabled={busy}>
-              {busy ? <><Equalizer size="xs" />Creating…</> : "Check album"}
+              {busy ? <><Equalizer size="xs" />{t("creating")}</> : t("submit")}
             </Button>
             <Button type="button" variant="outline" disabled={busy} onClick={download}>
-              Download as CSV
+              {t("download")}
             </Button>
           </div>
-          <p className="text-base text-muted-foreground">
-            This creates the catalog. The checks start on the next screen.
-          </p>
+          <p className="text-base text-muted-foreground">{t("hint")}</p>
         </form>
       </CardContent>
     </Card>

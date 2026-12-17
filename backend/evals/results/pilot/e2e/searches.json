@@ -1,0 +1,555 @@
+{
+ "variant": "base",
+ "chunking": "section",
+ "searches": [
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "license",
+   "trace": {
+    "query": "suno license terms distribution publish to Spotify Apple Music YouTube commercial use official download pro plan 'Suno' terms of use 'commercial' 'license' 'download'",
+    "rewritten_query": null,
+    "sources": [
+     "suno"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "suno_faq_commercial::2",
+      "file": "suno_faq_commercial.md",
+      "section": "How many downloads does each tier get?",
+      "source": "suno",
+      "score": 0.5763581395149231,
+      "vector_score": 0.5763581395149231,
+      "chars": 530
+     },
+     {
+      "chunk_id": "suno_terms::7",
+      "file": "suno_terms.md",
+      "section": "Permitted Commercial Use",
+      "source": "suno",
+      "score": 0.5759580731391907,
+      "vector_score": 0.5759580731391907,
+      "chars": 3276
+     },
+     {
+      "chunk_id": "suno_faq_commercial::3",
+      "file": "suno_faq_commercial.md",
+      "section": "Do the new download restrictions apply to the songs I’ve already made in Suno?",
+      "source": "suno",
+      "score": 0.5198273658752441,
+      "vector_score": 0.5198273658752441,
+      "chars": 395
+     },
+     {
+      "chunk_id": "suno_terms::3",
+      "file": "suno_terms.md",
+      "section": "Pro and Premier Accounts",
+      "source": "suno",
+      "score": 0.4981207251548767,
+      "vector_score": 0.4981207251548767,
+      "chars": 618
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 531.8776670028456,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  },
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "license",
+   "trace": {
+    "query": "suno monetization downloads 'watermark' 'fingerprint' 'metadata' commercial use monetization conditions 'download allocations' 'permitted download' 'commercial' 'YouTube' 'Spotify' 'Apple Music' distribution third party platforms",
+    "rewritten_query": null,
+    "sources": [
+     "suno"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "suno_terms::7",
+      "file": "suno_terms.md",
+      "section": "Permitted Commercial Use",
+      "source": "suno",
+      "score": 0.6434166431427002,
+      "vector_score": 0.6434166431427002,
+      "chars": 3276
+     },
+     {
+      "chunk_id": "suno_faq_commercial::2",
+      "file": "suno_faq_commercial.md",
+      "section": "How many downloads does each tier get?",
+      "source": "suno",
+      "score": 0.558448851108551,
+      "vector_score": 0.558448851108551,
+      "chars": 530
+     },
+     {
+      "chunk_id": "suno_faq_commercial::1",
+      "file": "suno_faq_commercial.md",
+      "section": "Why do downloads matter?",
+      "source": "suno",
+      "score": 0.5398015975952148,
+      "vector_score": 0.5398015975952148,
+      "chars": 370
+     },
+     {
+      "chunk_id": "suno_faq_commercial::6",
+      "file": "suno_faq_commercial.md",
+      "section": "Do I still have commercial rights to my music?",
+      "source": "suno",
+      "score": 0.5301280617713928,
+      "vector_score": 0.5301280617713928,
+      "chars": 220
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 351.957458013203,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  },
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "youtube_channel",
+   "trace": {
+    "query": "YouTube policies publishing music AI-generated vocals instrumental upload rules YouTube Channel music policies \"AI-generated\"",
+    "rewritten_query": null,
+    "sources": [
+     "youtube"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "youtube_altered_content::4",
+      "file": "youtube_altered_content.md",
+      "section": "How to disclose GenAI content",
+      "source": "youtube",
+      "score": 0.6539902091026306,
+      "vector_score": 0.6539902091026306,
+      "chars": 685
+     },
+     {
+      "chunk_id": "youtube_altered_content::6",
+      "file": "youtube_altered_content.md",
+      "section": "Automatic detection of AI content",
+      "source": "youtube",
+      "score": 0.6175987124443054,
+      "vector_score": 0.6175987124443054,
+      "chars": 924
+     },
+     {
+      "chunk_id": "youtube_altered_content::1",
+      "file": "youtube_altered_content.md",
+      "section": "AI disclosure requirements and examples",
+      "source": "youtube",
+      "score": 0.6079418659210205,
+      "vector_score": 0.6079418659210205,
+      "chars": 709
+     },
+     {
+      "chunk_id": "youtube_ai_labels_blog::2",
+      "file": "youtube_ai_labels_blog.md",
+      "section": "Introducing automatic AI detection",
+      "source": "youtube",
+      "score": 0.5891106128692627,
+      "vector_score": 0.5891106128692627,
+      "chars": 959
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 485.092958988389,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  },
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "youtube_channel",
+   "trace": {
+    "query": "YouTube monetization policy AI-generated content music monetization commercial use music created with AI YouTube Partner Program guidelines music",
+    "rewritten_query": null,
+    "sources": [
+     "youtube"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "youtube_altered_content::4",
+      "file": "youtube_altered_content.md",
+      "section": "How to disclose GenAI content",
+      "source": "youtube",
+      "score": 0.6393815875053406,
+      "vector_score": 0.6393815875053406,
+      "chars": 685
+     },
+     {
+      "chunk_id": "youtube_altered_content::6",
+      "file": "youtube_altered_content.md",
+      "section": "Automatic detection of AI content",
+      "source": "youtube",
+      "score": 0.6085095405578613,
+      "vector_score": 0.6085095405578613,
+      "chars": 924
+     },
+     {
+      "chunk_id": "youtube_altered_content::1",
+      "file": "youtube_altered_content.md",
+      "section": "AI disclosure requirements and examples",
+      "source": "youtube",
+      "score": 0.6048053503036499,
+      "vector_score": 0.6048053503036499,
+      "chars": 709
+     },
+     {
+      "chunk_id": "youtube_altered_content::7",
+      "file": "youtube_altered_content.md",
+      "section": "Risks of not disclosing",
+      "source": "youtube",
+      "score": 0.5445920825004578,
+      "vector_score": 0.5445920825004578,
+      "chars": 407
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 511.1557080235798,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  },
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "youtube_channel",
+   "trace": {
+    "query": "YouTube Partner Program AI disclosure monetization \"YouTube Partner Program\" AI label monetization music",
+    "rewritten_query": null,
+    "sources": [
+     "youtube"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "youtube_altered_content::6",
+      "file": "youtube_altered_content.md",
+      "section": "Automatic detection of AI content",
+      "source": "youtube",
+      "score": 0.6693175435066223,
+      "vector_score": 0.6693175435066223,
+      "chars": 924
+     },
+     {
+      "chunk_id": "youtube_altered_content::4",
+      "file": "youtube_altered_content.md",
+      "section": "How to disclose GenAI content",
+      "source": "youtube",
+      "score": 0.6624339818954468,
+      "vector_score": 0.6624339818954468,
+      "chars": 685
+     },
+     {
+      "chunk_id": "youtube_altered_content::5",
+      "file": "youtube_altered_content.md",
+      "section": "Labels for AI content",
+      "source": "youtube",
+      "score": 0.6355366110801697,
+      "vector_score": 0.6355366110801697,
+      "chars": 651
+     },
+     {
+      "chunk_id": "youtube_ai_labels_blog::0",
+      "file": "youtube_ai_labels_blog.md",
+      "section": "Improving AI labels for viewers and creators",
+      "source": "youtube",
+      "score": 0.6257997155189514,
+      "vector_score": 0.6257997155189514,
+      "chars": 392
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 347.0033330086153,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  },
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "spotify",
+   "trace": {
+    "query": "Spotify policy monetization commercial use payouts AI-generated content monetization rules for artists uploading tracks Spotify for Artists distributor payouts",
+    "rewritten_query": null,
+    "sources": [
+     "spotify"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "spotify_ai_credits_provider::0",
+      "file": "spotify_ai_credits_provider.md",
+      "section": "Overview",
+      "source": "spotify",
+      "score": 0.6064923405647278,
+      "vector_score": 0.6064923405647278,
+      "chars": 285
+     },
+     {
+      "chunk_id": "spotify_ai_protections_2025::3",
+      "file": "spotify_ai_protections_2025.md",
+      "section": "Spotify Strengthens AI Protections for Artists, Songwriters, and Producers",
+      "source": "spotify",
+      "score": 0.5844473838806152,
+      "vector_score": 0.5844473838806152,
+      "chars": 598
+     },
+     {
+      "chunk_id": "spotify_ai_persona_2026::2",
+      "file": "spotify_ai_persona_2026.md",
+      "section": "Building trust and transparency on Spotify",
+      "source": "spotify",
+      "score": 0.5330475568771362,
+      "vector_score": 0.5330475568771362,
+      "chars": 1927
+     },
+     {
+      "chunk_id": "spotify_ai_credits_help::3",
+      "file": "spotify_ai_credits_help.md",
+      "section": "Disclosing AI-generated contributions",
+      "source": "spotify",
+      "score": 0.5313672423362732,
+      "vector_score": 0.5313672423362732,
+      "chars": 594
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 494.26608299836516,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  },
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "spotify",
+   "trace": {
+    "query": "Spotify policy publishing tracks AI-generated music requirements distribution official download 'pro' plan 'suno' 'AI tool' attribution",
+    "rewritten_query": null,
+    "sources": [
+     "spotify"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "spotify_ai_credits_provider::0",
+      "file": "spotify_ai_credits_provider.md",
+      "section": "Overview",
+      "source": "spotify",
+      "score": 0.6590777635574341,
+      "vector_score": 0.6590777635574341,
+      "chars": 285
+     },
+     {
+      "chunk_id": "spotify_ai_protections_2025::3",
+      "file": "spotify_ai_protections_2025.md",
+      "section": "Spotify Strengthens AI Protections for Artists, Songwriters, and Producers",
+      "source": "spotify",
+      "score": 0.656403660774231,
+      "vector_score": 0.656403660774231,
+      "chars": 598
+     },
+     {
+      "chunk_id": "spotify_ai_credits_help::3",
+      "file": "spotify_ai_credits_help.md",
+      "section": "Disclosing AI-generated contributions",
+      "source": "spotify",
+      "score": 0.6303136944770813,
+      "vector_score": 0.6303136944770813,
+      "chars": 594
+     },
+     {
+      "chunk_id": "spotify_ai_credits_help::0",
+      "file": "spotify_ai_credits_help.md",
+      "section": "AI credits on Spotify",
+      "source": "spotify",
+      "score": 0.6220459342002869,
+      "vector_score": 0.6220459342002869,
+      "chars": 255
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 517.740125011187,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  },
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "apple_music",
+   "trace": {
+    "query": "Apple Music rules publishing music upload distribution requirements artist generated content AI generated content Apple Music policy publishing",
+    "rewritten_query": null,
+    "sources": [
+     "apple_music"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "apple_music_memo_2026_08_press::0",
+      "file": "apple_music_memo_2026_08_press.md",
+      "section": "Apple Music to Launch Labels on AI Tracks Later This Year",
+      "source": "apple_music",
+      "score": 0.5994395613670349,
+      "vector_score": 0.5994395613670349,
+      "chars": 1947
+     },
+     {
+      "chunk_id": "apple_music_spec::0",
+      "file": "apple_music_spec.md",
+      "section": "What’s New in Apple Music Specification 5.3.27.1",
+      "source": "apple_music",
+      "score": 0.5346904993057251,
+      "vector_score": 0.5346904993057251,
+      "chars": 380
+     },
+     {
+      "chunk_id": "apple_music_spec::1",
+      "file": "apple_music_spec.md",
+      "section": "Basic Music Album Metadata Annotated",
+      "source": "apple_music",
+      "score": 0.494124174118042,
+      "vector_score": 0.494124174118042,
+      "chars": 2678
+     },
+     {
+      "chunk_id": "apple_music_spec::2",
+      "file": "apple_music_spec.md",
+      "section": "Music Video Single Metadata Annotations",
+      "source": "apple_music",
+      "score": 0.45200014114379883,
+      "vector_score": 0.45200014114379883,
+      "chars": 773
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 468.88812497491017,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  },
+  {
+   "case_id": "partly_ai_bassline",
+   "run": 1,
+   "check": "apple_music",
+   "trace": {
+    "query": "Apple Music monetization payouts commercial use policy earnings royalties Apple Music policy AI-generated content monetization",
+    "rewritten_query": null,
+    "sources": [
+     "apple_music"
+    ],
+    "chunking": "section",
+    "depth": 4,
+    "k_final": 4,
+    "hits": [
+     {
+      "chunk_id": "apple_music_memo_2026_08_press::0",
+      "file": "apple_music_memo_2026_08_press.md",
+      "section": "Apple Music to Launch Labels on AI Tracks Later This Year",
+      "source": "apple_music",
+      "score": 0.5575189590454102,
+      "vector_score": 0.5575189590454102,
+      "chars": 1947
+     },
+     {
+      "chunk_id": "apple_music_spec::0",
+      "file": "apple_music_spec.md",
+      "section": "What’s New in Apple Music Specification 5.3.27.1",
+      "source": "apple_music",
+      "score": 0.4960278272628784,
+      "vector_score": 0.4960278272628784,
+      "chars": 380
+     },
+     {
+      "chunk_id": "apple_music_spec::1",
+      "file": "apple_music_spec.md",
+      "section": "Basic Music Album Metadata Annotated",
+      "source": "apple_music",
+      "score": 0.43574774265289307,
+      "vector_score": 0.43574774265289307,
+      "chars": 2678
+     },
+     {
+      "chunk_id": "apple_music_spec::2",
+      "file": "apple_music_spec.md",
+      "section": "Music Video Single Metadata Annotations",
+      "source": "apple_music",
+      "score": 0.414814829826355,
+      "vector_score": 0.414814829826355,
+      "chars": 773
+     }
+    ],
+    "ranked": [],
+    "timings": {
+     "rewrite_ms": 0.0,
+     "search_ms": 476.30258300341666,
+     "rerank_ms": 0.0
+    },
+    "rewrite": null,
+    "rerank": null
+   }
+  }
+ ]
+}

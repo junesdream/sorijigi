@@ -6,10 +6,15 @@ from pathlib import Path
 from typing import Literal
 
 from dotenv import dotenv_values
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from music_rights_agent.rag.constants import RERANK_MODEL_ID, RERANKERS
+
 ENV_FILE = ".env"  # relative to the working directory (backend/ when started from there)
+
+
+ANTHROPIC_KEY_PLACEHOLDER = "sk-ant-your-key-here"  # the value in .env.example
 
 
 class Settings(BaseSettings):
@@ -18,14 +23,27 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     cors_origins: str = "http://localhost:3000"  # comma-separated list of allowed origins
-    access_code: str = ""  # shared code for /runs (X-Access-Code); at least 12 characters
-    auth_disabled: bool = False  # AUTH_DISABLED=true: no code at all; only with an empty code
-    rate_limit_runs: str = "5/hour"  # POST /runs per client IP (slowapi syntax)
-    rate_limit_api: str = "30/minute"  # every /runs request per client IP, wrong codes included
-    rate_limit_audio: str = "10/hour"  # POST /runs/{id}/audio per client IP
-    rate_limit_catalogs: str = "2/hour"  # POST /catalogs per client IP (up to 20 runs each)
-    rate_limit_policy_checks: str = "2/hour"  # POST /policy-checks per client IP (fetches pages)
-    daily_budget_usd: float = 2.0  # POST /runs is refused once today's (UTC) runs cost this much
+    access_code: str = ""  # the invite code of POST /auth/register; at least 12 characters
+    auth_disabled: bool = False  # AUTH_DISABLED=true: no login, everyone is the demo owner
+    # Signs the session JWT (HS256); at least 32 characters, required unless AUTH_DISABLED.
+    auth_secret: str = ""
+    auth_session_hours: int = 168  # how long a login (the JWT in the cookie) is valid
+    # The session cookie is httpOnly. Locally (same site) lax and not secure works over http. When
+    # the frontend and the API are on different sites (Vercel and Railway) the cookie must be
+    # SameSite=None and Secure: AUTH_COOKIE_SAMESITE=none AUTH_COOKIE_SECURE=true.
+    auth_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    auth_cookie_secure: bool = False
+    rate_limit_login: str = "10/minute"  # POST /auth/login per client IP (slowapi syntax)
+    rate_limit_register: str = "5/hour"  # POST /auth/register per client IP, wrong codes included
+    # The next four are per signed-in user (the client IP is only the fallback of the key).
+    rate_limit_runs: str = "5/hour"  # POST /runs per user (slowapi syntax)
+    rate_limit_api: str = "30/minute"  # every request per client IP, before the login is checked
+    rate_limit_audio: str = "10/hour"  # POST /runs/{id}/audio per user
+    rate_limit_catalogs: str = "2/hour"  # POST /catalogs per user (up to 20 runs each)
+    rate_limit_policy_checks: str = "2/hour"  # POST /policy-checks per user (fetches pages)
+    daily_budget_usd: float = 2.0  # all users together: refused once today's (UTC) runs cost this
+    # One user's share of the day (UTC): their runs, catalogs and upload packs together.
+    user_daily_budget_usd: float = 0.5
     # Total for all runs of one catalog: its tracks that have not started are refused once the
     # catalog's runs cost this much (on top of MAX_COST_USD per run and the daily budget).
     catalog_budget_usd: float = 1.0
@@ -48,8 +66,9 @@ class Settings(BaseSettings):
     # AcoustID web service, https://acoustid.org/new-application) and the `fpcalc` binary.
     audio_noncommercial: bool = False
     acoustid_api_key: str = ""
-    # Where the SONICS detector (stage F) runs: auto = Apple MPS or CUDA if there is one, else CPU.
-    # An operation the device lacks falls back to the CPU (audio/detector.py).
+    # Where the SONICS detector (stage F) and Demucs (stage C) run: auto = CUDA, else Apple MPS if
+    # its probe passes, else CPU. An operation the device lacks falls back to the CPU
+    # (audio/detector.py, audio/stems.py).
     audio_device: Literal["auto", "cpu", "mps", "cuda"] = "auto"
     # Stage F, the SONICS detector, has its own switch (default off) on top of the flag above: it
     # missed 98 % of Suno tracks in the measured format (docs/evaluation/audio_detector.md).
@@ -64,9 +83,22 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     # Judge of evals/judge.py (not the agent's model family, so it does not grade its own style).
     judge_model: str = "anthropic/claude-sonnet-5.5"
+    # The RAGAS judge (evals/ragas_eval.py): the Anthropic API directly (ANTHROPIC_API_KEY), the
+    # same model for every variant so scores stay comparable; recorded in the run manifest.
+    ragas_judge_model: str = "claude-haiku-5-5"
     # agent: the model writes its own search queries (search_policy tool). fixed: code runs two
     # fixed queries per check and puts the chunks in the prompt (one call, no tool). P8.4.
     retrieval_mode: Literal["agent", "fixed"] = "agent"
+    # Retrieval experiment (docs/evaluation/retrieval_experiment_plan.md). The defaults are the
+    # baseline and the live behaviour: no rewrite, no rerank, one chunk per "##" section in the
+    # collection `policies`. Every other chunking has its own collection (`policies__<name>`).
+    # rerank=cross: top-20 candidates, scored by a local cross-encoder (rag/rerank.py, lazy load).
+    # rewrite=llm: one LLM call rewrites each search query (rag/rewrite.py, REWRITE_MODEL).
+    rerank: Literal["off", "cross"] = "off"
+    rewrite: Literal["off", "llm"] = "off"
+    chunking: Literal["section", "overlap", "heading", "semantic"] = "section"
+    rewrite_model: str = "openai/gpt-5-mini"
+    rerank_model: str = RERANK_MODEL_ID  # a key of rag.constants.RERANKERS (pinned revisions)
     # Execution limits (per check node unless noted)
     max_cost_usd: float = 0.25  # per run: no further platform is checked once this is reached
     model_call_limit: int = 8
@@ -77,10 +109,23 @@ class Settings(BaseSettings):
     max_retries: int = 2  # retries of ONE model/tool call after a transient error
     retry_initial_delay_s: float = 1.0  # first backoff delay; doubles with every retry
 
+    @field_validator("rerank_model")
+    @classmethod
+    def _known_reranker(cls, value: str) -> str:
+        if value not in RERANKERS:
+            raise ValueError(f"RERANK_MODEL must be one of {sorted(RERANKERS)}, not {value!r}")
+        return value
+
     @model_validator(mode="after")
     def _bands_in_order(self) -> "Settings":
         if self.audio_band_low > self.audio_band_high:
             raise ValueError("AUDIO_BAND_LOW must not be greater than AUDIO_BAND_HIGH")
+        return self
+
+    @model_validator(mode="after")
+    def _none_cookie_is_secure(self) -> "Settings":
+        if self.auth_cookie_samesite == "none" and not self.auth_cookie_secure:
+            raise ValueError("AUTH_COOKIE_SAMESITE=none needs AUTH_COOKIE_SECURE=true")
         return self
 
     @model_validator(mode="after")
@@ -93,8 +138,24 @@ class Settings(BaseSettings):
 
         Also called by llm.get_llm(), because an eval script may switch the provider after the
         settings were built (assignment does not run the validators)."""
-        if self.agent_provider == "anthropic" and not self.anthropic_api_key:
+        if self.agent_provider == "anthropic" and not self.has_anthropic_key:
             raise ValueError("AGENT_PROVIDER=anthropic needs ANTHROPIC_API_KEY to be set")
+
+    def require_anthropic_key(self) -> None:
+        """For callers that use the Anthropic API whatever AGENT_PROVIDER says (RAGAS judge)."""
+        if not self.has_anthropic_key:
+            raise ValueError("this needs ANTHROPIC_API_KEY to be set (backend/.env)")
+
+    @property
+    def has_anthropic_key(self) -> bool:
+        """False for an empty key and for the placeholder copied from .env.example."""
+        return bool(self.anthropic_api_key) and self.anthropic_api_key != ANTHROPIC_KEY_PLACEHOLDER
+
+    @property
+    def auth_off(self) -> bool:
+        """No login at all: AUTH_DISABLED with an empty ACCESS_CODE (a code that is set always
+        wins, so a flag that was left behind cannot switch the protection off)."""
+        return self.auth_disabled and not self.access_code
 
     @property
     def cors_origin_list(self) -> list[str]:

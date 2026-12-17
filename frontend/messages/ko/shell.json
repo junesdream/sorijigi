@@ -1,0 +1,32 @@
+{
+  "tabTitle": "AI 음악 발매 점검",
+  "metaDescription": "음악 사용 시나리오를 선별된 정책 문서와 비교해 점검합니다. 참고용 정보입니다.",
+  "subtitle": "AI 음악 권리 및 발매 컴플라이언스 에이전트",
+  "meaning": "소리를 지키는 이",
+  "nav": {
+    "label": "주 메뉴",
+    "home": "홈",
+    "catalog": "카탈로그",
+    "history": "기록",
+    "policies": "정책 감시",
+    "help": "도움말"
+  },
+  "language": {
+    "label": "언어"
+  },
+  "footer": {
+    "notLegalAdvice": "법률 자문이 아닙니다",
+    "builtBy": "제작: <author>{name}</author>",
+    "reminder": "결과는 날짜가 기록된 정책 스냅샷을 바탕으로 하며, 반드시 사람이 검토해야 합니다."
+  },
+  "pageTitle": {
+    "help": "도움말",
+    "history": "기록",
+    "catalog": "카탈로그",
+    "policies": "정책 감시",
+    "report": "보고서",
+    "check": "점검",
+    "login": "로그인",
+    "signup": "회원가입"
+  }
+}

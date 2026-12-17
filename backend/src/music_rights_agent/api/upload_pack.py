@@ -50,7 +50,7 @@ async def get_upload_pack(
         raise HTTPException(status.HTTP_409_CONFLICT, "the upload pack is being generated")
     active.add(run_id)
     try:
-        await ensure_daily_budget(db, settings)
+        await ensure_daily_budget(db, settings, run["owner_id"])
         try:
             pack = await build_upload_pack(run_id, report)
         except UploadPackError as exc:

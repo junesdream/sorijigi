@@ -1,0 +1,62 @@
+{
+  "id": "h_udio_partly_ytm_apple_deezer",
+  "description": "Udio, only the instrumental is AI, human composition, lyrics and vocals; YouTube Music/Content ID (other distributor), Apple Music and Deezer. Ambiguous, not scored: deezer verdict and monetization.",
+  "input": {
+    "title": "Udio Partly",
+    "artist": "Test Artist",
+    "ai_tool": "udio",
+    "ai_tool_other_name": null,
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "distributor": "other",
+    "is_remix": false,
+    "ai_parts": [
+      "instrumental"
+    ],
+    "human_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "mixing_mastering"
+    ],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "youtube_music_cid",
+      "apple_music",
+      "deezer"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "not_allowed",
+      "key_action": "Do not download or distribute Udio output; no commercial use",
+      "evidence_file": "udio_terms.md",
+      "expected_monetization": "not_allowed",
+      "monetization_label_status": "confirmed"
+    },
+    "youtube_music_cid": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Declare 'Partly Gen AI' and hold exclusive rights to the reference",
+      "evidence_file": "youtube_music_genai_disclosure.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
+    },
+    "apple_music": {
+      "verdict": "allowed_with_conditions",
+      "key_action": "Deliver the ai_transparency tag Track",
+      "evidence_file": "apple_music_spec.md",
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
+    },
+    "deezer": {
+      "verdict": "allowed",
+      "key_action": "No action needed; limited AI assistance is treated differently, avoid fraudulent streams",
+      "evidence_file": "deezer_newsroom_2026_10.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "draft"
+    }
+  }
+}

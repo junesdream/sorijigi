@@ -59,14 +59,14 @@ test("API status is silent when the service works and speaks when it does not", 
   await expect(down.getByTestId("api-unreachable")).toContainText("not reachable");
 });
 
-test("New here? leads to the help page, which needs no access code", async ({ page }) => {
+test("New here? leads to the help page, which needs no login", async ({ page }) => {
   await setupFakeApi(page);
   await page.goto("/");
   await page.getByRole("link", { name: "Read the help page" }).click();
   await expect(page).toHaveURL(/\/help$/);
   await expect(page.getByRole("heading", { name: "Help", exact: true })).toBeVisible();
-  // Next keeps the home page hidden behind this one, so its code field may still be in the DOM
-  await expect(page.locator("#access-code")).toBeHidden();
+  // Next keeps the home page hidden behind this one, so its login card may still be in the DOM
+  await expect(page.getByRole("heading", { name: "Log in to continue" })).toBeHidden();
 });
 
 test("the Help link is in the menu and the page has its four parts", async ({ page }) => {

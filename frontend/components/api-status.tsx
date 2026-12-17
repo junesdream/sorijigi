@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -8,6 +9,7 @@ import { api } from "@/lib/api";
 // Says something only when the service cannot be reached: a working service needs no badge, and
 // "API: ok" is a developer's word.
 export function ApiStatus() {
+  const t = useTranslations("home.apiStatus");
   const [unreachable, setUnreachable] = useState(false);
 
   useEffect(() => {
@@ -24,9 +26,7 @@ export function ApiStatus() {
   if (!unreachable) return null;
   return (
     <Alert variant="destructive" data-testid="api-unreachable">
-      <AlertDescription>
-        The service is not reachable right now. Try again in a moment.
-      </AlertDescription>
+      <AlertDescription>{t("unreachable")}</AlertDescription>
     </Alert>
   );
 }

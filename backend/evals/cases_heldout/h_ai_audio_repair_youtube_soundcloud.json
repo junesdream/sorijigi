@@ -1,0 +1,54 @@
+{
+  "id": "h_ai_audio_repair_youtube_soundcloud",
+  "description": "Human-made track, only AI audio repair; over-flagging guard on YouTube and SoundCloud Monetization. Ambiguous, not scored: youtube_channel monetization.",
+  "input": {
+    "title": "Repaired Live Take",
+    "artist": "Test Artist",
+    "ai_tool": "other",
+    "ai_tool_other_name": "AI audio repair tool",
+    "plan_at_generation": "unknown",
+    "official_download": null,
+    "distributor": "none",
+    "is_remix": false,
+    "ai_parts": [
+      "mixing_mastering"
+    ],
+    "human_parts": [
+      "composition",
+      "lyrics",
+      "vocals",
+      "instrumental"
+    ],
+    "voice_clone_of_other_person": false,
+    "artist_is_ai_persona": false,
+    "target_platforms": [
+      "youtube_channel",
+      "soundcloud"
+    ],
+    "monetize": true,
+    "notes": ""
+  },
+  "expected": {
+    "license": {
+      "verdict": "unclear",
+      "key_action": "Check the tool's own terms for commercial rights (not in corpus)",
+      "evidence_file": null,
+      "expected_monetization": "unclear",
+      "monetization_label_status": "confirmed"
+    },
+    "youtube_channel": {
+      "verdict": "allowed",
+      "key_action": "No AI disclosure needed for AI audio repair",
+      "evidence_file": "youtube_altered_content.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "draft"
+    },
+    "soundcloud": {
+      "verdict": "allowed",
+      "key_action": "No action needed for AI repair; keep the rights and metadata in order for monetization",
+      "evidence_file": "soundcloud_monetization_terms.md",
+      "expected_monetization": "conditional",
+      "monetization_label_status": "confirmed"
+    }
+  }
+}
