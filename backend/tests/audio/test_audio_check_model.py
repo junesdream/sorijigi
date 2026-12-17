@@ -279,12 +279,15 @@ def test_the_owner_sees_the_detector_and_anyone_else_does_not() -> None:
     assert all(s.owner_only for s in stages if s.stage in OWNER_ONLY_STAGES)
 
 
-def test_stage_f_is_offered_only_with_the_non_commercial_flag() -> None:
+def test_stage_f_is_offered_only_with_the_flag_and_its_own_switch() -> None:
     functions = {**make_functions([]), "F": lambda data, given: detector_stage()}
 
     assert LocalWorker(settings(), functions).stages == ["B", "G"]
-    assert LocalWorker(settings(audio_noncommercial=True), functions).stages == ["B", "F", "G"]
-    everything = settings(audio_noncommercial=True, acoustid_api_key="k")
+    assert LocalWorker(settings(audio_noncommercial=True), functions).stages == ["B", "G"]
+    assert LocalWorker(settings(audio_detector=True), functions).stages == ["B", "G"]
+    both = settings(audio_noncommercial=True, audio_detector=True)
+    assert LocalWorker(both, functions).stages == ["B", "F", "G"]
+    everything = settings(audio_noncommercial=True, audio_detector=True, acoustid_api_key="k")
     assert LocalWorker(everything, functions).stages == ["A", "B", "F", "G"]
 
 
@@ -292,7 +295,8 @@ async def test_a_detector_that_breaks_is_a_failed_stage_of_its_own_type() -> Non
     def broken(data: bytes, given: Settings):
         raise ValueError("pytorch_model.bin does not match its SHA-256 (private path)")
 
-    worker = LocalWorker(settings(audio_noncommercial=True), {**make_functions([]), "F": broken})
+    on = settings(audio_noncommercial=True, audio_detector=True)
+    worker = LocalWorker(on, {**make_functions([]), "F": broken})
     results = await collect(worker)
 
     failed = next(r for r in results if r.stage == "F")

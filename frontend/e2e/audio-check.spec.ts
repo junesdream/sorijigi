@@ -95,6 +95,36 @@ test("a detector that does not flag says that this is no sign of a human-made tr
   await expect(f.getByTestId("audio-detector-rates")).not.toContainText("a flag can be wrong too");
 });
 
+test("with the detector off on the server the card has no detector section", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: { noDetector: true } });
+  await startRun(page);
+  await uploadAudio(page);
+  await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
+
+  await expect(page.getByTestId("audio-stage-B")).toBeVisible();
+  await expect(page.getByTestId("audio-stage-F")).toHaveCount(0);
+  await expect(page.getByTestId("audio-detector")).toHaveCount(0);
+  await expect(page.getByText("AI-music detector")).toHaveCount(0);
+});
+
+test("stage C shows what the vocals and the instrumental alone match", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: { stems: true } });
+  await startRun(page);
+  await uploadAudio(page);
+  await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
+
+  const c = page.getByTestId("audio-stage-C");
+  await expect(c).toContainText("Vocals and instrumental");
+  await expect(c.getByTestId("audio-stem-vocals")).toContainText(
+    "No passage matched the references.",
+  );
+  const instrumental = c.getByTestId("audio-stem-instrumental");
+  await expect(instrumental).toContainText("Hidden Beat");
+  await expect(instrumental.getByTestId("audio-range")).toContainText("0:20–0:50");
+  await expect(c.getByTestId("audio-stems-note")).toContainText("first 2:00 were split");
+  await expect(c.getByTestId("audio-stems-note")).toContainText("Check by ear");
+});
+
 test("the stored result is there again after a reload and after visiting other pages", async ({ page }) => {
   await setupFakeApi(page, undefined, undefined, { audioCheck: {} });
   await startRun(page);

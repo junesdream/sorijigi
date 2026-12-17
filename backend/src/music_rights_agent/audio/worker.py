@@ -27,13 +27,16 @@ from music_rights_agent.schemas.audio_check import (
     LandmarkStage,
     StageId,
     StageResult,
+    StemsStage,
     StyleStage,
 )
 
 log = logging.getLogger(__name__)
 
 StageFunction = Callable[[bytes, Settings], StageResult]
-RESULT_TYPES = {"A": AcoustidStage, "B": LandmarkStage, "F": DetectorStage, "G": StyleStage}
+RESULT_TYPES = {
+    "A": AcoustidStage, "B": LandmarkStage, "C": StemsStage, "F": DetectorStage, "G": StyleStage,
+}
 
 
 class AudioWorker(Protocol):
@@ -54,9 +57,11 @@ def default_stages() -> dict[StageId, StageFunction]:
     from music_rights_agent.audio.stage_acoustid import acoustid_stage
     from music_rights_agent.audio.stage_detector import detector_stage
     from music_rights_agent.audio.stage_landmark import landmark_stage
+    from music_rights_agent.audio.stage_stems import stems_stage
     from music_rights_agent.audio.stage_style import style_stage
 
-    return {"A": acoustid_stage, "B": landmark_stage, "F": detector_stage, "G": style_stage}
+    return {"A": acoustid_stage, "B": landmark_stage, "C": stems_stage, "F": detector_stage,
+            "G": style_stage}
 
 
 class LocalWorker:
@@ -74,13 +79,16 @@ class LocalWorker:
 
     @property
     def stages(self) -> list[StageId]:
-        """A only where the non-commercial flag and a key are set, F only where the flag is set
-        (the detector's weights were trained on a non-commercial dataset); B and G always (they
-        say `unavailable` themselves when the index or the model is missing)."""
-        offered: list[StageId] = ["A", "B", "F", "G"]
+        """A only where the non-commercial flag and a key are set; C (Demucs) where the flag is
+        set; F only where AUDIO_DETECTOR is on too (its weights were trained on a non-commercial
+        dataset, and it missed 98 % of the Suno tracks measured); B and G always (they say
+        `unavailable` themselves when the index or the model is missing). C comes after B and G,
+        the cheap stages: it takes about as long as the audio."""
+        offered: list[StageId] = ["A", "B", "F", "G", "C"]
         on = {
             "A": allowed("A", self.settings) and bool(self.settings.acoustid_api_key),
-            "F": allowed("F", self.settings),
+            "C": allowed("C", self.settings),
+            "F": allowed("F", self.settings) and self.settings.audio_detector,
         }
         return [s for s in offered if s in self._functions and on.get(s, True)]
 

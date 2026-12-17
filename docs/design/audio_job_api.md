@@ -42,9 +42,10 @@ the result shape.
 ## The job
 
 `AudioJob`: `job_id`, `run_id`, `status` (`queued | running | done | failed`), `created_at`,
-`finished_at`, `expected_stages` (e.g. `["A", "B", "F", "G"]`: A is absent without the
-non-commercial flag and key, F without the flag), `stages`, `error` (a fixed sentence, never an exception text) and `note` (hints,
-not evidence, not legal advice; a stage that finds nothing does not show that a track is
+`finished_at`, `expected_stages` (e.g. `["A", "B", "F", "G", "C"]`: A is absent without
+the non-commercial flag and key, F without the flag and `AUDIO_DETECTOR`, C without the flag; the
+card shows a stage only if it is expected, so with F off there is no detector section at all),
+`stages`, `error` (a fixed sentence, never an exception text) and `note` (hints, not evidence, not legal advice; a stage that finds nothing does not show that a track is
 original). A validator checks that a stage appears once, is expected, and that a failed job says
 why.
 
@@ -57,6 +58,7 @@ and the card need no cast:
 | `A` AcoustID | `recordings`: `recording_id`, `title`, `artist`, `score`, `band`, `url` (MusicBrainz) | "AcoustID database" |
 | `B` landmark | `hints`: `reference` (title, artist, license, url), `score`, `band`, `query_start_s`/`query_end_s`, `reference_start_s`/`reference_end_s`, `offset_s`; `query_seconds` | "496 tracks", audfprint revision, density |
 | `F` detector (SONICS) | `score`, `flagged`, `threshold`, `window_start_s`/`window_end_s`/`track_seconds` (the one stretch it scored), `rates` (the measured error rates: human tracks flagged, Suno tracks flagged, upper and lower 95 % bounds, what was measured), **`owner_only: true`**; no band | "sonics-spectttra-alpha-120s@094b32a" |
+| `C` stems (Demucs) | `stems`: one entry per stem (`vocals`, `instrumental`) with `landmark` hints (as B) and `style` (as G); `query_seconds`: what was split (the first 120 s) | "stems against full-mix references", `htdemucs@cbc8a9b` |
 | `G` style (CLAP) | `similarity`: the existing `AudioSimilarity` (hits with score and band) | "30 tracks", model revision |
 
 Every stage also has `status` (`done | unavailable | failed`), `seconds`, `reason` (required unless
@@ -69,7 +71,8 @@ answered, even if some are unavailable or failed.
 
 F is the SONICS detector ([audio_detector.md](../evaluation/audio_detector.md)): a flag and its
 measured error rates, not a band (the numbers are the held-out run's, in `audio/constants.py`:
-`DETECTOR_THRESHOLD`, `DETECTOR_RATES`). It is `noncommercial` (own flag, `AUDIO_NONCOMMERCIAL`)
+`DETECTOR_THRESHOLD`, `DETECTOR_RATES`). It is `noncommercial` (`AUDIO_NONCOMMERCIAL`) **and off by default behind its own switch
+`AUDIO_DETECTOR`** (it missed 98 % of the Suno tracks measured)
 and marked **`owner_only`** (decision 4 of the plan: only the person who owns the run sees it).
 There are no accounts, so the access code is the owner and every read passes `owner=True`;
 `check_bands.banded_job(job, settings, owner=False)` is the single place that drops the stage (and
@@ -90,6 +93,9 @@ band. The model holds `band: null` until then.
   needs them measured again.
 - **A:** `high` from 0.90, `medium` from 0.80, else `low` (`ACOUSTID_HIGH`, `ACOUSTID_MIN_SCORE`).
 - **G:** `AUDIO_BAND_HIGH` and `AUDIO_BAND_LOW` as before.
+- **C:** the same limits as B and G, per stem, with the length that was split. They were measured
+  for **full mixes**; a stem has fewer peaks, so they are strict for it (see
+  [audio_stems.md](../evaluation/audio_stems.md)). The card says so.
 
 Wording on the card: `low` is "weak, could be chance"; nothing found is never "original".
 
@@ -138,9 +144,12 @@ to a processor and not stored (decision 3 of the plan); this page does not chang
 `tests/audio/test_audio_check_model.py` (schemas, bands, local worker), `test_audio_stages_local.py`
 (B with a small real index of synthetic songs, A with a fake lookup), `tests/api/test_audio_jobs.py`
 (the whole API with a fake worker: modes, errors, queue, one job per run, run view, audio not
-stored), `tests/test_audio_jobs_storage.py`, `tests/test_setup_audio_script.py`;
+stored; its helpers are in `audio_job_helpers.py`), `test_audio_jobs_detector.py` (stage F),
+`tests/audio/test_audio_stage_detector.py`, `test_audio_detector.py`, `test_audio_stage_stems.py`
+(stages F and C with fakes), `tests/test_audio_jobs_storage.py`, `tests/test_setup_audio_script.py`;
 `frontend/e2e/audio-check.spec.ts` (upload, polling, hints with offsets and bands, reload, failed
-job and retry, busy server, no overflow on 390 px). **Checked by hand against the real backend
+job and retry, busy server, no overflow on 390 px, stage F shown and absent, stage C with a
+reference found in the instrumental). **Checked by hand against the real backend
 (16 December 2026):** a 30 s excerpt of a collection track was found at the right place in the
 reference (score 205, `high`, 0.15 s); a full job of a synthetic remix ran A, B and G in about
 7 s (G 13 s the first time, while the model loads); a track outside the collection found
@@ -148,6 +157,6 @@ nothing in B, as it should.
 
 ## Not done
 
-Modal worker (step 5, second half); stages C, D and E; a per-day budget instead of the per-IP limit;
+Modal worker (step 5, second half); stages D and E; a per-day budget instead of the per-IP limit;
 a seek from a hint into the player (the player only has the file in light mode); the track form
 does not take the audio in check mode (the run page does); SSE.

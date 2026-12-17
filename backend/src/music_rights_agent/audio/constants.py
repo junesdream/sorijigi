@@ -73,3 +73,16 @@ DETECTOR_RATES = {
     "false_positive_upper95": 0.0091, "ai_tracks": 97, "ai_detected": 2, "detection_rate": 0.0206,
     "detection_lower95": 0.0025,
 }
+
+# --- Stage C: Demucs stems (audio/stems.py) ---------------------------------------------------
+# The htdemucs model of the maintained repository adefossez/demucs (v4.1.0 hosts it on Hugging Face
+# as safetensors: no pickle). Code is MIT; the weights' licence is unclear (MUSDB has research-only
+# data), so the stage is `noncommercial`. Only this revision, SHA-256 checked, is loaded.
+DEMUCS_REPO = "adefossez/HTDemucs"
+DEMUCS_REVISION = "cbc8a9b1a87023b7fd74e7b3412e6321c0eab003"
+DEMUCS_WEIGHTS = "955717e8.safetensors"  # the one model of the `htdemucs` bag
+DEMUCS_SHA256 = "d9fa14133cfcc034a6758923bb3a8ca9f8dfd0b582134643bbf83f72c17576dd"
+DEMUCS_RATE = 44_100  # the model's sampling rate
+# Separating takes about as long as the audio on this CPU (measured: 120 s in 129 s, model load
+# 18 s), and a stage has AUDIO_STAGE_TIMEOUT_S: only the first stretch of a longer upload is split.
+DEMUCS_MAX_SECONDS = 120

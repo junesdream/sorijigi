@@ -83,9 +83,12 @@ docs/             # design, evaluation, images
   `cd backend && scripts/setup_audio.sh` (`--check` only verifies; it also installs basic-pitch,
   which `uv sync` removes). Bands are computed by the backend on read (`audio/check_bands.py`).
   Contract and limits: `docs/design/audio_job_api.md`. Stage F (SONICS detector, owner-only,
-  needs `AUDIO_NONCOMMERCIAL` and `--extra audio-detector`) loads its pickled weights only from the
+  off by default: `AUDIO_DETECTOR=true` plus `AUDIO_NONCOMMERCIAL`, and `--extra audio-detector`) loads its pickled weights only from the
   pinned revisions in `audio/constants.py` (hash-checked, `weights_only=True`); its measured
-  error rates are in `docs/evaluation/audio_detector.md`.
+  error rates are in `docs/evaluation/audio_detector.md`. Stage C (Demucs stems, `noncommercial`,
+  `audio/stems.py`): `demucs` 4.1.0 is installed by `setup_audio.sh` outside the lock (extra
+  `audio-stems` holds the rest); its weights (safetensors) load only from the pinned revision in
+  `audio/constants.py`, hash-checked. What it gained: `docs/evaluation/audio_stems.md`.
 
 ## Commands
 

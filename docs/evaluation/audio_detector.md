@@ -12,13 +12,17 @@ held-out run: `backend/data/audio_eval/heldout_runs/detector.json` (every score 
    re-encoded like the human tracks of the set (16 kHz, mono, MP3 24 kbps) the AUC is **0.56**
    (95 % interval 0.50 to 0.62) and it flags **2 of 97** Suno tracks (2.1 %), **0 of 74** from the
    two newest versions v5.5 and v5. The bar (at least 90 % of v5.5 and v5) is missed by far.
+   This holds with both resamplers (section 3b): redone with soxr, the resampler of production,
+   it is again 2 of 97 and AUC 0.56.
 2. **Its false-positive rate on human music is low at our threshold:** 2 of 688 human tracks
    (**0.29 %**, one-sided 95 % upper bound **0.91 %**, bootstrap over 105 artists 0 to 0.71 %).
    That bar (at most 0.5 % and an upper bound under 2 %) is **met**, but at the model's own cut of
    0.5 it flags 27 of 688 (3.9 %).
-3. **At the original Suno quality it does find some:** AUC 0.86 and 41 % of the tracks (v3.5 and
-   v4: all 16; v5.5: 34 %; v5: 25 %), **but** that row is confounded by the file format (section
-   4) and its false-positive rate cannot be measured (we have no human tracks of that quality).
+3. **At the original Suno quality it does find some:** with the audio of the frozen reader AUC
+   0.86 and 41 % of the tracks (v3.5 and v4: all 16; v5.5: 34 %; v5: 25 %); **with soxr, the
+   production resampler, AUC 0.73 and 27 % (26 of 97; v5.5 21 %, v5 8 %)**. Both rows are
+   confounded by the file format (section 4) and their false-positive rate cannot be measured (we
+   have no human tracks of that quality).
 4. **So the stage ships as a hint that says what it misses:** "flagged 2 of 688 human tracks and
    2 of 97 Suno tracks of the same format", and a "not flagged" is explicitly **no sign that a
    person made the track**. Owner only (section 6).
@@ -82,6 +86,36 @@ detected at 90 %, so the card says it is for whole tracks and not for parts.
 **met**. True-positive rate at least 90 % on v5.5 and v5 in the `pack_like` row: **missed** (0 of 74).
 The bar's own consequence: "shown with the measured miss rate in the sentence, or off".
 
+## 3b. The same rows with soxr (production resampler), second held-out look
+
+The first run fed the detector the frozen reader's audio: Suno files resampled from 48 kHz to 16
+kHz with scipy `resample_poly`. Production (`detector.prepare`) uses soxr, and the score of one
+song depends on it (section 4). So the Suno rows were redone the way production does it: the file
+at its own rate, mono, soxr to 16 kHz, **then** the frozen transform (`pack_like`, `mp3_128`, or
+none) with the same seeded generator. The human tracks are 16 kHz files that no resampler touches:
+their scores are those of the first run. Variant, threshold (0.78) and cases are unchanged; nothing
+is tuned. This is a **second look at the held-out partition**, made on the developer's explicit
+request (17 December 2026), kept in its own file `heldout_runs/detector_soxr.json`; the first
+result stands as it was.
+
+| Suno row (n = 97) | frozen reader (`resample_poly`): flagged, AUC | **soxr: flagged, AUC** |
+|---|---|---|
+| **`pack_like`** (format-matched, the headline) | 2 (2.1 %), 0.564 (0.50 to 0.62) | **2 (2.1 %; 0.3 to 7.3 %), 0.560 (0.50 to 0.62)** |
+| MP3 128 | 12 (12 %), 0.414 | 12 (12 %; 6.6 to 21 %), 0.418 (0.34 to 0.49) |
+| Original quality (confounded) | 40 (41 %), 0.862 (0.82 to 0.90) | **26 (27 %; 18 to 37 %), 0.730 (0.66 to 0.80)** |
+
+By version with soxr, flagged: **`pack_like`** v3.5 2 of 7, v4 0 of 9, v4.5-all 0 of 7, **v5 0 of 36,
+v5.5 0 of 38** (identical to the first run). Original quality: v3.5 7 of 7, v4 8 of 9, v4.5-all 0
+of 7, v5 3 of 36, v5.5 8 of 38 (first run: 9 of 9, 2 of 7, 9 of 36, 13 of 38).
+
+**What this says.** The headline does not depend on the resampler: the MP3 encoder at 24 kbps
+removes what the two resamplers differ in, so the 16 kHz row is the same either way. The
+original-quality row does depend on it: with soxr the detector finds a third fewer Suno tracks
+(27 % instead of 41 %, AUC 0.73 instead of 0.86). The first run's 41 % was therefore partly an
+artefact of `resample_poly`; **27 % is the figure for what production does**. The false-positive
+numbers are unchanged (human audio is not resampled). Both bars keep their verdict (met / missed).
+The card's rates (`DETECTOR_RATES`) are the format-matched ones and stay as they are.
+
 ## 4. How far to trust this
 
 - **The format confound is real and is what the headline guards against.** The human tracks are
@@ -95,11 +129,9 @@ The bar's own consequence: "shown with the measured miss rate in the sentence, o
   uploads in better quality are **outside what was measured** (the card says so).
 - **The score depends on the resampler.** The same 48 kHz example song scored 0.12 with soxr
   (librosa's default, the authors' demo) and 0.47 with scipy's `resample_poly`. `detector.prepare`
-  uses soxr; the frozen reader used `resample_poly` for the Suno files. On the 35 dev Suno
-  originals, soxr from the native rate flagged 11 where the evaluation's audio flagged 15 (dev,
-  threshold 0.78): a visible effect on the original-quality row. For the headline row it was **not
-  measured**; the MP3 encoder probably cuts most of the band in which the resamplers differ, but
-  that is a guess.
+  uses soxr; the frozen reader used `resample_poly` for the Suno files. Measured in section 3b:
+  **no effect on the format-matched row** (2 of 97 either way), a large one on the
+  original-quality row (41 % against 27 %).
 - **Thresholds.** The model's own 0.5 flags 27 of 688 human tracks (3.9 %): unusable as a "flag".
   0.78 comes from 312 dev human tracks (52 artists), so its false-positive rate on other music
   carries the error of that sample; the held-out interval is what to quote.
@@ -118,7 +150,10 @@ The bar's own consequence: "shown with the measured miss rate in the sentence, o
 
 ## 6. In the product
 
-- `AUDIO_MODE=check` with `AUDIO_NONCOMMERCIAL=true` adds stage F to the job (`LocalWorker`); the
+- **Off by default.** Stage F runs only with `AUDIO_MODE=check`, `AUDIO_NONCOMMERCIAL=true` **and
+  its own switch `AUDIO_DETECTOR=true`**; otherwise it is not in the job's `expected_stages` and the
+  card has no detector section. The result of this page stays documented either way. With the
+  switches on it is added to the job (`LocalWorker`); the
   extra is `audio-detector` (soxr), installed by `scripts/setup_audio.sh`; the weights (75 MB) come
   from the pinned revision on first use, are hash-checked and loaded with `weights_only=True`.
 - **The card** says "The detector flags / does not flag typical Suno or Udio artefacts in this
@@ -130,10 +165,8 @@ The bar's own consequence: "shown with the measured miss rate in the sentence, o
 - **Owner only.** The stage carries `owner_only: true` and `audio/check_bands.banded_job(...,
   owner=False)` removes it. There are no accounts yet, so every caller with the access code is the
   owner; the enforcement is one argument at the place that will know the viewer.
-- **Recommendation.** Given 2.1 % detection on the format that was measured, the stage is worth
-  showing only to someone who reads the sentence; the plan's alternative for a missed bar was
-  "off". It is on behind the non-commercial flag, as asked, with the rates in the sentence; turn
-  `AUDIO_NONCOMMERCIAL` off to remove it (and stage A) or drop `F` from `LocalWorker.stages`.
+- **Decision (17 December 2026, the developer):** off by default because of the numbers above;
+  the plan's alternative for a missed bar was "off". Turning it on is a deliberate act.
 
 ## 7. Reproduce
 
@@ -143,4 +176,6 @@ uv run --extra audio --extra audio-build --extra audio-detector \
   python evals/audio_detector_eval.py --variant all           # dev, three variants
 uv run ... python evals/audio_detector_eval.py --partition heldout   # refuses: already run
 uv run ... python evals/audio_detector_eval.py --variant alpha-120s --resampler-check
+uv run ... python evals/audio_detector_soxr.py                    # dev, Suno rows with soxr
+uv run ... python evals/audio_detector_soxr.py --partition heldout   # refuses: already run
 ```

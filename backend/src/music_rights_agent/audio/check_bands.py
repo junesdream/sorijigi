@@ -15,6 +15,7 @@ from music_rights_agent.schemas.audio_check import (
     AudioJob,
     LandmarkStage,
     StageResult,
+    StemsStage,
     StyleStage,
 )
 
@@ -45,6 +46,14 @@ def banded_stage(stage: StageResult, settings: Settings) -> StageResult:
         hints = [h.model_copy(update={"band": landmark_band(h.score, seconds)})
                  for h in stage.hints]
         return stage.model_copy(update={"hints": hints})
+    if isinstance(stage, StemsStage):  # the bands of B and G, per stem (a stem is shorter audio)
+        seconds = stage.query_seconds or 0.0
+        return stage.model_copy(update={"stems": [
+            s.model_copy(update={
+                "landmark": [h.model_copy(update={"band": landmark_band(h.score, seconds)})
+                             for h in s.landmark],
+                "style": with_bands(s.style, settings) if s.style else None})
+            for s in stage.stems]})
     if isinstance(stage, AcoustidStage):
         found = [r.model_copy(update={"band": acoustid_band(r.score)}) for r in stage.recordings]
         return stage.model_copy(update={"recordings": found})

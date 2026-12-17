@@ -49,6 +49,25 @@ const STAGE_F = {
     ai_tracks: 97, ai_detected: 3, detection_rate: 0.031, detection_lower95: 0.006,
   },
 };
+// Stage C: the full mix hides the reference, the instrumental stem finds it.
+const STAGE_C = {
+  stage: "C", status: "done", seconds: 130, model_revision: "htdemucs@cbc8a9b",
+  reference_set: "stems against full-mix references", reason: "", query_seconds: 120,
+  stems: [{
+    stem: "vocals", landmark: [], style: null,
+  }, {
+    stem: "instrumental",
+    landmark: [{
+      reference: {
+        id: "fma-3", title: "Hidden Beat", artist: "Under", license: "CC-BY 4.0",
+        url: "https://example.org/h",
+      },
+      score: 40, band: "high", query_start_s: 20, query_end_s: 50, reference_start_s: 0,
+      reference_end_s: 30, offset_s: -20,
+    }],
+    style: { hits: [], model: "laion/clap-htsat-unfused", reference_count: 30, top_band: null, note: "Hint." },
+  }],
+};
 const STAGE_G = {
   stage: "G", status: "done", seconds: 4, model_revision: "laion/clap-htsat-unfused@abc1234",
   reference_set: "30 tracks", reason: "",
@@ -62,10 +81,17 @@ const STAGE_G = {
 };
 
 // `failFirst`: the first job ends failed. `busy`: the first upload is refused (503, audio_busy).
-// `notFlagged`: the detector does not flag the track.
+// `notFlagged`: the detector does not flag the track. `noDetector`: stage F is off on the server.
+// `stems`: stage C (vocals and instrumental) is on and finds a reference in the instrumental.
 export function audioCheckFake(
-  options: { failFirst?: boolean; busy?: boolean; notFlagged?: boolean } = {},
+  options: {
+    failFirst?: boolean; busy?: boolean; notFlagged?: boolean; noDetector?: boolean; stems?: boolean;
+  } = {},
 ): AudioCheckFake {
+  const expected = [
+    ...(options.noDetector ? ["A", "B", "G"] : ["A", "B", "F", "G"]),
+    ...(options.stems ? ["C"] : []),
+  ];
   const stageF = options.notFlagged ? { ...STAGE_F, score: 0.2, flagged: false } : STAGE_F;
   const jobs = new Map<string, Job & { polls: number; fails: boolean }>();
   const latest = new Map<string, string>();
@@ -78,7 +104,10 @@ export function audioCheckFake(
     if (fails) {
       return { ...job, status: "failed", finished_at: "2026-12-17T10:00:09Z", error: "The audio check failed.", stages: [STAGE_A] };
     }
-    return { ...job, status: "done", finished_at: "2026-12-17T10:00:09Z", stages: [STAGE_A, STAGE_B, stageF, STAGE_G] };
+    return { ...job, status: "done", finished_at: "2026-12-17T10:00:09Z", stages: [
+      STAGE_A, STAGE_B, ...(options.noDetector ? [] : [stageF]), STAGE_G,
+      ...(options.stems ? [STAGE_C] : []),
+    ] };
   };
 
   return {
@@ -100,7 +129,7 @@ export function audioCheckFake(
         const job_id = `job${uploads}`;
         const job = {
           job_id, run_id: post[1], status: "queued", created_at: "2026-12-17T10:00:00Z",
-          finished_at: null, expected_stages: ["A", "B", "F", "G"], stages: [], error: "", note: NOTE,
+          finished_at: null, expected_stages: expected, stages: [], error: "", note: NOTE,
           polls: 0, fails: !!options.failFirst && uploads === 1,
         };
         jobs.set(job_id, job);

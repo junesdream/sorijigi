@@ -5,10 +5,10 @@
 #
 # 1. uv sync with every audio extra (audio: CLAP and the check; audio-build: pyarrow for the
 #    shards; audio-spike, audio-eval, audio-synth: the spikes, charts and the synthetic eval cases;
-#    audio-acoustid: pyacoustid).
-# 2. basic-pitch, installed AFTER the sync and without its dependencies: it requires TensorFlow,
-#    which has no wheel for Python 3.12 on macOS and makes the lock unsolvable, so it is not in
-#    pyproject.toml. Every later plain `uv sync` removes it again: run this script (or
+#    audio-acoustid: pyacoustid; audio-detector: soxr; audio-stems: what demucs imports).
+# 2. basic-pitch and demucs, installed AFTER the sync and without their dependencies: basic-pitch
+#    requires TensorFlow (no wheel for Python 3.12 on macOS), demucs 4.1 pins numpy<2 on Intel
+#    Macs; either makes the lock unsolvable, so neither is in pyproject.toml. Every later plain `uv sync` removes them again: run this script (or
 #    `uv run --extra ...`, which does not remove anything) instead of a bare `uv sync`.
 # 3. fpcalc (Chromaprint, stage A): checked; --install-fpcalc runs `brew install chromaprint`.
 # 4. a check that every package imports, and what is still to do (index, references, .env).
@@ -17,15 +17,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-EXTRAS=(audio audio-build audio-spike audio-eval audio-synth audio-acoustid audio-detector)
+EXTRAS=(audio audio-build audio-spike audio-eval audio-synth audio-acoustid audio-detector audio-stems)
 BASIC_PITCH="basic-pitch==0.4.0"
+DEMUCS="demucs==4.1.0"
 INSTALL_FPCALC=0
 CHECK_ONLY=0
 for arg in "$@"; do
   case "$arg" in
     --install-fpcalc) INSTALL_FPCALC=1 ;;
     --check) CHECK_ONLY=1 ;;
-    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -39,6 +40,9 @@ if [ "$CHECK_ONLY" -eq 0 ]; then
   uv sync "${flags[@]}"
   echo "==> $BASIC_PITCH (no dependencies: its TensorFlow requirement is skipped)"
   uv pip install --no-deps "$BASIC_PITCH"
+  echo "==> $DEMUCS (no dependencies: v4.1 pins numpy<2 on Intel Macs, which breaks the lock;"
+  echo "    what its inference path needs is in the audio-stems extra)"
+  uv pip install --no-deps "$DEMUCS"
 fi
 
 if ! command -v fpcalc >/dev/null; then
@@ -56,6 +60,7 @@ checks=(
   "pyarrow:audio-build" "librosa:audio-spike" "matplotlib:audio-eval"
   "onnxruntime:audio-synth" "pretty_midi:audio-synth" "basic_pitch:basic-pitch (this script)"
   "acoustid:audio-acoustid" "soxr:audio-detector" "huggingface_hub:audio"
+  "julius:audio-stems" "einops:audio-stems" "demucs:demucs (this script)"
 )
 for entry in "${checks[@]}"; do
   module="${entry%%:*}"; source="${entry#*:}"
@@ -80,5 +85,6 @@ echo "Still to do, once:"
 [ -f data/audio_landmark/references.json ] || echo "  - its descriptions:               python scripts/landmark_index.py references"
 ls "${HF_HOME:-$HOME/.cache/huggingface}"/hub/models--awsaf49--sonics-spectttra-* >/dev/null 2>&1 \
   || echo "  - stage F weights (75 MB, hash-checked):  python -m music_rights_agent.audio.detector"
-echo "  - .env:  AUDIO_MODE=check   AUDIO_NONCOMMERCIAL=true   ACOUSTID_API_KEY=...   (stage A; AUDIO_NONCOMMERCIAL also switches on F)"
+echo "  - .env:  AUDIO_MODE=check   AUDIO_NONCOMMERCIAL=true   ACOUSTID_API_KEY=...   (stage A)"
+echo "           AUDIO_NONCOMMERCIAL also switches on stage C (Demucs); AUDIO_DETECTOR=true stage F"
 exit "$missing"

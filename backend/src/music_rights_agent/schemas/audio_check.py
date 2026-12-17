@@ -4,8 +4,8 @@ A worker (audio/worker.py: local now, Modal later) answers with `StageResult`s, 
 time ranges. The backend adds the bands on every read from the limits of this app, as for the
 similarity hint (audio/bands.py), so `band` is None only in a worker's raw output. Nothing here
 is a verdict: every stage says what it found, with its source, and what it cannot say.
-Stage ids follow docs/design/audio_check_plan.md: A AcoustID, B landmark, F SONICS detector,
-G style (CLAP).
+Stage ids follow docs/design/audio_check_plan.md: A AcoustID, B landmark, C Demucs stems (B and
+G on the vocals and on the instrumental), F SONICS detector, G style (CLAP).
 """
 
 from datetime import datetime
@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from music_rights_agent.schemas.audio import AudioSimilarity, Band, License
 
-StageId = Literal["A", "B", "F", "G"]
+StageId = Literal["A", "B", "C", "F", "G"]
 # done: the stage ran (it may have found nothing). unavailable: it cannot run here (switched off,
 # not installed, no index): not a "no". failed: it broke while running.
 StageStatus = Literal["done", "unavailable", "failed"]
@@ -128,6 +128,41 @@ class StyleStage(_Stage):
         return self
 
 
+StemName = Literal["vocals", "instrumental"]
+
+
+class StemHints(BaseModel):
+    """What B and G find in one stem: the same hints as for the full mix, for that stem only."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    stem: StemName
+    landmark: list[LandmarkHint] = Field(default_factory=list)  # best first
+    style: AudioSimilarity | None = None
+
+
+class StemsStage(_Stage):
+    """C: Demucs splits the track into vocals and instrumental, and B and G search each stem.
+
+    No verdict of its own: a preprocessing stage whose hints say "this reference is in the
+    instrumental" or "in the vocals", e.g. a reference under another track.
+    Non-commercial class (AUDIO_NONCOMMERCIAL).
+    """
+
+    stage: Literal["C"] = "C"
+    stems: list[StemHints] = Field(default_factory=list)
+    query_seconds: float | None = None  # length of the stems that were searched
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "StemsStage":
+        self._check(bool(self.stems))
+        if self.status == "done" and sorted(s.stem for s in self.stems) != [
+            "instrumental", "vocals",
+        ]:
+            raise ValueError("a finished stems stage has both stems, once each")
+        return self
+
+
 class DetectorRates(BaseModel):
     """What the detector got wrong on the frozen evaluation (docs/evaluation/audio_detector.md).
 
@@ -179,7 +214,8 @@ class DetectorStage(_Stage):
 
 
 StageResult = Annotated[
-    AcoustidStage | LandmarkStage | DetectorStage | StyleStage, Field(discriminator="stage")
+    AcoustidStage | LandmarkStage | StemsStage | DetectorStage | StyleStage,
+    Field(discriminator="stage"),
 ]
 
 

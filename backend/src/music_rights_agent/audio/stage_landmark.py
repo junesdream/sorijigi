@@ -36,20 +36,18 @@ def _unavailable(reason: str, started: float) -> LandmarkStage:
     return LandmarkStage(status="unavailable", reason=reason, seconds=time.time() - started)
 
 
-def landmark_stage(data: bytes, settings: Settings) -> LandmarkStage:
-    """The references whose landmarks line up with the upload, with the time ranges."""
-    started = time.time()
+def landmark_search(wave, rate: int, settings: Settings) -> tuple[list[LandmarkHint], str, str]:
+    """(hints, source line, reason): the references whose landmarks line up with a waveform. The
+    reason is not empty (and the hints are) when the index is missing or cannot be read."""
     folder = settings.audio_landmark_dir
     if not (folder / "index.json").exists() or not (folder / REFERENCES).exists():
-        return _unavailable(
-            "No landmark index is built (cd backend && python scripts/landmark_index.py build).",
-            started,
+        return [], "", (
+            "No landmark index is built (cd backend && python scripts/landmark_index.py build)."
         )
     try:
         index, references = _load(str(folder))
     except (ValueError, OSError, ValidationError) as exc:  # another version, damaged files
-        return _unavailable(f"The landmark index cannot be read ({type(exc).__name__}).", started)
-    wave, rate = embed.decode_mono(io.BytesIO(data))
+        return [], "", f"The landmark index cannot be read ({type(exc).__name__})."
     hints = []
     for match in index.query(wave, rate, top=TOP):
         info = references.get(match.reference_id)
@@ -60,9 +58,19 @@ def landmark_stage(data: bytes, settings: Settings) -> LandmarkStage:
             query_start_s=match.query_start_s, query_end_s=match.query_end_s,
             reference_start_s=match.reference_start_s, reference_end_s=match.reference_end_s,
         ))
+    return hints, f"{len(index.names)} tracks", ""
+
+
+def landmark_stage(data: bytes, settings: Settings) -> LandmarkStage:
+    """The references whose landmarks line up with the upload, with the time ranges."""
+    started = time.time()
+    wave, rate = embed.decode_mono(io.BytesIO(data))
+    hints, reference_set, reason = landmark_search(wave, rate, settings)
+    if reason:
+        return _unavailable(reason, started)
+    index = _load(str(settings.audio_landmark_dir))[0]
     return LandmarkStage(
         status="done", hints=hints, query_seconds=round(len(wave) / rate, 2),
         seconds=round(time.time() - started, 2),
-        model_revision=f"{REVISION}, density {index.density:g}",
-        reference_set=f"{len(index.names)} tracks",
+        model_revision=f"{REVISION}, density {index.density:g}", reference_set=reference_set,
     )

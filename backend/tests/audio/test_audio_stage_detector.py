@@ -14,7 +14,7 @@ from music_rights_agent.audio import constants, detector, stage_detector  # noqa
 from music_rights_agent.config import Settings  # noqa: E402
 from music_rights_agent.schemas.audio_check import DetectorStage  # noqa: E402
 
-ON = Settings(_env_file=None, audio_noncommercial=True)
+ON = Settings(_env_file=None, audio_noncommercial=True, audio_detector=True)
 
 
 def wav(seconds: float = 12, rate: int = 16_000) -> bytes:
@@ -47,6 +47,17 @@ def test_without_the_non_commercial_flag_the_stage_says_why(monkeypatch) -> None
 
     assert result.status == "unavailable" and "non-commercial" in result.reason
     assert found.seen == [] and result.score is None  # nothing was loaded or scored
+
+
+def test_the_detector_has_its_own_switch_on_top_of_the_non_commercial_flag(monkeypatch) -> None:
+    found = fake(monkeypatch, 0.99)
+    flag_only = Settings(_env_file=None, audio_noncommercial=True)
+    own_switch_only = Settings(_env_file=None, audio_detector=True)
+
+    for given in (flag_only, own_switch_only):
+        result = stage_detector.detector_stage(wav(), given)
+        assert result.status == "unavailable" and "AUDIO_DETECTOR" in result.reason
+    assert found.seen == []
 
 
 def test_a_score_at_or_above_the_threshold_is_flagged_with_the_measured_rates(monkeypatch) -> None:

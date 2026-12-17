@@ -51,6 +51,9 @@ class Settings(BaseSettings):
     # Where the SONICS detector (stage F) runs: auto = Apple MPS or CUDA if there is one, else CPU.
     # An operation the device lacks falls back to the CPU (audio/detector.py).
     audio_device: Literal["auto", "cpu", "mps", "cuda"] = "auto"
+    # Stage F, the SONICS detector, has its own switch (default off) on top of the flag above: it
+    # missed 98 % of Suno tracks in the measured format (docs/evaluation/audio_detector.md).
+    audio_detector: bool = False
     data_dir: Path = Path("./data")
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"

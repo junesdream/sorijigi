@@ -2,7 +2,8 @@
 
 A thin wrapper of audio/detector.py that returns a stage result with the measured error rates of
 the frozen evaluation (docs/evaluation/audio_detector.md) next to the score. Non-commercial class:
-it runs only while AUDIO_NONCOMMERCIAL is on. The result is owner-only (schemas/audio_check.py).
+it runs only while AUDIO_NONCOMMERCIAL and AUDIO_DETECTOR are on. The result is owner-only
+(schemas/audio_check.py).
 """
 
 import io
@@ -18,11 +19,11 @@ HOW_TO_ENABLE = "uv sync --extra audio --extra audio-detector"
 
 def detector_stage(data: bytes, settings: Settings) -> DetectorStage:
     started = time.time()
-    if not allowed("F", settings):
+    if not (allowed("F", settings) and settings.audio_detector):
         return DetectorStage(
             status="unavailable",
-            reason="The detector is switched off (its weights were trained on a "
-                   "non-commercial dataset; AUDIO_NONCOMMERCIAL).",
+            reason="The detector is switched off (AUDIO_DETECTOR, and AUDIO_NONCOMMERCIAL: its "
+                   "weights were trained on a non-commercial dataset).",
         )
     try:
         from music_rights_agent.audio.detector import load_detector

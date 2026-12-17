@@ -439,9 +439,9 @@ export interface components {
             /** Finished At */
             finished_at?: string | null;
             /** Expected Stages */
-            expected_stages: ("A" | "B" | "F" | "G")[];
+            expected_stages: ("A" | "B" | "C" | "F" | "G")[];
             /** Stages */
-            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["DetectorStage"] | components["schemas"]["StyleStage"])[];
+            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["StemsStage"] | components["schemas"]["DetectorStage"] | components["schemas"]["StyleStage"])[];
             /**
              * Error
              * @default
@@ -1387,6 +1387,64 @@ export interface components {
              */
             assessment_reused: boolean;
             review?: components["schemas"]["ChangeReview"] | null;
+        };
+        /**
+         * StemHints
+         * @description What B and G find in one stem: the same hints as for the full mix, for that stem only.
+         */
+        StemHints: {
+            /**
+             * Stem
+             * @enum {string}
+             */
+            stem: "vocals" | "instrumental";
+            /** Landmark */
+            landmark?: components["schemas"]["LandmarkHint"][];
+            style?: components["schemas"]["AudioSimilarity"] | null;
+        };
+        /**
+         * StemsStage
+         * @description C: Demucs splits the track into vocals and instrumental, and B and G search each stem.
+         *
+         *     No verdict of its own: a preprocessing stage whose hints say "this reference is in the
+         *     instrumental" or "in the vocals", e.g. a reference under another track.
+         *     Non-commercial class (AUDIO_NONCOMMERCIAL).
+         */
+        StemsStage: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "unavailable" | "failed";
+            /**
+             * Seconds
+             * @default 0
+             */
+            seconds: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Model Revision
+             * @default
+             */
+            model_revision: string;
+            /**
+             * Reference Set
+             * @default
+             */
+            reference_set: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            stage: "C";
+            /** Stems */
+            stems?: components["schemas"]["StemHints"][];
+            /** Query Seconds */
+            query_seconds?: number | null;
         };
         /**
          * StyleStage

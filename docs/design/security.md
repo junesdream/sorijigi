@@ -74,6 +74,12 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   the hash is checked **before** loading, and `torch.load(..., weights_only=True)` is used (a
   checkpoint with anything but tensors fails); the state dict is loaded `strict=True`. The stage
   runs only with `AUDIO_NONCOMMERCIAL` on.
+- **Demucs weights (stage C)** are a **safetensors** file (no pickle: it holds tensors only). They
+  come only from the pinned revision of `audio/constants.py` (`DEMUCS_REVISION`, `DEMUCS_SHA256`),
+  and the hash is checked **before** the file is read. The file's metadata names the model class
+  that `demucs` imports; that is why no other file is ever opened. The `demucs` package (MIT) is
+  installed by `scripts/setup_audio.sh` without its dependencies, pinned to 4.1.0. The stage runs
+  only with `AUDIO_NONCOMMERCIAL` on; the stems stay in memory like the upload.
 - **No redistribution of reference audio.** The reference songs (FMA commercial-only pack) are used
   to compute embeddings and then discarded: audio files and the dataset shard stay in a git-ignored
   cache and are never committed, served or logged. Only the manifest (title, artist, license, url)

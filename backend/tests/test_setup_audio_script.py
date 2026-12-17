@@ -37,6 +37,15 @@ def test_basic_pitch_is_installed_after_the_sync_and_without_dependencies() -> N
     assert 'BASIC_PITCH="basic-pitch==0.4.0"' in text
 
 
+def test_demucs_is_installed_after_the_sync_without_dependencies_and_pinned() -> None:
+    text = SCRIPT.read_text()
+    sync = text.index('uv sync "${flags[@]}"')
+    pip = text.index('uv pip install --no-deps "$DEMUCS"')
+    assert sync < pip  # a sync after it would remove it again
+    assert 'DEMUCS="demucs==4.1.0"' in text
+    assert "demucs" not in (BACKEND / "pyproject.toml").read_text().split("[project.optional")[0]
+
+
 def test_the_pinned_basic_pitch_matches_the_one_the_synthetic_eval_documents() -> None:
     pyproject = (BACKEND / "pyproject.toml").read_text()
     assert "basic-pitch==0.4.0" in pyproject  # the comment next to the audio-synth extra
