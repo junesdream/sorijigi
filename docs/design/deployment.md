@@ -1,5 +1,9 @@
 # Deployment
 
+> A planned change (not live): the frontend proxies `/api` to the backend so the session cookie is
+> first-party (Safari), and the audio check moves to Modal. Cost, variables and steps:
+> [deploy_plan.md](deploy_plan.md). Until it is deployed, this file describes the live setup.
+
 The backend runs on Railway (Free plan), the frontend on Vercel. The browser calls the Railway
 API directly (`NEXT_PUBLIC_API_URL`), so Vercel only serves the pages. Both are deployed by hand
 from the command line; there is no deploy step in CI (`.github/workflows/ci.yml` runs lint, tests
