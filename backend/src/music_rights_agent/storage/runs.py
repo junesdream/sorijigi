@@ -133,7 +133,8 @@ async def set_audio_info(db: aiosqlite.Connection, run_id: str, info_json: str) 
 async def finish_run(
     db: aiosqlite.Connection, run_id: str, status: RunStatus, total_cost_usd: float
 ) -> None:
-    """Status and the cost so far, written whenever a stream ends (paused, done, error, cut)."""
+    """Status and the cost so far, written whenever a stream ends (paused, done, error, cut).
+    `total_cost_usd` replaces the stored one, so it must include the upload pack's cost."""
     await db.execute(
         "UPDATE runs SET status = ?, total_cost_usd = ? WHERE run_id = ?",
         (status.value, total_cost_usd, run_id),

@@ -24,7 +24,10 @@ RATE_LIMITED = {
                 "is used up.")
 }
 RATE_LIMITED_STREAM = {
-    429: _error("Too many requests from this user, or the run's catalog has used up its budget.")
+    429: _error(
+        "Too many requests from this user, or, for a run that has not started, the user's or the "
+        "service's daily budget or the run's catalog budget is used up."
+    )
 }
 # Documented on every route (router level): the per-IP limit counts before the login is checked.
 RATE_LIMITED_API = {429: _error("Too many requests from this IP.")}

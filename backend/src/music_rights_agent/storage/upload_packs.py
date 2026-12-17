@@ -32,3 +32,16 @@ async def save_pack_json(db: aiosqlite.Connection, run_id: str, pack_json: str) 
         (run_id, pack_json, datetime.now(UTC).isoformat()),
     )
     await db.commit()
+
+
+async def pack_cost(db: aiosqlite.Connection, run_id: str) -> float:
+    """Cost of the run's stored pack (0 without a pack or without a reported cost).
+
+    Read with SQLite's json_extract, so a pack of an older schema still counts."""
+    async with db.execute(
+        "SELECT COALESCE(json_extract(pack_json, '$.cost_usd'), 0) FROM upload_packs "
+        "WHERE run_id = ?",
+        (run_id,),
+    ) as cursor:
+        row = await cursor.fetchone()
+    return 0.0 if row is None else float(row[0])

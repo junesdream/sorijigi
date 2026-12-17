@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sse_starlette import EventSourceResponse
 
 from music_rights_agent.api import responses
-from music_rights_agent.api.budget import ensure_catalog_budget
+from music_rights_agent.api.budget import ensure_start_budget
 from music_rights_agent.api.owner import owned_run
 from music_rights_agent.api.review import submit_review
 from music_rights_agent.api.run_list import build_run_list
@@ -102,7 +102,7 @@ def create_router(kit: AuthKit) -> APIRouter:
         run = await owned_run(request, run_id, user)
         if run_id in state.active_runs:
             raise HTTPException(status.HTTP_409_CONFLICT, "this run is already streaming")
-        await ensure_catalog_budget(state.db, run)  # 429 for a track that has not started
+        await ensure_start_budget(state.db, state.settings, run)  # 429: run not started yet
         # Early check for a clean 409 only; the generator claims the id when it really starts.
         return EventSourceResponse(run_events(state.graph, state.db, state.active_runs, run))
 

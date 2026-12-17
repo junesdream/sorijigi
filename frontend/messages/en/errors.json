@@ -1,7 +1,7 @@
 {
   "problem": {
     "signedOut": "Your session has ended. Please log in again.",
-    "rateLimited": "Too many requests. Try again later.",
+    "rateLimited": "Too many requests, or the daily budget is used up. Try again later.",
     "unreachable": "API unreachable",
     "unexpected": "Unexpected error (HTTP {status}).",
     "badCredentials": "Wrong email or password.",

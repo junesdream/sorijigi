@@ -14,7 +14,7 @@
     "failed": "Der Katalog konnte nicht geladen werden (HTTP {status})."
   },
   "queue": {
-    "budget": "Gestoppt: Das Budget des Katalogs oder ein Anfragelimit ist aufgebraucht. Die übrigen Titel wurden nicht gestartet.",
+    "budget": "Gestoppt: Das Budget des Katalogs, das Tagesbudget oder ein Anfragelimit ist aufgebraucht. Die übrigen Titel wurden nicht gestartet.",
     "stopped": "Gestoppt: {message}"
   },
   "problem": {

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 
 from dotenv import dotenv_values
-from pydantic import field_validator, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from music_rights_agent.rag.constants import RERANK_MODEL_ID, RERANKERS
@@ -47,6 +47,10 @@ class Settings(BaseSettings):
     # Total for all runs of one catalog: its tracks that have not started are refused once the
     # catalog's runs cost this much (on top of MAX_COST_USD per run and the daily budget).
     catalog_budget_usd: float = 1.0
+    # Runs older than this many days are deleted with their checkpoints by the retention command
+    # (storage/retention.py, docs/design/security.md#retention). At least 1: the daily budgets
+    # sum today's runs.
+    run_retention_days: int = Field(90, ge=1)
     policy_fetch_timeout_s: float = 10  # per request of the policy watcher
     # off: no audio. light: optional upload; duration, format and tags are read with mutagen
     # (core install), no similarity. full: CLAP similarity against the licensed references

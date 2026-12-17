@@ -177,3 +177,27 @@ def test_a_pack_that_cannot_be_read_any_more_is_generated_again(client, builds) 
 
     assert pack_of(client, run_id).status_code == 200
     assert builds == [run_id, run_id]
+
+
+def test_reopening_the_stream_of_a_done_run_keeps_the_pack_cost(client, builds) -> None:
+    run_id = reviewed_run(client)
+    pack_of(client, run_id)
+    with_pack = stored_cost(client, run_id)
+
+    response = client.get(f"/runs/{run_id}/stream")  # done: only the done event, cost rewritten
+
+    assert "event: done" in response.text
+    assert stored_cost(client, run_id) == pytest.approx(with_pack)
+
+
+def test_the_pack_still_counts_for_the_budget_after_the_stream_is_reopened(
+    make_client, builds
+) -> None:
+    client = make_client(user_daily_budget_usd=0.04)  # checks 0.03 + pack 0.02 = 0.05
+    run_id = reviewed_run(client)
+    pack_of(client, run_id)
+    client.get(f"/runs/{run_id}/stream")
+
+    response = client.post("/runs", json=VALID)
+
+    assert response.status_code == 429 and "Your daily budget" in response.json()["detail"]

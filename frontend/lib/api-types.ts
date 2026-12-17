@@ -1975,7 +1975,7 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
-            /** @description Too many requests from this user, or the run's catalog has used up its budget. */
+            /** @description Too many requests from this user, or, for a run that has not started, the user's or the service's daily budget or the run's catalog budget is used up. */
             429: {
                 headers: {
                     [name: string]: unknown;

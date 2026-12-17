@@ -121,6 +121,7 @@ Candidates named as open or deferred in the linked docs:
 | The unmasked track data (including `notes`) stays in checkpoints, the report and the human-review payload | [security.md](design/security.md#known-limits) |
 | PII masking covers only email, credit card and IP; phone numbers, names and addresses reach the model; output is not scanned | [security.md](design/security.md#known-limits) |
 | LangSmith traces (on in the live service) hold the unmasked track input for 14 days | [security.md](design/security.md#langsmith-traces) |
+| Runs and checkpoints are deleted after 90 days only when the service starts (no schedule); CLI checkpoint threads are not covered | [security.md](design/security.md#retention) |
 | The 12-character minimum for `ACCESS_CODE` (now the invite code) checks length, not randomness | [Step 50](decisions.md) |
 | Prompt-injection eval is small and not adaptive; index poisoning was not tested | [injection_eval.md](evaluation/injection_eval.md) |
 

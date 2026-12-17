@@ -1,7 +1,7 @@
 {
   "problem": {
     "signedOut": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
-    "rateLimited": "Zu viele Anfragen. Bitte versuche es später noch einmal.",
+    "rateLimited": "Zu viele Anfragen, oder das Tagesbudget ist aufgebraucht. Bitte versuche es später noch einmal.",
     "unreachable": "API nicht erreichbar",
     "unexpected": "Unerwarteter Fehler (HTTP {status}).",
     "badCredentials": "E-Mail oder Passwort ist falsch.",

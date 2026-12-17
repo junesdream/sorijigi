@@ -77,6 +77,8 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   today (UTC) and answers 429 once **the user's** runs reach `USER_DAILY_BUDGET_USD` (default
   0.5; the cost of the upload pack counts) or **all** runs reach `DAILY_BUDGET_USD` (default
   2.0); no graph is started. So one account cannot use up the service's budget for the others.
+  The first stream of a created run (`GET /runs/{id}/stream`) makes the same checks. The stored
+  cost of a run is its graph cost plus its upload pack, also when a stream is reopened later.
   This is on top of the per-run limit `MAX_COST_USD`. `POST /catalogs` makes the same checks and
   has its own limit because one upload creates up to 20 runs. A catalog also has a total budget
   (`CATALOG_BUDGET_USD`, default 1.0): its tracks that have not started are refused with 429
@@ -236,7 +238,8 @@ Tracing is **on in the live service** (Railway sets `LANGSMITH_*`, project
   for what the model sees. The graph state, the node inputs and outputs, and the report carry
   the original `track` (title, artist, `notes`), so LangSmith stores them as written, including
   an email or IP address the user typed into `notes`. Tool results (policy text) are stored too.
-- **Retention is 14 days** (shown in LangSmith); after that they are deleted. Anyone with access
+- **Retention is 14 days** (shown in LangSmith; [Retention](#retention)); after that they are
+  deleted. Anyone with access
   to the LangSmith workspace can read them until then. Live users' `notes` therefore leave the
   service and sit at LangSmith for that time.
 - **Locally keep it off** for real or personal data; use it for development and the evals. Live
@@ -244,6 +247,40 @@ Tracing is **on in the live service** (Railway sets `LANGSMITH_*`, project
   they are easy to find and to delete. To stop sending live traces, remove the variables on
   Railway ([deployment.md](deployment.md)).
 - `LANGSMITH_API_KEY` is a secret: only in `.env` (git-ignored) or the host's variables.
+
+## Retention
+
+What is kept how long, and who deletes it:
+
+| Data | Kept | Deleted by |
+|---|---|---|
+| Runs (`runs`), their checkpoints (graph state with the unmasked track input, `notes` included), upload packs and recheck marks | **90 days** after the run was created (`RUN_RETENTION_DAYS`, at least 1) | The retention command, at every server start |
+| Catalogs | Until none of their runs is left | The retention command |
+| LangSmith traces (live only) | **14 days**, LangSmith's base retention | LangSmith itself |
+| Accounts, policy checks | Not limited | The operator (a policy check holds no user data) |
+
+- **Why 90 days.** The run history and the reviewed reports are what a user comes back for, before
+  and after a release; a quarter covers a release cycle. The budgets only need today's runs, so a
+  shorter value is possible down to 1 day (`RUN_RETENTION_DAYS=1`).
+- **The command.** `uv run python -m music_rights_agent.storage.retention` (`--days N` to override,
+  `--dry-run` to only count). It deletes each old run in one transaction with its checkpoints and
+  pending writes (through the checkpointer's own `adelete_thread`, not a copy of LangGraph's table
+  layout), its upload pack and its recheck marks, then the catalogs that are left without runs.
+  The connection sets `PRAGMA secure_delete = ON`, so deleted rows are overwritten in the file
+  instead of lingering in free pages. The container runs it before uvicorn at every start
+  (`docker-entrypoint.sh`; a failure is printed and the server starts anyway); by hand on Railway:
+  [deployment.md](deployment.md).
+- **LangSmith keeps the 14 days**: the shortest retention LangSmith offers, and the code never
+  extends it. A trace moves to extended retention (400 days) when someone adds feedback to it,
+  puts it into an annotation queue or a dataset, so **do not do that with live traces**. There is
+  no per-trace delete in the SDK the app uses; to remove live traces before the 14 days, delete
+  the project `music-rights-agent-live` in LangSmith (it is recreated by the next trace), and to
+  stop new ones remove the `LANGSMITH_*` variables (see [LangSmith traces](#langsmith-traces)).
+- **Limits.** The command runs at every start, not on a schedule, so on a service that runs for
+  weeks without a deploy the oldest runs can be older than 90 days until the next start (or a run
+  by hand). Checkpoint threads without a `runs` row (CLI runs, `--resume` threads, evals on the
+  same file) are not touched: they are local, not user data of the service. The volume has no
+  backup ([deployment.md](deployment.md#limits)), so nothing outlives the deletion there.
 
 ## Known limits
 
@@ -273,7 +310,9 @@ Tracing is **on in the live service** (Railway sets `LANGSMITH_*`, project
   restart.
 - **The daily budget is approximate.** A run counts only once its stream has ended, so runs that
   are in flight (or a process killed mid-stream) are not counted; concurrent starts can overshoot
-  it by their cost.
+  it by their cost. It is checked when a run is created and again when a created run starts
+  (its first stream), so runs created earlier (a catalog's tracks, a run started on a later day)
+  cannot slip past it; a run that has started is never refused, so it can be resumed and reviewed.
 
 - **The original form data stays in the graph state.** Only the copy of the data that goes to the
   model is redacted. The unredacted `track` (including `notes`) is stored in the SQLite

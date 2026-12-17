@@ -19,6 +19,7 @@ from music_rights_agent.schemas.events import ErrorEvent
 from music_rights_agent.schemas.run import RunStatus
 from music_rights_agent.schemas.track import TrackInput
 from music_rights_agent.storage.runs import finish_run, set_status
+from music_rights_agent.storage.upload_packs import pack_cost
 
 logger = logging.getLogger(__name__)
 
@@ -93,4 +94,6 @@ async def run_events(
             active.discard(run_id)
             snapshot = await graph.aget_state(run_config(run_id))
             cost = (snapshot.values or {}).get("total_cost_usd", 0.0)
-            await finish_run(db, run_id, status, cost)
+            # The pack's cost is not in the graph state: without it a reopened stream of a done
+            # run would overwrite the stored total and the budgets would forget the pack.
+            await finish_run(db, run_id, status, cost + await pack_cost(db, run_id))

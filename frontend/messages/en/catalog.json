@@ -14,7 +14,7 @@
     "failed": "Could not load the catalog (HTTP {status})."
   },
   "queue": {
-    "budget": "Stopped: the catalog budget or a rate limit is used up. The remaining tracks were not started.",
+    "budget": "Stopped: the catalog budget, the daily budget or a rate limit is used up. The remaining tracks were not started.",
     "stopped": "Stopped: {message}"
   },
   "problem": {

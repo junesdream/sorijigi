@@ -34,6 +34,11 @@ if [ "$#" -gt 0 ]; then
     exec "$@"
 fi
 
+# Retention (RUN_RETENTION_DAYS, default 90): delete old runs with their checkpoints at every
+# server start (not for one-off jobs). A failure is logged and does not stop the server from
+# starting (docs/design/security.md#retention).
+python -m music_rights_agent.storage.retention || echo "retention: cleanup failed, see above" >&2
+
 # One worker: the rate limit counters are in memory and SQLite is a single file.
 # --proxy-headers + FORWARDED_ALLOW_IPS (default *) make the client IP come from X-Forwarded-For,
 # which the per-IP rate limit needs behind Railway's proxy (docs/design/security.md). Only set

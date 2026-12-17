@@ -46,6 +46,7 @@ after a policy change (it embeds the policies).
 | `CORS_ORIGINS` | yes | The frontend origin, see "CORS". |
 | `DAILY_BUDGET_USD`, `USER_DAILY_BUDGET_USD` | no | Daily cap of all runs (default 2.0) and of one user's runs (default 0.5). |
 | `RATE_LIMIT_RUNS`, `RATE_LIMIT_API`, `RATE_LIMIT_LOGIN`, `RATE_LIMIT_REGISTER`, `MAX_COST_USD` | no | Runs per user and hour (default `5/hour`), all requests per IP (default `30/minute`), logins per IP (`10/minute`), sign-ups per IP (`5/hour`), cost cap per run (default 0.25). |
+| `RUN_RETENTION_DAYS` | no | Runs older than this are deleted with their checkpoints at every start (default 90, at least 1): [security.md](security.md#retention). |
 | `AUDIO_MODE` | no | Leave unset (`off`) or `light` (see below); never `full` here. |
 | `LANGSMITH_API_KEY`, `LANGSMITH_TRACING`, `LANGSMITH_PROJECT` | no | Tracing. **On in the live service** (`LANGSMITH_TRACING=true`, project `music-rights-agent-live`; checked on 2026-12-01 with a real trace). Traces hold the unmasked track input and are kept 14 days: [security.md](security.md#langsmith-traces). Remove the variables to stop sending traces. |
 
@@ -117,6 +118,11 @@ The browser sends the request from the Vercel origin to Railway, so the backend 
    owner. After the first sign-up, move them to that account from the container:
    `railway ssh`, then `python -m music_rights_agent.auth.admin claim-demo <email>`. A forgotten
    password is reset the same way (`set-password <email>`).
+8. Retention: every start deletes the runs older than `RUN_RETENTION_DAYS` (default 90) with their
+   checkpoints; `railway logs` shows `deleted N runs and M catalogs created before ...`. To see
+   what it would do, or to run it between deploys: `railway ssh`, then
+   `python -m music_rights_agent.storage.retention --dry-run` (without `--dry-run` to delete).
+   Policy and defaults: [security.md](security.md#retention).
 
 A deploy restarts the container: a run that is streaming at that moment loses its stream, and
 the service is briefly unreachable (a volume can be mounted by one instance only, so the old and
