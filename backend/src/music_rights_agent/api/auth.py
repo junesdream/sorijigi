@@ -1,6 +1,7 @@
-"""The auth routes of ours: POST /auth/register (invite code) and GET /auth/me. POST /auth/login
-and POST /auth/logout are fastapi-users' (api/main.py includes them; the session is a JWT in an
-httpOnly cookie). Register is ours because it needs the invite code."""
+"""The auth routes of ours: POST /auth/register and GET /auth/me. POST /auth/login and
+POST /auth/logout are fastapi-users' (api/main.py includes them; the session is a JWT in an
+httpOnly cookie). Register is ours for its own per-IP limit, its error codes and its schema
+(email and password only: the sign-up is open, the budgets hold the cost)."""
 
 from typing import Annotated
 
@@ -11,7 +12,7 @@ from fastapi_users.schemas import BaseUserCreate
 from slowapi import Limiter
 
 from music_rights_agent.api import responses
-from music_rights_agent.api.security import invite_code_ok, make_ip_limit
+from music_rights_agent.api.security import make_ip_limit
 from music_rights_agent.auth.backend import AuthKit
 from music_rights_agent.auth.manager import UserManager
 from music_rights_agent.auth.models import User
@@ -20,8 +21,8 @@ from music_rights_agent.schemas.auth import RegisterRequest, UserRead
 from music_rights_agent.storage.users import DEMO_OWNER_ID
 
 # `detail` values the frontend turns into sentences (the login ones are the library's).
-INVALID_INVITE_CODE = "INVALID_INVITE_CODE"
 ALREADY_REGISTERED = ErrorCode.REGISTER_USER_ALREADY_EXISTS
+SIGNUP_DISABLED = "SIGNUP_DISABLED"  # AUTH_DISABLED: there is no login, so no account to make
 
 
 def user_read(user: User) -> UserRead:
@@ -38,19 +39,19 @@ def create_router(kit: AuthKit, limiter: Limiter, settings: Settings) -> APIRout
         "/register",
         status_code=status.HTTP_201_CREATED,
         response_model=UserRead,
-        dependencies=[Depends(register_limit)],  # wrong invite codes count: they are guesses
-        responses={**responses.FORBIDDEN_INVITE, **responses.ALREADY_REGISTERED,
+        dependencies=[Depends(register_limit)],  # every attempt counts, taken addresses too
+        responses={**responses.FORBIDDEN_SIGNUP, **responses.ALREADY_REGISTERED,
                    **responses.UNPROCESSABLE_INPUT, **responses.RATE_LIMITED_AUTH},
     )
     async def register(
         request: Request, body: RegisterRequest,
         user_manager: Annotated[UserManager, Depends(kit.fastapi_users.get_user_manager)],
     ) -> UserRead:
-        """Create an account. `invite_code` is the service's ACCESS_CODE; the account can log in
-        right away (POST /auth/login)."""
-        if not invite_code_ok(body.invite_code, settings.access_code):
-            raise HTTPException(status.HTTP_403_FORBIDDEN, INVALID_INVITE_CODE)
-        # Checked before the user is looked up, so only holders of the code can probe addresses.
+        """Create an account with an email and a password; it can log in right away
+        (POST /auth/login). Open to anyone: the per-IP limit (RATE_LIMIT_REGISTER) slows down
+        mass sign-ups and the daily budgets cap what the accounts can spend."""
+        if settings.auth_off:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, SIGNUP_DISABLED)
         try:
             user = await user_manager.create(
                 BaseUserCreate(email=body.email, password=body.password), safe=True,

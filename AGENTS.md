@@ -59,11 +59,13 @@ docs/             # design, evaluation, images
   rewrites `lib/api-types.ts` from `http://localhost:8000/openapi.json`. Commit the result (the
   Vercel build must not need the backend). Re-run it whenever the backend schema changes.
 - Calls to the API go through the typed client in `lib/api.ts` (it sends the session cookie,
-  `credentials: "include"`; a 401 ends the session in the page and the gate asks for the login).
+  `credentials: "include"`; a 401 ends the session in the page and the gate sends to the login).
   Streaming uses `@microsoft/fetch-event-source`, not `EventSource` (it cannot send
-  `credentials: "include"` and headers the same way). Login is email + password; sign-up needs the
-  invite code (`ACCESS_CODE`); every route of user data is owner-scoped (`docs/design/security.md`).
-  Pages of user data sit inside `AuthGate`; `login` and `signup` pages and `help` do not.
+  `credentials: "include"` and headers the same way). Login and sign-up are email + password (the
+  sign-up is open: the per-IP sign-up limit and the daily budgets hold the cost); every route of
+  user data is owner-scoped (`docs/design/security.md`). Pages of user data sit inside
+  `AuthGate` (signed out: redirect to `/login?next=`); `login` and `signup` pages and `help` do
+  not. Language menu and account menu are in the header's top bar (`components/header/`).
 - Keep files under ~300 lines (generated `lib/api-types.ts` and `components/ui/` excepted).
 - What the person typed survives leaving a page: forms keep a draft in sessionStorage
   (`lib/session-draft.ts`) until they are sent. Files cannot be kept: say so and ask again.

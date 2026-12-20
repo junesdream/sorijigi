@@ -37,7 +37,9 @@ FORBIDDEN_ORIGIN = {403: _error("The request comes from an origin that is not in
 
 
 # POST /auth/register, /auth/login
-FORBIDDEN_INVITE = {403: _error("Wrong invite code (`INVALID_INVITE_CODE`).")}
+FORBIDDEN_SIGNUP = {
+    403: _error("There is no login (AUTH_DISABLED), so no sign-up (`SIGNUP_DISABLED`).")
+}
 ALREADY_REGISTERED = {
     400: _error("An account with this address exists (`REGISTER_USER_ALREADY_EXISTS`).")
 }

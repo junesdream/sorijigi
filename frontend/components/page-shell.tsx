@@ -3,8 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Suspense, type ReactNode } from "react";
 
-import { AccountBar } from "@/components/auth/account-bar";
-import { LanguageSwitch, LanguageSwitchFallback } from "@/components/language-switch";
+import { TopBar } from "@/components/header/top-bar";
 import { Logo } from "@/components/logo";
 import { SiteNav, SiteNavFallback } from "@/components/site-nav";
 import { APP_NAME, APP_WORDMARK } from "@/lib/brand";
@@ -32,9 +31,11 @@ export function PageShell({
   const t = useTranslations("shell");
   return (
     <main
-      className={`mx-auto flex w-full flex-1 flex-col items-center gap-8 py-10 ${WIDTHS[width]}`}
+      className={`mx-auto flex w-full flex-1 flex-col items-center gap-8 pt-3 pb-10 ${WIDTHS[width]}`}
     >
       <header className="flex w-full flex-col gap-3 text-center print:hidden">
+        {/* Language and account at the top right; logo, name and menu stay centered below. */}
+        <TopBar />
         {/* The text of the header sits on a soft dark backdrop; the rainbow line does not. */}
         <div className="text-backdrop mx-auto flex w-fit max-w-full flex-col gap-3 px-6 py-3">
           <div className="flex flex-col gap-1">
@@ -56,10 +57,6 @@ export function PageShell({
           <Suspense fallback={<SiteNavFallback />}>
             <SiteNav />
           </Suspense>
-          <Suspense fallback={<LanguageSwitchFallback />}>
-            <LanguageSwitch />
-          </Suspense>
-          <AccountBar />
         </div>
         <div className="neon-rainbow mt-2" aria-hidden="true" />
       </header>

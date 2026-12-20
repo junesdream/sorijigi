@@ -68,7 +68,7 @@ async def test_the_demo_owner_is_created_once_and_cannot_log_in(tmp_path) -> Non
 
 
 def test_with_auth_off_the_demo_owner_sees_the_legacy_runs(make_client) -> None:
-    client = make_client(access_code="", auth_disabled=True)
+    client = make_client(auth_disabled=True, auth_secret="")
     run_id = run_of(client)
 
     run = client.portal.call(get_run, client.app.state.db, run_id)

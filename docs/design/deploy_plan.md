@@ -177,7 +177,7 @@ Everything of [deployment.md](deployment.md) stays, with these differences and a
 | Variable | Value / meaning |
 |---|---|
 | `AUTH_SECRET` | `openssl rand -base64 48`, at least 32 characters; signs the session cookie; changing it logs everybody out |
-| `ACCESS_CODE` | invite code of the sign-up, at least 12 characters |
+| `ACCESS_CODE` | removed: the sign-up is open (email and password); delete the variable if it is set |
 | `AUTH_COOKIE_SECURE` | `true` |
 | `AUTH_COOKIE_SAMESITE` | `lax` (**remove** the `none` of the cross-site setup) |
 | `CORS_ORIGINS` | `https://sorijigi.vercel.app` (the Vercel origin the browser shows; the alias only if people use it) |

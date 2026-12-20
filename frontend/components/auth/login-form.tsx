@@ -21,7 +21,9 @@ export function LoginForm() {
   const t = useTranslations("auth.login");
   const problemText = useProblemText();
   const router = useRouter();
-  const next = safeNextPath(useSearchParams().get("next"));
+  const params = useSearchParams();
+  const next = safeNextPath(params.get("next"));
+  const expired = params.get("expired") === "1"; // sent here by the gate: the session ended
   const session = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -54,6 +56,11 @@ export function LoginForm() {
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="flex flex-col gap-4">
+          {expired && !problem && (
+            <Alert variant="destructive" data-testid="session-expired">
+              <AlertDescription>{t("expired")}</AlertDescription>
+            </Alert>
+          )}
           {problem && (
             <Alert variant="destructive" role="alert" data-testid="auth-problem">
               <AlertDescription>{problemText(problem)}</AlertDescription>

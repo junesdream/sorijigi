@@ -1,7 +1,7 @@
-"""Sign-up with the invite code, login, logout, the session cookie and the origin check."""
+"""Open sign-up (email and password), login, logout, the session cookie and the origin check."""
 
 import pytest
-from conftest import CODE, EMAIL, OTHER_EMAIL, PASSWORD, VALID, sign_in
+from conftest import EMAIL, OTHER_EMAIL, PASSWORD, VALID, sign_in
 from fastapi_users.authentication import JWTStrategy
 
 from music_rights_agent.auth.backend import COOKIE_NAME
@@ -13,8 +13,8 @@ from music_rights_agent.storage.users import DEMO_EMAIL, get_user_by_email, upda
 ORIGIN = "http://localhost:3000"  # the default of CORS_ORIGINS
 
 
-def register(client, email=EMAIL, password=PASSWORD, invite_code=CODE, **headers):
-    body = {"email": email, "password": password, "invite_code": invite_code}
+def register(client, email=EMAIL, password=PASSWORD, **headers):
+    body = {"email": email, "password": password}
     return client.post("/auth/register", json=body, headers=headers)
 
 
@@ -35,7 +35,7 @@ def anonymous(make_client):
 # ---- sign-up ----------------------------------------------------------------------------
 
 
-def test_the_invite_code_creates_an_account_that_can_log_in(anonymous) -> None:
+def test_an_email_and_a_password_create_an_account_that_can_log_in(anonymous) -> None:
     created = register(anonymous, email="New.User@Example.com")
 
     assert created.status_code == 201
@@ -45,20 +45,37 @@ def test_the_invite_code_creates_an_account_that_can_log_in(anonymous) -> None:
     assert login(anonymous, "new.user@example.com").status_code == 204
 
 
-def test_a_wrong_invite_code_is_403_and_creates_nothing(anonymous) -> None:
-    response = register(anonymous, invite_code="not-the-code")
+def test_an_invite_code_sent_by_an_old_page_is_ignored(anonymous) -> None:
+    body = {"email": EMAIL, "password": PASSWORD, "invite_code": "anything"}
 
-    assert response.status_code == 403 and response.json() == {"detail": "INVALID_INVITE_CODE"}
-    assert stored_user(anonymous, EMAIL) is None
-    assert login(anonymous).status_code == 400
+    assert anonymous.post("/auth/register", json=body).status_code == 201
 
 
-def test_the_invite_is_checked_before_the_address_is_looked_up(anonymous) -> None:
-    register(anonymous)
+def test_a_new_account_has_its_own_daily_budget(make_client, calls) -> None:
+    client = make_client(user=None, user_daily_budget_usd=0.02)  # one fake run costs 0.03
+    register(client)
+    login(client)
+    run_id = client.post("/runs", json=VALID).json()["run_id"]
+    client.get(f"/runs/{run_id}/stream")
 
-    wrong = register(anonymous, invite_code="not-the-code")  # an existing address, no invite
+    refused = client.post("/runs", json=VALID)
 
-    assert wrong.status_code == 403  # not 400: only holders of the code can probe addresses
+    assert refused.status_code == 429 and "Your daily budget" in refused.json()["detail"]
+
+
+def test_many_accounts_together_stay_under_the_service_budget(make_client, calls) -> None:
+    client = make_client(user=None, daily_budget_usd=0.05)  # each account spends 0.03
+    for email in (EMAIL, OTHER_EMAIL):
+        register(client, email=email)
+        login(client, email=email)
+        run_id = client.post("/runs", json=VALID).json()["run_id"]
+        client.get(f"/runs/{run_id}/stream")
+    register(client, email="third@example.com")
+    login(client, email="third@example.com")
+
+    refused = client.post("/runs", json=VALID)  # a fresh account, but the day is spent
+
+    assert refused.status_code == 429 and refused.json()["detail"].startswith("Daily budget")
 
 
 def test_an_address_exists_once_whatever_its_case(anonymous) -> None:
@@ -106,21 +123,24 @@ def test_the_real_hasher_is_argon2id_with_the_documented_parameters() -> None:
 
 
 def test_nobody_can_sign_up_without_a_login(make_client) -> None:
-    client = make_client(access_code="", auth_disabled=True)  # there is no invite code at all
+    client = make_client(auth_disabled=True, auth_secret="")  # no login at all
 
-    assert register(client, invite_code="").status_code == 422
-    assert register(client, invite_code="anything").status_code == 403
+    response = register(client)
+
+    assert response.status_code == 403 and response.json() == {"detail": "SIGNUP_DISABLED"}
+    assert stored_user(client, EMAIL) is None
 
 
-def test_wrong_invite_codes_use_up_the_sign_up_limit(make_client) -> None:
+def test_every_sign_up_uses_up_the_per_ip_limit(make_client) -> None:
     client = make_client(user=None, rate_limit_register="2/hour")
 
-    codes = [register(client, invite_code=f"guess-{i}").status_code for i in range(2)]
-    right = register(client)
+    codes = [register(client, email=f"user{i}@example.com").status_code for i in range(2)]
+    taken = register(client, email="user0@example.com")  # a taken address counts too
+    third = register(client, email="user2@example.com")
 
-    assert codes == [403, 403]
-    assert right.status_code == 429  # the right code does not help while the guesses are counted
-    assert stored_user(client, EMAIL) is None
+    assert codes == [201, 201]
+    assert taken.status_code == 429 and third.status_code == 429
+    assert stored_user(client, "user2@example.com") is None
 
 
 # ---- login and logout -------------------------------------------------------------------
@@ -255,7 +275,7 @@ def test_a_new_session_replaces_the_old_one(anonymous) -> None:
 
 
 def test_auth_off_makes_everybody_the_demo_owner(make_client) -> None:
-    client = make_client(access_code="", auth_disabled=True)
+    client = make_client(auth_disabled=True, auth_secret="")
 
     me = client.get("/auth/me").json()
 

@@ -3,8 +3,8 @@
 #
 #     scripts/dev.sh
 #
-# - backend/.env gets a generated AUTH_SECRET (and ACCESS_CODE, the invite code of the sign-up)
-#   if it has none; the server refuses to start without them. Existing values are never changed.
+# - backend/.env gets a generated AUTH_SECRET if it has none (the server refuses to start without
+#   it; it signs the session cookies). An existing value is never changed. Sign-up is open.
 # - The backend runs with the login on and the full audio check: AUDIO_MODE=check,
 #   AUDIO_NONCOMMERCIAL=true (local only, never on the live service). The stage switches keep
 #   their defaults: C (Demucs stems) auto, D/E (cover, melody) and F (detector) off.
@@ -34,7 +34,6 @@ ensure_secret() {
   fi
 }
 ensure_secret AUTH_SECRET 48
-ensure_secret ACCESS_CODE 18
 
 if [ ! -f "$ROOT/frontend/.env.local" ]; then
   cp "$ROOT/frontend/.env.example" "$ROOT/frontend/.env.local"
@@ -66,7 +65,7 @@ pids+=($!)
 pids+=($!)
 
 echo "==> backend http://localhost:8000 (docs: /docs), frontend http://localhost:3000"
-echo "    sign up with the invite code ACCESS_CODE from backend/.env, or log in"
+echo "    sign up (email + password) or log in at the top right"
 # bash 3.2 (macOS) has no `wait -n`: stop both as soon as one of them ends.
 while kill -0 "${pids[0]}" 2>/dev/null && kill -0 "${pids[1]}" 2>/dev/null; do sleep 1; done
 echo "==> one of the servers stopped (see above); stopping the other" >&2

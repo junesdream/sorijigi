@@ -59,19 +59,24 @@ test("API status is silent when the service works and speaks when it does not", 
   await expect(down.getByTestId("api-unreachable")).toContainText("not reachable");
 });
 
-test("New here? leads to the help page, which needs no login", async ({ page }) => {
+test("New here? leads to the help page", async ({ page }) => {
   await setupFakeApi(page);
-  await page.goto("/");
+  await signIn(page);
   await page.getByRole("link", { name: "Read the help page" }).click();
   await expect(page).toHaveURL(/\/help$/);
   await expect(page.getByRole("heading", { name: "Help", exact: true })).toBeVisible();
-  // Next keeps the home page hidden behind this one, so its login card may still be in the DOM
-  await expect(page.getByRole("heading", { name: "Log in to continue" })).toBeHidden();
+});
+
+test("the help page needs no login: a signed-out visitor is not sent away", async ({ page }) => {
+  await setupFakeApi(page);
+  await page.goto("/help");
+  await expect(page.getByRole("heading", { name: "Help", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/help$/);
 });
 
 test("the Help link is in the menu and the page has its four parts", async ({ page }) => {
   await setupFakeApi(page);
-  await page.goto("/history");
+  await page.goto("/login"); // signed out, a page of user data would send here anyway
   await menu(page, "Help");
   for (const part of ["How it works", "Reading the result", "Questions", "Glossary"]) {
     await expect(page.getByRole("heading", { name: part, exact: true })).toBeVisible();

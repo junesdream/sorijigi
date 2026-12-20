@@ -10,7 +10,7 @@ from contextlib import ExitStack
 
 import numpy as np
 import pytest
-from conftest import CODE, EMAIL, SECRET, VALID, sign_in
+from conftest import EMAIL, SECRET, VALID, sign_in
 from fastapi.testclient import TestClient
 
 sf = pytest.importorskip("soundfile")
@@ -106,7 +106,7 @@ class Apps:
         self, worker: FakeWorker | None = None, user: str | None = EMAIL, **settings
     ) -> TestClient:
         """`user`: the address of the signed-in account (None: nobody is signed in)."""
-        values = {"access_code": CODE, "auth_secret": SECRET,
+        values = {"auth_secret": SECRET,
                   "data_dir": self.tmp_path / f"app{next(self.count)}",
                   "rate_limit_api": "1000/minute", "rate_limit_audio": "1000/hour",
                   "rate_limit_login": "1000/minute", "rate_limit_register": "1000/hour",

@@ -26,10 +26,12 @@ async function openRun(page: Page, status: string, report: { track: object } | n
   await page.goto("/runs/run1");
 }
 
-test("the sign-up tells a newcomer whom to ask for the invite code", async ({ page }) => {
+test("the sign-up says it needs only an email and a password", async ({ page }) => {
   await setupFakeApi(page);
   await page.goto("/signup");
-  await expect(page.getByText("Ask the developer if you do not have one.")).toBeVisible();
+  await expect(page.getByText("Create an account with your email and a password.", { exact: false }))
+    .toBeVisible();
+  await expect(page.getByLabel(/invite/i)).toHaveCount(0);
 });
 
 test("the review is explained and the banner leads to it", async ({ page }) => {

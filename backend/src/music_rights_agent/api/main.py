@@ -50,7 +50,7 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # Same graph + checkpointer setup as the CLI; opened once, closed on shutdown.
         # fail closed
-        check_access_config(settings.access_code, settings.auth_disabled, settings.auth_secret)
+        check_access_config(settings.auth_disabled, settings.auth_secret)
         async with build_graph(settings.checkpoint_db) as graph:
             app.state.graph = graph
             app.state.db = graph.checkpointer.conn  # shared SQLite connection
@@ -92,8 +92,8 @@ def create_app(
     async def rate_limited(request: Request, exc: RateLimitExceeded) -> JSONResponse:
         return JSONResponse({"detail": f"Rate limit exceeded: {exc.detail}"}, status_code=429)
 
-    # Order matters: the IP limit runs first, so refused requests count too (wrong passwords and
-    # invite codes). /health and /docs stay public, so do the routes that sign in or up. The 429
+    # Order matters: the IP limit runs first, so refused requests count too (wrong passwords,
+    # taken addresses). /health and /docs stay public, so do the routes that sign in or up. The 429
     # of the IP limit and the 403 of the origin check are documented on every route (json_errors:
     # the stream route does not have a JSON response class).
     documented = responses.json_errors(responses.RATE_LIMITED_API, responses.FORBIDDEN_ORIGIN)

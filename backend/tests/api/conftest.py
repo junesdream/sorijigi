@@ -28,7 +28,6 @@ from music_rights_agent.schemas.policy_watch import ChangeAssessment
 from music_rights_agent.schemas.report import Finding
 from music_rights_agent.schemas.usage import NodeUsage
 
-CODE = "test-access-code"  # the invite code; the startup check needs at least 12 characters
 SECRET = "test-session-secret-0123456789-abcdef"  # at least 32 characters
 EMAIL = "tester@example.com"
 OTHER_EMAIL = "other@example.com"
@@ -104,7 +103,6 @@ def make_client(tmp_path, calls):
     def build(headers: dict | None = None, user: str | None = EMAIL, **settings) -> TestClient:
         """`user`: the address of the account that is signed up and logged in (None: nobody)."""
         values = {
-            "access_code": CODE,
             "auth_secret": SECRET,
             "data_dir": tmp_path / f"app{next(count)}",
             "rate_limit_api": "1000/minute",  # out of the way; the tests of the limit lower it

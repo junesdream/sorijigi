@@ -13,13 +13,13 @@ def unset(monkeypatch, *names: str) -> None:
 
 
 def test_only_langsmith_entries_of_the_file_reach_the_environment(tmp_path, monkeypatch) -> None:
-    unset(monkeypatch, "LANGSMITH_API_KEY", "LANGSMITH_PROJECT", "ACCESS_CODE")
+    unset(monkeypatch, "LANGSMITH_API_KEY", "LANGSMITH_PROJECT", "AUTH_SECRET")
     env_file = tmp_path / ".env"
-    env_file.write_text("LANGSMITH_API_KEY=ls-test\nLANGSMITH_PROJECT=demo\nACCESS_CODE=x\n")
+    env_file.write_text("LANGSMITH_API_KEY=ls-test\nLANGSMITH_PROJECT=demo\nAUTH_SECRET=x\n")
     export_langsmith_env(env_file)
     assert os.environ["LANGSMITH_API_KEY"] == "ls-test"
     assert os.environ["LANGSMITH_PROJECT"] == "demo"
-    assert "ACCESS_CODE" not in os.environ  # the rest of the file stays with Settings
+    assert "AUTH_SECRET" not in os.environ  # the rest of the file stays with Settings
 
 
 def test_a_variable_that_is_already_set_wins_over_the_file(tmp_path, monkeypatch) -> None:

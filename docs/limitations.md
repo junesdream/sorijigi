@@ -79,7 +79,7 @@ the evidence.
 | Eval too small or fitted | Three runs per number, ranges reported, edge cases added; labels are not changed to match a run ([Step 71](decisions.md)); results files are kept in `backend/evals/results/` |
 | Model-specific tuning | Model and tool ablations documented; `AGENT_MODEL` is a setting; a regression run after changes to prompt, schemas or agent |
 | Long runs | Progress streamed per check; 120 s limit per check attempt; cost cap per run and per catalog; daily budget |
-| Open sign-up would spend the budget | Sign-up needs the invite code (12+ characters); per-user run limits and daily budget on top of the service budget; per-IP login and sign-up limits ([security.md](design/security.md#known-limits)) |
+| Open sign-up could spend the budget | Per-IP sign-up limit; per-user run limits and daily budget on top of the service budget, which caps all accounts together; per-IP login limit ([security.md](design/security.md#known-limits)) |
 
 ## What's next
 
@@ -115,14 +115,13 @@ Candidates named as open or deferred in the linked docs:
 | Limit | Source |
 |---|---|
 | A logout does not revoke the JWT (valid until it expires); no email, so no verification and no password reset; no lockout per account; argon2 hashing blocks the event loop for about 60 ms | [security.md](design/security.md#known-limits) |
-| The invite code is one shared secret, rotated for all; the session cookie is cross-site (Vercel to Railway) and browsers that block third-party cookies do not keep the login | [security.md](design/security.md#known-limits) |
+| The sign-up is open: more accounts multiply the per-user budget (the service budget still caps the day, but one abuser can use it up for everybody), and a taken address can be probed; the session cookie is cross-site (Vercel to Railway) and browsers that block third-party cookies do not keep the login | [security.md](design/security.md#known-limits) |
 | Per-IP limits can be bypassed with many IPs and are shared behind one NAT; counters are in memory and reset on restart | [security.md](design/security.md#known-limits) |
 | The daily budget is approximate (runs count when their stream ends; concurrent starts can overshoot) | [security.md](design/security.md#known-limits) |
 | The unmasked track data (including `notes`) stays in checkpoints, the report and the human-review payload | [security.md](design/security.md#known-limits) |
 | PII masking covers only email, credit card and IP; phone numbers, names and addresses reach the model; output is not scanned | [security.md](design/security.md#known-limits) |
 | LangSmith traces (on in the live service) hold the unmasked track input for 14 days | [security.md](design/security.md#langsmith-traces) |
 | Runs and checkpoints are deleted after 90 days only when the service starts (no schedule); CLI checkpoint threads are not covered | [security.md](design/security.md#retention) |
-| The 12-character minimum for `ACCESS_CODE` (now the invite code) checks length, not randomness | [Step 50](decisions.md) |
 | Prompt-injection eval is small and not adaptive; index poisoning was not tested | [injection_eval.md](evaluation/injection_eval.md) |
 
 ### Deployment and operations

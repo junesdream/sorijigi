@@ -66,7 +66,7 @@ stopped or fails becomes an `unclear` finding with an error, never a crash.
 
 ## API
 
-All `/runs`, `/catalogs` and `/policy-checks` routes need a signed-in user (session cookie from `POST /auth/login`; sign-up needs the invite code) and only show the user's own runs and catalogs; `/health`, `/docs` and the `/auth` routes are public ([security.md](security.md)).
+All `/runs`, `/catalogs` and `/policy-checks` routes need a signed-in user (session cookie from `POST /auth/login`; sign-up is open: email and password) and only show the user's own runs and catalogs; `/health`, `/docs` and the `/auth` routes are public ([security.md](security.md)).
 
 | Endpoint | Purpose |
 |---|---|

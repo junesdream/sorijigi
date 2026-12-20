@@ -23,8 +23,10 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     cors_origins: str = "http://localhost:3000"  # comma-separated list of allowed origins
-    access_code: str = ""  # the invite code of POST /auth/register; at least 12 characters
-    auth_disabled: bool = False  # AUTH_DISABLED=true: no login, everyone is the demo owner
+    # AUTH_DISABLED=true: no login, everyone is the demo owner (local development only; ignored
+    # when AUTH_SECRET is set). Sign-up is open (email + password, no invite code): the cost is
+    # held by the per-IP sign-up limit and the per-user and service daily budgets.
+    auth_disabled: bool = False
     # Signs the session JWT (HS256); at least 32 characters, required unless AUTH_DISABLED.
     auth_secret: str = ""
     auth_session_hours: int = 168  # how long a login (the JWT in the cookie) is valid
@@ -167,9 +169,9 @@ class Settings(BaseSettings):
 
     @property
     def auth_off(self) -> bool:
-        """No login at all: AUTH_DISABLED with an empty ACCESS_CODE (a code that is set always
-        wins, so a flag that was left behind cannot switch the protection off)."""
-        return self.auth_disabled and not self.access_code
+        """No login at all: AUTH_DISABLED with an empty AUTH_SECRET (a secret that is set always
+        wins, so a flag that was left behind cannot switch the login off)."""
+        return self.auth_disabled and not self.auth_secret
 
     @property
     def cors_origin_list(self) -> list[str]:
@@ -205,7 +207,7 @@ def export_langsmith_env(env_file: str | Path = ENV_FILE) -> None:
 
     Settings reads the file into itself only, but LangChain and LangSmith read os.environ for the
     tracing switch, key and project. A variable that is already set wins (like load_dotenv with
-    override=False). Only this prefix is exported: the rest of the file (ACCESS_CODE, DATA_DIR,
+    override=False). Only this prefix is exported: the rest of the file (AUTH_SECRET, DATA_DIR,
     ...) would otherwise override the defaults of every `Settings(_env_file=None)` in the tests.
     """
     for key, value in dotenv_values(env_file).items():

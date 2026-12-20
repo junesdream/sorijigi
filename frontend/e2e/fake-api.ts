@@ -8,8 +8,9 @@ import type { RecordedReview, ReviewCatalog } from "./review-catalog";
 // test can say "one run was created", "the file was read once".
 //
 // It also keeps a session like the real API: signed out until POST /auth/login (any email, any
-// password except WRONG_PASSWORD) or POST /auth/register (INVALID_INVITE and TAKEN_EMAIL fail
-// like the real ones), and every route of user data answers 401 while signed out.
+// password except WRONG_PASSWORD) or POST /auth/register (open, like the real one: TAKEN_EMAIL
+// fails, and a request that still carries an invite code is a test failure), and every route of
+// user data answers 401 while signed out.
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 // The session is a cookie, so the browser only sends it (and lets the page read the answer) when
@@ -25,8 +26,6 @@ export const CORS = {
 export const TEST_EMAIL = "me@example.com";
 export const TEST_PASSWORD = "correct-horse-battery";
 export const WRONG_PASSWORD = "wrong-password";
-export const TEST_INVITE = "invite-code-123456";
-export const INVALID_INVITE = "wrong-invite";
 export const TAKEN_EMAIL = "taken@example.com";
 
 // Fulfil a request with JSON and the headers a credentialed cross-origin call needs.
@@ -124,7 +123,7 @@ export async function setupFakeApi(
     }
     if (pathname === "/auth/register" && method === "POST") {
       const body = request.postDataJSON();
-      if (body.invite_code === INVALID_INVITE) return json(route, { detail: "INVALID_INVITE_CODE" }, 403);
+      if ("invite_code" in body) return json(route, { detail: "the sign-up has no invite code" }, 422);
       if (body.email === TAKEN_EMAIL) return json(route, { detail: "REGISTER_USER_ALREADY_EXISTS" }, 400);
       return json(route, { id: "user-2", email: body.email, is_demo: false }, 201);
     }

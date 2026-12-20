@@ -292,8 +292,9 @@ export interface paths {
         put?: never;
         /**
          * Register
-         * @description Create an account. `invite_code` is the service's ACCESS_CODE; the account can log in
-         *     right away (POST /auth/login).
+         * @description Create an account with an email and a password; it can log in right away
+         *     (POST /auth/login). Open to anyone: the per-IP limit (RATE_LIMIT_REGISTER) slows down
+         *     mass sign-ups and the daily budgets cap what the accounts can spend.
          */
         post: operations["register_auth_register_post"];
         delete?: never;
@@ -1245,7 +1246,7 @@ export interface components {
         };
         /**
          * RegisterRequest
-         * @description Sign-up: the address, a password and the invite code (the service's ACCESS_CODE).
+         * @description Sign-up: the address and a password (open: no invite code, see docs/design/security.md).
          */
         RegisterRequest: {
             /**
@@ -1255,8 +1256,6 @@ export interface components {
             email: string;
             /** Password */
             password: string;
-            /** Invite Code */
-            invite_code: string;
         };
         /**
          * ReleasedHint
@@ -3050,7 +3049,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDetail"];
                 };
             };
-            /** @description Wrong invite code (`INVALID_INVITE_CODE`). */
+            /** @description There is no login (AUTH_DISABLED), so no sign-up (`SIGNUP_DISABLED`). */
             403: {
                 headers: {
                     [name: string]: unknown;

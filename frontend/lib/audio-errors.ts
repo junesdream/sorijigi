@@ -66,7 +66,6 @@ export function useAudioProblemText(): (problem: AudioProblem) => string {
         return problem.seconds > 0 ? t("busyIn", { seconds: problem.seconds }) : t("busy");
       case "signedOut":
       case "badCredentials":
-      case "wrongInviteCode":
       case "emailTaken":
       case "invalidInput":
       case "rateLimited":

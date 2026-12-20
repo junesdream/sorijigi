@@ -12,7 +12,8 @@
     "help": "도움말"
   },
   "language": {
-    "label": "언어"
+    "label": "언어",
+    "menu": "언어: {language}"
   },
   "footer": {
     "notLegalAdvice": "법률 자문이 아닙니다",

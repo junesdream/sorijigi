@@ -31,7 +31,7 @@ class AuthKit:
     backend: AuthenticationBackend[User, uuid.UUID]
     secret: str
     # The dependency of every route that touches user data: the user of the session cookie (401
-    # without one). With AUTH_DISABLED=true and no ACCESS_CODE nobody signs in and every request
+    # without one). With AUTH_DISABLED=true and no AUTH_SECRET nobody signs in and every request
     # is the demo owner's. One function per app, so FastAPI resolves it once per request.
     current_owner: Callable[..., Awaitable[User]]
 
