@@ -27,6 +27,7 @@ from music_rights_agent.api.security import (
     make_origin_check,
 )
 from music_rights_agent.audio.worker import AudioWorker
+from music_rights_agent.audio.worker_factory import remote_worker
 from music_rights_agent.auth.backend import build_auth
 from music_rights_agent.auth.manager import PASSWORD_HELPER
 from music_rights_agent.config import Settings, get_settings
@@ -42,8 +43,10 @@ def create_app(
     settings: Settings | None = None, audio_worker: AudioWorker | None = None
 ) -> FastAPI:
     """Build the app. Tests pass their own Settings (e.g. a temp data_dir) and, for the audio
-    job API, a worker (the default is the local one, made on the first upload)."""
+    job API, a worker (the default is the one of AUDIO_WORKER: the local one, made on the first
+    upload, or the Modal one)."""
     settings = settings or get_settings()
+    audio_worker = audio_worker or remote_worker(settings)
     kit = build_auth(settings)
 
     @asynccontextmanager

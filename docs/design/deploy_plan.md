@@ -15,10 +15,10 @@ Everything marked **[M]** was measured in this repository, **[R]** read from a v
 16-17 December 2026, **[E]** is an estimate or assumption that has to be replaced by a number
 from the first deployment. Prices change: read the vendor pages again before committing money.
 
-**Where the code is.** The proxy is on the branch of this document (`feat/deploy`). The audio
-worker needs `AudioWorker`, the job API and the stages, which exist only on **`feat/audio-check`**
-(not merged into `feat/deploy`), so `ModalWorker` is on a branch made from it
-(`worktree-modal-worker`). Merge `feat/audio-check` into the deploy branch first (step 1).
+**Where the code is.** Everything is on `feat/integrate`: the proxy (from `feat/deploy`), the job
+API and the stages (from `feat/audio-check`), and the Modal worker (`audio/modal_worker.py`,
+`audio/remote_server.py`, `audio/worker_factory.py`, `modal_audio/server.py`). Step 1, the
+merge, is done.
 
 ## 1. Architecture
 
@@ -207,10 +207,8 @@ Modal also sets `DATA_DIR=/data` and `HF_HOME=/data/hf` (in the image definition
 
 Do them in this order; **1-4 cost nothing and change nothing live**.
 
-1. **Merge `feat/audio-check` into the deploy branch**, then `worktree-modal-worker` (or cherry-pick
-   its commit). Conflicts to expect: `config.py` (audio settings), `AGENTS.md`, `uv.lock`,
-   `.env.example`, the generated `lib/api-types.ts`. The audio branch has uncommitted work at the
-   time of writing.
+1. **Merge** `feat/audio-check`, `feat/deploy` and the Modal worker: done on `feat/integrate`
+   (20 December 2026; the worker's stage list now also accepts D).
 2. **The backend image needs `soundfile`, not the audio extra.** `validate_upload` (called by the
    job route before the worker) imports `soundfile`; without it the route answers 503
    `audio_unavailable`. Today only the `audio` extra provides it, and that pulls torch. Add a

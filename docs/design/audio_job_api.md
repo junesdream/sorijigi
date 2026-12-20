@@ -1,7 +1,8 @@
 # Audio check: job API and worker interface (step 5, local)
 
-Status: built and run locally (16 December 2026). The Modal half of step 5 is not built; this
-page is the contract it has to meet. Plan: [audio_check_plan.md](audio_check_plan.md), sections 3.4
+Status: built and run locally (16 December 2026). The Modal half of step 5 (`ModalWorker`, the
+Server app) is built and tested against a fake Server, not yet deployed to Modal
+([deploy_plan.md](deploy_plan.md)); this page is the contract both workers meet. Plan: [audio_check_plan.md](audio_check_plan.md), sections 3.4
 and 3.5. The measured numbers behind the bands are in
 [audio_landmark_spike.md](../evaluation/audio_landmark_spike.md) (B),
 [audio_acoustid.md](../evaluation/audio_acoustid.md) (A) and
@@ -140,7 +141,14 @@ storage, the bands, the API and the card do not change. It must:
   license, url) with every hint, so the backend needs no reference data;
 - answer within the timeout and never raise out of `check`.
 
-There is no `AUDIO_WORKER` setting yet (nothing to choose between); it comes with the Modal worker.
+`AUDIO_WORKER=local|modal` chooses (`audio/worker_factory.py`; `local` is the default). `ModalWorker`
+(`audio/modal_worker.py`) posts the upload to a Modal **Server** (`modal_audio/server.py`, whose app
+is `audio/remote_server.py`) and reads one `StageResult` per line (NDJSON) back. It retries a Server
+that is still starting (503/429, until `MODAL_COLD_START_S`), never retries a stream that has begun,
+and turns every failure into `failed` stages with a fixed sentence (no exception text, no header).
+A stage the Server does not answer is `unavailable`. `MODAL_AUDIO_STAGES` must list what the Server
+is deployed to run: the backend needs the list before the job starts. Cost, setup and what was not
+verified: [deploy_plan.md](deploy_plan.md).
 
 ## Where things live
 
@@ -179,6 +187,6 @@ nothing in B, as it should.
 
 ## Not done
 
-Modal worker (step 5, second half); a per-day budget instead of the per-IP limit;
+A deploy of the Modal worker (built, tested only against a fake Server); a per-day budget instead of the per-IP limit;
 a seek from a hint into the player (the player only has the file in light mode); the track form
 does not take the audio in check mode (the run page does); SSE.

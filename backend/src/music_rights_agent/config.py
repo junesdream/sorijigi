@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 
 from dotenv import dotenv_values
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from music_rights_agent.rag.constants import RERANK_MODEL_ID, RERANKERS
@@ -89,6 +89,17 @@ class Settings(BaseSettings):
     # the melody line (Basic Pitch) to its scores; it found no cover and added false alarms.
     audio_cover: bool = False
     audio_cover_melody: bool = False
+    # Where AUDIO_MODE=check runs its stages. local: in this process. modal: on a Modal Server
+    # (audio/modal_worker.py, docs/design/deploy_plan.md): the audio is sent there over https and
+    # not stored. MODAL_AUDIO_URL is `modal.Server.get_url()` of the deployed Server,
+    # MODAL_AUDIO_TOKEN a Modal proxy auth token (`wk-...ws-...`), MODAL_AUDIO_STAGES the stages
+    # the Server is deployed to run (the same list as its own settings), MODAL_COLD_START_S how
+    # long a request waits for a container that is still starting (Servers do not queue).
+    audio_worker: Literal["local", "modal"] = "local"
+    modal_audio_url: str = ""
+    modal_audio_token: SecretStr = SecretStr("")
+    modal_audio_stages: str = "B,G"
+    modal_cold_start_s: float = Field(120, gt=0)
     data_dir: Path = Path("./data")
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"

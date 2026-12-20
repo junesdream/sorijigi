@@ -166,6 +166,7 @@ Candidates named as open or deferred in the linked docs:
 | Baseline faults are simulated at fixed points; cost is a lower bound; evals must not run in parallel | [baseline_eval.md](evaluation/baseline_eval.md#limits) |
 | Audio scores: small correlated set, "same recording, altered" only, style is not identity | [audio_eval.md](evaluation/audio_eval.md#limits) |
 | Cover search (stage D, off): tested only on computer-made covers, missed its false-alarm bar on held-out (5.5 % against 1 %), its limit grows with the number of references; the melody (E) found none | [audio_cover.md](evaluation/audio_cover.md#6-limits) |
+| Landmark search (stage B): a 30 s excerpt of a track that is not in the index can score above the 30 s band limit (10) and show as a false "medium" hint. On the rebuilt index of 20 December 2026 the strongest such score was 14 (12 on the build before); the index drops about 1.2 % of hashes at random when a bucket is full, so this score moves between builds. The 30 s limit in `LANDMARK_LIMITS` was not re-measured; 10 s and whole-track queries stayed in the low band | `scripts/landmark_index.py measure`, [audio_landmark_index.md](evaluation/audio_landmark_index.md) |
 
 ### Code review (2026-12-01)
 
