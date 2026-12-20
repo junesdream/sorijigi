@@ -68,21 +68,41 @@ def find_similar(
     import io
 
     from music_rights_agent.audio import embed
+    from music_rights_agent.audio.validation import validate_upload
+    from music_rights_agent.config import get_settings
+
+    settings = settings or get_settings()
+    validate_upload(data, settings)
+    wave, rate = embed.decode_mono(io.BytesIO(data))
+    return find_similar_wave(
+        wave, rate, k, embedder=embedder, refs=refs, client=client, settings=settings
+    )
+
+
+def find_similar_wave(
+    wave: np.ndarray,
+    rate: int,
+    k: int = 3,
+    *,
+    embedder: Callable[[np.ndarray, int], np.ndarray] | None = None,
+    refs: "AudioRefs | None" = None,
+    client: "chromadb.ClientAPI | None" = None,
+    settings: "Settings | None" = None,
+) -> "AudioSimilarity":
+    """`find_similar` for a waveform that is already decoded (a stem, for instance)."""
+    from music_rights_agent.audio import embed
     from music_rights_agent.audio.bands import band_of
     from music_rights_agent.audio.constants import MODEL_ID
     from music_rights_agent.audio.refs import build_collection, find_matches, load_refs, searchable
-    from music_rights_agent.audio.validation import validate_upload
     from music_rights_agent.config import get_settings
     from music_rights_agent.rag.store import get_client
     from music_rights_agent.schemas.audio import AudioSimilarity, SimilarityHit
 
     settings = settings or get_settings()
-    validate_upload(data, settings)
     refs = refs or load_refs(settings.audio_refs_dir)
     client = client or get_client()
     build_collection(refs, client)  # no-op when the collection is up to date
 
-    wave, rate = embed.decode_mono(io.BytesIO(data))
     vector = (embedder or embed.embed_waveform)(wave, rate)
     matches = find_matches(client, vector, refs.mean, k)
     hits = sorted(

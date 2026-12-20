@@ -1,0 +1,3522 @@
+{
+ "partition": "heldout",
+ "variant": "alpha-120s",
+ "report": {
+  "threshold": 0.78,
+  "groups": {
+   "f_ai:orig": {
+    "n": 97,
+    "flagged": 26,
+    "rate": 0.268,
+    "cp95": [
+     0.1832,
+     0.3676
+    ],
+    "cp_upper_one_sided": 0.3519
+   },
+   "f_ai_codec:mp3_128": {
+    "n": 97,
+    "flagged": 12,
+    "rate": 0.1237,
+    "cp95": [
+     0.0656,
+     0.2061
+    ],
+    "cp_upper_one_sided": 0.1927
+   },
+   "f_ai_codec:pack_like": {
+    "n": 97,
+    "flagged": 2,
+    "rate": 0.0206,
+    "cp95": [
+     0.0025,
+     0.0725
+    ],
+    "cp_upper_one_sided": 0.0635
+   },
+   "f_human:orig": {
+    "n": 688,
+    "flagged": 2,
+    "rate": 0.0029,
+    "cp95": [
+     0.0004,
+     0.0105
+    ],
+    "cp_upper_one_sided": 0.0091,
+    "artist_bootstrap95": [
+     0.0,
+     0.0071
+    ],
+    "artists": 105
+   },
+   "f_human_codec:mp3_128": {
+    "n": 150,
+    "flagged": 0,
+    "rate": 0.0,
+    "cp95": [
+     0.0,
+     0.0243
+    ],
+    "cp_upper_one_sided": 0.0198,
+    "artist_bootstrap95": [
+     0.0,
+     0.0
+    ],
+    "artists": 75
+   }
+  },
+  "false_positives": {
+   "f_human:orig": {
+    "Classical": {
+     "n": 32,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.1089
+     ],
+     "cp_upper_one_sided": 0.0894,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 7
+    },
+    "Electronic": {
+     "n": 68,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.0528
+     ],
+     "cp_upper_one_sided": 0.0431,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 10
+    },
+    "Experimental": {
+     "n": 116,
+     "flagged": 1,
+     "rate": 0.0086,
+     "cp95": [
+      0.0002,
+      0.0471
+     ],
+     "cp_upper_one_sided": 0.0402,
+     "artist_bootstrap95": [
+      0.0,
+      0.0178
+     ],
+     "artists": 16
+    },
+    "Folk": {
+     "n": 76,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.0474
+     ],
+     "cp_upper_one_sided": 0.0387,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 11
+    },
+    "Hip-Hop": {
+     "n": 117,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.031
+     ],
+     "cp_upper_one_sided": 0.0253,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 15
+    },
+    "Instrumental": {
+     "n": 80,
+     "flagged": 1,
+     "rate": 0.0125,
+     "cp95": [
+      0.0003,
+      0.0677
+     ],
+     "cp_upper_one_sided": 0.0579,
+     "artist_bootstrap95": [
+      0.0,
+      0.0392
+     ],
+     "artists": 12
+    },
+    "International": {
+     "n": 23,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.1482
+     ],
+     "cp_upper_one_sided": 0.1221,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 5
+    },
+    "Jazz": {
+     "n": 1,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.975
+     ],
+     "cp_upper_one_sided": 0.95
+    },
+    "Old-Time / Historic": {
+     "n": 1,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.975
+     ],
+     "cp_upper_one_sided": 0.95
+    },
+    "Pop": {
+     "n": 27,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.1277
+     ],
+     "cp_upper_one_sided": 0.105,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 5
+    },
+    "Rock": {
+     "n": 134,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.0272
+     ],
+     "cp_upper_one_sided": 0.0221,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 25
+    },
+    "Soul-RnB": {
+     "n": 1,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.975
+     ],
+     "cp_upper_one_sided": 0.95
+    },
+    "fma": {
+     "n": 12,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.2646
+     ],
+     "cp_upper_one_sided": 0.2209,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 7
+    }
+   },
+   "f_human_codec:mp3_128": {
+    "Classical": {
+     "n": 7,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.4096
+     ],
+     "cp_upper_one_sided": 0.3482,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 5
+    },
+    "Electronic": {
+     "n": 13,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.2471
+     ],
+     "cp_upper_one_sided": 0.2058,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 6
+    },
+    "Experimental": {
+     "n": 33,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.1058
+     ],
+     "cp_upper_one_sided": 0.0868,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 13
+    },
+    "Folk": {
+     "n": 13,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.2471
+     ],
+     "cp_upper_one_sided": 0.2058,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 7
+    },
+    "Hip-Hop": {
+     "n": 26,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.1323
+     ],
+     "cp_upper_one_sided": 0.1088,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 11
+    },
+    "Instrumental": {
+     "n": 17,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.1951
+     ],
+     "cp_upper_one_sided": 0.1616,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 11
+    },
+    "International": {
+     "n": 4,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.6024
+     ],
+     "cp_upper_one_sided": 0.5271,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 3
+    },
+    "Old-Time / Historic": {
+     "n": 1,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.975
+     ],
+     "cp_upper_one_sided": 0.95
+    },
+    "Pop": {
+     "n": 10,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.3085
+     ],
+     "cp_upper_one_sided": 0.2589,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 4
+    },
+    "Rock": {
+     "n": 24,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.1425
+     ],
+     "cp_upper_one_sided": 0.1173,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 16
+    },
+    "fma": {
+     "n": 2,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.8419
+     ],
+     "cp_upper_one_sided": 0.7764,
+     "artist_bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "artists": 2
+    }
+   }
+  },
+  "detection": {
+   "f_ai:orig": {
+    "Suno v3.5": {
+     "n": 7,
+     "flagged": 7,
+     "rate": 1.0,
+     "cp95": [
+      0.5904,
+      1.0
+     ],
+     "cp_upper_one_sided": 1.0
+    },
+    "Suno v4": {
+     "n": 9,
+     "flagged": 8,
+     "rate": 0.8889,
+     "cp95": [
+      0.5175,
+      0.9972
+     ],
+     "cp_upper_one_sided": 0.9943
+    },
+    "Suno v4.5-all": {
+     "n": 7,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.4096
+     ],
+     "cp_upper_one_sided": 0.3482
+    },
+    "Suno v5": {
+     "n": 36,
+     "flagged": 3,
+     "rate": 0.0833,
+     "cp95": [
+      0.0175,
+      0.2247
+     ],
+     "cp_upper_one_sided": 0.2015
+    },
+    "Suno v5.5": {
+     "n": 38,
+     "flagged": 8,
+     "rate": 0.2105,
+     "cp95": [
+      0.0955,
+      0.3732
+     ],
+     "cp_upper_one_sided": 0.3479
+    }
+   },
+   "f_ai_codec:mp3_128": {
+    "Suno v3.5": {
+     "n": 7,
+     "flagged": 7,
+     "rate": 1.0,
+     "cp95": [
+      0.5904,
+      1.0
+     ],
+     "cp_upper_one_sided": 1.0
+    },
+    "Suno v4": {
+     "n": 9,
+     "flagged": 2,
+     "rate": 0.2222,
+     "cp95": [
+      0.0281,
+      0.6001
+     ],
+     "cp_upper_one_sided": 0.5496
+    },
+    "Suno v4.5-all": {
+     "n": 7,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.4096
+     ],
+     "cp_upper_one_sided": 0.3482
+    },
+    "Suno v5": {
+     "n": 36,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.0974
+     ],
+     "cp_upper_one_sided": 0.0798
+    },
+    "Suno v5.5": {
+     "n": 38,
+     "flagged": 3,
+     "rate": 0.0789,
+     "cp95": [
+      0.0166,
+      0.2138
+     ],
+     "cp_upper_one_sided": 0.1916
+    }
+   },
+   "f_ai_codec:pack_like": {
+    "Suno v3.5": {
+     "n": 7,
+     "flagged": 2,
+     "rate": 0.2857,
+     "cp95": [
+      0.0367,
+      0.7096
+     ],
+     "cp_upper_one_sided": 0.6587
+    },
+    "Suno v4": {
+     "n": 9,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.3363
+     ],
+     "cp_upper_one_sided": 0.2831
+    },
+    "Suno v4.5-all": {
+     "n": 7,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.4096
+     ],
+     "cp_upper_one_sided": 0.3482
+    },
+    "Suno v5": {
+     "n": 36,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.0974
+     ],
+     "cp_upper_one_sided": 0.0798
+    },
+    "Suno v5.5": {
+     "n": 38,
+     "flagged": 0,
+     "rate": 0.0,
+     "cp95": [
+      0.0,
+      0.0925
+     ],
+     "cp_upper_one_sided": 0.0758
+    }
+   }
+  },
+  "auc": {
+   "f_ai:orig": {
+    "auc": 0.7295,
+    "ci95": [
+     0.6639,
+     0.7971
+    ],
+    "ai": 97,
+    "human": 688
+   },
+   "f_ai_codec:mp3_128": {
+    "auc": 0.4183,
+    "ci95": [
+     0.3362,
+     0.494
+    ],
+    "ai": 97,
+    "human": 688
+   },
+   "f_ai_codec:pack_like": {
+    "auc": 0.5602,
+    "ci95": [
+     0.497,
+     0.6226
+    ],
+    "ai": 97,
+    "human": 688
+   }
+  },
+  "partly_ai_synthetic": {},
+  "bars": {
+   "fpr_le_0.5pct_and_upper_lt_2pct": true,
+   "tpr_ge_90pct_pack_like": {
+    "Suno v5.5": false,
+    "Suno v5": false
+   }
+  }
+ },
+ "rows": [
+  {
+   "case": "f_ai:suno-e530017e:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-e530017e",
+   "artist": "suno:creator",
+   "score": 0.222525
+  },
+  {
+   "case": "f_ai_codec:suno-e530017e:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-e530017e",
+   "artist": "suno:creator",
+   "score": 0.048351
+  },
+  {
+   "case": "f_ai_codec:suno-e530017e:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-e530017e",
+   "artist": "suno:creator",
+   "score": 0.04585
+  },
+  {
+   "case": "f_ai:suno-17973d17:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-17973d17",
+   "artist": "suno:creator",
+   "score": 0.535243
+  },
+  {
+   "case": "f_ai_codec:suno-17973d17:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-17973d17",
+   "artist": "suno:creator",
+   "score": 0.246446
+  },
+  {
+   "case": "f_ai_codec:suno-17973d17:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-17973d17",
+   "artist": "suno:creator",
+   "score": 0.286252
+  },
+  {
+   "case": "f_ai:suno-d0737302:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d0737302",
+   "artist": "suno:creator",
+   "score": 0.153629
+  },
+  {
+   "case": "f_ai_codec:suno-d0737302:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d0737302",
+   "artist": "suno:creator",
+   "score": 0.041638
+  },
+  {
+   "case": "f_ai_codec:suno-d0737302:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d0737302",
+   "artist": "suno:creator",
+   "score": 0.058528
+  },
+  {
+   "case": "f_ai:suno-c759e9ee:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-c759e9ee",
+   "artist": "suno:creator",
+   "score": 0.192831
+  },
+  {
+   "case": "f_ai_codec:suno-c759e9ee:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-c759e9ee",
+   "artist": "suno:creator",
+   "score": 0.094948
+  },
+  {
+   "case": "f_ai_codec:suno-c759e9ee:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-c759e9ee",
+   "artist": "suno:creator",
+   "score": 0.048314
+  },
+  {
+   "case": "f_ai:suno-fcaad693:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fcaad693",
+   "artist": "suno:creator",
+   "score": 0.260206
+  },
+  {
+   "case": "f_ai_codec:suno-fcaad693:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fcaad693",
+   "artist": "suno:creator",
+   "score": 0.05693
+  },
+  {
+   "case": "f_ai_codec:suno-fcaad693:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fcaad693",
+   "artist": "suno:creator",
+   "score": 0.055885
+  },
+  {
+   "case": "f_ai:suno-fef89351:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fef89351",
+   "artist": "suno:creator",
+   "score": 0.292216
+  },
+  {
+   "case": "f_ai_codec:suno-fef89351:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fef89351",
+   "artist": "suno:creator",
+   "score": 0.087451
+  },
+  {
+   "case": "f_ai_codec:suno-fef89351:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fef89351",
+   "artist": "suno:creator",
+   "score": 0.143947
+  },
+  {
+   "case": "f_ai:suno-97c91e76:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-97c91e76",
+   "artist": "suno:creator",
+   "score": 0.358779
+  },
+  {
+   "case": "f_ai_codec:suno-97c91e76:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-97c91e76",
+   "artist": "suno:creator",
+   "score": 0.159229
+  },
+  {
+   "case": "f_ai_codec:suno-97c91e76:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-97c91e76",
+   "artist": "suno:creator",
+   "score": 0.093003
+  },
+  {
+   "case": "f_ai:suno-a9e7f4e9:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a9e7f4e9",
+   "artist": "suno:creator",
+   "score": 0.97688
+  },
+  {
+   "case": "f_ai_codec:suno-a9e7f4e9:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a9e7f4e9",
+   "artist": "suno:creator",
+   "score": 0.296733
+  },
+  {
+   "case": "f_ai_codec:suno-a9e7f4e9:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a9e7f4e9",
+   "artist": "suno:creator",
+   "score": 0.692015
+  },
+  {
+   "case": "f_ai:suno-7d2fa21e:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7d2fa21e",
+   "artist": "suno:creator",
+   "score": 0.97128
+  },
+  {
+   "case": "f_ai_codec:suno-7d2fa21e:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7d2fa21e",
+   "artist": "suno:creator",
+   "score": 0.131787
+  },
+  {
+   "case": "f_ai_codec:suno-7d2fa21e:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7d2fa21e",
+   "artist": "suno:creator",
+   "score": 0.563191
+  },
+  {
+   "case": "f_ai:suno-7fc58e78:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7fc58e78",
+   "artist": "suno:creator",
+   "score": 0.251531
+  },
+  {
+   "case": "f_ai_codec:suno-7fc58e78:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7fc58e78",
+   "artist": "suno:creator",
+   "score": 0.072448
+  },
+  {
+   "case": "f_ai_codec:suno-7fc58e78:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7fc58e78",
+   "artist": "suno:creator",
+   "score": 0.062045
+  },
+  {
+   "case": "f_ai:suno-fbcfc643:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fbcfc643",
+   "artist": "suno:creator",
+   "score": 0.189005
+  },
+  {
+   "case": "f_ai_codec:suno-fbcfc643:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fbcfc643",
+   "artist": "suno:creator",
+   "score": 0.098906
+  },
+  {
+   "case": "f_ai_codec:suno-fbcfc643:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fbcfc643",
+   "artist": "suno:creator",
+   "score": 0.069486
+  },
+  {
+   "case": "f_ai:suno-fd9106ac:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fd9106ac",
+   "artist": "suno:creator",
+   "score": 0.201432
+  },
+  {
+   "case": "f_ai_codec:suno-fd9106ac:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fd9106ac",
+   "artist": "suno:creator",
+   "score": 0.096315
+  },
+  {
+   "case": "f_ai_codec:suno-fd9106ac:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-fd9106ac",
+   "artist": "suno:creator",
+   "score": 0.052872
+  },
+  {
+   "case": "f_ai:suno-a811896c:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a811896c",
+   "artist": "suno:creator",
+   "score": 0.335874
+  },
+  {
+   "case": "f_ai_codec:suno-a811896c:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a811896c",
+   "artist": "suno:creator",
+   "score": 0.061035
+  },
+  {
+   "case": "f_ai_codec:suno-a811896c:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a811896c",
+   "artist": "suno:creator",
+   "score": 0.07737
+  },
+  {
+   "case": "f_ai:suno-16470f1a:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-16470f1a",
+   "artist": "suno:creator",
+   "score": 0.041579
+  },
+  {
+   "case": "f_ai_codec:suno-16470f1a:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-16470f1a",
+   "artist": "suno:creator",
+   "score": 0.031163
+  },
+  {
+   "case": "f_ai_codec:suno-16470f1a:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-16470f1a",
+   "artist": "suno:creator",
+   "score": 0.067509
+  },
+  {
+   "case": "f_ai:suno-db9ee30c:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-db9ee30c",
+   "artist": "suno:creator",
+   "score": 0.947137
+  },
+  {
+   "case": "f_ai_codec:suno-db9ee30c:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-db9ee30c",
+   "artist": "suno:creator",
+   "score": 0.38692
+  },
+  {
+   "case": "f_ai_codec:suno-db9ee30c:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-db9ee30c",
+   "artist": "suno:creator",
+   "score": 0.101528
+  },
+  {
+   "case": "f_ai:suno-32681354:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-32681354",
+   "artist": "suno:creator",
+   "score": 0.218939
+  },
+  {
+   "case": "f_ai_codec:suno-32681354:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-32681354",
+   "artist": "suno:creator",
+   "score": 0.047909
+  },
+  {
+   "case": "f_ai_codec:suno-32681354:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-32681354",
+   "artist": "suno:creator",
+   "score": 0.086893
+  },
+  {
+   "case": "f_ai:suno-689af8b6:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-689af8b6",
+   "artist": "suno:creator",
+   "score": 0.102224
+  },
+  {
+   "case": "f_ai_codec:suno-689af8b6:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-689af8b6",
+   "artist": "suno:creator",
+   "score": 0.087123
+  },
+  {
+   "case": "f_ai_codec:suno-689af8b6:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-689af8b6",
+   "artist": "suno:creator",
+   "score": 0.066527
+  },
+  {
+   "case": "f_ai:suno-23a864b3:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-23a864b3",
+   "artist": "suno:creator",
+   "score": 0.976814
+  },
+  {
+   "case": "f_ai_codec:suno-23a864b3:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-23a864b3",
+   "artist": "suno:creator",
+   "score": 0.949122
+  },
+  {
+   "case": "f_ai_codec:suno-23a864b3:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-23a864b3",
+   "artist": "suno:creator",
+   "score": 0.295751
+  },
+  {
+   "case": "f_ai:suno-08f05407:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-08f05407",
+   "artist": "suno:creator",
+   "score": 0.978373
+  },
+  {
+   "case": "f_ai_codec:suno-08f05407:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-08f05407",
+   "artist": "suno:creator",
+   "score": 0.955745
+  },
+  {
+   "case": "f_ai_codec:suno-08f05407:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-08f05407",
+   "artist": "suno:creator",
+   "score": 0.193856
+  },
+  {
+   "case": "f_ai:suno-17799387:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-17799387",
+   "artist": "suno:creator",
+   "score": 0.073486
+  },
+  {
+   "case": "f_ai_codec:suno-17799387:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-17799387",
+   "artist": "suno:creator",
+   "score": 0.041994
+  },
+  {
+   "case": "f_ai_codec:suno-17799387:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-17799387",
+   "artist": "suno:creator",
+   "score": 0.058493
+  },
+  {
+   "case": "f_ai:suno-4748b9f6:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-4748b9f6",
+   "artist": "suno:creator",
+   "score": 0.164364
+  },
+  {
+   "case": "f_ai_codec:suno-4748b9f6:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-4748b9f6",
+   "artist": "suno:creator",
+   "score": 0.039149
+  },
+  {
+   "case": "f_ai_codec:suno-4748b9f6:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-4748b9f6",
+   "artist": "suno:creator",
+   "score": 0.12152
+  },
+  {
+   "case": "f_ai:suno-e55bc0bb:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-e55bc0bb",
+   "artist": "suno:creator",
+   "score": 0.17632
+  },
+  {
+   "case": "f_ai_codec:suno-e55bc0bb:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-e55bc0bb",
+   "artist": "suno:creator",
+   "score": 0.054267
+  },
+  {
+   "case": "f_ai_codec:suno-e55bc0bb:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-e55bc0bb",
+   "artist": "suno:creator",
+   "score": 0.159127
+  },
+  {
+   "case": "f_ai:suno-a32f1a63:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a32f1a63",
+   "artist": "suno:creator",
+   "score": 0.388658
+  },
+  {
+   "case": "f_ai_codec:suno-a32f1a63:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a32f1a63",
+   "artist": "suno:creator",
+   "score": 0.178593
+  },
+  {
+   "case": "f_ai_codec:suno-a32f1a63:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-a32f1a63",
+   "artist": "suno:creator",
+   "score": 0.1023
+  },
+  {
+   "case": "f_ai:suno-5fdfb1fb:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5fdfb1fb",
+   "artist": "suno:creator",
+   "score": 0.136676
+  },
+  {
+   "case": "f_ai_codec:suno-5fdfb1fb:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5fdfb1fb",
+   "artist": "suno:creator",
+   "score": 0.035166
+  },
+  {
+   "case": "f_ai_codec:suno-5fdfb1fb:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5fdfb1fb",
+   "artist": "suno:creator",
+   "score": 0.058703
+  },
+  {
+   "case": "f_ai:suno-729a89d1:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-729a89d1",
+   "artist": "suno:creator",
+   "score": 0.200054
+  },
+  {
+   "case": "f_ai_codec:suno-729a89d1:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-729a89d1",
+   "artist": "suno:creator",
+   "score": 0.051859
+  },
+  {
+   "case": "f_ai_codec:suno-729a89d1:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-729a89d1",
+   "artist": "suno:creator",
+   "score": 0.043071
+  },
+  {
+   "case": "f_ai:suno-5b54fba0:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5b54fba0",
+   "artist": "suno:creator",
+   "score": 0.731707
+  },
+  {
+   "case": "f_ai_codec:suno-5b54fba0:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5b54fba0",
+   "artist": "suno:creator",
+   "score": 0.091343
+  },
+  {
+   "case": "f_ai_codec:suno-5b54fba0:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5b54fba0",
+   "artist": "suno:creator",
+   "score": 0.094983
+  },
+  {
+   "case": "f_ai:suno-7d8e5868:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7d8e5868",
+   "artist": "suno:creator",
+   "score": 0.945908
+  },
+  {
+   "case": "f_ai_codec:suno-7d8e5868:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7d8e5868",
+   "artist": "suno:creator",
+   "score": 0.137571
+  },
+  {
+   "case": "f_ai_codec:suno-7d8e5868:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7d8e5868",
+   "artist": "suno:creator",
+   "score": 0.079654
+  },
+  {
+   "case": "f_ai:suno-57e995dc:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-57e995dc",
+   "artist": "suno:creator",
+   "score": 0.19146
+  },
+  {
+   "case": "f_ai_codec:suno-57e995dc:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-57e995dc",
+   "artist": "suno:creator",
+   "score": 0.045009
+  },
+  {
+   "case": "f_ai_codec:suno-57e995dc:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-57e995dc",
+   "artist": "suno:creator",
+   "score": 0.104228
+  },
+  {
+   "case": "f_ai:suno-49f4f7da:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-49f4f7da",
+   "artist": "suno:creator",
+   "score": 0.141225
+  },
+  {
+   "case": "f_ai_codec:suno-49f4f7da:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-49f4f7da",
+   "artist": "suno:creator",
+   "score": 0.076509
+  },
+  {
+   "case": "f_ai_codec:suno-49f4f7da:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-49f4f7da",
+   "artist": "suno:creator",
+   "score": 0.068667
+  },
+  {
+   "case": "f_ai:suno-48ccb42c:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-48ccb42c",
+   "artist": "suno:creator",
+   "score": 0.127492
+  },
+  {
+   "case": "f_ai_codec:suno-48ccb42c:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-48ccb42c",
+   "artist": "suno:creator",
+   "score": 0.043663
+  },
+  {
+   "case": "f_ai_codec:suno-48ccb42c:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-48ccb42c",
+   "artist": "suno:creator",
+   "score": 0.049937
+  },
+  {
+   "case": "f_ai:suno-58ce6190:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-58ce6190",
+   "artist": "suno:creator",
+   "score": 0.120395
+  },
+  {
+   "case": "f_ai_codec:suno-58ce6190:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-58ce6190",
+   "artist": "suno:creator",
+   "score": 0.026348
+  },
+  {
+   "case": "f_ai_codec:suno-58ce6190:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-58ce6190",
+   "artist": "suno:creator",
+   "score": 0.043776
+  },
+  {
+   "case": "f_ai:suno-d93d4c8c:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d93d4c8c",
+   "artist": "suno:creator",
+   "score": 0.101984
+  },
+  {
+   "case": "f_ai_codec:suno-d93d4c8c:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d93d4c8c",
+   "artist": "suno:creator",
+   "score": 0.034384
+  },
+  {
+   "case": "f_ai_codec:suno-d93d4c8c:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d93d4c8c",
+   "artist": "suno:creator",
+   "score": 0.070914
+  },
+  {
+   "case": "f_ai:suno-d9141d21:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d9141d21",
+   "artist": "suno:creator",
+   "score": 0.180204
+  },
+  {
+   "case": "f_ai_codec:suno-d9141d21:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d9141d21",
+   "artist": "suno:creator",
+   "score": 0.034966
+  },
+  {
+   "case": "f_ai_codec:suno-d9141d21:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-d9141d21",
+   "artist": "suno:creator",
+   "score": 0.050517
+  },
+  {
+   "case": "f_ai:suno-592157c0:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-592157c0",
+   "artist": "suno:creator",
+   "score": 0.07466
+  },
+  {
+   "case": "f_ai_codec:suno-592157c0:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-592157c0",
+   "artist": "suno:creator",
+   "score": 0.037818
+  },
+  {
+   "case": "f_ai_codec:suno-592157c0:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-592157c0",
+   "artist": "suno:creator",
+   "score": 0.047664
+  },
+  {
+   "case": "f_ai:suno-7fe6115a:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7fe6115a",
+   "artist": "suno:creator",
+   "score": 0.813374
+  },
+  {
+   "case": "f_ai_codec:suno-7fe6115a:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7fe6115a",
+   "artist": "suno:creator",
+   "score": 0.074169
+  },
+  {
+   "case": "f_ai_codec:suno-7fe6115a:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-7fe6115a",
+   "artist": "suno:creator",
+   "score": 0.049759
+  },
+  {
+   "case": "f_ai:suno-5f90e27a:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5f90e27a",
+   "artist": "suno:creator",
+   "score": 0.107158
+  },
+  {
+   "case": "f_ai_codec:suno-5f90e27a:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5f90e27a",
+   "artist": "suno:creator",
+   "score": 0.051596
+  },
+  {
+   "case": "f_ai_codec:suno-5f90e27a:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-5f90e27a",
+   "artist": "suno:creator",
+   "score": 0.052728
+  },
+  {
+   "case": "f_ai:suno-f3263bed:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-f3263bed",
+   "artist": "suno:creator",
+   "score": 0.952092
+  },
+  {
+   "case": "f_ai_codec:suno-f3263bed:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-f3263bed",
+   "artist": "suno:creator",
+   "score": 0.802542
+  },
+  {
+   "case": "f_ai_codec:suno-f3263bed:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-f3263bed",
+   "artist": "suno:creator",
+   "score": 0.219134
+  },
+  {
+   "case": "f_ai:suno-cfa9b496:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-cfa9b496",
+   "artist": "suno:creator",
+   "score": 0.308392
+  },
+  {
+   "case": "f_ai_codec:suno-cfa9b496:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-cfa9b496",
+   "artist": "suno:creator",
+   "score": 0.100572
+  },
+  {
+   "case": "f_ai_codec:suno-cfa9b496:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5.5 (chirp-fenix)",
+   "query": "suno-cfa9b496",
+   "artist": "suno:creator",
+   "score": 0.126651
+  },
+  {
+   "case": "f_ai:suno-079855ac:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-079855ac",
+   "artist": "suno:creator",
+   "score": 0.844723
+  },
+  {
+   "case": "f_ai_codec:suno-079855ac:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-079855ac",
+   "artist": "suno:creator",
+   "score": 0.036124
+  },
+  {
+   "case": "f_ai_codec:suno-079855ac:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-079855ac",
+   "artist": "suno:creator",
+   "score": 0.109694
+  },
+  {
+   "case": "f_ai:suno-68fa2940:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-68fa2940",
+   "artist": "suno:creator",
+   "score": 0.598142
+  },
+  {
+   "case": "f_ai_codec:suno-68fa2940:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-68fa2940",
+   "artist": "suno:creator",
+   "score": 0.286781
+  },
+  {
+   "case": "f_ai_codec:suno-68fa2940:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-68fa2940",
+   "artist": "suno:creator",
+   "score": 0.335777
+  },
+  {
+   "case": "f_ai:suno-2202ce6f:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-2202ce6f",
+   "artist": "suno:creator",
+   "score": 0.034066
+  },
+  {
+   "case": "f_ai_codec:suno-2202ce6f:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-2202ce6f",
+   "artist": "suno:creator",
+   "score": 0.036462
+  },
+  {
+   "case": "f_ai_codec:suno-2202ce6f:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-2202ce6f",
+   "artist": "suno:creator",
+   "score": 0.056449
+  },
+  {
+   "case": "f_ai:suno-5da69b20:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-5da69b20",
+   "artist": "suno:creator",
+   "score": 0.218935
+  },
+  {
+   "case": "f_ai_codec:suno-5da69b20:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-5da69b20",
+   "artist": "suno:creator",
+   "score": 0.035536
+  },
+  {
+   "case": "f_ai_codec:suno-5da69b20:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-5da69b20",
+   "artist": "suno:creator",
+   "score": 0.124209
+  },
+  {
+   "case": "f_ai:suno-95ac41e7:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-95ac41e7",
+   "artist": "suno:creator",
+   "score": 0.59385
+  },
+  {
+   "case": "f_ai_codec:suno-95ac41e7:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-95ac41e7",
+   "artist": "suno:creator",
+   "score": 0.056525
+  },
+  {
+   "case": "f_ai_codec:suno-95ac41e7:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-95ac41e7",
+   "artist": "suno:creator",
+   "score": 0.433207
+  },
+  {
+   "case": "f_ai:suno-745943f5:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-745943f5",
+   "artist": "suno:creator",
+   "score": 0.079763
+  },
+  {
+   "case": "f_ai_codec:suno-745943f5:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-745943f5",
+   "artist": "suno:creator",
+   "score": 0.077299
+  },
+  {
+   "case": "f_ai_codec:suno-745943f5:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-745943f5",
+   "artist": "suno:creator",
+   "score": 0.080769
+  },
+  {
+   "case": "f_ai:suno-ef2f75c5:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ef2f75c5",
+   "artist": "suno:creator",
+   "score": 0.104228
+  },
+  {
+   "case": "f_ai_codec:suno-ef2f75c5:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ef2f75c5",
+   "artist": "suno:creator",
+   "score": 0.037028
+  },
+  {
+   "case": "f_ai_codec:suno-ef2f75c5:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ef2f75c5",
+   "artist": "suno:creator",
+   "score": 0.059546
+  },
+  {
+   "case": "f_ai:suno-063dcebc:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-063dcebc",
+   "artist": "suno:creator",
+   "score": 0.04968
+  },
+  {
+   "case": "f_ai_codec:suno-063dcebc:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-063dcebc",
+   "artist": "suno:creator",
+   "score": 0.02619
+  },
+  {
+   "case": "f_ai_codec:suno-063dcebc:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-063dcebc",
+   "artist": "suno:creator",
+   "score": 0.074134
+  },
+  {
+   "case": "f_ai:suno-a2612c31:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a2612c31",
+   "artist": "suno:creator",
+   "score": 0.057925
+  },
+  {
+   "case": "f_ai_codec:suno-a2612c31:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a2612c31",
+   "artist": "suno:creator",
+   "score": 0.047746
+  },
+  {
+   "case": "f_ai_codec:suno-a2612c31:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a2612c31",
+   "artist": "suno:creator",
+   "score": 0.152466
+  },
+  {
+   "case": "f_ai:suno-546a451d:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-546a451d",
+   "artist": "suno:creator",
+   "score": 0.025131
+  },
+  {
+   "case": "f_ai_codec:suno-546a451d:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-546a451d",
+   "artist": "suno:creator",
+   "score": 0.023767
+  },
+  {
+   "case": "f_ai_codec:suno-546a451d:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-546a451d",
+   "artist": "suno:creator",
+   "score": 0.028376
+  },
+  {
+   "case": "f_ai:suno-70d1f573:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-70d1f573",
+   "artist": "suno:creator",
+   "score": 0.05863
+  },
+  {
+   "case": "f_ai_codec:suno-70d1f573:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-70d1f573",
+   "artist": "suno:creator",
+   "score": 0.021774
+  },
+  {
+   "case": "f_ai_codec:suno-70d1f573:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-70d1f573",
+   "artist": "suno:creator",
+   "score": 0.158317
+  },
+  {
+   "case": "f_ai:suno-424bb871:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-424bb871",
+   "artist": "suno:creator",
+   "score": 0.157292
+  },
+  {
+   "case": "f_ai_codec:suno-424bb871:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-424bb871",
+   "artist": "suno:creator",
+   "score": 0.033041
+  },
+  {
+   "case": "f_ai_codec:suno-424bb871:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-424bb871",
+   "artist": "suno:creator",
+   "score": 0.081783
+  },
+  {
+   "case": "f_ai:suno-e7186e78:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-e7186e78",
+   "artist": "suno:creator",
+   "score": 0.905138
+  },
+  {
+   "case": "f_ai_codec:suno-e7186e78:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-e7186e78",
+   "artist": "suno:creator",
+   "score": 0.077085
+  },
+  {
+   "case": "f_ai_codec:suno-e7186e78:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-e7186e78",
+   "artist": "suno:creator",
+   "score": 0.41523
+  },
+  {
+   "case": "f_ai:suno-a398bb5c:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a398bb5c",
+   "artist": "suno:creator",
+   "score": 0.123292
+  },
+  {
+   "case": "f_ai_codec:suno-a398bb5c:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a398bb5c",
+   "artist": "suno:creator",
+   "score": 0.035127
+  },
+  {
+   "case": "f_ai_codec:suno-a398bb5c:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a398bb5c",
+   "artist": "suno:creator",
+   "score": 0.058006
+  },
+  {
+   "case": "f_ai:suno-3e6dab96:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-3e6dab96",
+   "artist": "suno:creator",
+   "score": 0.132987
+  },
+  {
+   "case": "f_ai_codec:suno-3e6dab96:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-3e6dab96",
+   "artist": "suno:creator",
+   "score": 0.032261
+  },
+  {
+   "case": "f_ai_codec:suno-3e6dab96:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-3e6dab96",
+   "artist": "suno:creator",
+   "score": 0.06925
+  },
+  {
+   "case": "f_ai:suno-79080b44:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-79080b44",
+   "artist": "suno:creator",
+   "score": 0.064288
+  },
+  {
+   "case": "f_ai_codec:suno-79080b44:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-79080b44",
+   "artist": "suno:creator",
+   "score": 0.044103
+  },
+  {
+   "case": "f_ai_codec:suno-79080b44:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-79080b44",
+   "artist": "suno:creator",
+   "score": 0.050392
+  },
+  {
+   "case": "f_ai:suno-d8a2f295:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-d8a2f295",
+   "artist": "suno:creator",
+   "score": 0.219876
+  },
+  {
+   "case": "f_ai_codec:suno-d8a2f295:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-d8a2f295",
+   "artist": "suno:creator",
+   "score": 0.152537
+  },
+  {
+   "case": "f_ai_codec:suno-d8a2f295:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-d8a2f295",
+   "artist": "suno:creator",
+   "score": 0.107831
+  },
+  {
+   "case": "f_ai:suno-856a8445:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-856a8445",
+   "artist": "suno:creator",
+   "score": 0.1168
+  },
+  {
+   "case": "f_ai_codec:suno-856a8445:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-856a8445",
+   "artist": "suno:creator",
+   "score": 0.026373
+  },
+  {
+   "case": "f_ai_codec:suno-856a8445:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-856a8445",
+   "artist": "suno:creator",
+   "score": 0.411301
+  },
+  {
+   "case": "f_ai:suno-c04f150f:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c04f150f",
+   "artist": "suno:creator",
+   "score": 0.138873
+  },
+  {
+   "case": "f_ai_codec:suno-c04f150f:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c04f150f",
+   "artist": "suno:creator",
+   "score": 0.034811
+  },
+  {
+   "case": "f_ai_codec:suno-c04f150f:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c04f150f",
+   "artist": "suno:creator",
+   "score": 0.042711
+  },
+  {
+   "case": "f_ai:suno-79124efe:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-79124efe",
+   "artist": "suno:creator",
+   "score": 0.053236
+  },
+  {
+   "case": "f_ai_codec:suno-79124efe:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-79124efe",
+   "artist": "suno:creator",
+   "score": 0.023414
+  },
+  {
+   "case": "f_ai_codec:suno-79124efe:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-79124efe",
+   "artist": "suno:creator",
+   "score": 0.047885
+  },
+  {
+   "case": "f_ai:suno-7f2374f7:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-7f2374f7",
+   "artist": "suno:creator",
+   "score": 0.13078
+  },
+  {
+   "case": "f_ai_codec:suno-7f2374f7:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-7f2374f7",
+   "artist": "suno:creator",
+   "score": 0.059562
+  },
+  {
+   "case": "f_ai_codec:suno-7f2374f7:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-7f2374f7",
+   "artist": "suno:creator",
+   "score": 0.626302
+  },
+  {
+   "case": "f_ai:suno-778c34b4:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-778c34b4",
+   "artist": "suno:creator",
+   "score": 0.099071
+  },
+  {
+   "case": "f_ai_codec:suno-778c34b4:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-778c34b4",
+   "artist": "suno:creator",
+   "score": 0.048343
+  },
+  {
+   "case": "f_ai_codec:suno-778c34b4:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-778c34b4",
+   "artist": "suno:creator",
+   "score": 0.332321
+  },
+  {
+   "case": "f_ai:suno-f60a70ef:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-f60a70ef",
+   "artist": "suno:creator",
+   "score": 0.046176
+  },
+  {
+   "case": "f_ai_codec:suno-f60a70ef:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-f60a70ef",
+   "artist": "suno:creator",
+   "score": 0.027131
+  },
+  {
+   "case": "f_ai_codec:suno-f60a70ef:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-f60a70ef",
+   "artist": "suno:creator",
+   "score": 0.037592
+  },
+  {
+   "case": "f_ai:suno-ad3f13f5:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ad3f13f5",
+   "artist": "suno:creator",
+   "score": 0.06445
+  },
+  {
+   "case": "f_ai_codec:suno-ad3f13f5:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ad3f13f5",
+   "artist": "suno:creator",
+   "score": 0.022005
+  },
+  {
+   "case": "f_ai_codec:suno-ad3f13f5:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ad3f13f5",
+   "artist": "suno:creator",
+   "score": 0.095675
+  },
+  {
+   "case": "f_ai:suno-c8f6165d:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c8f6165d",
+   "artist": "suno:creator",
+   "score": 0.62472
+  },
+  {
+   "case": "f_ai_codec:suno-c8f6165d:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c8f6165d",
+   "artist": "suno:creator",
+   "score": 0.058723
+  },
+  {
+   "case": "f_ai_codec:suno-c8f6165d:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c8f6165d",
+   "artist": "suno:creator",
+   "score": 0.14022
+  },
+  {
+   "case": "f_ai:suno-d123ea67:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-d123ea67",
+   "artist": "suno:creator",
+   "score": 0.975853
+  },
+  {
+   "case": "f_ai_codec:suno-d123ea67:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-d123ea67",
+   "artist": "suno:creator",
+   "score": 0.749085
+  },
+  {
+   "case": "f_ai_codec:suno-d123ea67:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-d123ea67",
+   "artist": "suno:creator",
+   "score": 0.195926
+  },
+  {
+   "case": "f_ai:suno-a7babb07:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a7babb07",
+   "artist": "suno:creator",
+   "score": 0.717181
+  },
+  {
+   "case": "f_ai_codec:suno-a7babb07:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a7babb07",
+   "artist": "suno:creator",
+   "score": 0.643751
+  },
+  {
+   "case": "f_ai_codec:suno-a7babb07:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-a7babb07",
+   "artist": "suno:creator",
+   "score": 0.726947
+  },
+  {
+   "case": "f_ai:suno-404e9833:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-404e9833",
+   "artist": "suno:creator",
+   "score": 0.02979
+  },
+  {
+   "case": "f_ai_codec:suno-404e9833:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-404e9833",
+   "artist": "suno:creator",
+   "score": 0.025652
+  },
+  {
+   "case": "f_ai_codec:suno-404e9833:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-404e9833",
+   "artist": "suno:creator",
+   "score": 0.064243
+  },
+  {
+   "case": "f_ai:suno-ee6ca424:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ee6ca424",
+   "artist": "suno:creator",
+   "score": 0.244483
+  },
+  {
+   "case": "f_ai_codec:suno-ee6ca424:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ee6ca424",
+   "artist": "suno:creator",
+   "score": 0.176008
+  },
+  {
+   "case": "f_ai_codec:suno-ee6ca424:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-ee6ca424",
+   "artist": "suno:creator",
+   "score": 0.146249
+  },
+  {
+   "case": "f_ai:suno-c95757e5:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c95757e5",
+   "artist": "suno:creator",
+   "score": 0.054089
+  },
+  {
+   "case": "f_ai_codec:suno-c95757e5:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c95757e5",
+   "artist": "suno:creator",
+   "score": 0.026933
+  },
+  {
+   "case": "f_ai_codec:suno-c95757e5:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-c95757e5",
+   "artist": "suno:creator",
+   "score": 0.142337
+  },
+  {
+   "case": "f_ai:suno-34e38462:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-34e38462",
+   "artist": "suno:creator",
+   "score": 0.077215
+  },
+  {
+   "case": "f_ai_codec:suno-34e38462:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-34e38462",
+   "artist": "suno:creator",
+   "score": 0.037062
+  },
+  {
+   "case": "f_ai_codec:suno-34e38462:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-34e38462",
+   "artist": "suno:creator",
+   "score": 0.06359
+  },
+  {
+   "case": "f_ai:suno-cd68a399:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-cd68a399",
+   "artist": "suno:creator",
+   "score": 0.056459
+  },
+  {
+   "case": "f_ai_codec:suno-cd68a399:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-cd68a399",
+   "artist": "suno:creator",
+   "score": 0.022194
+  },
+  {
+   "case": "f_ai_codec:suno-cd68a399:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-cd68a399",
+   "artist": "suno:creator",
+   "score": 0.128624
+  },
+  {
+   "case": "f_ai:suno-bc7f0554:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-bc7f0554",
+   "artist": "suno:creator",
+   "score": 0.056418
+  },
+  {
+   "case": "f_ai_codec:suno-bc7f0554:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-bc7f0554",
+   "artist": "suno:creator",
+   "score": 0.029569
+  },
+  {
+   "case": "f_ai_codec:suno-bc7f0554:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-bc7f0554",
+   "artist": "suno:creator",
+   "score": 0.040428
+  },
+  {
+   "case": "f_ai:suno-eed1a48f:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-eed1a48f",
+   "artist": "suno:creator",
+   "score": 0.527404
+  },
+  {
+   "case": "f_ai_codec:suno-eed1a48f:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-eed1a48f",
+   "artist": "suno:creator",
+   "score": 0.030595
+  },
+  {
+   "case": "f_ai_codec:suno-eed1a48f:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-eed1a48f",
+   "artist": "suno:creator",
+   "score": 0.078793
+  },
+  {
+   "case": "f_ai:suno-2c3991da:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-2c3991da",
+   "artist": "suno:creator",
+   "score": 0.06584
+  },
+  {
+   "case": "f_ai_codec:suno-2c3991da:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-2c3991da",
+   "artist": "suno:creator",
+   "score": 0.029692
+  },
+  {
+   "case": "f_ai_codec:suno-2c3991da:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-2c3991da",
+   "artist": "suno:creator",
+   "score": 0.044559
+  },
+  {
+   "case": "f_ai:suno-bffa5c14:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-bffa5c14",
+   "artist": "suno:creator",
+   "score": 0.040337
+  },
+  {
+   "case": "f_ai_codec:suno-bffa5c14:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-bffa5c14",
+   "artist": "suno:creator",
+   "score": 0.040018
+  },
+  {
+   "case": "f_ai_codec:suno-bffa5c14:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v5 (chirp-crow)",
+   "query": "suno-bffa5c14",
+   "artist": "suno:creator",
+   "score": 0.055684
+  },
+  {
+   "case": "f_ai:suno-ae1d1c53:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-ae1d1c53",
+   "artist": "suno:creator",
+   "score": 0.192604
+  },
+  {
+   "case": "f_ai_codec:suno-ae1d1c53:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-ae1d1c53",
+   "artist": "suno:creator",
+   "score": 0.071977
+  },
+  {
+   "case": "f_ai_codec:suno-ae1d1c53:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-ae1d1c53",
+   "artist": "suno:creator",
+   "score": 0.066259
+  },
+  {
+   "case": "f_ai:suno-16b7140d:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-16b7140d",
+   "artist": "suno:creator",
+   "score": 0.038163
+  },
+  {
+   "case": "f_ai_codec:suno-16b7140d:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-16b7140d",
+   "artist": "suno:creator",
+   "score": 0.024566
+  },
+  {
+   "case": "f_ai_codec:suno-16b7140d:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-16b7140d",
+   "artist": "suno:creator",
+   "score": 0.043768
+  },
+  {
+   "case": "f_ai:suno-a01f87de:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-a01f87de",
+   "artist": "suno:creator",
+   "score": 0.042871
+  },
+  {
+   "case": "f_ai_codec:suno-a01f87de:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-a01f87de",
+   "artist": "suno:creator",
+   "score": 0.041292
+  },
+  {
+   "case": "f_ai_codec:suno-a01f87de:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-a01f87de",
+   "artist": "suno:creator",
+   "score": 0.058874
+  },
+  {
+   "case": "f_ai:suno-ab82726c:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-ab82726c",
+   "artist": "suno:creator",
+   "score": 0.041674
+  },
+  {
+   "case": "f_ai_codec:suno-ab82726c:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-ab82726c",
+   "artist": "suno:creator",
+   "score": 0.031862
+  },
+  {
+   "case": "f_ai_codec:suno-ab82726c:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-ab82726c",
+   "artist": "suno:creator",
+   "score": 0.206387
+  },
+  {
+   "case": "f_ai:suno-43264e67:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-43264e67",
+   "artist": "suno:creator",
+   "score": 0.0514
+  },
+  {
+   "case": "f_ai_codec:suno-43264e67:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-43264e67",
+   "artist": "suno:creator",
+   "score": 0.032322
+  },
+  {
+   "case": "f_ai_codec:suno-43264e67:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-43264e67",
+   "artist": "suno:creator",
+   "score": 0.047673
+  },
+  {
+   "case": "f_ai:suno-f0f90ca4:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-f0f90ca4",
+   "artist": "suno:creator",
+   "score": 0.616517
+  },
+  {
+   "case": "f_ai_codec:suno-f0f90ca4:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-f0f90ca4",
+   "artist": "suno:creator",
+   "score": 0.100494
+  },
+  {
+   "case": "f_ai_codec:suno-f0f90ca4:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-f0f90ca4",
+   "artist": "suno:creator",
+   "score": 0.059051
+  },
+  {
+   "case": "f_ai:suno-9d20c92c:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-9d20c92c",
+   "artist": "suno:creator",
+   "score": 0.029315
+  },
+  {
+   "case": "f_ai_codec:suno-9d20c92c:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-9d20c92c",
+   "artist": "suno:creator",
+   "score": 0.023532
+  },
+  {
+   "case": "f_ai_codec:suno-9d20c92c:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4.5-all (chirp-auk)",
+   "query": "suno-9d20c92c",
+   "artist": "suno:creator",
+   "score": 0.105474
+  },
+  {
+   "case": "f_ai:suno-86bd1a6c:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-86bd1a6c",
+   "artist": "suno:creator",
+   "score": 0.973017
+  },
+  {
+   "case": "f_ai_codec:suno-86bd1a6c:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-86bd1a6c",
+   "artist": "suno:creator",
+   "score": 0.434796
+  },
+  {
+   "case": "f_ai_codec:suno-86bd1a6c:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-86bd1a6c",
+   "artist": "suno:creator",
+   "score": 0.070361
+  },
+  {
+   "case": "f_ai:suno-bdbedfbc:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-bdbedfbc",
+   "artist": "suno:creator",
+   "score": 0.974642
+  },
+  {
+   "case": "f_ai_codec:suno-bdbedfbc:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-bdbedfbc",
+   "artist": "suno:creator",
+   "score": 0.748107
+  },
+  {
+   "case": "f_ai_codec:suno-bdbedfbc:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-bdbedfbc",
+   "artist": "suno:creator",
+   "score": 0.110987
+  },
+  {
+   "case": "f_ai:suno-5a4d1cf9:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-5a4d1cf9",
+   "artist": "suno:creator",
+   "score": 0.979694
+  },
+  {
+   "case": "f_ai_codec:suno-5a4d1cf9:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-5a4d1cf9",
+   "artist": "suno:creator",
+   "score": 0.907303
+  },
+  {
+   "case": "f_ai_codec:suno-5a4d1cf9:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-5a4d1cf9",
+   "artist": "suno:creator",
+   "score": 0.110129
+  },
+  {
+   "case": "f_ai:suno-ed2e9bed:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-ed2e9bed",
+   "artist": "suno:creator",
+   "score": 0.956543
+  },
+  {
+   "case": "f_ai_codec:suno-ed2e9bed:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-ed2e9bed",
+   "artist": "suno:creator",
+   "score": 0.132334
+  },
+  {
+   "case": "f_ai_codec:suno-ed2e9bed:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-ed2e9bed",
+   "artist": "suno:creator",
+   "score": 0.066833
+  },
+  {
+   "case": "f_ai:suno-adc75b4a:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-adc75b4a",
+   "artist": "suno:creator",
+   "score": 0.226039
+  },
+  {
+   "case": "f_ai_codec:suno-adc75b4a:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-adc75b4a",
+   "artist": "suno:creator",
+   "score": 0.035156
+  },
+  {
+   "case": "f_ai_codec:suno-adc75b4a:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-adc75b4a",
+   "artist": "suno:creator",
+   "score": 0.093139
+  },
+  {
+   "case": "f_ai:suno-0d325883:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-0d325883",
+   "artist": "suno:creator",
+   "score": 0.980467
+  },
+  {
+   "case": "f_ai_codec:suno-0d325883:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-0d325883",
+   "artist": "suno:creator",
+   "score": 0.804708
+  },
+  {
+   "case": "f_ai_codec:suno-0d325883:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-0d325883",
+   "artist": "suno:creator",
+   "score": 0.095386
+  },
+  {
+   "case": "f_ai:suno-aebf7157:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-aebf7157",
+   "artist": "suno:creator",
+   "score": 0.970344
+  },
+  {
+   "case": "f_ai_codec:suno-aebf7157:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-aebf7157",
+   "artist": "suno:creator",
+   "score": 0.553769
+  },
+  {
+   "case": "f_ai_codec:suno-aebf7157:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-aebf7157",
+   "artist": "suno:creator",
+   "score": 0.098257
+  },
+  {
+   "case": "f_ai:suno-446a430f:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-446a430f",
+   "artist": "suno:creator",
+   "score": 0.883949
+  },
+  {
+   "case": "f_ai_codec:suno-446a430f:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-446a430f",
+   "artist": "suno:creator",
+   "score": 0.224984
+  },
+  {
+   "case": "f_ai_codec:suno-446a430f:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-446a430f",
+   "artist": "suno:creator",
+   "score": 0.082412
+  },
+  {
+   "case": "f_ai:suno-f8dfe0ae:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-f8dfe0ae",
+   "artist": "suno:creator",
+   "score": 0.959001
+  },
+  {
+   "case": "f_ai_codec:suno-f8dfe0ae:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-f8dfe0ae",
+   "artist": "suno:creator",
+   "score": 0.186558
+  },
+  {
+   "case": "f_ai_codec:suno-f8dfe0ae:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v4 (chirp-v4)",
+   "query": "suno-f8dfe0ae",
+   "artist": "suno:creator",
+   "score": 0.105634
+  },
+  {
+   "case": "f_ai:suno-cdef5b33:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-cdef5b33",
+   "artist": "suno:creator",
+   "score": 0.988182
+  },
+  {
+   "case": "f_ai_codec:suno-cdef5b33:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-cdef5b33",
+   "artist": "suno:creator",
+   "score": 0.978879
+  },
+  {
+   "case": "f_ai_codec:suno-cdef5b33:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-cdef5b33",
+   "artist": "suno:creator",
+   "score": 0.093532
+  },
+  {
+   "case": "f_ai:suno-e2538cd1:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-e2538cd1",
+   "artist": "suno:creator",
+   "score": 0.974895
+  },
+  {
+   "case": "f_ai_codec:suno-e2538cd1:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-e2538cd1",
+   "artist": "suno:creator",
+   "score": 0.821478
+  },
+  {
+   "case": "f_ai_codec:suno-e2538cd1:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-e2538cd1",
+   "artist": "suno:creator",
+   "score": 0.116422
+  },
+  {
+   "case": "f_ai:suno-430a093d:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-430a093d",
+   "artist": "suno:creator",
+   "score": 0.990583
+  },
+  {
+   "case": "f_ai_codec:suno-430a093d:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-430a093d",
+   "artist": "suno:creator",
+   "score": 0.972481
+  },
+  {
+   "case": "f_ai_codec:suno-430a093d:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-430a093d",
+   "artist": "suno:creator",
+   "score": 0.728389
+  },
+  {
+   "case": "f_ai:suno-93ed1777:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-93ed1777",
+   "artist": "suno:creator",
+   "score": 0.985666
+  },
+  {
+   "case": "f_ai_codec:suno-93ed1777:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-93ed1777",
+   "artist": "suno:creator",
+   "score": 0.969904
+  },
+  {
+   "case": "f_ai_codec:suno-93ed1777:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-93ed1777",
+   "artist": "suno:creator",
+   "score": 0.656678
+  },
+  {
+   "case": "f_ai:suno-2243360a:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-2243360a",
+   "artist": "suno:creator",
+   "score": 0.989938
+  },
+  {
+   "case": "f_ai_codec:suno-2243360a:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-2243360a",
+   "artist": "suno:creator",
+   "score": 0.968576
+  },
+  {
+   "case": "f_ai_codec:suno-2243360a:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-2243360a",
+   "artist": "suno:creator",
+   "score": 0.919444
+  },
+  {
+   "case": "f_ai:suno-7ff934c6:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-7ff934c6",
+   "artist": "suno:creator",
+   "score": 0.984591
+  },
+  {
+   "case": "f_ai_codec:suno-7ff934c6:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-7ff934c6",
+   "artist": "suno:creator",
+   "score": 0.891327
+  },
+  {
+   "case": "f_ai_codec:suno-7ff934c6:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-7ff934c6",
+   "artist": "suno:creator",
+   "score": 0.376415
+  },
+  {
+   "case": "f_ai:suno-8cf6fb52:orig",
+   "kind": "f_ai",
+   "transform": "",
+   "group": "f_ai:orig",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-8cf6fb52",
+   "artist": "suno:creator",
+   "score": 0.986611
+  },
+  {
+   "case": "f_ai_codec:suno-8cf6fb52:mp3_128",
+   "kind": "f_ai_codec",
+   "transform": "mp3_128",
+   "group": "f_ai_codec:mp3_128",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-8cf6fb52",
+   "artist": "suno:creator",
+   "score": 0.971754
+  },
+  {
+   "case": "f_ai_codec:suno-8cf6fb52:pack_like",
+   "kind": "f_ai_codec",
+   "transform": "pack_like",
+   "group": "f_ai_codec:pack_like",
+   "stratum": "Suno v3.5 (chirp-v3)",
+   "query": "suno-8cf6fb52",
+   "artist": "suno:creator",
+   "score": 0.908057
+  }
+ ]
+}

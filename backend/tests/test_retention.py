@@ -30,7 +30,7 @@ async def has_state(saver, run_id: str) -> bool:
 
 
 async def add_run(saver, run_id: str, created: datetime, catalog_id: str | None = None) -> None:
-    """A run with a checkpoint, a pack and a recheck mark, created at `created`."""
+    """A run with a checkpoint, a pack, a recheck mark and an audio job, created at `created`."""
     db = saver.conn
     if catalog_id is None:
         await create_run(db, run_id, "{}", owner_id="u1")
@@ -41,6 +41,17 @@ async def add_run(saver, run_id: str, created: datetime, catalog_id: str | None 
     await save_pack_json(db, run_id, '{"cost_usd": 0.02}')
     reason = RecheckReason(file="spotify.md", check_id="c1", summary="s", marked_at=NOW)
     await mark_rechecks(db, [run_id], reason)
+    await db.execute(  # a raw row: retention deletes by run_id and never reads the JSON
+        "INSERT INTO audio_jobs (job_id, run_id, created_at, status, job_json) "
+        "VALUES (?, ?, ?, 'done', '{}')",
+        (f"job-{run_id}", run_id, created.isoformat()),
+    )
+    await db.commit()
+
+
+async def audio_job_runs(db) -> set[str]:
+    async with db.execute("SELECT run_id FROM audio_jobs") as cursor:
+        return {row[0] for row in await cursor.fetchall()}
 
 
 @pytest.fixture
@@ -64,6 +75,7 @@ async def test_an_old_run_goes_with_everything_stored_for_it(saver) -> None:
     assert await rechecked_run_ids(db, ["old", "recent"]) == {"recent"}
     assert await get_run(db, "recent") is not None and await has_state(saver, "recent")
     assert await get_pack_json(db, "recent") is not None
+    assert await audio_job_runs(db) == {"recent"}
 
 
 async def test_a_catalog_goes_only_when_none_of_its_runs_is_left(saver) -> None:

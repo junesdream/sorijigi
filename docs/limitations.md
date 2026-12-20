@@ -166,6 +166,7 @@ Candidates named as open or deferred in the linked docs:
 | LLM judge checked on N = 10, rubric adapted after the result, labels not independent of an LLM | [judge_eval.md](evaluation/judge_eval.md#limits) |
 | Baseline faults are simulated at fixed points; cost is a lower bound; evals must not run in parallel | [baseline_eval.md](evaluation/baseline_eval.md#limits) |
 | Audio scores: small correlated set, "same recording, altered" only, style is not identity | [audio_eval.md](evaluation/audio_eval.md#limits) |
+| Cover search (stage D, off): tested only on computer-made covers, missed its false-alarm bar on held-out (5.5 % against 1 %), its limit grows with the number of references; the melody (E) found none | [audio_cover.md](evaluation/audio_cover.md#6-limits) |
 
 ### Code review (2026-12-01)
 

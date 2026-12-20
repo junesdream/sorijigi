@@ -7,4 +7,4 @@ from pydantic import BaseModel
 
 class Health(BaseModel):
     status: str
-    audio_mode: Literal["off", "light", "full"]  # what the audio upload does (AUDIO_MODE)
+    audio_mode: Literal["off", "light", "full", "check"]  # what the audio upload does (AUDIO_MODE)

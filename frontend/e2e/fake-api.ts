@@ -1,5 +1,6 @@
 import type { Page, Route } from "@playwright/test";
 
+import { audioCheckFake, type AudioCheckFake } from "./fake-audio-check";
 import type { RecordedReview, ReviewCatalog } from "./review-catalog";
 
 // A small in-memory stand-in for the backend, enough for the pages under test. Every run it
@@ -61,8 +62,6 @@ function csvOf(body: Buffer | null): string | null {
 
 type Run = { run_id: string; input: Record<string, unknown>; audio_file: object | null };
 
-export type FakeOptions = { signedIn?: boolean }; // start with a session (default: signed out)
-
 export type FakeApi = {
   signedInAs: () => string | null;
   logins: () => number; // POST /auth/login calls
@@ -71,6 +70,17 @@ export type FakeApi = {
   audioReads: () => number;
   catalogsCreated: () => number;
   catalogCsv: () => string | null; // the CSV of the last POST /catalogs
+  audioJobs: AudioCheckFake; // the audio check jobs (check mode)
+};
+
+// `audioCheck`: the server runs AUDIO_MODE=check. Its runs are still waiting for the review (the
+// audio can only be added to an unfinished run); `failFirst` and `busy` script the audio job.
+export type FakeOptions = {
+  signedIn?: boolean; // start with a session (default: signed out)
+  audioCheck?: {
+    failFirst?: boolean; busy?: boolean; notFlagged?: boolean; noDetector?: boolean;
+    stems?: boolean; cover?: boolean; coverMelody?: boolean; coverNothing?: boolean;
+  };
 };
 
 // `report`: every run the fake API serves has this report (a finished run), else no report.
@@ -78,6 +88,7 @@ export type FakeApi = {
 export async function setupFakeApi(
   page: Page, report?: object, review?: ReviewCatalog, options: FakeOptions = {},
 ): Promise<FakeApi> {
+  const audioJobs = audioCheckFake(options.audioCheck);
   let session: string | null = options.signedIn ? TEST_EMAIL : null;
   let logins = 0;
   const runs = new Map<string, Run>();
@@ -93,7 +104,9 @@ export async function setupFakeApi(
     const { pathname } = new URL(request.url());
     const method = request.method();
     if (method === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
-    if (pathname === "/health") return json(route, { status: "ok", audio_mode: "light" });
+    if (pathname === "/health") {
+      return json(route, { status: "ok", audio_mode: options.audioCheck ? "check" : "light" });
+    }
 
     if (pathname === "/auth/me") {
       return session
@@ -125,6 +138,13 @@ export async function setupFakeApi(
     const reviewed = review?.handle(pathname, method, method === "POST" ? request.postDataJSON() : null);
     if (reviewed) return json(route, reviewed.body, reviewed.status);
 
+    const job = audioJobs.handle(pathname, method);
+    if (job) {
+      return route.fulfill({
+        status: job.status, contentType: "application/json", body: JSON.stringify(job.body),
+        headers: { ...CORS, "access-control-expose-headers": "Retry-After", ...job.headers },
+      });
+    }
     if (pathname === "/runs" && method === "GET") {
       return json(route, { runs: [], total: 0, limit: 20, offset: 0 });
     }
@@ -149,7 +169,8 @@ export async function setupFakeApi(
       const run = runs.get(one[1]);
       if (!run) return json(route, { detail: "unknown run" }, 404);
       return json(route, {
-        run_id: run.run_id, status: "done", created_at: "2026-12-05T10:00:00Z", input: run.input,
+        run_id: run.run_id, status: options.audioCheck ? "review_required" : "done",
+        audio_check: audioJobs.jobOf(run.run_id), created_at: "2026-12-05T10:00:00Z", input: run.input,
         total_cost_usd: 0, cost_complete: true, needs_recheck: false, audio_file: run.audio_file,
         report: report ?? null,
         usage: (report as { usage?: unknown[] } | undefined)?.usage ?? [],
@@ -182,5 +203,6 @@ export async function setupFakeApi(
     audioReads: () => audioReads,
     catalogsCreated: () => catalogs,
     catalogCsv: () => lastCsv,
+    audioJobs,
   };
 }

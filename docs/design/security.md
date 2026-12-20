@@ -37,8 +37,9 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 - **Private histories.** `runs` and `catalogs` have an `owner_id`. `GET /runs` lists only the
   runs of the person who asks; a run, its stream, review, audio, upload pack and a catalog of
   somebody else answer **404**, the same as an unknown id, so ids cannot be probed. Audio results
-  are columns of the run (there is no separate audio-jobs table), so they follow the run's owner
-  and the audio routes check it. Policy checks are shared (the policy watcher has one result for
+  of the similarity and light modes are columns of the run, so they follow the run's owner; the
+  audio check jobs (`AUDIO_MODE=check`) are rows of their own (`audio_jobs`, by `run_id`) and both
+  job routes check the run's owner first (a job of somebody else answers 404 `unknown run`). Policy checks are shared (the policy watcher has one result for
   the service): any signed-in user reads and reviews them, but `runs_marked` only lists the
   viewer's own runs. Runs that existed before the login belong to a **demo owner** (a row
   `demo@demo.invalid`, inactive, with a random discarded password, so nobody can log in as it).
@@ -124,6 +125,17 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   revision and a test fails on a mismatch). Never load weights from user input, another repo or
   `main`. The feature is off by default (`AUDIO_MODE=off`; the weights are only used in `full`) and
   `torch` is only imported when the first embedding is made.
+- **SONICS weights (stage F)** are a pickle too (`pytorch_model.bin`). They come only from the
+  pinned revisions of `audio/constants.py` (`SONICS_VARIANTS`: commit and SHA-256 of each file),
+  the hash is checked **before** loading, and `torch.load(..., weights_only=True)` is used (a
+  checkpoint with anything but tensors fails); the state dict is loaded `strict=True`. The stage
+  runs only with `AUDIO_NONCOMMERCIAL` on.
+- **Demucs weights (stage C)** are a **safetensors** file (no pickle: it holds tensors only). They
+  come only from the pinned revision of `audio/constants.py` (`DEMUCS_REVISION`, `DEMUCS_SHA256`),
+  and the hash is checked **before** the file is read. The file's metadata names the model class
+  that `demucs` imports; that is why no other file is ever opened. The `demucs` package (MIT) is
+  installed by `scripts/setup_audio.sh` without its dependencies, pinned to 4.1.0. The stage runs
+  only with `AUDIO_NONCOMMERCIAL` on; the stems stay in memory like the upload.
 - **No redistribution of reference audio.** The reference songs (FMA commercial-only pack) are used
   to compute embeddings and then discarded: audio files and the dataset shard stay in a git-ignored
   cache and are never committed, served or logged. Only the manifest (title, artist, license, url)
@@ -254,7 +266,7 @@ What is kept how long, and who deletes it:
 
 | Data | Kept | Deleted by |
 |---|---|---|
-| Runs (`runs`), their checkpoints (graph state with the unmasked track input, `notes` included), upload packs and recheck marks | **90 days** after the run was created (`RUN_RETENTION_DAYS`, at least 1) | The retention command, at every server start |
+| Runs (`runs`), their checkpoints (graph state with the unmasked track input, `notes` included), upload packs, recheck marks and audio check results | **90 days** after the run was created (`RUN_RETENTION_DAYS`, at least 1) | The retention command, at every server start |
 | Catalogs | Until none of their runs is left | The retention command |
 | LangSmith traces (live only) | **14 days**, LangSmith's base retention | LangSmith itself |
 | Accounts, policy checks | Not limited | The operator (a policy check holds no user data) |
@@ -265,7 +277,7 @@ What is kept how long, and who deletes it:
 - **The command.** `uv run python -m music_rights_agent.storage.retention` (`--days N` to override,
   `--dry-run` to only count). It deletes each old run in one transaction with its checkpoints and
   pending writes (through the checkpointer's own `adelete_thread`, not a copy of LangGraph's table
-  layout), its upload pack and its recheck marks, then the catalogs that are left without runs.
+  layout), its upload pack, its recheck marks and its audio check results, then the catalogs that are left without runs.
   The connection sets `PRAGMA secure_delete = ON`, so deleted rows are overwritten in the file
   instead of lingering in free pages. The container runs it before uvicorn at every start
   (`docker-entrypoint.sh`; a failure is printed and the server starts anyway); by hand on Railway:

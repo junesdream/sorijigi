@@ -70,6 +70,112 @@
       "action": "Read audio",
       "working": "Reading…",
       "busy": "Reading audio…"
+    },
+    "check": {
+      "title": "Check the audio (optional)",
+      "description": "Optional. This does not change the verdicts. It looks for known recordings, matching passages and similar sound, and shows each as a hint to listen to. WAV, FLAC or MP3, up to 20 MB. The audio is analysed in memory and not saved; only a short fingerprint may be sent to the AcoustID service, never the audio.",
+      "action": "Check audio",
+      "working": "Starting…",
+      "busy": "Starting the audio check…"
+    }
+  },
+  "check": {
+    "title": "Audio check",
+    "description": "Independent checks of the uploaded file. This does not change the verdicts.",
+    "status": {
+      "queued": "Waiting in line",
+      "running": "Checking"
+    },
+    "failed": "The audio check failed. Please try again with the file.",
+    "stalled": "The progress could not be read. Reload the page to see the latest state.",
+    "state": {
+      "waiting": "Waiting",
+      "running": "Running…",
+      "notRun": "Not run."
+    },
+    "unavailable": "Not available: {reason}",
+    "stageFailed": "Failed: {reason}",
+    "source": "Source: {source}",
+    "note": "Hints to listen to, not evidence of copying and not legal advice. A stage that finds nothing does not show that a track is original.",
+    "stages": {
+      "A": {
+        "title": "Known recordings",
+        "about": "Looks the whole file up in the AcoustID database of released recordings."
+      },
+      "B": {
+        "title": "Matching passages",
+        "about": "Looks for passages that match the licensed reference tracks, and says where."
+      },
+      "C": {
+        "title": "Vocals and instrumental",
+        "about": "Splits the first two minutes into vocals and instrumental and searches each part, to find a reference hidden under another track."
+      },
+      "D": {
+        "title": "Cover and harmony",
+        "about": "Compares the chord progression of the start of the track with the licensed reference tracks, in any key. Looks for a possible cover or a song built on a reference."
+      },
+      "F": {
+        "title": "AI-music detector",
+        "about": "A trained detector for typical Suno and Udio artefacts. Shown only to you."
+      },
+      "G": {
+        "title": "Similar sound",
+        "about": "Compares the overall sound (style) with the licensed reference tracks."
+      }
+    },
+    "nothing": {
+      "recording": "No known recording matched. This does not show that the track is original.",
+      "passage": "No passage matched the references. This does not show that the track is original.",
+      "sound": "No reference sounds similar. This does not show that the track is original.",
+      "cover": "No reference has the same chords. This does not show that the track is original."
+    },
+    "recording": {
+      "unnamed": "Unnamed recording",
+      "unknownArtist": "Unknown artist"
+    },
+    "match": {
+      "high": "Strong match – listen and compare before release.",
+      "medium": "Possible match – check by ear.",
+      "low": "Weak match – could be chance."
+    },
+    "sound": {
+      "high": "Very similar sound – listen and compare before release.",
+      "medium": "Some resemblance – a shared style cannot be told from a copy by the score alone.",
+      "low": "Little resemblance."
+    },
+    "scoreLabel": {
+      "fingerprint": "{band}, fingerprint score {score}",
+      "passage": "{band}, matching fingerprints {score}",
+      "style": "{band}, style similarity {score}",
+      "cover": "{band}, harmony score {score}"
+    },
+    "range": "Your file {from}–{to} matches {referenceFrom}–{referenceTo} in the reference.",
+    "detector": {
+      "flagged": "The detector flags typical Suno or Udio artefacts in this track.",
+      "notFlagged": "The detector does not flag typical Suno or Udio artefacts in this track.",
+      "rates": "In our test, the same detector flagged {humanFlagged} of {humanTracks} human tracks ({falsePositive}; at most {falsePositiveUpper} with 95 % confidence) and {aiDetected} of {aiTracks} Suno tracks of the same audio format ({detectionRate}).",
+      "weakNotFlagged": "So “not flagged” is no sign that the track was made by a person.",
+      "weakFlagged": "It misses most Suno tracks, and a flag can be wrong too.",
+      "window": "Score {score} (flagged from {threshold}). It looked at {from}–{to} only.",
+      "windowOf": "Score {score} (flagged from {threshold}). It looked at {from}–{to} of {total} only.",
+      "limits": "It does not detect AI parts that were edited, mixed in or made with other tools.",
+      "evaluation": "Measured on the held-out part of our frozen test set, with all tracks as 16 kHz mono MP3 at 24 kbps. For better audio quality we have no human tracks, so false positives there are not measured.",
+      "ownerOnly": "Only you see this result. It does not change the verdicts and is not shared."
+    },
+    "stems": {
+      "vocals": "Vocals",
+      "instrumental": "Instrumental",
+      "matching": "Matching passages",
+      "similar": "Similar sound",
+      "firstSplit": "Only the first {length} were split.",
+      "note": "The splitting is imperfect, and the strength shown is the one measured for whole files: a part has fewer fingerprints. Check by ear."
+    },
+    "cover": {
+      "high": "Same chords as this reference – it may be a cover of it or built on it. Listen and compare before release.",
+      "medium": "Similar chord progression – it could be a cover, or just a common progression. Check by ear.",
+      "low": "Weak resemblance – many songs share chord progressions.",
+      "melody": "The melody line also lines up (melody score {score}).",
+      "limits": "Many songs share chord progressions, and a cover with another arrangement or style can be missed. Tested only on computer-made covers."
     }
   }
 }

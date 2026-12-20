@@ -88,6 +88,31 @@ docs/             # design, evaluation, images
   --extra audio-eval python evals/audio_eval.py` (needs the cached shard; CPU only, no LLM).
   Results: `docs/evaluation/audio_eval.md`. Re-run it after changing the model or the references.
 
+- Audio check (step 5, local): `AUDIO_MODE=check` runs a job (`POST /runs/{id}/audio-jobs`, poll
+  `GET .../{job_id}`; owner-scoped like the run: somebody else's run answers 404; the card's texts
+  are in `messages/<locale>/audio.json` under `check`) with stages A (AcoustID), B (landmark) and G (CLAP) in a local worker
+  behind the `AudioWorker` Protocol (`audio/worker.py`). One command installs everything:
+  `cd backend && scripts/setup_audio.sh` (`--check` only verifies; it also installs basic-pitch,
+  which `uv sync` removes). Bands are computed by the backend on read (`audio/check_bands.py`).
+  Contract and limits: `docs/design/audio_job_api.md`. Stage F (SONICS detector, owner-only,
+  off by default: `AUDIO_DETECTOR=true` plus `AUDIO_NONCOMMERCIAL`, and `--extra audio-detector`) loads its pickled weights only from the
+  pinned revisions in `audio/constants.py` (hash-checked, `weights_only=True`); its measured
+  error rates are in `docs/evaluation/audio_detector.md`. Stage C (Demucs stems, `noncommercial`,
+  `audio/stems.py`; offered by default only where the split runs on a GPU: `AUDIO_STEMS=auto|on|off`): `demucs` 4.1.0 is installed by `setup_audio.sh` outside the lock (extra
+  `audio-stems` holds the rest); its weights (safetensors) load only from the pinned revision in
+  `audio/constants.py`, hash-checked. What it gained: `docs/evaluation/audio_stems.md`. Stages C and F
+  run on `AUDIO_DEVICE` (`auto`: CUDA, else Apple MPS if the child-process probe passes, else CPU;
+  a failure on the device falls back to the CPU). Timings and the CPU/MPS comparison:
+  `docs/evaluation/audio_device.md` (`cd backend && uv run --no-sync python
+  evals/audio_device_bench.py --device cpu|mps`, then `--report`).
+  Stage D (cover and harmony: Essentia chroma alignment against the pooled chroma of every
+  reference, `audio/cover.py`; `noncommercial`, AGPL, off by default: `AUDIO_COVER=true` plus
+  `AUDIO_NONCOMMERCIAL`, extra `audio-cover`, index from `cd backend && uv run --no-sync python
+  scripts/cover_index.py build` into `data/audio_cover/`). Stage E (the melody line from Basic
+  Pitch, compared as intervals, `audio/melody.py`) only adds to D's scores with
+  `AUDIO_COVER_MELODY=true`. What they found on the synthetic covers: `docs/evaluation/audio_cover.md`
+  (`cd backend && uv run --no-sync python evals/audio_cover_eval.py`; the held-out run is once).
+
 ## Retrieval experiment (optional)
 
 - `RERANK=off|cross`, `REWRITE=off|llm`, `CHUNKING=section|overlap|heading|semantic`; the
