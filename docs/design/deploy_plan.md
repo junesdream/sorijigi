@@ -255,11 +255,13 @@ To take the audio check off Modal without a deploy of code: `AUDIO_MODE=off` on 
 1. **The event stream through Vercel's proxy.** A run takes 80-170 s [M] and Vercel's limits page
    gives a *proxied request timeout* of 120 s for Hobby [R]. The page does not say whether that
    is time to the first response byte or the whole duration, and says nothing about streaming.
-   The backend sends no heartbeat, only events (every 25-60 s of a check). If the proxy cuts the
-   stream at 120 s the run itself continues on Railway (checkpointed, `resume.md`) and the page
-   shows "Resume", but the experience would be poor. Step 10 tests it with a three-platform run.
-   Options if it fails: a heartbeat comment every 15 s (helps only if the limit is idle time);
-   polling `GET /runs/{id}` instead of the stream; a host whose proxy has no such limit.
+   The backend sends events (every 25-60 s of a check) and a ping comment every 15 s
+   (sse-starlette's default), so an idle limit is not reached. A cut stream stops the running
+   node on Railway (the run is checkpointed, `resume.md`); since 20 December 2026 the run page
+   reconnects by itself (`lib/use-run.ts`: it waits until the server released the run, then
+   resumes it), so a cut at 120 s costs the node that was running, not the run. Step 10 tests it
+   with a three-platform run. If cuts repeat: polling `GET /runs/{id}` instead of the stream, or
+   a host whose proxy has no such limit.
 2. **`Set-Cookie` through the rewrite.** Works in Next's own proxy [M]; Vercel's docs do not
    mention it. Step 10 checks the cookie in the browser.
 3. **Client IP and rate limits.** Railway now sees Vercel's servers. Vercel forwards

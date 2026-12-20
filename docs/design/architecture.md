@@ -60,7 +60,7 @@ stopped or fails becomes an `unclear` finding with an error, never a crash.
 | Thread | `run_id` (uuid) is the LangGraph `thread_id`; a row in `runs` holds the input, status and cost |
 | Checkpoint | After every step, `durability="sync"`: only the node that was running is repeated on resume |
 | Pause | `human_review` interrupts; status `review_required`; the draft is in the checkpoint |
-| Resume | `GET /runs/{id}/stream` again (or CLI `--resume <thread_id>`): it reads the checkpoint and continues, re-sends the review request, or sends `done` |
+| Resume | `GET /runs/{id}/stream` again (or CLI `--resume <thread_id>`): it reads the checkpoint and continues, re-sends the review request, or sends `done`. A stream that breaks (connection reset, server reload, a proxy cut) stops the running node; the run page then reconnects by itself once the server has released the run (about 30 s at most, `lib/use-run.ts`) |
 | Interruption | A client disconnect cancels the running node, marks the run `interrupted`; finished nodes stay |
 | Statuses | `created`, `running`, `review_required`, `done`, `error`, `interrupted` |
 

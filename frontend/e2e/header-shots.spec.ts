@@ -7,8 +7,11 @@ import { signIn } from "./helpers";
 
 // Screenshots of the header for a review of its layout: not a test, it only runs with
 //   SCREENSHOTS=1 SHOTS_TAG=before|after npx playwright test e2e/header-shots.spec.ts
-// (both projects: desktop and mobile-390). The pictures go to docs/reviews/2026-12-20-header/.
-const OUT = path.join(process.cwd(), "..", "docs", "reviews", "2026-12-20-header");
+// (both projects: desktop and mobile-390). The pictures go to docs/reviews/<SHOTS_DIR>/, by
+// default 2026-12-20-header.
+const OUT = path.join(
+  process.cwd(), "..", "docs", "reviews", process.env.SHOTS_DIR ?? "2026-12-20-header",
+);
 const TAG = process.env.SHOTS_TAG ?? "after";
 const hideDevToast = "nextjs-portal { display: none !important; }";
 
@@ -51,4 +54,17 @@ test("header screenshots", async ({ page }, info) => {
   await settle(fresh);
   await fresh.screenshot({ path: name("signed-out-de"), fullPage: false });
   await fresh.close();
+});
+
+test("track form audio screenshot (check mode)", async ({ page }, info) => {
+  test.skip(!process.env.SCREENSHOTS, "only with SCREENSHOTS=1");
+  await setupFakeApi(page, undefined, undefined, { audioCheck: {} });
+  await signIn(page, "/");
+  await settle(page);
+  await page.locator("#track-audio").setInputFiles({
+    name: "midnight-drive.wav", mimeType: "audio/wav", buffer: Buffer.alloc(44 + 44100),
+  });
+  const section = page.getByTestId("audio-section");
+  await section.scrollIntoViewIfNeeded();
+  await section.screenshot({ path: path.join(OUT, `${TAG}-form-audio-${info.project.name}.png`) });
 });

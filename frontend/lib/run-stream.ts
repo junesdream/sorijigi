@@ -32,7 +32,8 @@ class StreamFailed extends Error {
 }
 
 // One stream of one run. Never retries on its own: a closed or broken stream ends here and the
-// caller decides (Resume). That keeps it to exactly one open stream per run.
+// caller decides (useRun reconnects after a break, once the server released the run). That
+// keeps it to exactly one open stream per run.
 export function openRunStream(runId: string, onEvent: (event: RunEvent) => void) {
   const controller = new AbortController();
 

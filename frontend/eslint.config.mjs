@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".next-*/**", // a second dev server of scripts/dev.sh (FRONTEND_PORT)
     "out/**",
     "build/**",
     "next-env.d.ts",

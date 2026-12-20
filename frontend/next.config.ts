@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return backend ? [{ source: "/api/:path*", destination: `${backend}/:path*` }] : [];
   },
+  // scripts/dev.sh sets it for a second dev server (one `next dev` per build folder).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

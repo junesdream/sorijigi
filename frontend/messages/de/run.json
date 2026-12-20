@@ -19,6 +19,7 @@
     "errorTitle": "Fehler",
     "reload": "Neu laden",
     "interrupted": "Der Durchlauf wurde gestoppt. Abgeschlossene Schritte bleiben erhalten; mit „Fortsetzen“ geht es weiter.",
+    "reconnecting": "Die Verbindung wurde unterbrochen. Verbinde neu … Abgeschlossene Schritte bleiben erhalten.",
     "streamingElsewhere": "Dieser Durchlauf läuft in einem anderen Tab.",
     "whatNowTitle": "Wie geht es weiter?",
     "whatNowRejected": "Du hast diesen Bericht abgelehnt. Starte eine neue Prüfung, wenn du so weit bist.",

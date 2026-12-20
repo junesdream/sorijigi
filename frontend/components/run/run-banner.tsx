@@ -9,9 +9,10 @@ import type { RunError } from "@/lib/run-error";
 
 // The message under the timeline for the state the run is in.
 export function RunBanner({
-  status, streaming, error, reportStatus, onReload,
+  status, streaming, reconnecting = false, error, reportStatus, onReload,
 }: {
   status: string;
+  reconnecting?: boolean;
   reportStatus?: string;
   streaming: boolean;
   error: RunError | null;
@@ -21,6 +22,11 @@ export function RunBanner({
   const errorText = useRunErrorText();
   return (
     <div className="flex w-full flex-col gap-4">
+      {reconnecting && (
+        <Alert role="status" data-testid="run-reconnecting">
+          <AlertDescription>{t("reconnecting")}</AlertDescription>
+        </Alert>
+      )}
       {error && (
         <Alert variant="destructive">
           <AlertTitle>{error.kind === "conflict" ? t("conflictTitle") : t("errorTitle")}</AlertTitle>

@@ -12,14 +12,16 @@ import type { AudioMeta } from "@/lib/track-draft";
 
 export const AUDIO_MAX_BYTES = 20 * 1024 * 1024; // only to save a round trip: the server decides
 
-// AUDIO_MODE=light: an optional audio file. It is played here from the browser (nothing is
-// uploaded for that); the form sends it right after the run is created.
+// An optional audio file. It is played here from the browser (nothing is uploaded for that); the
+// form sends it right after the run is created: in light mode to read its properties, in check
+// mode to start the audio check (the run page's card then shows the job).
 //
 // `previous`: the file of a restored draft. The draft keeps no file (only its name and size), so
 // the section says so and asks for the file again.
 export function AudioSection({
-  file, previous, onChange, disabled,
+  mode, file, previous, onChange, disabled,
 }: {
+  mode: "light" | "check";
   file: File | null;
   previous: AudioMeta | null;
   onChange: (file: File | null) => void;
@@ -47,7 +49,9 @@ export function AudioSection({
         onChange={pick}
         disabled={disabled}
       />
-      <p className="text-base text-muted-foreground">{t("description")}</p>
+      <p className="text-base text-muted-foreground">
+        {t(mode === "check" ? "checkDescription" : "description")}
+      </p>
       {error && (
         <p role="alert" className="text-base text-destructive">
           {problemText(error)}

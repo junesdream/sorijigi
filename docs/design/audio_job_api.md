@@ -188,5 +188,6 @@ nothing in B, as it should.
 ## Not done
 
 A deploy of the Modal worker (built, tested only against a fake Server); a per-day budget instead of the per-IP limit;
-a seek from a hint into the player (the player only has the file in light mode); the track form
-does not take the audio in check mode (the run page does); SSE.
+a seek from a hint into the player (the player only has the file in light mode); SSE. (The track
+form takes the audio in check mode since 20 December 2026: it starts the job once the run exists;
+a refused upload waits in the run page's card with its file.)

@@ -19,6 +19,7 @@
     "errorTitle": "오류",
     "reload": "새로고침",
     "interrupted": "실행이 중단되었습니다. 완료된 단계는 유지되며, ‘계속’을 누르면 이어서 진행합니다.",
+    "reconnecting": "연결이 끊겼습니다. 다시 연결하는 중… 완료된 단계는 유지됩니다.",
     "streamingElsewhere": "이 실행은 다른 탭에서 스트리밍 중입니다.",
     "whatNowTitle": "다음에 할 일",
     "whatNowRejected": "이 보고서를 반려했습니다. 준비되면 새 점검을 시작해 주세요.",

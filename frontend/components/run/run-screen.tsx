@@ -31,7 +31,7 @@ import { Equalizer, Loading } from "@/components/equalizer";
 const WIDE_GRID = "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start";
 
 export function RunScreen({ runId }: { runId: string }) {
-  const { view, steps, streaming, error, stop, resume, reload, retry } = useRun(runId);
+  const { view, steps, streaming, reconnecting, error, stop, resume, reload, retry } = useRun(runId);
   const audioMode = useAudioMode(); // only the upload card depends on it
   const t = useTranslations("run.header");
   const reportTitle = useTranslations("shell.pageTitle")("report");
@@ -101,6 +101,7 @@ export function RunScreen({ runId }: { runId: string }) {
           <RunBanner
             status={status}
             streaming={streaming}
+            reconnecting={reconnecting}
             error={error}
             reportStatus={view.report?.status}
             onReload={reload}
