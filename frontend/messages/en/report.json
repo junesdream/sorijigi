@@ -2,7 +2,8 @@
   "view": {
     "finalReport": "Final report",
     "draftReport": "Draft report",
-    "basis": "Based on your description – the audio itself is not analysed.",
+    "basis": "The verdicts are based on your description, not on the audio.",
+    "basisWithAudio": "The verdicts are based on your description, not on the audio. The audio results are shown separately and do not change them.",
     "rejectedByReviewer": "Rejected by reviewer",
     "reviewedByHuman": "Reviewed by a human",
     "reviewedAt": "Reviewed {time}",

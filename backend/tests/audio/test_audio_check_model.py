@@ -105,13 +105,13 @@ def test_stage_results_round_trip_by_their_stage_id() -> None:
 # ---- bands ---------------------------------------------------------------------------------------
 
 def test_the_landmark_limit_follows_the_length_of_the_query() -> None:
-    assert [landmark_limit(s) for s in (10, 19.9, 20, 59, 60, 600)] == [8, 8, 10, 10, 23, 23]
+    assert [landmark_limit(s) for s in (10, 19.9, 20, 59, 60, 600)] == [5, 5, 11, 11, 30, 30]
 
 
 def test_landmark_bands_are_low_below_the_limit_and_high_at_twice_it() -> None:
-    assert [landmark_band(s, 200) for s in (5, 22, 23, 45, 46, 400)] == [
+    assert [landmark_band(s, 200) for s in (5, 29, 30, 59, 60, 400)] == [
         "low", "low", "medium", "medium", "high", "high"]
-    assert [landmark_band(s, 10) for s in (7, 8, 15, 16)] == ["low", "medium", "medium", "high"]
+    assert [landmark_band(s, 10) for s in (4, 5, 9, 10)] == ["low", "medium", "medium", "high"]
 
 
 def test_acoustid_bands() -> None:

@@ -25,12 +25,14 @@ function formatReviewedAt(value: string): string {
 
 // Read-only report (summary, charts, links to the check pages), used for the draft (while the
 // review is pending) and the final report.
+// `withAudio`: the run has audio results (shown next to the report); the verdicts never use them.
 export function ReportView({
-  runId, report, usage = [],
+  runId, report, usage = [], withAudio = false,
 }: {
   runId: string;
   report: Report;
   usage?: NodeUsage[];
+  withAudio?: boolean;
 }) {
   const t = useTranslations("report.view");
   const disclaimer = useTranslations("common")("disclaimer");
@@ -52,7 +54,7 @@ export function ReportView({
           {report.track.title} — {report.track.artist}
         </p>
         <p className="text-base text-muted-foreground" data-testid="report-basis">
-          {t("basis")}
+          {t(withAudio ? "basisWithAudio" : "basis")}
         </p>
         {final && (
           <Alert

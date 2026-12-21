@@ -1,0 +1,382 @@
+{
+ "rule": ">= 200 aligned hashes",
+ "index": "/Users/june/programming/sorijigi/backend/data/audio_landmark_pack",
+ "twins": [
+  {
+   "eval_id": "fma-006677",
+   "eval_role": "distractor",
+   "eval": "Jarrod Fowler | Index",
+   "pack_id": "fma-006684",
+   "score": 462,
+   "pack": "Jarrod Fowler | Preface"
+  },
+  {
+   "eval_id": "fma-006677",
+   "eval_role": "distractor",
+   "eval": "Jarrod Fowler | Index",
+   "pack_id": "fma-006679",
+   "score": 383,
+   "pack": "Jarrod Fowler | Different Strokes for Different Folks"
+  },
+  {
+   "eval_id": "fma-006679",
+   "eval_role": "distractor",
+   "eval": "Jarrod Fowler | Different Strokes for Different Folks",
+   "pack_id": "fma-006677",
+   "score": 389,
+   "pack": "Jarrod Fowler | Index"
+  },
+  {
+   "eval_id": "fma-006684",
+   "eval_role": "distractor",
+   "eval": "Jarrod Fowler | Preface",
+   "pack_id": "fma-006677",
+   "score": 458,
+   "pack": "Jarrod Fowler | Index"
+  },
+  {
+   "eval_id": "fma-008853",
+   "eval_role": "distractor",
+   "eval": "EAT! | Universal Utensil",
+   "pack_id": "fma-008876",
+   "score": 3230,
+   "pack": "EAT! | Universal Utensil"
+  },
+  {
+   "eval_id": "fma-008855",
+   "eval_role": "distractor",
+   "eval": "EAT! | Puppy and Kitty Stuck in a Tornado",
+   "pack_id": "fma-008878",
+   "score": 3810,
+   "pack": "EAT! | Puppy and Kitty Stuck in a Tornado"
+  },
+  {
+   "eval_id": "fma-008856",
+   "eval_role": "distractor",
+   "eval": "EAT! | Autumns Eve",
+   "pack_id": "fma-008879",
+   "score": 4061,
+   "pack": "EAT! | Autumns Eve"
+  },
+  {
+   "eval_id": "fma-008859",
+   "eval_role": "distractor",
+   "eval": "EAT! | In the Forrest",
+   "pack_id": "fma-008882",
+   "score": 4895,
+   "pack": "EAT! | In the Forrest"
+  },
+  {
+   "eval_id": "fma-008861",
+   "eval_role": "distractor",
+   "eval": "EAT! | Father and Son",
+   "pack_id": "fma-008884",
+   "score": 3060,
+   "pack": "EAT! | Father and Son"
+  },
+  {
+   "eval_id": "fma-008876",
+   "eval_role": "distractor",
+   "eval": "EAT! | Universal Utensil",
+   "pack_id": "fma-008853",
+   "score": 3261,
+   "pack": "EAT! | Universal Utensil"
+  },
+  {
+   "eval_id": "fma-008878",
+   "eval_role": "distractor",
+   "eval": "EAT! | Puppy and Kitty Stuck in a Tornado",
+   "pack_id": "fma-008855",
+   "score": 3820,
+   "pack": "EAT! | Puppy and Kitty Stuck in a Tornado"
+  },
+  {
+   "eval_id": "fma-008879",
+   "eval_role": "distractor",
+   "eval": "EAT! | Autumns Eve",
+   "pack_id": "fma-008856",
+   "score": 4073,
+   "pack": "EAT! | Autumns Eve"
+  },
+  {
+   "eval_id": "fma-008882",
+   "eval_role": "distractor",
+   "eval": "EAT! | In the Forrest",
+   "pack_id": "fma-008859",
+   "score": 4942,
+   "pack": "EAT! | In the Forrest"
+  },
+  {
+   "eval_id": "fma-008884",
+   "eval_role": "distractor",
+   "eval": "EAT! | Father and Son",
+   "pack_id": "fma-008861",
+   "score": 3078,
+   "pack": "EAT! | Father and Son"
+  },
+  {
+   "eval_id": "fma-092723",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Under the Stairs",
+   "pack_id": "fma-092734",
+   "score": 503,
+   "pack": "Josh Woodward | Under the Stairs (Instrumental Version)"
+  },
+  {
+   "eval_id": "fma-092732",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Border Blaster (Instrumental Version)",
+   "pack_id": "fma-092721",
+   "score": 276,
+   "pack": "Josh Woodward | Border Blaster"
+  },
+  {
+   "eval_id": "fma-094207",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Flypaper",
+   "pack_id": "fma-094224",
+   "score": 587,
+   "pack": "Josh Woodward | Flypaper (Instrumental)"
+  },
+  {
+   "eval_id": "fma-094211",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Rogue Nation",
+   "pack_id": "fma-094228",
+   "score": 396,
+   "pack": "Josh Woodward | Rogue Nation (Instrumental)"
+  },
+  {
+   "eval_id": "fma-097004",
+   "eval_role": "query",
+   "eval": "lo-fi is sci-fi | Joss Whedon",
+   "pack_id": "fma-080586",
+   "score": 2436,
+   "pack": "lo-fi is sci-fi | Joss Whedon"
+  },
+  {
+   "eval_id": "fma-102190",
+   "eval_role": "query",
+   "eval": "\u0427\u043e\u043a\u043d\u0443\u0442\u044b\u0439 \u041f\u0440\u043e\u043f\u0435\u043b\u043b\u0435\u0440 | Terve Teille",
+   "pack_id": "fma-094857",
+   "score": 218,
+   "pack": "\u0427\u043e\u043a\u043d\u0443\u0442\u044b\u0439 \u041f\u0440\u043e\u043f\u0435\u043b\u043b\u0435\u0440 | Terve Teille!"
+  },
+  {
+   "eval_id": "fma-104285",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Ships",
+   "pack_id": "fma-104296",
+   "score": 226,
+   "pack": "Josh Woodward | Ships (Instrumental)"
+  },
+  {
+   "eval_id": "fma-105070",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Josie Has the Upper Hand - Instrumental",
+   "pack_id": "fma-105048",
+   "score": 4959,
+   "pack": "Josh Woodward | Josie Has the Upper Hand - Instrumental"
+  },
+  {
+   "eval_id": "fma-105070",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Josie Has the Upper Hand - Instrumental",
+   "pack_id": "fma-115564",
+   "score": 4936,
+   "pack": "Josh Woodward | Josie Has the Upper Hand - Instrumental"
+  },
+  {
+   "eval_id": "fma-105070",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Josie Has the Upper Hand - Instrumental",
+   "pack_id": "fma-115553",
+   "score": 272,
+   "pack": "Josh Woodward | Josie Has the Upper Hand"
+  },
+  {
+   "eval_id": "fma-105070",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Josie Has the Upper Hand - Instrumental",
+   "pack_id": "fma-105059",
+   "score": 271,
+   "pack": "Josh Woodward | Josie Has the Upper Hand"
+  },
+  {
+   "eval_id": "fma-107494",
+   "eval_role": "query",
+   "eval": "Kosta T feat. Ghofra Z | HHHH - Kosta T ft. Ghofra Z",
+   "pack_id": "fma-107548",
+   "score": 14442,
+   "pack": "Ghofra Z | HHHH - Kosta T & Ghofra Z"
+  },
+  {
+   "eval_id": "fma-107496",
+   "eval_role": "query",
+   "eval": "Kosta T feat. Ghofra Z | hair - Kosta T ft. Ghofra Z",
+   "pack_id": "fma-107550",
+   "score": 9250,
+   "pack": "Ghofra Z | hair - Kosta T & Ghofra Z"
+  },
+  {
+   "eval_id": "fma-107636",
+   "eval_role": "query",
+   "eval": "Josh Woodward | California Lullabye (Instrumental Version)",
+   "pack_id": "fma-107519",
+   "score": 658,
+   "pack": "Josh Woodward | California Lullabye"
+  },
+  {
+   "eval_id": "fma-107637",
+   "eval_role": "query",
+   "eval": "Josh Woodward | Evolution (Instrumental Version)",
+   "pack_id": "fma-107523",
+   "score": 471,
+   "pack": "Josh Woodward | Evolution"
+  },
+  {
+   "eval_id": "fma-109022",
+   "eval_role": "reference",
+   "eval": "Chris Zabriskie | The Temperature of the Air on the Bow of the Kaleetan",
+   "pack_id": "fma-059541",
+   "score": 848,
+   "pack": "Chris Zabriskie | The Temperature of the Air on the Bow of the Kaleetan"
+  },
+  {
+   "eval_id": "fma-109029",
+   "eval_role": "reference",
+   "eval": "Chris Zabriskie | Air Hockey Saloon",
+   "pack_id": "fma-053835",
+   "score": 816,
+   "pack": "Chris Zabriskie | Air Hockey Saloon"
+  },
+  {
+   "eval_id": "fma-111116",
+   "eval_role": "query",
+   "eval": "Kevin MacLeod | Cattails",
+   "pack_id": "fma-050952",
+   "score": 4726,
+   "pack": "Kevin MacLeod | Cattails"
+  },
+  {
+   "eval_id": "fma-139997",
+   "eval_role": "query",
+   "eval": "Nihilore | Moonlit Skyline",
+   "pack_id": "fma-134145",
+   "score": 8414,
+   "pack": "Nihilore | Moonlit Skyline"
+  },
+  {
+   "eval_id": "fma-139998",
+   "eval_role": "query",
+   "eval": "Nihilore | The Dining Dead",
+   "pack_id": "fma-134146",
+   "score": 8748,
+   "pack": "Nihilore | The Dining Dead"
+  },
+  {
+   "eval_id": "fma-140000",
+   "eval_role": "query",
+   "eval": "Nihilore | As Nihilism Gives Way To Existentialism",
+   "pack_id": "fma-134148",
+   "score": 10333,
+   "pack": "Nihilore | As Nihilism Gives Way To Existentialism"
+  },
+  {
+   "eval_id": "fma-140004",
+   "eval_role": "query",
+   "eval": "Nihilore | What Lurks in the Blind Spot of a God?",
+   "pack_id": "fma-134152",
+   "score": 3472,
+   "pack": "Nihilore | What Lurks in the Blind Spot of a God?"
+  },
+  {
+   "eval_id": "fma-140218",
+   "eval_role": "reference",
+   "eval": "Steve Combs | Monster Battles The Kings Of Leon",
+   "pack_id": "fma-131332",
+   "score": 3815,
+   "pack": "Steve Combs | Monster Battles The Kings Of Leon"
+  },
+  {
+   "eval_id": "fma-140394",
+   "eval_role": "distractor",
+   "eval": "Komiku | La ville aux ponts suspendus",
+   "pack_id": "fma-154817",
+   "score": 8436,
+   "pack": "Komiku | La ville aux ponts suspendus"
+  },
+  {
+   "eval_id": "fma-140417",
+   "eval_role": "query",
+   "eval": "Monplaisir | Du bleu sur ton visage",
+   "pack_id": "fma-154831",
+   "score": 9656,
+   "pack": "Monplaisir | Du bleu sur ton visage"
+  },
+  {
+   "eval_id": "fma-141909",
+   "eval_role": "distractor",
+   "eval": "SK | Lights, it was you and I",
+   "pack_id": "fma-142093",
+   "score": 7593,
+   "pack": "SK | Lights, it was you and I"
+  },
+  {
+   "eval_id": "fma-142093",
+   "eval_role": "distractor",
+   "eval": "SK | Lights, it was you and I",
+   "pack_id": "fma-141909",
+   "score": 7572,
+   "pack": "SK | Lights, it was you and I"
+  },
+  {
+   "eval_id": "fma-142240",
+   "eval_role": "query",
+   "eval": "Alpha Hydrae | Feet Gone Wild",
+   "pack_id": "fma-154797",
+   "score": 8701,
+   "pack": "Alpha Hydrae | Feet gone wild"
+  },
+  {
+   "eval_id": "fma-142243",
+   "eval_role": "query",
+   "eval": "Alpha Hydrae | Keratine, rust and a clear soul",
+   "pack_id": "fma-154798",
+   "score": 5262,
+   "pack": "Alpha Hydrae | Keratine, rust and clear soul"
+  },
+  {
+   "eval_id": "fma-142277",
+   "eval_role": "distractor",
+   "eval": "SK | Lies (ft. Shayla)",
+   "pack_id": "fma-132438",
+   "score": 6408,
+   "pack": "SK ft. Shayla | Lies"
+  },
+  {
+   "eval_id": "fma-142277",
+   "eval_role": "distractor",
+   "eval": "SK | Lies (ft. Shayla)",
+   "pack_id": "fma-143781",
+   "score": 6370,
+   "pack": "SK | Lies (ft. Shayla)"
+  },
+  {
+   "eval_id": "fma-143781",
+   "eval_role": "distractor",
+   "eval": "SK | Lies (ft. Shayla)",
+   "pack_id": "fma-132438",
+   "score": 6408,
+   "pack": "SK ft. Shayla | Lies"
+  },
+  {
+   "eval_id": "fma-143781",
+   "eval_role": "distractor",
+   "eval": "SK | Lies (ft. Shayla)",
+   "pack_id": "fma-142277",
+   "score": 6369,
+   "pack": "SK | Lies (ft. Shayla)"
+  }
+ ]
+}

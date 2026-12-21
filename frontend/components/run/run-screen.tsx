@@ -107,7 +107,14 @@ export function RunScreen({ runId }: { runId: string }) {
             onReload={reload}
           />
         </div>
-        {view.report && <ReportView runId={runId} report={view.report} usage={view.usage ?? []} />}
+        {view.report && (
+          <ReportView
+            runId={runId}
+            report={view.report}
+            usage={view.usage ?? []}
+            withAudio={!!(view.audio_check || view.audio || view.audio_file)}
+          />
+        )}
       </div>
       {canPack && (
         <div className={`${NARROW} print:hidden`}>

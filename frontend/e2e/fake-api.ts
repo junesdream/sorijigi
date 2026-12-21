@@ -79,6 +79,7 @@ export type FakeOptions = {
   audioCheck?: {
     failFirst?: boolean; busy?: boolean; notFlagged?: boolean; noDetector?: boolean;
     stems?: boolean; cover?: boolean; coverMelody?: boolean; coverNothing?: boolean;
+    found?: "weak" | "nothing"; styleNearest?: boolean; recognized?: boolean;
   };
 };
 
@@ -104,7 +105,10 @@ export async function setupFakeApi(
     const method = request.method();
     if (method === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
     if (pathname === "/health") {
-      return json(route, { status: "ok", audio_mode: options.audioCheck ? "check" : "light" });
+      return json(route, {
+        status: "ok", audio_mode: options.audioCheck ? "check" : "light",
+        audio_excerpts_sent: !!options.audioCheck?.recognized,
+      });
     }
 
     if (pathname === "/auth/me") {

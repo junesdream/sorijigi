@@ -21,6 +21,15 @@ const STAGE_A = {
   stage: "A", status: "unavailable", seconds: 0, model_revision: "", reference_set: "",
   reason: "AcoustID is switched off on this server (non-commercial use only).", recordings: [],
 };
+const STAGE_A2 = {
+  stage: "A2", status: "done", seconds: 1.2, model_revision: "AudD standard endpoint",
+  reference_set: "AudD music database", reason: "", excerpts: 3,
+  recordings: [{
+    title: "Warriors", artist: "Imagine Dragons", album: "Smoke + Mirrors",
+    release_date: "2014-09-18", label: null, url: "https://lis.tn/Warriors", timecode: "00:40",
+    excerpt_start_s: 40, excerpt_end_s: 52,
+  }],
+};
 const STAGE_B = {
   stage: "B", status: "done", seconds: 0.4, model_revision: "audfprint 3a1b2c3, density 40",
   reference_set: "496 tracks", reason: "", query_seconds: 200,
@@ -96,16 +105,21 @@ const STAGE_G = {
 // `notFlagged`: the detector does not flag the track. `noDetector`: stage F is off on the server.
 // `stems`: stage C (vocals and instrumental) is on and finds a reference in the instrumental.
 // `cover`: stage D (same chords) is on and finds one; `coverMelody` adds the melody line to its
-// hint; `coverNothing`: it ran and found nothing.
+// hint; `coverNothing`: it ran and found nothing. `found`: what B and G find ("weak": only
+// low-band hints, "nothing": no hints at all; the default has a high and a medium one).
+// `styleNearest`: G searched the large set, which has no bands (the nearest references only).
+// `recognized`: stage A2 (a recognition service, excerpts sent) is on and names a recording.
 export function audioCheckFake(
   options: {
     failFirst?: boolean; busy?: boolean; notFlagged?: boolean; noDetector?: boolean; stems?: boolean;
-    cover?: boolean; coverMelody?: boolean; coverNothing?: boolean;
+    cover?: boolean; coverMelody?: boolean; coverNothing?: boolean; found?: "weak" | "nothing";
+    styleNearest?: boolean; recognized?: boolean;
   } = {},
 ): AudioCheckFake {
   const withCover = !!(options.cover || options.coverMelody || options.coverNothing);
   const expected = [
-    ...(options.noDetector ? ["A", "B", "G"] : ["A", "B", "F", "G"]),
+    "A", ...(options.recognized ? ["A2"] : []),
+    ...(options.noDetector ? ["B", "G"] : ["B", "F", "G"]),
     ...(withCover ? ["D"] : []),
     ...(options.stems ? ["C"] : []),
   ];
@@ -115,6 +129,18 @@ export function audioCheckFake(
       ? { ...STAGE_D, melody_used: true, hints: [{ ...STAGE_D.hints[0], melody: 3.4 }] }
       : STAGE_D;
   const stageF = options.notFlagged ? { ...STAGE_F, score: 0.2, flagged: false } : STAGE_F;
+  const keep = (band: string) => options.found === "nothing" ? false
+    : options.found === "weak" ? band === "low" : true;
+  const stageB = { ...STAGE_B, hints: STAGE_B.hints.filter((h) => keep(h.band)) };
+  const gHits = STAGE_G.similarity.hits.map((h) => options.found === "weak"
+    ? { ...h, score: 0.31, band: "low" } : h).filter((h) => keep(h.band));
+  const nearest = gHits.map((h) => ({ ...h, score: 0.97, band: null }));
+  const stageG = options.styleNearest
+    ? { ...STAGE_G, reference_set: "496 references", similarity: {
+      ...STAGE_G.similarity, hits: nearest, top_band: null, reference_count: 496,
+      collection: "audio_style" } }
+    : { ...STAGE_G, similarity: {
+      ...STAGE_G.similarity, hits: gHits, top_band: gHits[0]?.band ?? null } };
   const jobs = new Map<string, Job & { polls: number; fails: boolean }>();
   const latest = new Map<string, string>();
   let uploads = 0;
@@ -127,7 +153,8 @@ export function audioCheckFake(
       return { ...job, status: "failed", finished_at: "2026-12-17T10:00:09Z", error: "The audio check failed.", stages: [STAGE_A] };
     }
     return { ...job, status: "done", finished_at: "2026-12-17T10:00:09Z", stages: [
-      STAGE_A, STAGE_B, ...(options.noDetector ? [] : [stageF]), STAGE_G,
+      STAGE_A, ...(options.recognized ? [STAGE_A2] : []), stageB,
+      ...(options.noDetector ? [] : [stageF]), stageG,
       ...(withCover ? [stageD] : []), ...(options.stems ? [STAGE_C] : []),
     ] };
   };

@@ -11,8 +11,9 @@ type Band = components["schemas"]["LandmarkHint"]["band"];
 
 // What the score counts: a fingerprint score (stage A), matching fingerprints (stage B), a style
 // similarity (stage G) or how far the chords are above chance (stage D). It picks the
-// screen-reader text and the sentence for the band.
-export type ScoreKind = "fingerprint" | "passage" | "style" | "cover";
+// screen-reader text and the sentence for the band. A name from a recognition service (stage A2)
+// has neither score nor band: its sentence says that.
+export type ScoreKind = "fingerprint" | "passage" | "style" | "cover" | "recognized";
 
 const MEANING = { fingerprint: "match", passage: "match", style: "sound", cover: "cover" } as const;
 
@@ -32,8 +33,11 @@ export function AudioHintRow({
   const t = useTranslations("audio");
   const href = safeHttpUrl(url);
   const bandText = band ? t(`hint.band.${band}`) : "";
-  // What a band means, in words that do not claim more than a hint can.
-  const meaning = t(`check.${MEANING[kind]}.${band ?? "low"}`);
+  // What a band means, in words that do not claim more than a hint can. A style hit without a
+  // band (a reference set whose scores do not separate copies) says it once, under its list.
+  const meaning =
+    kind === "recognized" ? t("check.recognized.meaning")
+      : band || kind !== "style" ? t(`check.${MEANING[kind]}.${band ?? "low"}`) : "";
   return (
     <li className="flex flex-col gap-1 py-3" data-testid="audio-hint-row">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -53,7 +57,8 @@ export function AudioHintRow({
           <Badge
             variant="outline"
             className={band === "high" ? "font-bold" : undefined}
-            aria-label={t(`check.scoreLabel.${kind}`, { band: bandText, score })}
+            aria-label={kind === "recognized" ? bandText
+              : t(`check.scoreLabel.${kind}`, { band: bandText, score })}
             data-testid="audio-band"
           >
             {bandText} · {score}
@@ -61,7 +66,7 @@ export function AudioHintRow({
         )}
       </div>
       {children}
-      <p className="text-sm text-muted-foreground">{meaning}</p>
+      {meaning && <p className="text-sm text-muted-foreground">{meaning}</p>}
     </li>
   );
 }

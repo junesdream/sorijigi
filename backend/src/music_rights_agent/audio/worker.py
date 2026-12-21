@@ -19,13 +19,14 @@ from typing import Protocol
 from fastapi.concurrency import run_in_threadpool
 
 from music_rights_agent.audio.constants import AUDIO_STAGE_TIMEOUT_S
-from music_rights_agent.audio.stages import allowed, stems_wanted
+from music_rights_agent.audio.stages import allowed, recognition_on, stems_wanted
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio_check import (
     AcoustidStage,
     CoverStage,
     DetectorStage,
     LandmarkStage,
+    RecognitionStage,
     StageId,
     StageResult,
     StemsStage,
@@ -36,8 +37,8 @@ log = logging.getLogger(__name__)
 
 StageFunction = Callable[[bytes, Settings], StageResult]
 RESULT_TYPES = {
-    "A": AcoustidStage, "B": LandmarkStage, "C": StemsStage, "D": CoverStage,
-    "F": DetectorStage, "G": StyleStage,
+    "A": AcoustidStage, "A2": RecognitionStage, "B": LandmarkStage, "C": StemsStage,
+    "D": CoverStage, "F": DetectorStage, "G": StyleStage,
 }
 
 
@@ -60,11 +61,12 @@ def default_stages() -> dict[StageId, StageFunction]:
     from music_rights_agent.audio.stage_cover import cover_stage
     from music_rights_agent.audio.stage_detector import detector_stage
     from music_rights_agent.audio.stage_landmark import landmark_stage
+    from music_rights_agent.audio.stage_recognition import recognition_stage
     from music_rights_agent.audio.stage_stems import stems_stage
     from music_rights_agent.audio.stage_style import style_stage
 
-    return {"A": acoustid_stage, "B": landmark_stage, "C": stems_stage, "D": cover_stage,
-            "F": detector_stage, "G": style_stage}
+    return {"A": acoustid_stage, "A2": recognition_stage, "B": landmark_stage, "C": stems_stage,
+            "D": cover_stage, "F": detector_stage, "G": style_stage}
 
 
 class LocalWorker:
@@ -90,10 +92,12 @@ class LocalWorker:
         missed 98 % of the Suno tracks measured); D only where AUDIO_COVER is on too (Essentia is
         AGPL); B and G always (they say `unavailable` themselves when the index or the model is
         missing). C comes after B and G, the cheap stages: on the CPU it takes about as long as
-        the audio."""
-        offered: list[StageId] = ["A", "B", "F", "G", "D", "C"]
+        the audio. A2 only where AUDIO_RECOGNITION names a service and its token is set (paid,
+        and it sends excerpts of the audio)."""
+        offered: list[StageId] = ["A", "A2", "B", "F", "G", "D", "C"]
         on = {
             "A": allowed("A", self.settings) and bool(self.settings.acoustid_api_key),
+            "A2": recognition_on(self.settings),
             "C": self._stems,
             "D": allowed("D", self.settings) and self.settings.audio_cover,
             "F": allowed("F", self.settings) and self.settings.audio_detector,

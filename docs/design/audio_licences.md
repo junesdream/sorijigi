@@ -23,6 +23,7 @@ unclear the table says so instead of guessing.
 | librosa (stage D fallback) | ISC, "Copyright (c) 2013--2026, librosa development team" (`79aa4a8086d5`) | yes | `librosa/librosa` LICENSE.md |
 | Discogs-VI / Discogs-VINet (stage D candidate) | code AGPL-3.0, **metadata CC BY-NC-SA 4.0** (the plan said CC BY 4.0: wrong), audio features "on request for non-commercial scientific research purposes only", audio from YouTube (`dd01fd489b81`) | **no** | `MTG/discogs-vi-dataset`. The model repository (`raraz15/Discogs-VINet`) was not read |
 | AcoustID web service (stage A) | "**No commercial usage** — This service is provided for free for non-commercial use only. If you would like to use the service in a commercial application, please sign up". Max about 3 requests/s per user | **no** until a commercial plan | acoustid.org/webservice |
+| AudD API (stage A2) | "Commercial use is allowed on all paid plans"; terms (2026-07-07): results may be displayed to our users and cached; our users' terms must be "at least as protective of AudD"; audio "fingerprinted and then discarded" (FAQ) | **yes, on a paid plan** | audd.io/pricing, audd.io/terms; all vendors compared in [audio_recognition_apis.md](../evaluation/audio_recognition_apis.md) |
 | AcoustID data | fingerprint and metadata database CC BY-SA 3.0; MusicBrainz mapping CC0; server MIT | the data terms are SA (not copied into our data) | acoustid.org/license |
 | Chromaprint, `fpcalc` | "Chromaprint's own source code is licensed under the MIT license, but we include some parts of the FFmpeg library, which is licensed under the LGPL 2.1 ... as a whole ... LGPL 2.1" (`562cfe59627e`) | yes, with LGPL duties if distributed (a separate `fpcalc` binary is the simple way) | `acoustid/chromaprint` LICENSE.md |
 | pyacoustid | MIT, "Copyright (c) 2011-2019 Adrian Sampson" (`a4f46a7a36f0`) | yes | `beetbox/pyacoustid` |
@@ -52,6 +53,7 @@ written with stage A, the first stage that needs it):
 |---|---|---|
 | B landmark, E melody, G style | `clear` | MIT, Apache-2.0, Apache-2.0 |
 | A AcoustID | `noncommercial` | service terms; the flag also covers the key |
+| A2 recognition (AudD) | `clear` | paid plans allow commercial use; off unless `AUDIO_RECOGNITION=audd` and `AUDD_API_TOKEN` are set (paid, and it sends audio excerpts) |
 | C Demucs | `noncommercial` | weights unclear. Built: `demucs` 4.1.0 (MIT) installed outside the lock, the weights pinned and hash-checked (safetensors, no pickle) |
 | D cover (Essentia) | `noncommercial` | AGPL framed as non-commercial; only HPCP and the two cover-similarity algorithms are used, **no model file** (so the NC models do not apply); the `librosa` variant would be `clear`. E (Basic Pitch, Apache-2.0) is `clear` and only adds to D's scores |
 | F SONICS | `noncommercial` | trained on an NC dataset; also owner-only (plan, section 7). Built: the code is vendored (`audio/vendor/sonics/`, MIT notice kept), the dataset is not used |

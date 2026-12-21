@@ -38,3 +38,22 @@ for (const signedIn of [false, true]) {
     expect(Math.abs(globe.y + globe.height / 2 - (last.y + last.height / 2))).toBeLessThan(3);
   });
 }
+
+test("a long address is shortened before the @ and keeps its domain; the menu shows it all", async ({ page }, info) => {
+  test.skip(info.project.name === "mobile-390", "the phone shows only the icon");
+  const email = "a.very.long.local.part.of.an.address-2026@example.com";
+  await setupFakeApi(page);
+  await page.goto("/login?next=%2F");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("correct-horse-battery");
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
+  const shown = page.getByTestId("account-email");
+  await expect(shown).toBeVisible();
+  expect((await shown.boundingBox())!.width).toBeLessThanOrEqual(12 * 16 + 1);
+  const domain = shown.getByText("@example.com", { exact: true });
+  await expect(domain).toBeVisible();
+  // the domain is not cut: its text fits its box
+  expect(await domain.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.getByTestId("account-menu").click();
+  await expect(page.getByRole("menu")).toContainText(email);
+});

@@ -487,9 +487,9 @@ export interface components {
             /** Finished At */
             finished_at?: string | null;
             /** Expected Stages */
-            expected_stages: ("A" | "B" | "C" | "D" | "F" | "G")[];
+            expected_stages: ("A" | "A2" | "B" | "C" | "D" | "F" | "G")[];
             /** Stages */
-            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["StemsStage"] | components["schemas"]["CoverStage"] | components["schemas"]["DetectorStage"] | components["schemas"]["StyleStage"])[];
+            stages?: (components["schemas"]["AcoustidStage"] | components["schemas"]["RecognitionStage"] | components["schemas"]["LandmarkStage"] | components["schemas"]["StemsStage"] | components["schemas"]["CoverStage"] | components["schemas"]["DetectorStage"] | components["schemas"]["StyleStage"])[];
             /**
              * Error
              * @default
@@ -518,6 +518,12 @@ export interface components {
             reference_count: number;
             /** Top Band */
             top_band: ("high" | "medium" | "low") | null;
+            /**
+             * Collection
+             * @default audio_refs
+             * @enum {string}
+             */
+            collection: "audio_refs" | "audio_style";
             /**
              * Note
              * @default Sounds similar to the listed licensed references – a style hint, not evidence of copying. Not legal advice.
@@ -983,6 +989,11 @@ export interface components {
              * @enum {string}
              */
             audio_mode: "off" | "light" | "full" | "check";
+            /**
+             * Audio Excerpts Sent
+             * @default false
+             */
+            audio_excerpts_sent: boolean;
         };
         /**
          * LandmarkHint
@@ -1224,6 +1235,75 @@ export interface components {
              * Format: date-time
              */
             marked_at: string;
+        };
+        /**
+         * RecognitionStage
+         * @description A2: does a commercial recognition service know the upload? Sends audio excerpts to it.
+         */
+        RecognitionStage: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "unavailable" | "failed";
+            /**
+             * Seconds
+             * @default 0
+             */
+            seconds: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Model Revision
+             * @default
+             */
+            model_revision: string;
+            /**
+             * Reference Set
+             * @default
+             */
+            reference_set: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            stage: "A2";
+            /** Recordings */
+            recordings?: components["schemas"]["RecognizedHint"][];
+            /**
+             * Excerpts
+             * @default 0
+             */
+            excerpts: number;
+        };
+        /**
+         * RecognizedHint
+         * @description A released recording that a recognition service names for one excerpt (stage A2).
+         *
+         *     No score and no band: the service returns none, and how often it is wrong was not measured.
+         */
+        RecognizedHint: {
+            /** Title */
+            title: string;
+            /** Artist */
+            artist: string;
+            /** Album */
+            album?: string | null;
+            /** Release Date */
+            release_date?: string | null;
+            /** Label */
+            label?: string | null;
+            /** Url */
+            url?: string | null;
+            /** Timecode */
+            timecode?: string | null;
+            /** Excerpt Start S */
+            excerpt_start_s: number;
+            /** Excerpt End S */
+            excerpt_end_s: number;
         };
         /**
          * ReferenceInfo
@@ -1502,11 +1582,8 @@ export interface components {
             url: string;
             /** Score */
             score: number;
-            /**
-             * Band
-             * @enum {string}
-             */
-            band: "high" | "medium" | "low";
+            /** Band */
+            band: ("high" | "medium" | "low") | null;
         };
         /** SkippedPlatform */
         SkippedPlatform: {

@@ -28,8 +28,12 @@ class AudioRef(BaseModel):
     artist: str = Field(min_length=1)
     license: License
     url: str = Field(min_length=1)  # the track's page on freemusicarchive.org
-    verified: bool  # the page was reachable and names the track (see verified_at)
+    verified: bool  # the license was checked (how: license_check; when: verified_at)
     verified_at: date | None = None
+    # page: the track's FMA page was reachable and names the track (full mode's 28 references).
+    # fma_metadata: the pack's license label agreed with FMA's own metadata for the track (the
+    # eval set build; stage G's references, scripts/style_refs.py).
+    license_check: Literal["page", "fma_metadata"] = "page"
     # reference: searched for matches. heldout: never in the collection, used as evaluation
     # negatives (songs that must not match).
     role: Literal["reference", "heldout"]
@@ -125,7 +129,9 @@ class SimilarityHit(BaseModel):
     license: License
     url: str
     score: float  # centered cosine similarity, rounded to 2 decimals
-    band: Band  # from the score and the AUDIO_BAND_* settings (audio/bands.py), never stored
+    # From the score and the limits of its set (audio/bands.py), never stored. None: the set has
+    # no measured bands (stage G's 496 references, docs/evaluation/audio_style.md).
+    band: Band | None
 
     @field_validator("score")
     @classmethod
@@ -212,7 +218,10 @@ class AudioSimilarity(BaseModel):
     hits: list[SimilarityHit]
     model: str
     reference_count: int  # references searched (only those with a verified license)
-    top_band: Band | None  # band of hits[0]; None only when there are no hits
+    top_band: Band | None  # band of hits[0]; None without hits or for a set without bands
+    # Which set was searched, and so which band limits apply: audio_refs (full mode, 28 songs,
+    # the settings) or audio_style (stage G, the landmark index's tracks, audio/constants.py).
+    collection: Literal["audio_refs", "audio_style"] = "audio_refs"
     note: Literal[
         "Sounds similar to the listed licensed references \u2013 a style hint, not evidence of "
         "copying. Not legal advice."

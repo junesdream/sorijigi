@@ -81,7 +81,17 @@
   },
   "check": {
     "title": "Audioprüfung",
-    "description": "Unabhängige Prüfungen der hochgeladenen Datei. Das ändert die Ergebnisse nicht.",
+    "description": "Unabhängige Prüfungen der hochgeladenen Datei.",
+    "summary": {
+      "active": "Das Audio wird geprüft … {done} von {total} Prüfungen fertig.",
+      "high": "Starke Übereinstimmung: „{title}“ ({artist}) bei „{check}“. Vor der Veröffentlichung anhören und vergleichen.",
+      "medium": "Mögliche Übereinstimmung: „{title}“ ({artist}) bei „{check}“. Mit dem Ohr prüfen.",
+      "recognized": "Der Erkennungsdienst nennt „{title}“ ({artist}). Hier nicht gemessen: vor der Veröffentlichung anhören und vergleichen.",
+      "weak": "Keine klare Übereinstimmung: {count, plural, one {# schwacher Hinweis} other {# schwache Hinweise}} in {checks, plural, one {# Prüfung} other {# Prüfungen}}, wahrscheinlich Zufall.",
+      "nothing": "Keine Übereinstimmung in {checks, plural, one {# Prüfung} other {# Prüfungen}}.",
+      "flagged": "Der KI-Musik-Detektor markiert diesen Track (nur du siehst das)."
+    },
+    "details": "Einzelheiten jeder Prüfung",
     "status": {
       "queued": "Wartet in der Schlange",
       "running": "Wird geprüft"
@@ -96,11 +106,15 @@
     "unavailable": "Nicht verfügbar. Meldung des Servers: {reason}",
     "stageFailed": "Fehlgeschlagen. Meldung des Servers: {reason}",
     "source": "Quelle: {source}",
-    "note": "Hinweise zum Anhören, kein Beleg für ein Kopieren und keine Rechtsberatung. Wenn eine Stufe nichts findet, zeigt das nicht, dass ein Titel original ist.",
+    "note": "Hinweise zum Anhören: kein Beweis für eine Kopie, keine Rechtsberatung, und sie ändern die Ergebnisse nicht. Findet eine Prüfung nichts, heißt das nicht, dass ein Track original ist.",
     "stages": {
       "A": {
         "title": "Bekannte Aufnahmen",
         "about": "Sucht die ganze Datei in der AcoustID-Datenbank veröffentlichter Aufnahmen."
+      },
+      "A2": {
+        "title": "Erkennungsdienst",
+        "about": "Sendet drei Ausschnitte von 12 Sekunden an den kommerziellen Dienst AudD, der veröffentlichte Aufnahmen kennt. Er gibt keinen Wert an; wie oft er sich irrt, wurde hier nicht gemessen."
       },
       "B": {
         "title": "Übereinstimmende Passagen",
@@ -124,10 +138,11 @@
       }
     },
     "nothing": {
-      "recording": "Keine bekannte Aufnahme gefunden. Das zeigt nicht, dass der Titel original ist.",
-      "passage": "Keine Passage stimmte mit den Referenzen überein. Das zeigt nicht, dass der Titel original ist.",
-      "sound": "Keine Referenz klingt ähnlich. Das zeigt nicht, dass der Titel original ist.",
-      "cover": "Keine Referenz hat dieselben Akkorde. Das zeigt nicht, dass der Titel original ist."
+      "recording": "Keine bekannte Aufnahme passt.",
+      "recognition": "Der Erkennungsdienst hat keine Aufnahme genannt.",
+      "passage": "Keine Passage passt zu den Referenzen.",
+      "sound": "Keine Referenz klingt ähnlich.",
+      "cover": "Keine Referenz hat dieselben Akkorde."
     },
     "recording": {
       "unnamed": "Aufnahme ohne Namen",
@@ -141,7 +156,8 @@
     "sound": {
       "high": "Sehr ähnlicher Klang – vor der Veröffentlichung anhören und vergleichen.",
       "medium": "Eine gewisse Ähnlichkeit – ein gemeinsamer Stil lässt sich allein am Wert nicht von einer Kopie unterscheiden.",
-      "low": "Kaum Ähnlichkeit."
+      "low": "Kaum Ähnlichkeit.",
+      "nearest": "Die klanglich nächsten Referenzen von {count}. Bei so vielen Referenzen erreicht ein gemeinsamer Stil dieselben Werte wie eine Kopie, daher wird keine Stärke angezeigt."
     },
     "scoreLabel": {
       "fingerprint": "{band}, Fingerabdruck-Wert {score}",
@@ -176,6 +192,11 @@
       "low": "Schwache Ähnlichkeit – viele Songs teilen Akkordfolgen.",
       "melody": "Auch die Melodielinie passt (Melodiewert {score}).",
       "limits": "Viele Songs teilen Akkordfolgen, und ein Cover mit anderem Arrangement oder Stil kann übersehen werden. Nur an am Computer erzeugten Covern getestet."
+    },
+    "recognized": {
+      "meaning": "Vom Erkennungsdienst für diesen Ausschnitt genannt; ohne Wert, hier nicht gemessen. Anhören und vergleichen.",
+      "excerpt": "Ausschnitt {start}–{end} deines Tracks",
+      "at": "bei {timecode} in der Aufnahme"
     }
   }
 }

@@ -2,7 +2,7 @@
 
 The index is the folder written by `scripts/landmark_index.py build`: the hash table, and
 `references.json` with the title, artist, license and link of every indexed track, so the folder
-alone is what a worker needs. It is loaded once per process (400 MB) and kept.
+alone is what a worker needs. It is loaded once per process (800 MB for the whole pack) and kept.
 """
 
 import io

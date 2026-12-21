@@ -14,6 +14,7 @@ StageClass = Literal["clear", "noncommercial"]
 
 LICENCE_CLASS: dict[str, StageClass] = {
     "A": "noncommercial",  # AcoustID web service: free for non-commercial use only
+    "A2": "clear",  # AudD: "Commercial use is allowed on all paid plans"; own switch, paid
     "B": "clear",  # landmark fingerprints, audfprint (MIT)
     "C": "noncommercial",  # Demucs weights: no licence text found
     "D": "noncommercial",  # Essentia: AGPL framed as non-commercial (no model file is used)
@@ -35,6 +36,13 @@ def stems_wanted(settings: Settings) -> bool:
         return pick_device(settings.audio_device) != "cpu"
     except ModuleNotFoundError:  # no torch: no split either
         return False
+
+
+def recognition_on(settings: Settings) -> bool:
+    """Whether stage A2 runs: a service is named and its token is set. It is the only stage that
+    sends audio (excerpts) off the server, which GET /health tells the upload form."""
+    return (allowed("A2", settings) and settings.audio_recognition == "audd"
+            and bool(settings.audd_api_token.get_secret_value()))
 
 
 def allowed(stage: str, settings: Settings) -> bool:

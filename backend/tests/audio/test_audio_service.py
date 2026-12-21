@@ -102,7 +102,7 @@ def test_the_result_is_a_hint_with_a_fixed_note_and_the_model_name(refs, client)
     assert result.note == AUDIO_NOTE and result.model == "laion/clap-htsat-unfused"
     assert "not evidence of copying" in result.note and "Not legal advice" in result.note
     assert "copied" not in result.model_dump_json().lower()
-    keys = {"hits", "model", "reference_count", "top_band", "note"}
+    keys = {"hits", "model", "reference_count", "top_band", "note", "collection"}
     assert set(result.model_dump()) == keys  # bands, but no verdict
 
 

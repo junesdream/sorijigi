@@ -146,4 +146,4 @@ def test_stats_count_tracks_and_hashes_and_report_what_a_full_bucket_drops():
     roomy = LandmarkIndex()
     roomy.add("a", song(1, seconds=20), RATE)
     assert roomy.stats()["dropped_share"] == 0
-    assert roomy.stats()["table_mb"] == 400  # 2**20 buckets * 100 slots * 4 bytes
+    assert roomy.stats()["table_mb"] == 800  # 2**21 buckets * 100 slots * 4 bytes

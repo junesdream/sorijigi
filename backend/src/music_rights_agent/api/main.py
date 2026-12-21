@@ -27,7 +27,7 @@ from music_rights_agent.api.security import (
     make_origin_check,
 )
 from music_rights_agent.audio.worker import AudioWorker
-from music_rights_agent.audio.worker_factory import remote_worker
+from music_rights_agent.audio.worker_factory import remote_worker, sends_excerpts
 from music_rights_agent.auth.backend import build_auth
 from music_rights_agent.auth.manager import PASSWORD_HELPER
 from music_rights_agent.config import Settings, get_settings
@@ -129,7 +129,10 @@ def create_app(
 
     @app.get("/health")
     def health() -> Health:
-        return Health(status="ok", audio_mode=settings.audio_mode)
+        return Health(
+            status="ok", audio_mode=settings.audio_mode,
+            audio_excerpts_sent=sends_excerpts(settings),
+        )
 
     return app
 

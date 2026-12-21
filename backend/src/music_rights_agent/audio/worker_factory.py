@@ -8,6 +8,7 @@ the first upload.
 
 from typing import cast, get_args
 
+from music_rights_agent.audio.stages import recognition_on
 from music_rights_agent.audio.worker import AudioWorker
 from music_rights_agent.config import Settings
 from music_rights_agent.schemas.audio_check import StageId
@@ -27,6 +28,17 @@ def parse_stages(text: str) -> list[StageId]:
             f"for example B,G (got {text!r})"
         )
     return cast(list[StageId], ids)
+
+
+def sends_excerpts(settings: Settings) -> bool:
+    """Whether the audio check runs stage A2, the only one that sends audio (excerpts) to another
+    service: on Modal when the Server is deployed with it (MODAL_AUDIO_STAGES; its token lives
+    there), locally when this server has it switched on."""
+    if settings.audio_mode != "check":
+        return False
+    if settings.audio_worker == "modal":
+        return "A2" in parse_stages(settings.modal_audio_stages)
+    return recognition_on(settings)
 
 
 def remote_worker(settings: Settings) -> AudioWorker | None:

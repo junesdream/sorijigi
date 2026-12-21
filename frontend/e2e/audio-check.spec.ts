@@ -14,6 +14,11 @@ async function startRun(page: Page) {
   await page.waitForURL(/\/runs\/run1$/);
 }
 
+// The stages are folded under the summary line; open them to read one.
+async function openDetails(page: Page) {
+  await page.getByTestId("audio-details").locator("summary").click();
+}
+
 async function uploadAudio(page: Page) {
   await page.locator("#audio-file").setInputFiles(audioFile(wavFile()));
   await page.getByRole("button", { name: "Check audio" }).click();
@@ -31,6 +36,17 @@ test("an upload becomes a job whose stages show source, offsets and score bands"
   await expect(card).toHaveAttribute("data-status", "done", SLOW);
   expect(api.audioJobs.uploads()).toBe(1);
   await expect(page.getByTestId("audio-upload")).toHaveCount(0); // one check per run
+
+  // One line on top names the strongest hint; the stages are folded away until asked for
+  const summary = card.getByTestId("audio-summary");
+  await expect(summary).toHaveText(
+    "Strong match: “Drunk” (Chamomile) in “Matching passages”. Listen and compare before " +
+      "release. The AI-music detector flags this track (only you see this).",
+  );
+  await expect(summary).toHaveAttribute("data-band", "high");
+  await expect(page.getByTestId("audio-stage-B")).toBeHidden();
+  await openDetails(page);
+  await expect(page.getByTestId("audio-stage-B")).toBeVisible();
 
   // A: switched off here, said plainly instead of an empty list
   await expect(page.getByTestId("audio-stage-A")).toContainText("Not available: AcoustID is switched off");
@@ -74,6 +90,7 @@ test("an upload becomes a job whose stages show source, offsets and score bands"
 
   // hints, not verdicts
   await expect(page.getByTestId("audio-note")).toContainText("does not show that a track is original");
+  await expect(card.getByText("not legal advice")).toHaveCount(1); // said once, not per stage
   const link = rows.first().getByRole("link", { name: "Drunk" });
   await expect(link).toHaveAttribute("target", "_blank");
   await expect(link).toHaveAttribute("rel", /noopener/);
@@ -101,6 +118,7 @@ test("with the detector off on the server the card has no detector section", asy
   await uploadAudio(page);
   await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
 
+  await openDetails(page);
   await expect(page.getByTestId("audio-stage-B")).toBeVisible();
   await expect(page.getByTestId("audio-stage-F")).toHaveCount(0);
   await expect(page.getByTestId("audio-detector")).toHaveCount(0);
@@ -131,6 +149,7 @@ test("stage D shows the reference whose chords the track follows, with its limit
   await uploadAudio(page);
   await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
 
+  await openDetails(page);
   const d = page.getByTestId("audio-stage-D");
   await expect(d).toContainText("Cover and harmony");
   const row = d.getByTestId("audio-hint-row");
@@ -170,7 +189,7 @@ test("stage D names the melody when it ran, and says plainly when it found nothi
   await expect(other.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
   const d = other.getByTestId("audio-stage-D");
   await expect(d.getByTestId("audio-nothing")).toHaveText(
-    "No reference has the same chords. This does not show that the track is original.",
+    "No reference has the same chords.",
   );
   await expect(d.getByTestId("audio-hint-row")).toHaveCount(0);
 });
@@ -198,6 +217,69 @@ test("the stored result is there again after a reload and after visiting other p
   await visitOtherPages(page);
   await page.goto("/runs/run1");
   await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done");
+});
+
+test("weak hints only are counted as likely chance, and no hint at all is said plainly", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: { found: "weak", notFlagged: true } });
+  await startRun(page);
+  await uploadAudio(page);
+  const summary = page.getByTestId("audio-summary");
+  await expect(summary).toHaveText(
+    "No clear match: 2 weak hints in 2 checks, likely chance.", SLOW,
+  );
+  await expect(summary).toHaveAttribute("data-kind", "weak");
+
+  const other = await page.context().newPage();
+  await setupFakeApi(other, undefined, undefined, { audioCheck: { found: "nothing", notFlagged: true } });
+  await startRun(other);
+  await uploadAudio(other);
+  await expect(other.getByTestId("audio-summary")).toHaveText("No match in 2 checks.", SLOW);
+});
+
+test("a recording named by the recognition service shows with its excerpt and no strength", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, {
+    audioCheck: { recognized: true, found: "weak", notFlagged: true },
+  });
+  await startRun(page);
+  await uploadAudio(page);
+  const summary = page.getByTestId("audio-summary");
+  await expect(summary).toHaveText(
+    "The recognition service names \u201cWarriors\u201d (Imagine Dragons). Not measured here: " +
+      "listen and compare before release.", SLOW,
+  );
+  await expect(summary).toHaveAttribute("data-kind", "recognized");
+  await openDetails(page);
+
+  const a2 = page.getByTestId("audio-stage-A2");
+  await expect(a2).toContainText("Recognition service");
+  await expect(a2.getByRole("link", { name: "Warriors" })).toHaveAttribute(
+    "href", "https://lis.tn/Warriors",
+  );
+  await expect(a2).toContainText("Imagine Dragons · Smoke + Mirrors · 2014");
+  await expect(a2.getByTestId("audio-recognized-excerpt")).toHaveText(
+    "Excerpt 0:40\u20130:52 of your track, at 00:40 in the recording",
+  );
+  await expect(a2.getByTestId("audio-band")).toHaveCount(0);
+  await expect(a2).toContainText("no score, not measured here");
+});
+
+test("the large style set lists the nearest references without a strength", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: { styleNearest: true } });
+  await startRun(page);
+  await uploadAudio(page);
+  await expect(page.getByTestId("audio-check")).toHaveAttribute("data-status", "done", SLOW);
+  await openDetails(page);
+
+  const g = page.getByTestId("audio-stage-G");
+  await expect(g.getByTestId("audio-style-nearest")).toHaveText(
+    "The references nearest in sound, out of 496. With this many references a shared style " +
+      "scores like a copy, so no strength is shown.",
+  );
+  await expect(g.getByRole("link", { name: "Calm Waters" })).toBeVisible();
+  await expect(g.getByTestId("audio-band")).toHaveCount(0);
+  await expect(g).not.toContainText("Some resemblance"); // no per-row strength sentence
+  // The headline comes from the banded stages only (B's high hint)
+  await expect(page.getByTestId("audio-summary")).toHaveAttribute("data-band", "high");
 });
 
 test("a job that broke keeps its finished stages and the upload can be tried again", async ({ page }) => {

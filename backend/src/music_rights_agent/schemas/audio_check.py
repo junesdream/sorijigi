@@ -4,7 +4,8 @@ A worker (audio/worker.py: local now, Modal later) answers with `StageResult`s, 
 time ranges. The backend adds the bands on every read from the limits of this app, as for the
 similarity hint (audio/bands.py), so `band` is None only in a worker's raw output. Nothing here
 is a verdict: every stage says what it found, with its source, and what it cannot say.
-Stage ids follow docs/design/audio_check_plan.md: A AcoustID, B landmark, C Demucs stems (B and
+Stage ids follow docs/design/audio_check_plan.md: A AcoustID, A2 a commercial recognition
+service, B landmark, C Demucs stems (B and
 G on the vocals and on the instrumental), D harmony (E, the melody, is evidence inside D), F SONICS
 detector, G style (CLAP).
 """
@@ -16,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from music_rights_agent.schemas.audio import AudioSimilarity, Band, License
 
-StageId = Literal["A", "B", "C", "D", "F", "G"]
+StageId = Literal["A", "A2", "B", "C", "D", "F", "G"]
 # done: the stage ran (it may have found nothing). unavailable: it cannot run here (switched off,
 # not installed, no index): not a "no". failed: it broke while running.
 StageStatus = Literal["done", "unavailable", "failed"]
@@ -76,6 +77,25 @@ class ReleasedHint(BaseModel):
     url: str  # the MusicBrainz page
 
 
+class RecognizedHint(BaseModel):
+    """A released recording that a recognition service names for one excerpt (stage A2).
+
+    No score and no band: the service returns none, and how often it is wrong was not measured.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(min_length=1)
+    artist: str = Field(min_length=1)
+    album: str | None = None
+    release_date: str | None = None
+    label: str | None = None
+    url: str | None = None  # the service's link to the song
+    timecode: str | None = None  # where in the recording the excerpt is, as the service writes it
+    excerpt_start_s: float = Field(ge=0)  # the excerpt of the upload that was recognised
+    excerpt_end_s: float = Field(ge=0)
+
+
 class _Stage(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -98,6 +118,19 @@ class AcoustidStage(_Stage):
 
     @model_validator(mode="after")
     def _consistent(self) -> "AcoustidStage":
+        self._check(bool(self.recordings))
+        return self
+
+
+class RecognitionStage(_Stage):
+    """A2: does a commercial recognition service know the upload? Sends audio excerpts to it."""
+
+    stage: Literal["A2"] = "A2"
+    recordings: list[RecognizedHint] = Field(default_factory=list)
+    excerpts: int = Field(default=0, ge=0)  # how many excerpts were sent (one paid request each)
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "RecognitionStage":
         self._check(bool(self.recordings))
         return self
 
@@ -246,7 +279,8 @@ class DetectorStage(_Stage):
 
 
 StageResult = Annotated[
-    AcoustidStage | LandmarkStage | StemsStage | CoverStage | DetectorStage | StyleStage,
+    AcoustidStage | RecognitionStage | LandmarkStage | StemsStage | CoverStage | DetectorStage
+    | StyleStage,
     Field(discriminator="stage"),
 ]
 

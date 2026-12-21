@@ -17,6 +17,15 @@ async function fillAndSend(page: Page, withAudio: boolean) {
   await page.waitForURL(/\/runs\/run1$/);
 }
 
+test("with stage A2 on, the form says that excerpts go to the recognition service", async ({ page }) => {
+  await setupFakeApi(page, undefined, undefined, { audioCheck: { recognized: true } });
+  await signIn(page);
+  const section = page.getByTestId("audio-section");
+  await expect(section).toContainText(msg("en", "trackForm", "audio.checkDescriptionExcerpts"));
+  await expect(section).toContainText("Three 12-second excerpts are sent to");
+  await expect(section).not.toContainText("never the audio");
+});
+
 test("the form takes the audio in check mode and the run page shows its job", async ({ page }) => {
   const api = await setupFakeApi(page, undefined, undefined, { audioCheck: {} });
   await signIn(page);

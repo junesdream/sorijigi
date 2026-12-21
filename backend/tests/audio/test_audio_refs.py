@@ -7,7 +7,13 @@ import chromadb
 import numpy as np
 import pytest
 
-from music_rights_agent.audio.refs import COLLECTION, build_collection, find_matches, load_refs
+from music_rights_agent.audio.refs import (
+    COLLECTION,
+    STYLE_COLLECTION,
+    build_collection,
+    find_matches,
+    load_refs,
+)
 from music_rights_agent.audio.similarity import l2_normalize, reference_mean
 
 DIM = 16
@@ -82,3 +88,39 @@ def test_mismatching_embeddings_are_rejected(refs_dir) -> None:
 
     with pytest.raises(ValueError, match="one row per"):
         load_refs(refs_dir)
+
+
+def test_stage_g_has_its_own_collection_beside_full_modes(refs_dir, tmp_path, client) -> None:
+    other = tmp_path / "style"
+    other.mkdir()
+    write_refs(other, seed=1)
+    build_collection(load_refs(refs_dir), client)
+    assert build_collection(load_refs(other), client, name=STYLE_COLLECTION) is True
+
+    assert client.get_collection(COLLECTION).count() == 2  # untouched by the second build
+    assert client.get_collection(STYLE_COLLECTION).count() == 2
+    assert build_collection(load_refs(other), client, name=STYLE_COLLECTION) is False
+
+
+def test_a_large_set_is_added_in_batches(tmp_path, client, monkeypatch) -> None:
+    import music_rights_agent.audio.refs as refs_module
+
+    monkeypatch.setattr(refs_module, "BATCH", 1)  # one add per row
+    directory = tmp_path / "refs"
+    directory.mkdir()
+    write_refs(directory)
+    build_collection(load_refs(directory), client)
+    assert client.get_collection(COLLECTION).count() == 2
+
+
+def test_references_checked_against_fma_metadata_say_so(tmp_path) -> None:
+    directory = tmp_path / "refs"
+    directory.mkdir()
+    write_refs(directory)
+    manifest = json.loads((directory / "manifest.json").read_text())
+    manifest["tracks"][0]["license_check"] = "fma_metadata"
+    (directory / "manifest.json").write_text(json.dumps(manifest))
+
+    tracks = load_refs(directory).manifest.tracks
+    assert tracks[0].license_check == "fma_metadata"
+    assert tracks[2].license_check == "page"  # the default: the page was opened

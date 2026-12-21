@@ -48,14 +48,16 @@ export function AudioHintCard({ audio }: { audio: AudioSimilarity }) {
                     {hit.artist} · {hit.license}
                   </p>
                 </div>
-                <Badge
-                  variant="outline"
-                  className={hit.band === "high" ? "font-bold" : undefined}
-                  aria-label={t("bandLabel", { band: t(`band.${hit.band}`), score: hit.score.toFixed(2) })}
-                  data-testid="audio-band"
-                >
-                  {t(`band.${hit.band}`)} · {hit.score.toFixed(2)}
-                </Badge>
+                {hit.band && ( // full mode's 28 references always have bands
+                  <Badge
+                    variant="outline"
+                    className={hit.band === "high" ? "font-bold" : undefined}
+                    aria-label={t("bandLabel", { band: t(`band.${hit.band}`), score: hit.score.toFixed(2) })}
+                    data-testid="audio-band"
+                  >
+                    {t(`band.${hit.band}`)} · {hit.score.toFixed(2)}
+                  </Badge>
+                )}
               </li>
             );
           })}

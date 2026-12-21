@@ -74,11 +74,12 @@ and the card need no cast:
 | Stage | Own fields | Source shown |
 |---|---|---|
 | `A` AcoustID | `recordings`: `recording_id`, `title`, `artist`, `score`, `band`, `url` (MusicBrainz) | "AcoustID database" |
-| `B` landmark | `hints`: `reference` (title, artist, license, url), `score`, `band`, `query_start_s`/`query_end_s`, `reference_start_s`/`reference_end_s`, `offset_s`; `query_seconds` | "496 tracks", audfprint revision, density |
+| `A2` recognition service (off by default) | `recordings`: `title`, `artist`, `album`, `release_date`, `label`, `url` (the service's song link), `timecode` (in the recording), `excerpt_start_s`/`excerpt_end_s`; no score and **no band**; `excerpts` (paid requests made) | "AudD music database", "AudD standard endpoint" ([audio_recognition_apis.md](../evaluation/audio_recognition_apis.md)) |
+| `B` landmark | `hints`: `reference` (title, artist, license, url), `score`, `band`, `query_start_s`/`query_end_s`, `reference_start_s`/`reference_end_s`, `offset_s`; `query_seconds` | "5825 tracks", audfprint revision, density |
 | `F` detector (SONICS) | `score`, `flagged`, `threshold`, `window_start_s`/`window_end_s`/`track_seconds` (the one stretch it scored), `rates` (the measured error rates: human tracks flagged, Suno tracks flagged, upper and lower 95 % bounds, what was measured), **`owner_only: true`**; no band | "sonics-spectttra-alpha-120s@094b32a" |
 | `C` stems (Demucs) | `stems`: one entry per stem (`vocals`, `instrumental`) with `landmark` hints (as B) and `style` (as G); `query_seconds`: what was split (the first 120 s) | "stems against full-mix references", `htdemucs@cbc8a9b` |
 | `D` cover (Essentia) | `hints`: `reference`, `score` (the z the band is judged on), `band`, `harmony` (D's z), `melody` (E's z, only where it ran); `query_seconds` (the first 90 s), `melody_used` | "496 tracks", "essentia 2.1b6 HPCP + ChromaCrossSimilarity + CoverSongSimilarity" |
-| `G` style (CLAP) | `similarity`: the existing `AudioSimilarity` (hits with score and band) | "30 tracks", model revision |
+| `G` style (CLAP) | `similarity`: the existing `AudioSimilarity` (hits with score and band; `collection` says which set: `audio_style`, the 5,825 tracks of the landmark index, has **no bands**, `band` is null: [audio_style.md](../evaluation/audio_style.md)) | "5825 references" (or full mode's 28 when `data/audio_style` is missing), model revision |
 
 Every stage also has `status` (`done | unavailable | failed`), `seconds`, `reason` (required unless
 `done`; then no hints), `model_revision` and `reference_set`. **Unavailable** means "could not
@@ -110,12 +111,13 @@ The worker returns raw scores; the **backend computes the bands on every read**
 band. The model holds `band: null` until then.
 
 - **B:** the limit depends on the length of the upload because longer queries collect more chance
-  matches (held-out run, 1 % of negatives): under 20 s: 8, under 60 s: 10, longer: 23. `low` below
-  the limit, `high` at twice the limit, `medium` between. (`LANDMARK_LIMITS` in `audio/constants.py`.)
-  The limits come from a collection of 361 tracks and the index holds 496: a larger collection
-  needs them measured again.
+  matches (held-out run on the production index of 5,825 tracks, 1 % of negatives): under 20 s: 5
+  (the matcher's floor), under 60 s: 11, longer: 30. `low` below the limit, `high` at twice the
+  limit, `medium` between. (`LANDMARK_LIMITS` in `audio/constants.py`; measured in
+  [audio_landmark_index.md](../evaluation/audio_landmark_index.md) section 6.)
 - **A:** `high` from 0.90, `medium` from 0.80, else `low` (`ACOUSTID_HIGH`, `ACOUSTID_MIN_SCORE`).
-- **G:** `AUDIO_BAND_HIGH` and `AUDIO_BAND_LOW` as before.
+- **G:** against `data/audio_style` (5,825 references) **no bands** (`band` null; the AUC is 0.69,
+  bar G asks for 0.90); against full mode's 28 references `AUDIO_BAND_HIGH` and `AUDIO_BAND_LOW`.
 - **C:** the same limits as B and G, per stem, with the length that was split. They were measured
   for **full mixes**; a stem has fewer peaks, so they are strict for it (see
   [audio_stems.md](../evaluation/audio_stems.md)). The card says so.
@@ -156,7 +158,9 @@ verified: [deploy_plan.md](deploy_plan.md).
   Jobs still queued or running at start-up are marked failed ("The server stopped ...").
 - **The audio is never stored**: the upload lives in memory for the length of the task. Stage A
   writes it to a temporary folder because `fpcalc` needs a file; the folder is removed afterwards.
-  A fingerprint and the duration (not the audio) go to AcoustID.
+  A fingerprint and the duration (not the audio) go to AcoustID. Stage A2, when it is on, sends
+  three 12 s excerpts of the audio to AudD (in memory, over HTTPS); `GET /health` then answers
+  `audio_excerpts_sent: true` and the upload form says so.
 - The landmark index folder is self-contained (arrays, `index.json`, `references.json` with title,
   artist, license and url per track): `scripts/landmark_index.py build` or `references`.
   Without it stage B is `unavailable` and says how to build it.
@@ -165,7 +169,8 @@ verified: [deploy_plan.md](deploy_plan.md).
 
 ## Privacy and wording
 
-Locally the audio stays on the machine, except for the fingerprint sent to AcoustID. When a Modal
+Locally the audio stays on the machine, except for the fingerprint sent to AcoustID (and, with
+stage A2 on, three 12 s excerpts sent to AudD; the form's notice changes with it). When a Modal
 worker is used, the notice of the upload card and `security.md` must say that the audio is sent
 to a processor and not stored (decision 3 of the plan); this page does not change it.
 

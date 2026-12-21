@@ -17,7 +17,9 @@ EMBEDDING_DIM = 512
 # Stage B, landmark fingerprints (audio/landmark.py, docs/evaluation/audio_landmark_spike.md)
 LANDMARK_RATE = 11_025  # audfprint's analysis rate
 LANDMARK_FRAME_S = 256 / LANDMARK_RATE  # one time step of a hash (its N_HOP)
-LANDMARK_HASHBITS = 20  # 2^20 buckets of LANDMARK_DEPTH slots, uint32: 400 MB in RAM
+# 2^21 buckets of LANDMARK_DEPTH slots, uint32: 800 MB in RAM. The whole audited FMA pack (5,825
+# tracks) drops 13.5 % of its hashes into full buckets (docs/evaluation/audio_landmark_index.md).
+LANDMARK_HASHBITS = 21
 LANDMARK_DEPTH = 100
 LANDMARK_MAXTIME = 2**15  # frames: 760 s; longer audio would alias (audfprint's default: 380 s)
 LANDMARK_DENSITY = 40.0  # landmarks per second; the spike used 20 (audfprint's default)
@@ -31,12 +33,34 @@ ACOUSTID_MAX_SECONDS = 120  # fpcalc fingerprints the first 120 s (pyacoustid's 
 ACOUSTID_TIMEOUT_S = 15.0
 ACOUSTID_MIN_SCORE = 0.8  # a start; docs/evaluation/audio_acoustid.md measures it
 
+# Stage A2, a commercial recognition service (audio/recognition.py, research and terms:
+# docs/evaluation/audio_recognition_apis.md). AudD's standard endpoint reads the first 12 s of
+# what it gets (one request each, $5 per 1,000 on its smallest plan), so the stage sends a few
+# 12 s excerpts, never the file: at these places of the track, as 16-bit mono WAV at 22.05 kHz
+# (about 0.5 MB each; the endpoint takes up to 10 MB). No score comes back, so no band.
+AUDD_URL = "https://api.audd.io/"
+RECOGNITION_EXCERPT_S = 12.0
+RECOGNITION_AT = (0.2, 0.5, 0.8)  # share of the track where an excerpt starts (3 requests)
+RECOGNITION_RATE = 22050
+RECOGNITION_MIN_S = 3.0  # shorter audio is not sent (AudD: "the audio file is too small")
+RECOGNITION_TIMEOUT_S = 20.0
+
 # Bands of the audio check (audio/check_bands.py). Landmark: the lowest score that at most 1 % of
-# the held-out negatives reach, by the length of the query (the density-40 held-out run,
-# docs/evaluation/audio_landmark_spike.md section 7); high = twice that (the best negative of
-# 327 scored 38, the full-length limit is 23). The limits were measured on a 361-track
-# collection: a bigger collection raises them (docs/evaluation/audio_landmark_index.md).
-LANDMARK_LIMITS = ((20.0, 8), (60.0, 10), (float("inf"), 23))  # (query shorter than s, limit)
+# the held-out negatives reach, by the length of the query; high = twice that. Measured on the
+# production index, the whole audited pack (5,825 tracks; held-out run of
+# evals/audio_landmark_eval.py --index, docs/evaluation/audio_landmark_index.md section 6):
+# full length 30 (361 tracks: 23), 30 s 11 (10). Under 20 s the negatives cut to 10 s and 5 s gave
+# no match at all at that rate, so the limit is the matcher's own floor, LANDMARK_MIN_COUNT (5;
+# 361 tracks: 8). The four strongest negatives share audio with a pack track (an instrumental, a
+# remix), so the full-length limit is conservative.
+LANDMARK_LIMITS = ((20.0, 5), (60.0, 11), (float("inf"), 30))  # (query shorter than s, limit)
+# Stage G against its own set (data/audio_style, the landmark index's tracks): (high, low) band
+# limits of the top-1 score, or None for no bands. Bar G (evals/audio_set_bars.py) gives bands
+# only when copies are told from unrelated songs with an AUC >= 0.90 at the size users see. The
+# dev AUC was 0.79 at 496 references and 0.69 at 5,825 (evals/audio_style_eval.py,
+# docs/evaluation/audio_style.md): unrelated songs reach a median of 0.85 there. So the hits are
+# shown as the nearest references, without a strength.
+STYLE_BAND_LIMITS: tuple[float, float] | None = None
 ACOUSTID_HIGH = 0.90  # the lowest correct exact-copy hit was 0.85, the cut is 0.8 (above)
 
 # The job API (api/audio_check.py)
@@ -111,3 +135,25 @@ COVER_MAX_SECONDS = 90  # the first stretch of an upload that is searched
 COVER_LIMITS_DEV = {"D": 6.47, "E": 3.14, "D+E": 6.77}
 COVER_LIMITS = {"D": 7.9, "E": 7.22, "D+E": 13.12}
 COVER_HIGH_MARGIN = 7.0
+
+# --- Stage D v2: neural cover model (audio/vinet.py, docs/evaluation/audio_cover_vinet.md) -----
+# Discogs-VINet (MIREX 2024 checkpoint), MIT, trained on YouTube audio: non-commercial flag.
+# The checkpoint is a pickle: only from this commit, with this SHA-256, weights_only=True.
+VINET_COMMIT = "7975d06eafec59347560893ae9ffb296be608c41"
+VINET_URL = (
+    "https://raw.githubusercontent.com/raraz15/Discogs-VINet/{commit}/logs/checkpoints/"
+    "Discogs-VINet-MIREX-full_set/model_checkpoint.pth"
+)
+# The checkpoint's git blob in that commit is 38d3439 (checked when it was pinned).
+VINET_SHA256 = "c203dc85b6bd79a05d9927ebe9cdd8e2fe0d330e85a3ae3f75249c873bc56416"
+VINET_RATE = 22_050  # upstream's InferenceDataset: CQT at 22.05 kHz, hop 512, 84 bins, 12/octave
+VINET_HOP = 512
+VINET_BINS = 84
+VINET_DOWNSAMPLE = 20  # CQT frames averaged into one (0.46 s)
+VINET_CONTEXT = 7600  # CQT frames a shorter input is zero-padded to (176 s), as upstream
+VINET_CHUNK_S = 60  # reference chunks for the "chunk" way (a cover may be one part of a song)
+VINET_CHUNK_HOP_S = 30
+# Chosen on the dev partition by evals/audio_vinet_eval.py before its one held-out run: the way
+# with the most covers found (chunk_z: 1 of 12; the others 0 of 12) and its 1 % limit.
+VINET_WAY = "chunk_z"
+VINET_LIMIT_DEV = 4.2953

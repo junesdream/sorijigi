@@ -7,11 +7,16 @@ The dev partition is for development (density, thresholds); the held-out partiti
 **once**: the script refuses unless the freeze verifies and refuses a second run (the result file
 `data/audio_eval/heldout_runs/landmark.json` is committed with the numbers). No model, no LLM.
 
-The index holds the partition's collection (references and distractors). Every case of the kinds
-below is sent through it. A case is a hit when the top match is the expected reference and its
-score reaches the threshold; the threshold is the lowest score that at most 1 % of the negatives
-reach. A score grows with the length of the query, so a class of short queries (excerpts) gets
-its threshold from negatives **cut to the same length**. Intervals are bootstrapped over artists.
+    cd backend && uv run python evals/audio_landmark_eval.py --index data/audio_landmark_pack \
+        [--partition heldout]      # a saved index (the whole pack); its held-out run is its own
+
+The index holds the partition's collection (references and distractors), or, with --index, every
+track of a saved index (the eval set's queries and negatives, and their twins, are not in it:
+scripts/pack_collection.py). Every case of the kinds below is sent through it. A case is a hit
+when the top match is the expected reference and its score reaches the threshold; the threshold
+is the lowest score that at most 1 % of the negatives reach. A score grows with the length of the
+query, so a class of short queries (excerpts) gets its threshold from negatives **cut to the same
+length**. Intervals are bootstrapped over artists.
 """
 
 import argparse
@@ -50,6 +55,16 @@ def threshold(scores: list[int]) -> int:
     return ranked[allowed] + 1 if len(ranked) > allowed else 1
 
 
+def twins_in(names: set[str]) -> set[str]:
+    """Eval tracks with a twin among `names` (scripts/pack_dedupe.py): the same recording under
+    another FMA id. Inside the frozen set they only meet in an index of both partitions."""
+    path = HERE.parent / "data/audio_pack/duplicates.json"
+    if not path.exists():
+        return set()
+    return {t["eval_id"] for t in json.loads(path.read_text(encoding="utf-8"))["twins"]
+            if t["pack_id"] in names}
+
+
 def offset_ok(found_s: float, spans) -> bool | None:
     steady = [s for s in spans if s.time_scale == 1.0]
     if not steady:
@@ -66,8 +81,11 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0,
                         help="dev only: the first N positive cases per class (all negatives)")
     parser.add_argument("--tag", default="", help="dev only: suffix of the result file")
+    parser.add_argument("--index", type=Path, default=None,
+                        help="query this saved index instead of building the partition's")
     args = parser.parse_args()
-    refuse_heldout_unless_allowed(args.partition, "landmark")
+    stage = f"landmark_{args.index.name}" if args.index else "landmark"
+    refuse_heldout_unless_allowed(args.partition, stage)
 
     manifest = Manifest.model_validate_json((OUT / "manifest.json").read_text(encoding="utf-8"))
     with (OUT / "cases.csv").open(encoding="utf-8", newline="") as handle:
@@ -83,15 +101,30 @@ def main() -> None:
         cases = kept
     collection = [i for i in manifest.items if i.partition == args.partition and i.in_collection
                   and i.source == "fma"]
-    reader = aio.Reader(manifest, {i.id for i in collection} | aq.wanted_ids(cases))
     items = manifest.by_id()
-    options = {"density": args.density, "min_count": args.min_count}
-    index = LandmarkIndex(**{k: v for k, v in options.items() if v})
-
-    t0 = time.time()
-    for item in collection:
-        index.add(item.id, reader.wave(item.id), RATE)
-    print(f"indexed {len(collection)} tracks in {time.time() - t0:.0f} s", flush=True)
+    t0, left_out = time.time(), []
+    if args.index:
+        index = LandmarkIndex.load(args.index)
+        if args.min_count:
+            index.matcher.threshcount = args.min_count
+        held = set(index.names)
+        twins = twins_in(held)  # eval tracks that are the same recording as an indexed track
+        left_out = sorted(c.query for c in cases if c.kind in NEGATIVE and c.query in twins)
+        cases = [c for c in cases if not (c.kind in NEGATIVE and c.query in twins)]
+        print(f"left out {len(left_out)} negatives with a twin in the index", flush=True)
+        leaked = sorted({c.query for c in cases if c.kind in NEGATIVE} & held)
+        if leaked or not {i.id for i in collection} <= held:
+            sys.exit(f"the index holds negatives ({leaked[:3]}) or misses references")
+        reader = aio.Reader(manifest, aq.wanted_ids(cases))
+        print(f"loaded {len(held)} tracks in {time.time() - t0:.0f} s", flush=True)
+    else:
+        reader = aio.Reader(manifest, {i.id for i in collection} | aq.wanted_ids(cases))
+        options = {"density": args.density, "min_count": args.min_count}
+        index = LandmarkIndex(**{k: v for k, v in options.items() if v})
+        for item in collection:
+            index.add(item.id, reader.wave(item.id), RATE)
+        print(f"indexed {len(collection)} tracks in {time.time() - t0:.0f} s", flush=True)
+    size = len(index.names)
 
     rows, negatives = [], defaultdict(list)  # negatives[length bucket] = scores
     t0 = time.time()
@@ -135,7 +168,10 @@ def main() -> None:
                 "offset_ok": f"{sum(offs)}/{len(offs)}" if offs else "-"}
     neg_rows = [r for r in rows if r["kind"] in NEGATIVE]
     summary = {
-        "partition": args.partition, "collection": len(collection), "cases": len(cases),
+        "partition": args.partition, "collection": size, "cases": len(cases),
+        "negatives_left_out_as_twins": left_out if args.index else [],
+        "index": str(args.index or "built from the partition"),
+        "hashbits": index.table.hashbits,
         "density": index.density, "min_count": index.matcher.threshcount, "thresholds": limits,
         "false_alarms_full_length": sum(r["score"] >= limits[0] for r in neg_rows),
         "negatives": len(neg_rows), "negative_score_max": max(negatives[0]),
@@ -144,7 +180,7 @@ def main() -> None:
         print(f"{key:34s} {c['tpr']:5.3f} {c['ci95']}  n={c['n']:<4d} t>={c['threshold']:<3d}"
               f" wrong={c['wrong_id']} offsets {c['offset_ok']}")
     print({k: v for k, v in summary.items() if k != "classes"})
-    target = (heldout_result("landmark") if args.partition == "heldout"
+    target = (heldout_result(stage) if args.partition == "heldout"
               else OUT / f"_cache/landmark_dev{args.tag}.json")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({**summary, "rows": rows}, indent=1), encoding="utf-8")

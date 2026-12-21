@@ -26,7 +26,7 @@ import {
 import {
   EMPTY_VALUES, exampleValues, isExampleValues, type FormValues,
 } from "@/lib/track-form-values";
-import { useAudioMode } from "@/lib/use-audio-mode";
+import { useAudioServer } from "@/lib/use-audio-mode";
 import { Equalizer } from "@/components/equalizer";
 import { useRouter } from "@/i18n/navigation";
 
@@ -48,7 +48,7 @@ export function TrackForm() {
   // that is still exactly the example (after a reload or coming back) keeps the notice.
   const [example, setExample] = useState(() => !!draft && isExampleValues(draft.values));
   const [redirecting, setRedirecting] = useState(false);
-  const audioMode = useAudioMode();
+  const { mode: audioMode, excerptsSent } = useAudioServer();
   const [audio, setAudio] = useState<File | null>(null);
   const [audioMeta, setAudioMeta] = useState<AudioMeta | null>(draft?.audio ?? null);
   const { handleSubmit, reset, setError, clearErrors, subscribe, getValues } = form;
@@ -148,6 +148,7 @@ export function TrackForm() {
             {(audioMode === "light" || audioMode === "check") && (
               <AudioSection
                 mode={audioMode}
+                excerptsSent={excerptsSent}
                 file={audio}
                 previous={audioMeta}
                 onChange={pickAudio}

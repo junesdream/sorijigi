@@ -16,8 +16,8 @@ def test_clear_stages_always_run_and_noncommercial_ones_need_the_flag():
 
 def test_the_classes_are_those_of_the_licence_table():
     clear = {s for s, k in LICENCE_CLASS.items() if k == "clear"}
-    assert clear == {"B", "E", "G"}
-    assert set(LICENCE_CLASS) == set("ABCDEFG")
+    assert clear == {"A2", "B", "E", "G"}  # A2: a paid plan allows commercial use
+    assert set(LICENCE_CLASS) == {*"ABCDEFG", "A2"}
 
 
 def test_an_unknown_stage_is_an_error_not_a_no():

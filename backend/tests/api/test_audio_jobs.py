@@ -67,6 +67,12 @@ def test_health_reports_the_check_mode(make_app) -> None:
     assert make_app().get("/health").json()["audio_mode"] == "check"
 
 
+def test_health_says_when_audio_excerpts_leave_the_server(make_app) -> None:
+    assert make_app().get("/health").json()["audio_excerpts_sent"] is False
+    on = make_app(audio_recognition="audd", audd_api_token="t").get("/health").json()
+    assert on["audio_excerpts_sent"] is True
+
+
 def test_unknown_run_and_finished_run(make_app) -> None:
     client = make_app()
     assert upload(client, "nope").json()["detail"] == "unknown run"

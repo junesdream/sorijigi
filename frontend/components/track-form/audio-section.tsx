@@ -19,9 +19,10 @@ export const AUDIO_MAX_BYTES = 20 * 1024 * 1024; // only to save a round trip: t
 // `previous`: the file of a restored draft. The draft keeps no file (only its name and size), so
 // the section says so and asks for the file again.
 export function AudioSection({
-  mode, file, previous, onChange, disabled,
+  mode, excerptsSent = false, file, previous, onChange, disabled,
 }: {
   mode: "light" | "check";
+  excerptsSent?: boolean; // the check sends excerpts to a recognition service (stage A2)
   file: File | null;
   previous: AudioMeta | null;
   onChange: (file: File | null) => void;
@@ -50,7 +51,8 @@ export function AudioSection({
         disabled={disabled}
       />
       <p className="text-base text-muted-foreground">
-        {t(mode === "check" ? "checkDescription" : "description")}
+        {t(mode !== "check" ? "description"
+          : excerptsSent ? "checkDescriptionExcerpts" : "checkDescription")}
       </p>
       {error && (
         <p role="alert" className="text-base text-destructive">

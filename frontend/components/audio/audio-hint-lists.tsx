@@ -14,7 +14,11 @@ export function Hints({ children }: { children: ReactNode }) {
 }
 
 // What a stage says when it found nothing: plainly, and never as a sign of originality.
-export function NothingFound({ what }: { what: "recording" | "passage" | "sound" | "cover" }) {
+export function NothingFound({
+  what,
+}: {
+  what: "recording" | "recognition" | "passage" | "sound" | "cover";
+}) {
   const t = useTranslations("audio.check.nothing");
   return (
     <p className="text-base text-muted-foreground" data-testid="audio-nothing">
@@ -53,10 +57,19 @@ export function LandmarkList({ hints }: { hints: S["LandmarkHint"][] }) {
   );
 }
 
-// The style hits of stage G, for the full mix or for one stem.
-export function StyleList({ hits }: { hits: S["SimilarityHit"][] }) {
+// The style hits of stage G, for the full mix or for one stem. Without bands (the large reference
+// set, where a shared style scores like a copy) they are the nearest references, said once.
+export function StyleList({ hits, count }: { hits: S["SimilarityHit"][]; count: number }) {
+  const t = useTranslations("audio.check.sound");
   if (!hits.length) return <NothingFound what="sound" />;
+  const unbanded = hits.every((hit) => !hit.band);
   return (
+    <>
+    {unbanded && (
+      <p className="text-sm text-muted-foreground" data-testid="audio-style-nearest">
+        {t("nearest", { count })}
+      </p>
+    )}
     <Hints>
       {hits.map((hit) => (
         <AudioHintRow
@@ -70,5 +83,6 @@ export function StyleList({ hits }: { hits: S["SimilarityHit"][] }) {
         />
       ))}
     </Hints>
+    </>
   );
 }

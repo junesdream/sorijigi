@@ -221,9 +221,15 @@ Do them in this order; **1-4 cost nothing and change nothing live**.
 5. **Modal account:** `uvx modal setup`; in the workspace settings create a **Proxy Auth Token**
    and a **spending limit**; create the secret: `modal secret create sorijigi-audio
    AUDIO_NONCOMMERCIAL=true ACOUSTID_API_KEY=... AUDIO_STEMS=off` (typed so the values stay out
-   of the shell history, or use the dashboard).
-6. **Fill the Volume** (once, and after every change of the index): the landmark index
-   (`scripts/landmark_index.py build`), `data/audio_refs`, and the model weights, then
+   of the shell history, or use the dashboard). Stage A2 (AudD, paid, off) would add
+   `AUDIO_RECOGNITION=audd AUDD_API_TOKEN=...` there and `A2` to `MODAL_AUDIO_STAGES` on both
+   sides; first read [audio_recognition_apis.md](../evaluation/audio_recognition_apis.md) section 4.
+6. **Fill the Volume** (once, and after every change of the index; since 20 December 2026 the
+   landmark index is the whole pack, 808 MB, and takes about 0.8 GB more RAM than the 496-track
+   one: check the memory graph against the 8 GiB in `modal_audio/server.py`): the landmark index
+   (`scripts/landmark_index.py build`), `data/audio_refs`, `data/audio_style` (stage G's set, from
+   `scripts/style_refs.py build`; without it G falls back to the 28 references), and the model
+   weights, then
    `modal volume put sorijigi-audio-data <local dir> /`. The weights can also download on the
    first start into `/data/hf` (slower first job; the pinned revisions in `audio/constants.py`
    are the only ones loaded).

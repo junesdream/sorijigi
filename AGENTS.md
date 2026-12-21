@@ -86,6 +86,17 @@ docs/             # design, evaluation, images
   `uv sync --extra audio --extra audio-build && uv run python scripts/build_audio_refs.py`, then load
   them into Chroma: `uv run python -m music_rights_agent.audio.refs`. The dataset shard goes to the
   git-ignored `data/audio_refs/_cache`; do not commit audio. Re-run it when the model revision changes.
+- The landmark index (stage B) is the whole audited FMA pack, 5,825 tracks, `hashbits` 21:
+  `scripts/pack_collection.py`, `scripts/landmark_index.py build --collection
+  data/audio_pack/collection.json --hashbits 21`, `scripts/pack_dedupe.py` against that build, then
+  `pack_collection.py` and the build again (twins of eval tracks out); details and limits in
+  `docs/evaluation/audio_landmark_index.md` section 6. Stage G searches the same tracks in
+  `data/audio_style` (committed; `scripts/style_refs.py build --reuse data/audio_style`, then
+  `python -m music_rights_agent.audio.refs --style`) and has no bands (`audio_style.md`).
+- Stage A2 (a paid recognition service, AudD; off: `AUDIO_RECOGNITION=audd` plus
+  `AUDD_API_TOKEN`) is the only stage that sends audio (three 12 s excerpts) to another service;
+  `GET /health` says so to the form. Tests use a fake transport: never make a real request from a
+  test. Vendors, prices and terms: `docs/evaluation/audio_recognition_apis.md`.
 - Score bands are measured, not guessed: `cd backend && uv run --extra audio --extra audio-build
   --extra audio-eval python evals/audio_eval.py` (needs the cached shard; CPU only, no LLM).
   Results: `docs/evaluation/audio_eval.md`. Re-run it after changing the model or the references.

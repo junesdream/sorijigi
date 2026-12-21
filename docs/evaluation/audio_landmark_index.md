@@ -96,10 +96,68 @@ the arithmetic, not the extrapolation.
 
 ## 5. Limits
 
-- 496 tracks are what the production index holds today. Reference growth (step 2: about 1,000
-  tracks with the label audit, then the whole pack) is not done.
+- Sections 1 to 4 describe the 496-track index. Since 20 December 2026 the production index is the
+  whole audited pack (section 6); the 496-track index is kept as `data/audio_landmark_496`.
 - Queries were cut from tracks of the same shards, one in 40 by a hash of the id (12 to 44 per
   row), without the transforms of the eval set: this is a speed and fill measurement, not an
   accuracy one (accuracy: [audio_landmark_spike.md](audio_landmark_spike.md), section 7).
 - One machine, one process, a Python loop in audfprint's matcher; no concurrency was measured.
 - RSS readings come from `ps` on macOS (see section 3).
+
+## 6. The whole pack, built (20 December 2026)
+
+Apple M4 (32 GB), CPU. Scripts: `scripts/pack_collection.py` (audit), `scripts/pack_dedupe.py`
+(twins), `scripts/landmark_index.py build --collection ... --hashbits 21`, and
+`evals/audio_landmark_eval.py --index` (accuracy on the frozen set).
+
+**What is in it.** All 13 shards of the pinned pack (8,802 tracks) went through the eval set's
+licence audit: 6,356 pass (746 have no title, artist or link, 1,155 are outside 60-600 s, 458 have a
+licence that is not allowed, 87 are spoken word; every remaining label agrees with FMA's own
+metadata). The eval set's 504 queries and negatives are kept out, and so are **26 twins**: tracks
+that are the same recording as an eval-set track under another FMA id (an album uploaded twice, a
+"feat." spelt two ways, an instrumental of a vocal track). They were found by querying every eval
+track whole against a first build (>= 200 aligned hashes; unrelated tracks reached at most 23, the
+twins 218 to 14,442; the list with both titles is `data/audio_pack/duplicates.json`). Without that
+step 7 dev negatives scored up to 10,333 and the limits meant nothing. **5,825 tracks, 670
+artists, 346 hours** (one track is longer than the 761 s the time field holds and was skipped).
+
+| | 496 tracks (`2^20`) | **5,825 tracks (`2^21`)** |
+|---|---|---|
+| hashes | 4.40 million | 51.5 million |
+| dropped into full buckets | 1.2 % | **13.5 %** (the extrapolation of section 4 said about 9 % for 8,540) |
+| build | 205 s | 2,063 s (0.35 s per track) |
+| on disk / added RAM | 404 MB / +408 MB | 808 MB / +816 MB, loaded in 0.3 s |
+| query 10 s / 30 s / whole track, median | 0.027 / 0.073 / 0.47 s | 0.025 / 0.063 / 0.27 s |
+
+**Accuracy, held-out partition, once** (`heldout_runs/landmark_audio_landmark_pack.json`; the
+index holds both partitions, so two held-out negatives that are twins of dev references were left
+out by a rule written before the run: 325 negatives):
+
+| Class | 361-track index | **5,825-track index** |
+|---|---|---|
+| exact copies (MP3 128/64, 16 kHz mono), EQ, low-pass, reverb, noise 20 dB, 30 s excerpt | 100 % | **100 %** |
+| 10 s excerpt / 5 s excerpt | 100 % / 95 % | 99.2 % / 92.5 % |
+| noise 10 dB | 100 % | 99.2 % |
+| mixed under another track at -6 dB / -12 dB | 79 % / 73 % | **73 % / 61 %** |
+| 10 s spliced into another track | 90 % | **66 %** |
+| synthetic remix (cut-ups) | 51 % | 48 % |
+| pitch, speed, time-stretch; synthetic covers | 0-6 % | 0 % |
+| limit (1 % of the negatives), full length / 30 s / 10 s | 23 / 10 / 8 | **30 / 11 / 1** |
+| offsets right, among the hits | 96-100 % | 96-100 % |
+
+- **Bar B "copies and excerpts" is still met** (>= 95 % on every listed class); the offsets bar too.
+- **Mixes and splices lose 6 to 24 points.** A mixed or spliced reference leaves fewer aligned
+  hashes; with 13.5 % of all hashes dropped and 16 times more references, fewer of those cases
+  clear a limit that is itself higher. Some "wrong reference" hits are the other song of the mix
+  (its twin is a dev reference).
+- **The four strongest negatives share audio with a pack track**: the instrumental of the same song
+  (151, 136) and remixes of it (53, 28). Stage B finding them is right; they push the full-length
+  limit from about 17 to 30, so the limit is conservative.
+- **Limits in production** (`LANDMARK_LIMITS`): 30 at full length, 11 under 60 s, and under 20 s the
+  matcher's own floor of 5 aligned hashes (the measured limit was 1: no negative cut to 10 s or 5 s
+  matched at all at the 1 % rate). High is twice the limit, as before.
+- **Duplicates inside the pack** (two pack tracks, neither in the eval set) were not removed: a hit
+  can name one of two ids of the same recording. The `measure` run found the indexed track itself
+  first for 122 of 131 pieces of 10 s and of 30 s and 12 of 12 whole tracks; whether the 9 misses
+  are such twins was not checked.
+

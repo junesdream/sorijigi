@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { CoverBody } from "@/components/audio/audio-cover";
 import { DetectorBody } from "@/components/audio/audio-detector";
 import { Hints, LandmarkList, NothingFound, StyleList } from "@/components/audio/audio-hint-lists";
+import { RecognizedList } from "@/components/audio/audio-recognized";
 import { AudioHintRow } from "@/components/audio/audio-hint-row";
 import { StemsBody } from "@/components/audio/audio-stems";
 import type { components } from "@/lib/api-types";
@@ -12,6 +13,7 @@ import type { components } from "@/lib/api-types";
 type S = components["schemas"];
 export type StageResult =
   | S["AcoustidStage"]
+  | S["RecognitionStage"]
   | S["LandmarkStage"]
   | S["StemsStage"]
   | S["CoverStage"]
@@ -40,11 +42,17 @@ export function StageHints({ stage }: { stage: StageResult }) {
       </Hints>
     );
   }
+  if (stage.stage === "A2") return <RecognizedList hits={stage.recordings ?? []} />;
   if (stage.stage === "B") return <LandmarkList hints={stage.hints ?? []} />;
   if (stage.stage === "F") return <DetectorBody stage={stage} />;
   if (stage.stage === "C") return <StemsBody stage={stage} />;
   if (stage.stage === "D") return <CoverBody stage={stage} />;
-  return <StyleList hits={stage.similarity?.hits ?? []} />;
+  return (
+    <StyleList
+      hits={stage.similarity?.hits ?? []}
+      count={stage.similarity?.reference_count ?? 0}
+    />
+  );
 }
 
 // "Source": what the stage looked in, and with which version (names and ids, not translated).

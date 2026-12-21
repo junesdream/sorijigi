@@ -327,6 +327,7 @@ def test_the_token_does_not_show_in_the_settings_repr() -> None:
 def test_parse_stages() -> None:
     assert parse_stages("B,G") == ["B", "G"]
     assert parse_stages(" b, g ,d") == ["B", "G", "D"]  # every stage of the schema, D included
+    assert parse_stages("a2,B") == ["A2", "B"]
     for wrong in ("", "B,B", "B,X", "E"):  # E is part of D, not a stage of its own
         with pytest.raises(ValueError):
             parse_stages(wrong)

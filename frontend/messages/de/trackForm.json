@@ -41,6 +41,7 @@
     "label": "Audiodatei (optional)",
     "description": "Optional. Das ändert das Ergebnis nicht. Wir zeigen Länge, Format und Tags der Datei im Bericht und lassen dich sie abspielen. Die Datei wird nicht gespeichert. WAV, FLAC oder MP3, bis 20 MB.",
     "checkDescription": "Optional. Das ändert das Ergebnis nicht. Sobald die Prüfung läuft, wird das Audio nach bekannten Aufnahmen, übereinstimmenden Passagen und ähnlichem Klang durchsucht; jeder Fund erscheint beim Durchlauf als Hinweis zum Anhören. WAV, FLAC oder MP3, bis 20 MB. Das Audio wird im Arbeitsspeicher analysiert und nicht gespeichert; an den Dienst AcoustID wird höchstens ein kurzer Fingerabdruck gesendet, nie das Audio.",
+    "checkDescriptionExcerpts": "Optional. Das ändert das Ergebnis nicht. Sobald die Prüfung läuft, wird das Audio nach bekannten Aufnahmen, übereinstimmenden Passagen und ähnlichem Klang durchsucht; jeder Fund erscheint beim Durchlauf als Hinweis zum Anhören. WAV, FLAC oder MP3, bis 20 MB. Das Audio wird im Arbeitsspeicher analysiert und hier nicht gespeichert. Drei Ausschnitte von 12 Sekunden gehen an den Musikerkennungsdienst AudD, der daraus einen Fingerabdruck bildet und sie dann verwirft; an AcoustID geht nur ein kurzer Fingerabdruck.",
     "draftNote": "Dein gespeicherter Entwurf enthielt „{name}“ ({size}). Ein Entwurf behält die Datei nicht: Wähle sie noch einmal aus, um sie einzubeziehen."
   },
   "example": {

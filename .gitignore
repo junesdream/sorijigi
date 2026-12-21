@@ -36,6 +36,10 @@ backend/data/audio_eval/_cache/
 # landmark indexes (scripts/landmark_index.py): hashes derived from audio, hundreds of MB
 backend/data/audio_landmark*
 backend/data/audio_cover*
+# the audited track list of the whole FMA pack (scripts/pack_collection.py), rebuilt from the shards;
+# the twins (scripts/pack_dedupe.py, 10 KB) are kept: the evals' leave-out rule reads them
+backend/data/audio_pack/*
+!backend/data/audio_pack/duplicates.json
 
 # scripts/dev.sh
 .logs/

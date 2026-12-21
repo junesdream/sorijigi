@@ -81,7 +81,17 @@
   },
   "check": {
     "title": "Audio check",
-    "description": "Independent checks of the uploaded file. This does not change the verdicts.",
+    "description": "Independent checks of the uploaded file.",
+    "summary": {
+      "active": "Checking the audio… {done} of {total} checks done.",
+      "high": "Strong match: “{title}” ({artist}) in “{check}”. Listen and compare before release.",
+      "medium": "Possible match: “{title}” ({artist}) in “{check}”. Check by ear.",
+      "recognized": "The recognition service names “{title}” ({artist}). Not measured here: listen and compare before release.",
+      "weak": "No clear match: {count, plural, one {# weak hint} other {# weak hints}} in {checks, plural, one {# check} other {# checks}}, likely chance.",
+      "nothing": "No match in {checks, plural, one {# check} other {# checks}}.",
+      "flagged": "The AI-music detector flags this track (only you see this)."
+    },
+    "details": "Details of each check",
     "status": {
       "queued": "Waiting in line",
       "running": "Checking"
@@ -96,11 +106,15 @@
     "unavailable": "Not available: {reason}",
     "stageFailed": "Failed: {reason}",
     "source": "Source: {source}",
-    "note": "Hints to listen to, not evidence of copying and not legal advice. A stage that finds nothing does not show that a track is original.",
+    "note": "Hints to listen to: not evidence of copying, not legal advice, and they do not change the verdicts. A check that finds nothing does not show that a track is original.",
     "stages": {
       "A": {
         "title": "Known recordings",
         "about": "Looks the whole file up in the AcoustID database of released recordings."
+      },
+      "A2": {
+        "title": "Recognition service",
+        "about": "Sends three 12-second excerpts to the commercial service AudD, which knows released recordings. It gives no score; how often it is wrong was not measured here."
       },
       "B": {
         "title": "Matching passages",
@@ -124,10 +138,11 @@
       }
     },
     "nothing": {
-      "recording": "No known recording matched. This does not show that the track is original.",
-      "passage": "No passage matched the references. This does not show that the track is original.",
-      "sound": "No reference sounds similar. This does not show that the track is original.",
-      "cover": "No reference has the same chords. This does not show that the track is original."
+      "recording": "No known recording matched.",
+      "recognition": "The recognition service named no recording.",
+      "passage": "No passage matched the references.",
+      "sound": "No reference sounds similar.",
+      "cover": "No reference has the same chords."
     },
     "recording": {
       "unnamed": "Unnamed recording",
@@ -141,7 +156,8 @@
     "sound": {
       "high": "Very similar sound – listen and compare before release.",
       "medium": "Some resemblance – a shared style cannot be told from a copy by the score alone.",
-      "low": "Little resemblance."
+      "low": "Little resemblance.",
+      "nearest": "The references nearest in sound, out of {count}. With this many references a shared style scores like a copy, so no strength is shown."
     },
     "scoreLabel": {
       "fingerprint": "{band}, fingerprint score {score}",
@@ -176,6 +192,11 @@
       "low": "Weak resemblance – many songs share chord progressions.",
       "melody": "The melody line also lines up (melody score {score}).",
       "limits": "Many songs share chord progressions, and a cover with another arrangement or style can be missed. Tested only on computer-made covers."
+    },
+    "recognized": {
+      "meaning": "Named by the recognition service for this excerpt; no score, not measured here. Listen and compare.",
+      "excerpt": "Excerpt {start}–{end} of your track",
+      "at": "at {timecode} in the recording"
     }
   }
 }

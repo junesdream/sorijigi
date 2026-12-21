@@ -50,7 +50,10 @@ def stems_stage(data: bytes, settings: Settings) -> StemsStage:
     for name, wave in (("vocals", parts.vocals), ("instrumental", parts.instrumental)):
         hints, _, reason = landmark_search(wave, parts.rate, settings)
         try:
-            style = find_similar_wave(wave, parts.rate, settings=settings)
+            style = find_similar_wave(
+                wave, parts.rate, settings=settings,
+                style=(settings.audio_style_dir / "manifest.json").exists(),
+            )
         except ModuleNotFoundError:  # the style model is not installed: B alone is still a result
             style = None
         found.append(StemHints(stem=name, landmark=hints, style=style))

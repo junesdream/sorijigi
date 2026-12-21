@@ -27,7 +27,7 @@ export function StemsBody({ stage }: { stage: S["StemsStage"] }) {
           {stem.style && (
             <>
               <p className="text-sm font-medium text-muted-foreground">{t("similar")}</p>
-              <StyleList hits={stem.style.hits} />
+              <StyleList hits={stem.style.hits} count={stem.style.reference_count} />
             </>
           )}
         </section>

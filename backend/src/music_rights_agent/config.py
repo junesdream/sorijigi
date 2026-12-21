@@ -72,6 +72,11 @@ class Settings(BaseSettings):
     # AcoustID web service, https://acoustid.org/new-application) and the `fpcalc` binary.
     audio_noncommercial: bool = False
     acoustid_api_key: str = ""
+    # Stage A2: a commercial recognition service (off by default; paid per request). audd: AudD's
+    # standard endpoint with AUDD_API_TOKEN. Unlike stage A it sends audio, three 12 s excerpts of
+    # the upload, to that service (docs/evaluation/audio_recognition_apis.md).
+    audio_recognition: Literal["off", "audd"] = "off"
+    audd_api_token: SecretStr = SecretStr("")
     # Where the SONICS detector (stage F) and Demucs (stage C) run: auto = CUDA, else Apple MPS if
     # its probe passes, else CPU. An operation the device lacks falls back to the CPU
     # (audio/detector.py, audio/stems.py).
@@ -195,6 +200,10 @@ class Settings(BaseSettings):
     @property
     def audio_refs_dir(self) -> Path:
         return self.data_dir / "audio_refs"
+
+    @property
+    def audio_style_dir(self) -> Path:
+        return self.data_dir / "audio_style"  # scripts/style_refs.py build (stage G)
 
     @property
     def audio_cover_dir(self) -> Path:
