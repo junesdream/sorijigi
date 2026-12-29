@@ -164,4 +164,4 @@ Audio embeddings (local): `uv sync --extra audio` and `AUDIO_MODE=full` in `.env
 
 ---
 
-**Jun** ([@junesdream](https://github.com/junesdream)) – AI Engineering • Software & Full-Stack Development • Electronic Music
+**RainbowDev** ([@junesdream](https://github.com/junesdream)) – AI Engineering • Software & Full-Stack Development • Electronic Music
