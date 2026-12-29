@@ -65,7 +65,9 @@ _Screenshots use example data from a fake API, not real model output._
 ## 🎬 Demo
 
 The audio check is locked on the live site because it needs more memory than the free hosting plan
-offers. This short video shows the full flow running locally: [watch the demo](VIDEO_URL).
+offers. This short video shows the full flow running locally:
+
+https://github.com/user-attachments/assets/685af705-5fbc-44ee-94b0-68f54139b1ce
 
 ---
 
