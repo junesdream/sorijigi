@@ -4,9 +4,11 @@ its package and model are installed."""
 import numpy as np
 import pytest
 
-from music_rights_agent.audio import melody
-from music_rights_agent.audio.constants import MELODY_CLIP as CLIP
-from music_rights_agent.audio.spread import spread
+pytest.importorskip("soundfile")
+
+from music_rights_agent.audio import melody  # noqa: E402
+from music_rights_agent.audio.constants import MELODY_CLIP as CLIP  # noqa: E402
+from music_rights_agent.audio.spread import spread  # noqa: E402
 
 
 def naive(query: np.ndarray, reference: np.ndarray) -> float:

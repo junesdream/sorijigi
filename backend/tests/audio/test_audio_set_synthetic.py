@@ -7,10 +7,9 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-import soundfile as sf
 from pydantic import ValidationError
 
-pytest.importorskip("soundfile")
+sf = pytest.importorskip("soundfile")
 pytest.importorskip("scipy")
 sys.path.insert(0, str(Path(__file__).parents[2] / "evals"))
 
