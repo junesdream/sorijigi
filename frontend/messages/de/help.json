@@ -65,7 +65,7 @@
       },
       "audio": {
         "question": "Prüft ihr mein Audio?",
-        "answer": "Nein. Das Ergebnis beruht auf dem, was du eintippst. Der optionale Audio-Upload zeigt nur Länge, Format und Tags der Datei und spielt sie ab; er ändert das Ergebnis nicht, und die Datei wird nicht gespeichert."
+        "answer": "Nein. Das Ergebnis beruht auf dem, was du eintippst. Eine Audioprüfung ist in Vorbereitung; sie wird Hinweise zum Anhören geben und das Ergebnis nicht ändern."
       },
       "account": {
         "question": "Warum brauche ich ein Konto?",

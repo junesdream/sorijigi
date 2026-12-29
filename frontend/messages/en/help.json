@@ -65,7 +65,7 @@
       },
       "audio": {
         "question": "Do you check my audio?",
-        "answer": "No. The result is based on what you type. The optional audio upload only shows the file's length, format and tags and plays it back; it does not change the result, and the file is not saved."
+        "answer": "No. The result is based on what you type. An audio check is in preparation; it will give hints to listen to and will not change the result."
       },
       "account": {
         "question": "Why do I need an account?",

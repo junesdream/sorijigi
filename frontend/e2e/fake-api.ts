@@ -76,6 +76,7 @@ export type FakeApi = {
 // audio can only be added to an unfinished run); `failFirst` and `busy` script the audio job.
 export type FakeOptions = {
   signedIn?: boolean; // start with a session (default: signed out)
+  audioOff?: boolean; // the server runs AUDIO_MODE=off (default: light)
   audioCheck?: {
     failFirst?: boolean; busy?: boolean; notFlagged?: boolean; noDetector?: boolean;
     stems?: boolean; cover?: boolean; coverMelody?: boolean; coverNothing?: boolean;
@@ -106,7 +107,7 @@ export async function setupFakeApi(
     if (method === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
     if (pathname === "/health") {
       return json(route, {
-        status: "ok", audio_mode: options.audioCheck ? "check" : "light",
+        status: "ok", audio_mode: options.audioCheck ? "check" : options.audioOff ? "off" : "light",
         audio_excerpts_sent: !!options.audioCheck?.recognized,
       });
     }

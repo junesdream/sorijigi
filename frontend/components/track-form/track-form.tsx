@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { AiToolSection } from "@/components/track-form/ai-tool-section";
+import { AudioComingSoon } from "@/components/track-form/audio-coming-soon";
 import { AudioSection } from "@/components/track-form/audio-section";
 import { ExampleNotice } from "@/components/track-form/example-notice";
 import { NotesSection } from "@/components/track-form/notes-section";
@@ -48,7 +49,7 @@ export function TrackForm() {
   // that is still exactly the example (after a reload or coming back) keeps the notice.
   const [example, setExample] = useState(() => !!draft && isExampleValues(draft.values));
   const [redirecting, setRedirecting] = useState(false);
-  const { mode: audioMode, excerptsSent } = useAudioServer();
+  const { mode: audioMode, excerptsSent, known: audioKnown } = useAudioServer();
   const [audio, setAudio] = useState<File | null>(null);
   const [audioMeta, setAudioMeta] = useState<AudioMeta | null>(draft?.audio ?? null);
   const { handleSubmit, reset, setError, clearErrors, subscribe, getValues } = form;
@@ -155,6 +156,7 @@ export function TrackForm() {
                 disabled={busy}
               />
             )}
+            {audioKnown && audioMode === "off" && <AudioComingSoon />}
             {example && <ExampleNotice onClear={clearForm} disabled={busy} />}
             <div className="flex gap-3">
               <Button type="submit" disabled={busy}>
