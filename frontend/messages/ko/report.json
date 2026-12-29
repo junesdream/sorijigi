@@ -2,7 +2,8 @@
   "view": {
     "finalReport": "최종 보고서",
     "draftReport": "보고서 초안",
-    "basis": "입력하신 설명을 바탕으로 합니다. 오디오 자체는 분석하지 않습니다.",
+    "basis": "판정은 오디오가 아니라 입력하신 설명을 바탕으로 합니다.",
+    "basisWithAudio": "판정은 오디오가 아니라 입력하신 설명을 바탕으로 합니다. 오디오 결과는 따로 표시되며 판정을 바꾸지 않습니다.",
     "rejectedByReviewer": "검토자가 반려함",
     "reviewedByHuman": "사람이 검토함",
     "reviewedAt": "검토 시각: {time}",

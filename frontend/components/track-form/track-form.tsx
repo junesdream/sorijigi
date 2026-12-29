@@ -18,7 +18,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useProblemText, type ApiProblem } from "@/lib/api-problem";
 import { rememberAudio } from "@/lib/audio-preview";
-import { submitAudioInfo } from "@/lib/submit-audio";
+import { submitAudioCheck, submitAudioInfo } from "@/lib/submit-audio";
 import { submitTrack } from "@/lib/submit-track";
 import {
   clearTrackDraft, loadTrackDraft, saveTrackDraft, type AudioMeta,
@@ -26,7 +26,7 @@ import {
 import {
   EMPTY_VALUES, exampleValues, isExampleValues, type FormValues,
 } from "@/lib/track-form-values";
-import { useAudioMode } from "@/lib/use-audio-mode";
+import { useAudioServer } from "@/lib/use-audio-mode";
 import { Equalizer } from "@/components/equalizer";
 import { useRouter } from "@/i18n/navigation";
 
@@ -48,7 +48,7 @@ export function TrackForm() {
   // that is still exactly the example (after a reload or coming back) keeps the notice.
   const [example, setExample] = useState(() => !!draft && isExampleValues(draft.values));
   const [redirecting, setRedirecting] = useState(false);
-  const audioMode = useAudioMode();
+  const { mode: audioMode, excerptsSent } = useAudioServer();
   const [audio, setAudio] = useState<File | null>(null);
   const [audioMeta, setAudioMeta] = useState<AudioMeta | null>(draft?.audio ?? null);
   const { handleSubmit, reset, setError, clearErrors, subscribe, getValues } = form;
@@ -93,6 +93,11 @@ export function TrackForm() {
         // lets the person try again; the file is kept in memory for its player.
         const sent = await submitAudioInfo(result.runId, audio);
         rememberAudio(result.runId, audio, sent.kind === "error" ? sent.problem : undefined);
+      } else if (audio && audioMode === "check") {
+        // Starts the audio check job; the run page shows it next to the run. If it is refused
+        // (busy, too long, unreachable), the run page's audio card keeps the file and says why.
+        const sent = await submitAudioCheck(result.runId, audio);
+        if (sent.kind === "error") rememberAudio(result.runId, audio, sent.problem);
       }
       reset(EMPTY_VALUES);
       pickAudio(null);
@@ -140,8 +145,15 @@ export function TrackForm() {
             <PlatformsSection />
             <Separator />
             <NotesSection />
-            {audioMode === "light" && (
-              <AudioSection file={audio} previous={audioMeta} onChange={pickAudio} disabled={busy} />
+            {(audioMode === "light" || audioMode === "check") && (
+              <AudioSection
+                mode={audioMode}
+                excerptsSent={excerptsSent}
+                file={audio}
+                previous={audioMeta}
+                onChange={pickAudio}
+                disabled={busy}
+              />
             )}
             {example && <ExampleNotice onClear={clearForm} disabled={busy} />}
             <div className="flex gap-3">

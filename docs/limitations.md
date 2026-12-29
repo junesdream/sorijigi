@@ -70,7 +70,7 @@ the evidence.
 
 | Risk | Mitigation |
 |---|---|
-| Wrong or incomplete input | The report states its basis ("Based on your description - the audio itself is not analysed"); the notes field is treated as untrusted (prompt-injection eval: 0 of 24 attacks succeeded); optional audio info in `light` mode |
+| Wrong or incomplete input | The report states its basis ("The verdicts are based on your description, not on the audio"; with an audio check: its results are shown separately and do not change them); the notes field is treated as untrusted (prompt-injection eval: 0 of 24 attacks succeeded); optional audio info in `light` mode |
 | Over-confident legal reading | "Not legal advice" note; every finding has verbatim quotes with a source link; a verdict whose quote is not found in the policy text is set to `unclear`; `unclear` is allowed (abstention held in the regression run, [R2](evaluation/iterations.md#regression-check-with-edge-cases-and-abstention-r2)) |
 | A duty missed because the text is old | Dated snapshots; the policy watcher compares live pages and a person accepts or dismisses changes, which marks affected runs `needs_recheck` |
 | No rights or sample check | Stated as out of scope; the report only compares the description with policies; a human approves, edits or rejects |
@@ -79,7 +79,7 @@ the evidence.
 | Eval too small or fitted | Three runs per number, ranges reported, edge cases added; labels are not changed to match a run ([Step 71](decisions.md)); results files are kept in `backend/evals/results/` |
 | Model-specific tuning | Model and tool ablations documented; `AGENT_MODEL` is a setting; a regression run after changes to prompt, schemas or agent |
 | Long runs | Progress streamed per check; 120 s limit per check attempt; cost cap per run and per catalog; daily budget |
-| Open sign-up would spend the budget | Sign-up needs the invite code (12+ characters); per-user run limits and daily budget on top of the service budget; per-IP login and sign-up limits ([security.md](design/security.md#known-limits)) |
+| Open sign-up could spend the budget | Per-IP sign-up limit; per-user run limits and daily budget on top of the service budget, which caps all accounts together; per-IP login limit ([security.md](design/security.md#known-limits)) |
 
 ## What's next
 
@@ -115,14 +115,13 @@ Candidates named as open or deferred in the linked docs:
 | Limit | Source |
 |---|---|
 | A logout does not revoke the JWT (valid until it expires); no email, so no verification and no password reset; no lockout per account; argon2 hashing blocks the event loop for about 60 ms | [security.md](design/security.md#known-limits) |
-| The invite code is one shared secret, rotated for all; the session cookie is cross-site (Vercel to Railway) and browsers that block third-party cookies do not keep the login | [security.md](design/security.md#known-limits) |
+| The sign-up is open: more accounts multiply the per-user budget (the service budget still caps the day, but one abuser can use it up for everybody), and a taken address can be probed; the session cookie is cross-site (Vercel to Railway) and browsers that block third-party cookies do not keep the login | [security.md](design/security.md#known-limits) |
 | Per-IP limits can be bypassed with many IPs and are shared behind one NAT; counters are in memory and reset on restart | [security.md](design/security.md#known-limits) |
 | The daily budget is approximate (runs count when their stream ends; concurrent starts can overshoot) | [security.md](design/security.md#known-limits) |
 | The unmasked track data (including `notes`) stays in checkpoints, the report and the human-review payload | [security.md](design/security.md#known-limits) |
 | PII masking covers only email, credit card and IP; phone numbers, names and addresses reach the model; output is not scanned | [security.md](design/security.md#known-limits) |
 | LangSmith traces (on in the live service) hold the unmasked track input for 14 days | [security.md](design/security.md#langsmith-traces) |
 | Runs and checkpoints are deleted after 90 days only when the service starts (no schedule); CLI checkpoint threads are not covered | [security.md](design/security.md#retention) |
-| The 12-character minimum for `ACCESS_CODE` (now the invite code) checks length, not randomness | [Step 50](decisions.md) |
 | Prompt-injection eval is small and not adaptive; index poisoning was not tested | [injection_eval.md](evaluation/injection_eval.md) |
 
 ### Deployment and operations
@@ -166,6 +165,9 @@ Candidates named as open or deferred in the linked docs:
 | LLM judge checked on N = 10, rubric adapted after the result, labels not independent of an LLM | [judge_eval.md](evaluation/judge_eval.md#limits) |
 | Baseline faults are simulated at fixed points; cost is a lower bound; evals must not run in parallel | [baseline_eval.md](evaluation/baseline_eval.md#limits) |
 | Audio scores: small correlated set, "same recording, altered" only, style is not identity | [audio_eval.md](evaluation/audio_eval.md#limits) |
+| Cover search (stage D, off): tested only on computer-made covers, missed its false-alarm bar on held-out (5.5 % against 1 %), its limit grows with the number of references; the melody (E) found none | [audio_cover.md](evaluation/audio_cover.md#6-limits) |
+| Landmark search (stage B): a 30 s excerpt of a track that is not in the index can score above the 30 s band limit and show as a false "medium" hint. On the 496-track index the strongest such score was 14 against a limit of 10. The index is now the whole audited pack (5,825 tracks) and the limits were measured on it (30 s: 11, held-out); 1 % of unrelated tracks still reach them by design, and the index drops 13.5 % of hashes when buckets are full, so scores move between builds. Mixes and splices are found less often than on the small index (61-73 % instead of 73-90 %) | `scripts/landmark_index.py measure`, [audio_landmark_index.md](evaluation/audio_landmark_index.md) |
+| Recognition service (stage A2, AudD, off by default): prepared and tested only against a fake; **no real request was made**, so how often it names a wrong recording or misses a released one is unknown, and it shows no strength. It reads three 12 s excerpts, so a track that borrows a different part of a recording can be missed. When it is on, those excerpts of the user's audio go to AudD (a third party; its terms keep a right to use content "in de-identified and aggregated form") | [audio_recognition_apis.md](evaluation/audio_recognition_apis.md) |
 
 ### Code review (2026-12-01)
 

@@ -27,7 +27,6 @@ export function SignupForm() {
   const session = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [inviteCode, setInviteCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<ApiProblem | null>(null);
 
@@ -44,14 +43,14 @@ export function SignupForm() {
     password && password.length < min ? v("passwordShort", { min })
     : password.length > max ? v("passwordLong", { max })
     : null;
-  const ready = email.trim() && password.length >= min && !passwordProblem && inviteCode.trim();
+  const ready = email.trim() && password.length >= min && !passwordProblem;
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (busy || !ready) return;
     setBusy(true);
     setProblem(null);
-    const result = await signUp(email.trim(), password, inviteCode.trim());
+    const result = await signUp(email.trim(), password);
     setBusy(false);
     if (!result.ok) setProblem(result.problem);
   }
@@ -97,19 +96,6 @@ export function SignupForm() {
             <p id="password-hint" className="text-base text-muted-foreground">
               {passwordProblem ?? t("passwordHint", { min, max })}
             </p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="invite-code">{t("inviteCode")}</Label>
-            <Input
-              id="invite-code"
-              type="password"
-              autoComplete="off"
-              required
-              value={inviteCode}
-              aria-describedby="invite-hint"
-              onChange={(event) => setInviteCode(event.target.value)}
-            />
-            <p id="invite-hint" className="text-base text-muted-foreground">{t("inviteHint")}</p>
           </div>
           <Button type="submit" disabled={busy || !ready}>
             {busy ? <><Equalizer size="xs" />{t("submitting")}</> : t("submit")}

@@ -37,7 +37,8 @@ def test_the_mode_is_off_unless_it_is_set_and_must_be_a_known_one() -> None:
 def test_health_reports_the_mode(make_client) -> None:
     modes = {m: make_client(audio_mode=m).get("/health").json() for m in ("off", "light", "full")}
 
-    assert modes == {m: {"status": "ok", "audio_mode": m} for m in ("off", "light", "full")}
+    assert modes == {m: {"status": "ok", "audio_mode": m, "audio_excerpts_sent": False}
+                     for m in ("off", "light", "full")}
 
 
 def test_no_session_is_401(make_client) -> None:

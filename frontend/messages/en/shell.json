@@ -12,7 +12,8 @@
     "help": "Help"
   },
   "language": {
-    "label": "Language"
+    "label": "Language",
+    "menu": "Language: {language}"
   },
   "footer": {
     "notLegalAdvice": "Not legal advice",

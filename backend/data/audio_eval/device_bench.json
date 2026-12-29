@@ -1,0 +1,111 @@
+{
+  "cpu": {
+    "device": "cpu",
+    "torch": "2.14.1",
+    "macos": "15.3.1",
+    "machine": "arm64",
+    "detector_variant": "alpha-120s",
+    "detector_load_s": 0.216,
+    "stems_load_s": 0.265,
+    "detector_first_call_s": 0.282,
+    "stems_first_call_s": 5.186,
+    "peak_process_mb": 2889
+  },
+  "mps": {
+    "device": "mps",
+    "torch": "2.14.1",
+    "macos": "15.3.1",
+    "machine": "arm64",
+    "detector_variant": "alpha-120s",
+    "detector_load_s": 0.272,
+    "stems_load_s": 0.231,
+    "detector_first_call_s": 1.499,
+    "stems_first_call_s": 4.393,
+    "peak_process_mb": 2078
+  },
+  "tracks": [
+    {
+      "track": "00a13cec-21c3-44cb-9687-8d32ba427c79",
+      "seconds": 290.0,
+      "detector_cpu_s": 0.254,
+      "detector_mps_s": 0.087,
+      "score_cpu": 0.16874071955680847,
+      "score_mps": 0.1687408834695816,
+      "score_difference": 0.0,
+      "stems_cpu_s": 54.049,
+      "stems_mps_s": 10.414,
+      "stem_snr_db": {
+        "vocals": 93.8,
+        "instrumental": 128.4
+      }
+    },
+    {
+      "track": "063dcebc-3304-4a1e-9f6f-d1712dd9b8d8",
+      "seconds": 226.6,
+      "detector_cpu_s": 0.27,
+      "detector_mps_s": 0.078,
+      "score_cpu": 0.0496797040104866,
+      "score_mps": 0.04967975988984108,
+      "score_difference": 0.0,
+      "stems_cpu_s": 54.194,
+      "stems_mps_s": 10.486,
+      "stem_snr_db": {
+        "vocals": 115.3,
+        "instrumental": 125.6
+      }
+    },
+    {
+      "track": "079855ac-4b50-420d-b763-336b943e5a1c",
+      "seconds": 244.9,
+      "detector_cpu_s": 0.253,
+      "detector_mps_s": 0.08,
+      "score_cpu": 0.8447233438491821,
+      "score_mps": 0.8447235226631165,
+      "score_difference": 0.0,
+      "stems_cpu_s": 54.14,
+      "stems_mps_s": 10.431,
+      "stem_snr_db": {
+        "vocals": 126.4,
+        "instrumental": 123.7
+      }
+    },
+    {
+      "track": "08af4712-36fb-43b5-a5c6-0c6325085044",
+      "seconds": 215.0,
+      "detector_cpu_s": 0.253,
+      "detector_mps_s": 0.077,
+      "score_cpu": 0.5070093870162964,
+      "score_mps": 0.5070095658302307,
+      "score_difference": 0.0,
+      "stems_cpu_s": 54.286,
+      "stems_mps_s": 10.535,
+      "stem_snr_db": {
+        "vocals": 121.9,
+        "instrumental": 123.9
+      }
+    },
+    {
+      "track": "08f05407-3b13-4c52-9539-7e9bd3937944",
+      "seconds": 479.4,
+      "detector_cpu_s": 0.314,
+      "detector_mps_s": 0.118,
+      "score_cpu": 0.9783734083175659,
+      "score_mps": 0.9783734083175659,
+      "score_difference": 0.0,
+      "stems_cpu_s": 54.27,
+      "stems_mps_s": 10.545,
+      "stem_snr_db": {
+        "vocals": 102.1,
+        "instrumental": 127.9
+      }
+    }
+  ],
+  "median_detector_cpu_s": 0.254,
+  "median_detector_mps_s": 0.08,
+  "median_stems_cpu_s": 54.194,
+  "median_stems_mps_s": 10.486,
+  "stems_speedup": 5.17,
+  "detector_speedup": 3.17,
+  "max_score_difference": 0.0,
+  "min_stem_snr_db": 93.8
+}

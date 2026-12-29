@@ -246,5 +246,6 @@ def test_the_similarity_route_is_404_in_light_mode(make_client, analysis) -> Non
 
 
 def test_health_shows_the_audio_mode(client, on) -> None:
-    assert client.get("/health").json() == {"status": "ok", "audio_mode": "off"}
-    assert on.get("/health").json() == {"status": "ok", "audio_mode": "full"}
+    off_only = {"status": "ok", "audio_mode": "off", "audio_excerpts_sent": False}
+    assert client.get("/health").json() == off_only
+    assert on.get("/health").json() == {**off_only, "audio_mode": "full"}

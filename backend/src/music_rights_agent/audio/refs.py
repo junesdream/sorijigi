@@ -20,9 +20,11 @@ from music_rights_agent.audio.similarity import center
 from music_rights_agent.config import get_settings
 from music_rights_agent.schemas.audio import AudioMatch, AudioRef, AudioRefManifest
 
-COLLECTION = "audio_refs"
+COLLECTION = "audio_refs"  # full mode's 28 references (data/audio_refs)
+STYLE_COLLECTION = "audio_style"  # stage G: the landmark index's tracks (data/audio_style)
 HASH_KEY = "audio_refs_hash"
 DISTANCE_METADATA = {"hnsw:space": "cosine"}
+BATCH = 1000  # rows per add: Chroma caps the size of one batch
 
 
 @dataclass
@@ -42,7 +44,9 @@ def searchable(manifest: AudioRefManifest) -> list[tuple[int, AudioRef]]:
 def load_refs(directory: Path) -> AudioRefs:
     text = (directory / "manifest.json").read_text("utf-8")
     manifest = AudioRefManifest.model_validate_json(text)
-    embeddings = np.load(directory / "embeddings.npy")
+    # float32 to compute with; stage G's large set is stored as float16 (the scores are shown with
+    # two decimals). Loading is pickle-free: allow_pickle stays off.
+    embeddings = np.load(directory / "embeddings.npy").astype(np.float32)
     mean = np.load(directory / "mean.npy")
     if embeddings.ndim != 2 or embeddings.shape[0] != len(manifest.tracks):
         raise ValueError("embeddings.npy must have one row per manifest track")
@@ -60,26 +64,36 @@ def refs_hash(refs: AudioRefs) -> str:
     return digest.hexdigest()
 
 
-def _stored_hash(client: chromadb.ClientAPI) -> str | None:
+def _stored_hash(client: chromadb.ClientAPI, name: str) -> str | None:
     try:
-        return (client.get_collection(COLLECTION).metadata or {}).get(HASH_KEY)
+        return (client.get_collection(name).metadata or {}).get(HASH_KEY)
     except NotFoundError:
         return None
 
 
-def build_collection(refs: AudioRefs, client: chromadb.ClientAPI, force: bool = False) -> bool:
+def build_collection(
+    refs: AudioRefs, client: chromadb.ClientAPI, force: bool = False, name: str = COLLECTION
+) -> bool:
     """(Re)build the collection if the refs changed. True when it was rebuilt."""
     current = refs_hash(refs)
-    if not force and _stored_hash(client) == current:
+    if not force and _stored_hash(client, name) == current:
         return False
     try:
-        client.delete_collection(COLLECTION)
+        client.delete_collection(name)
     except NotFoundError:
         pass
     collection = client.create_collection(
-        COLLECTION, metadata={**DISTANCE_METADATA, HASH_KEY: current}
+        name, metadata={**DISTANCE_METADATA, HASH_KEY: current}
     )
     rows = searchable(refs.manifest)
+    for start in range(0, len(rows), BATCH):
+        _add(collection, refs, rows[start: start + BATCH])
+    return True
+
+
+def _add(
+    collection: chromadb.Collection, refs: AudioRefs, rows: list[tuple[int, AudioRef]]
+) -> None:
     collection.add(
         ids=[t.id for _, t in rows],
         embeddings=center(refs.embeddings[[i for i, _ in rows]], refs.mean).tolist(),
@@ -89,14 +103,14 @@ def build_collection(refs: AudioRefs, client: chromadb.ClientAPI, force: bool = 
             for _, t in rows
         ],
     )
-    return True
 
 
 def find_matches(
-    client: chromadb.ClientAPI, query: np.ndarray, mean: np.ndarray, k: int = 3
+    client: chromadb.ClientAPI, query: np.ndarray, mean: np.ndarray, k: int = 3,
+    name: str = COLLECTION,
 ) -> list[AudioMatch]:
     """The k most similar reference songs to an embedding (best first)."""
-    collection = client.get_collection(COLLECTION)
+    collection = client.get_collection(name)
     result = collection.query(
         query_embeddings=[center(query, mean).tolist()],
         n_results=min(k, collection.count()),
@@ -115,9 +129,12 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Load the audio reference collection into Chroma.")
     parser.add_argument("--force", action="store_true", help="rebuild even if unchanged")
+    parser.add_argument("--style", action="store_true", help="stage G's set (data/audio_style)")
     args = parser.parse_args()
-    refs = load_refs(get_settings().audio_refs_dir)
-    rebuilt = build_collection(refs, get_client(), force=args.force)
+    settings = get_settings()
+    refs = load_refs(settings.audio_style_dir if args.style else settings.audio_refs_dir)
+    name = STYLE_COLLECTION if args.style else COLLECTION
+    rebuilt = build_collection(refs, get_client(), force=args.force, name=name)
     count = len(refs.manifest.of_role("reference"))
     print(f"{count} references:", "rebuilt" if rebuilt else "skipped")
 

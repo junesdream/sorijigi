@@ -1,0 +1,9474 @@
+{
+ "orig": {
+  "probe": {
+   "auc": 0.996,
+   "threshold": 0.9995949814535448,
+   "human": {
+    "flagged": 1,
+    "n": 667,
+    "rate": 0.0015,
+    "ci95": [
+     0.0,
+     0.0083
+    ],
+    "upper95": 0.0071
+   },
+   "v3.5": {
+    "flagged": 5,
+    "n": 7,
+    "rate": 0.7143,
+    "ci95": [
+     0.2904,
+     0.9633
+    ],
+    "upper95": 0.9466
+   },
+   "v4": {
+    "flagged": 6,
+    "n": 9,
+    "rate": 0.6667,
+    "ci95": [
+     0.2993,
+     0.9251
+    ],
+    "upper95": 0.9023
+   },
+   "v4.5-all": {
+    "flagged": 0,
+    "n": 7,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.4096
+    ],
+    "upper95": 0.3482
+   },
+   "v5": {
+    "flagged": 23,
+    "n": 36,
+    "rate": 0.6389,
+    "ci95": [
+     0.4622,
+     0.7918
+    ],
+    "upper95": 0.7715
+   },
+   "v5.5": {
+    "flagged": 34,
+    "n": 38,
+    "rate": 0.8947,
+    "ci95": [
+     0.752,
+     0.9706
+    ],
+    "upper95": 0.9632
+   }
+  },
+  "probe_bars": {
+   "tpr_v5_v5.5_ok": false,
+   "fpr_ok": true,
+   "met": false
+  },
+  "sonics": {
+   "auc": 0.669,
+   "threshold": 0.78,
+   "human": {
+    "flagged": 621,
+    "n": 667,
+    "rate": 0.931,
+    "ci95": [
+     0.9091,
+     0.9491
+    ],
+    "upper95": 0.9465
+   },
+   "v3.5": {
+    "flagged": 7,
+    "n": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.5904,
+     1.0
+    ],
+    "upper95": 1.0
+   },
+   "v4": {
+    "flagged": 9,
+    "n": 9,
+    "rate": 1.0,
+    "ci95": [
+     0.6637,
+     1.0
+    ],
+    "upper95": 1.0
+   },
+   "v4.5-all": {
+    "flagged": 7,
+    "n": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.5904,
+     1.0
+    ],
+    "upper95": 1.0
+   },
+   "v5": {
+    "flagged": 33,
+    "n": 36,
+    "rate": 0.9167,
+    "ci95": [
+     0.7753,
+     0.9825
+    ],
+    "upper95": 0.9769
+   },
+   "v5.5": {
+    "flagged": 37,
+    "n": 38,
+    "rate": 0.9737,
+    "ci95": [
+     0.8619,
+     0.9993
+    ],
+    "upper95": 0.9987
+   }
+  },
+  "sonics_bars": {
+   "tpr_v5_v5.5_ok": true,
+   "fpr_ok": false,
+   "met": false
+  },
+  "human_by_genre": {
+   "Electronic": "0 of 136",
+   "Experimental": "0 of 90",
+   "Folk": "0 of 112",
+   "Hip-Hop": "1 of 162",
+   "Instrumental": "0 of 69",
+   "International": "0 of 21",
+   "Pop": "0 of 19",
+   "Rock": "0 of 58"
+  },
+  "scores": [
+   {
+    "id": "fmaq-003832",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8971
+   },
+   {
+    "id": "fmaq-003833",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9366
+   },
+   {
+    "id": "fmaq-003840",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9231
+   },
+   {
+    "id": "fmaq-003880",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5137
+   },
+   {
+    "id": "fmaq-004070",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9556
+   },
+   {
+    "id": "fmaq-004071",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.946
+   },
+   {
+    "id": "fmaq-004072",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9396
+   },
+   {
+    "id": "fmaq-004073",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9667
+   },
+   {
+    "id": "fmaq-004074",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9436
+   },
+   {
+    "id": "fmaq-004075",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9411
+   },
+   {
+    "id": "fmaq-004076",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9487
+   },
+   {
+    "id": "fmaq-004077",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9539
+   },
+   {
+    "id": "fmaq-004078",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9607
+   },
+   {
+    "id": "fmaq-004079",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9514
+   },
+   {
+    "id": "fmaq-004080",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.953
+   },
+   {
+    "id": "fmaq-006674",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9512
+   },
+   {
+    "id": "fmaq-006675",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9535
+   },
+   {
+    "id": "fmaq-006677",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9493
+   },
+   {
+    "id": "fmaq-006679",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9459
+   },
+   {
+    "id": "fmaq-006680",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9465
+   },
+   {
+    "id": "fmaq-006684",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9493
+   },
+   {
+    "id": "fmaq-006854",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9183
+   },
+   {
+    "id": "fmaq-006855",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8546
+   },
+   {
+    "id": "fmaq-006856",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8854
+   },
+   {
+    "id": "fmaq-007481",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.9523
+   },
+   {
+    "id": "fmaq-007482",
+    "version": "human",
+    "probe": 0.0008,
+    "sonics": 0.9483
+   },
+   {
+    "id": "fmaq-007483",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9618
+   },
+   {
+    "id": "fmaq-007487",
+    "version": "human",
+    "probe": 0.3827,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-007488",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9581
+   },
+   {
+    "id": "fmaq-007489",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9646
+   },
+   {
+    "id": "fmaq-007490",
+    "version": "human",
+    "probe": 0.2513,
+    "sonics": 0.9641
+   },
+   {
+    "id": "fmaq-007491",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9629
+   },
+   {
+    "id": "fmaq-007492",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9563
+   },
+   {
+    "id": "fmaq-007548",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9569
+   },
+   {
+    "id": "fmaq-007554",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9371
+   },
+   {
+    "id": "fmaq-009846",
+    "version": "human",
+    "probe": 0.9718,
+    "sonics": 0.9735
+   },
+   {
+    "id": "fmaq-010693",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9659
+   },
+   {
+    "id": "fmaq-010694",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9532
+   },
+   {
+    "id": "fmaq-010695",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9562
+   },
+   {
+    "id": "fmaq-010696",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9311
+   },
+   {
+    "id": "fmaq-010697",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9324
+   },
+   {
+    "id": "fmaq-010698",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9588
+   },
+   {
+    "id": "fmaq-010699",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9361
+   },
+   {
+    "id": "fmaq-011204",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.964
+   },
+   {
+    "id": "fmaq-011916",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-011917",
+    "version": "human",
+    "probe": 0.0038,
+    "sonics": 0.9702
+   },
+   {
+    "id": "fmaq-011918",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9611
+   },
+   {
+    "id": "fmaq-011919",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9578
+   },
+   {
+    "id": "fmaq-011920",
+    "version": "human",
+    "probe": 0.8124,
+    "sonics": 0.9748
+   },
+   {
+    "id": "fmaq-011921",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9483
+   },
+   {
+    "id": "fmaq-011922",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.957
+   },
+   {
+    "id": "fmaq-011933",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9279
+   },
+   {
+    "id": "fmaq-012173",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9617
+   },
+   {
+    "id": "fmaq-013197",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8963
+   },
+   {
+    "id": "fmaq-015464",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.855
+   },
+   {
+    "id": "fmaq-015469",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9328
+   },
+   {
+    "id": "fmaq-015471",
+    "version": "human",
+    "probe": 0.8075,
+    "sonics": 0.9637
+   },
+   {
+    "id": "fmaq-015475",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-015476",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9494
+   },
+   {
+    "id": "fmaq-015769",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9587
+   },
+   {
+    "id": "fmaq-015770",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9147
+   },
+   {
+    "id": "fmaq-015771",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9585
+   },
+   {
+    "id": "fmaq-015772",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9543
+   },
+   {
+    "id": "fmaq-015773",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8782
+   },
+   {
+    "id": "fmaq-017782",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.968
+   },
+   {
+    "id": "fmaq-019439",
+    "version": "human",
+    "probe": 0.1525,
+    "sonics": 0.9592
+   },
+   {
+    "id": "fmaq-021995",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9662
+   },
+   {
+    "id": "fmaq-021996",
+    "version": "human",
+    "probe": 0.0127,
+    "sonics": 0.9702
+   },
+   {
+    "id": "fmaq-021997",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9374
+   },
+   {
+    "id": "fmaq-021998",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9731
+   },
+   {
+    "id": "fmaq-021999",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.972
+   },
+   {
+    "id": "fmaq-022000",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9623
+   },
+   {
+    "id": "fmaq-022001",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9475
+   },
+   {
+    "id": "fmaq-022093",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.888
+   },
+   {
+    "id": "fmaq-023371",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9735
+   },
+   {
+    "id": "fmaq-024418",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8373
+   },
+   {
+    "id": "fmaq-024420",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9693
+   },
+   {
+    "id": "fmaq-024421",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9125
+   },
+   {
+    "id": "fmaq-024422",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7436
+   },
+   {
+    "id": "fmaq-024423",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9649
+   },
+   {
+    "id": "fmaq-024424",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9098
+   },
+   {
+    "id": "fmaq-024425",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8694
+   },
+   {
+    "id": "fmaq-024426",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9033
+   },
+   {
+    "id": "fmaq-024427",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9409
+   },
+   {
+    "id": "fmaq-024428",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9182
+   },
+   {
+    "id": "fmaq-024429",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9689
+   },
+   {
+    "id": "fmaq-024430",
+    "version": "human",
+    "probe": 0.0043,
+    "sonics": 0.9561
+   },
+   {
+    "id": "fmaq-024431",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9368
+   },
+   {
+    "id": "fmaq-024432",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9727
+   },
+   {
+    "id": "fmaq-030636",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-032882",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9533
+   },
+   {
+    "id": "fmaq-037147",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9357
+   },
+   {
+    "id": "fmaq-038879",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9433
+   },
+   {
+    "id": "fmaq-038880",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9608
+   },
+   {
+    "id": "fmaq-038881",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9568
+   },
+   {
+    "id": "fmaq-038882",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.949
+   },
+   {
+    "id": "fmaq-038884",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.959
+   },
+   {
+    "id": "fmaq-038886",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9608
+   },
+   {
+    "id": "fmaq-038887",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9607
+   },
+   {
+    "id": "fmaq-038888",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9507
+   },
+   {
+    "id": "fmaq-038890",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9561
+   },
+   {
+    "id": "fmaq-038891",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9432
+   },
+   {
+    "id": "fmaq-038892",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9487
+   },
+   {
+    "id": "fmaq-038893",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9612
+   },
+   {
+    "id": "fmaq-038894",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9671
+   },
+   {
+    "id": "fmaq-038895",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9615
+   },
+   {
+    "id": "fmaq-038896",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-038898",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9438
+   },
+   {
+    "id": "fmaq-038899",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9621
+   },
+   {
+    "id": "fmaq-038900",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9475
+   },
+   {
+    "id": "fmaq-038901",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9619
+   },
+   {
+    "id": "fmaq-038902",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9586
+   },
+   {
+    "id": "fmaq-038904",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9525
+   },
+   {
+    "id": "fmaq-038905",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9547
+   },
+   {
+    "id": "fmaq-038906",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9587
+   },
+   {
+    "id": "fmaq-038907",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9572
+   },
+   {
+    "id": "fmaq-038908",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9507
+   },
+   {
+    "id": "fmaq-038910",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9569
+   },
+   {
+    "id": "fmaq-038911",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9526
+   },
+   {
+    "id": "fmaq-038912",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9725
+   },
+   {
+    "id": "fmaq-038914",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9615
+   },
+   {
+    "id": "fmaq-042044",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9635
+   },
+   {
+    "id": "fmaq-044794",
+    "version": "human",
+    "probe": 0.0022,
+    "sonics": 0.9481
+   },
+   {
+    "id": "fmaq-051111",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9308
+   },
+   {
+    "id": "fmaq-051112",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.972
+   },
+   {
+    "id": "fmaq-051113",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7468
+   },
+   {
+    "id": "fmaq-051114",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9652
+   },
+   {
+    "id": "fmaq-051115",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9476
+   },
+   {
+    "id": "fmaq-051117",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5441
+   },
+   {
+    "id": "fmaq-051118",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8883
+   },
+   {
+    "id": "fmaq-052628",
+    "version": "human",
+    "probe": 0.003,
+    "sonics": 0.9646
+   },
+   {
+    "id": "fmaq-052629",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.963
+   },
+   {
+    "id": "fmaq-052630",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9278
+   },
+   {
+    "id": "fmaq-052631",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9602
+   },
+   {
+    "id": "fmaq-052632",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9534
+   },
+   {
+    "id": "fmaq-052633",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9686
+   },
+   {
+    "id": "fmaq-052634",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.953
+   },
+   {
+    "id": "fmaq-052635",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9718
+   },
+   {
+    "id": "fmaq-052636",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9301
+   },
+   {
+    "id": "fmaq-052637",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9551
+   },
+   {
+    "id": "fmaq-052638",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9715
+   },
+   {
+    "id": "fmaq-052639",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9642
+   },
+   {
+    "id": "fmaq-052641",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9707
+   },
+   {
+    "id": "fmaq-052642",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9357
+   },
+   {
+    "id": "fmaq-052644",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9656
+   },
+   {
+    "id": "fmaq-052645",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9572
+   },
+   {
+    "id": "fmaq-052646",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9415
+   },
+   {
+    "id": "fmaq-052647",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9697
+   },
+   {
+    "id": "fmaq-052648",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9455
+   },
+   {
+    "id": "fmaq-052649",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9551
+   },
+   {
+    "id": "fmaq-052650",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7698
+   },
+   {
+    "id": "fmaq-058207",
+    "version": "human",
+    "probe": 0.0009,
+    "sonics": 0.9651
+   },
+   {
+    "id": "fmaq-061006",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5068
+   },
+   {
+    "id": "fmaq-061007",
+    "version": "human",
+    "probe": 0.4361,
+    "sonics": 0.2738
+   },
+   {
+    "id": "fmaq-061008",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5828
+   },
+   {
+    "id": "fmaq-061010",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.912
+   },
+   {
+    "id": "fmaq-061011",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7898
+   },
+   {
+    "id": "fmaq-061012",
+    "version": "human",
+    "probe": 0.0119,
+    "sonics": 0.9132
+   },
+   {
+    "id": "fmaq-061013",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7165
+   },
+   {
+    "id": "fmaq-064331",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9697
+   },
+   {
+    "id": "fmaq-064332",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-064333",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-064334",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9642
+   },
+   {
+    "id": "fmaq-067163",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8655
+   },
+   {
+    "id": "fmaq-068539",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9234
+   },
+   {
+    "id": "fmaq-068540",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9147
+   },
+   {
+    "id": "fmaq-068541",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9516
+   },
+   {
+    "id": "fmaq-068543",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9264
+   },
+   {
+    "id": "fmaq-068549",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9507
+   },
+   {
+    "id": "fmaq-068573",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8779
+   },
+   {
+    "id": "fmaq-068579",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9386
+   },
+   {
+    "id": "fmaq-068837",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7158
+   },
+   {
+    "id": "fmaq-068838",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6226
+   },
+   {
+    "id": "fmaq-068839",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6911
+   },
+   {
+    "id": "fmaq-068840",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8774
+   },
+   {
+    "id": "fmaq-068841",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.878
+   },
+   {
+    "id": "fmaq-068842",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.541
+   },
+   {
+    "id": "fmaq-068843",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5443
+   },
+   {
+    "id": "fmaq-068844",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5273
+   },
+   {
+    "id": "fmaq-069170",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9457
+   },
+   {
+    "id": "fmaq-071503",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9299
+   },
+   {
+    "id": "fmaq-071507",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.963
+   },
+   {
+    "id": "fmaq-071509",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9646
+   },
+   {
+    "id": "fmaq-071510",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9659
+   },
+   {
+    "id": "fmaq-071511",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9524
+   },
+   {
+    "id": "fmaq-071513",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-071514",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9455
+   },
+   {
+    "id": "fmaq-071515",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9765
+   },
+   {
+    "id": "fmaq-071516",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9519
+   },
+   {
+    "id": "fmaq-073169",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5684
+   },
+   {
+    "id": "fmaq-073170",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8035
+   },
+   {
+    "id": "fmaq-073171",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9218
+   },
+   {
+    "id": "fmaq-073172",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5979
+   },
+   {
+    "id": "fmaq-073174",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9131
+   },
+   {
+    "id": "fmaq-073175",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7144
+   },
+   {
+    "id": "fmaq-074370",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9437
+   },
+   {
+    "id": "fmaq-074371",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9736
+   },
+   {
+    "id": "fmaq-074908",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9558
+   },
+   {
+    "id": "fmaq-075371",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9614
+   },
+   {
+    "id": "fmaq-075372",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9664
+   },
+   {
+    "id": "fmaq-075373",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9635
+   },
+   {
+    "id": "fmaq-075374",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.966
+   },
+   {
+    "id": "fmaq-075375",
+    "version": "human",
+    "probe": 0.0009,
+    "sonics": 0.9638
+   },
+   {
+    "id": "fmaq-075376",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9638
+   },
+   {
+    "id": "fmaq-075377",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9286
+   },
+   {
+    "id": "fmaq-075378",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9671
+   },
+   {
+    "id": "fmaq-075379",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9573
+   },
+   {
+    "id": "fmaq-075380",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9403
+   },
+   {
+    "id": "fmaq-075381",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9553
+   },
+   {
+    "id": "fmaq-075383",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9596
+   },
+   {
+    "id": "fmaq-075386",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9597
+   },
+   {
+    "id": "fmaq-075389",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9521
+   },
+   {
+    "id": "fmaq-075390",
+    "version": "human",
+    "probe": 0.0011,
+    "sonics": 0.9652
+   },
+   {
+    "id": "fmaq-075391",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9541
+   },
+   {
+    "id": "fmaq-075393",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9542
+   },
+   {
+    "id": "fmaq-075395",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9672
+   },
+   {
+    "id": "fmaq-075396",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.968
+   },
+   {
+    "id": "fmaq-075398",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9562
+   },
+   {
+    "id": "fmaq-075399",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9655
+   },
+   {
+    "id": "fmaq-075401",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9659
+   },
+   {
+    "id": "fmaq-075403",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-075412",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9612
+   },
+   {
+    "id": "fmaq-075415",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-075417",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.965
+   },
+   {
+    "id": "fmaq-075418",
+    "version": "human",
+    "probe": 0.0159,
+    "sonics": 0.9597
+   },
+   {
+    "id": "fmaq-075419",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9573
+   },
+   {
+    "id": "fmaq-075420",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9706
+   },
+   {
+    "id": "fmaq-075425",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9505
+   },
+   {
+    "id": "fmaq-075427",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9416
+   },
+   {
+    "id": "fmaq-075428",
+    "version": "human",
+    "probe": 0.5532,
+    "sonics": 0.8924
+   },
+   {
+    "id": "fmaq-075745",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9641
+   },
+   {
+    "id": "fmaq-075746",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9543
+   },
+   {
+    "id": "fmaq-075747",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9658
+   },
+   {
+    "id": "fmaq-075748",
+    "version": "human",
+    "probe": 0.001,
+    "sonics": 0.9585
+   },
+   {
+    "id": "fmaq-075749",
+    "version": "human",
+    "probe": 0.0036,
+    "sonics": 0.9597
+   },
+   {
+    "id": "fmaq-075750",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9566
+   },
+   {
+    "id": "fmaq-075751",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.923
+   },
+   {
+    "id": "fmaq-075752",
+    "version": "human",
+    "probe": 0.0014,
+    "sonics": 0.9485
+   },
+   {
+    "id": "fmaq-075754",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9533
+   },
+   {
+    "id": "fmaq-075755",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.9528
+   },
+   {
+    "id": "fmaq-075782",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9687
+   },
+   {
+    "id": "fmaq-075783",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9477
+   },
+   {
+    "id": "fmaq-075784",
+    "version": "human",
+    "probe": 0.0161,
+    "sonics": 0.9522
+   },
+   {
+    "id": "fmaq-075785",
+    "version": "human",
+    "probe": 0.1068,
+    "sonics": 0.9613
+   },
+   {
+    "id": "fmaq-075786",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.9582
+   },
+   {
+    "id": "fmaq-075787",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9502
+   },
+   {
+    "id": "fmaq-075788",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9534
+   },
+   {
+    "id": "fmaq-075925",
+    "version": "human",
+    "probe": 0.0068,
+    "sonics": 0.9599
+   },
+   {
+    "id": "fmaq-075926",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.965
+   },
+   {
+    "id": "fmaq-075927",
+    "version": "human",
+    "probe": 0.4379,
+    "sonics": 0.9784
+   },
+   {
+    "id": "fmaq-075928",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9646
+   },
+   {
+    "id": "fmaq-075929",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9712
+   },
+   {
+    "id": "fmaq-075930",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.965
+   },
+   {
+    "id": "fmaq-075931",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9546
+   },
+   {
+    "id": "fmaq-075932",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9661
+   },
+   {
+    "id": "fmaq-075933",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9688
+   },
+   {
+    "id": "fmaq-075935",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9832
+   },
+   {
+    "id": "fmaq-075936",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9687
+   },
+   {
+    "id": "fmaq-075937",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9577
+   },
+   {
+    "id": "fmaq-078213",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9008
+   },
+   {
+    "id": "fmaq-086634",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9627
+   },
+   {
+    "id": "fmaq-088846",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9369
+   },
+   {
+    "id": "fmaq-088848",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8398
+   },
+   {
+    "id": "fmaq-088854",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9464
+   },
+   {
+    "id": "fmaq-088856",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9433
+   },
+   {
+    "id": "fmaq-088858",
+    "version": "human",
+    "probe": 0.0063,
+    "sonics": 0.9493
+   },
+   {
+    "id": "fmaq-088860",
+    "version": "human",
+    "probe": 0.0008,
+    "sonics": 0.8966
+   },
+   {
+    "id": "fmaq-088861",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.893
+   },
+   {
+    "id": "fmaq-088863",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9244
+   },
+   {
+    "id": "fmaq-088864",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.936
+   },
+   {
+    "id": "fmaq-088867",
+    "version": "human",
+    "probe": 0.0019,
+    "sonics": 0.9629
+   },
+   {
+    "id": "fmaq-088868",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8991
+   },
+   {
+    "id": "fmaq-088869",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9139
+   },
+   {
+    "id": "fmaq-088870",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9164
+   },
+   {
+    "id": "fmaq-088871",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9555
+   },
+   {
+    "id": "fmaq-088872",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9466
+   },
+   {
+    "id": "fmaq-088873",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8928
+   },
+   {
+    "id": "fmaq-088874",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8607
+   },
+   {
+    "id": "fmaq-088875",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9425
+   },
+   {
+    "id": "fmaq-088876",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9409
+   },
+   {
+    "id": "fmaq-088877",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9213
+   },
+   {
+    "id": "fmaq-088878",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3832
+   },
+   {
+    "id": "fmaq-088879",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.933
+   },
+   {
+    "id": "fmaq-088892",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9442
+   },
+   {
+    "id": "fmaq-089445",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9594
+   },
+   {
+    "id": "fmaq-091788",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9275
+   },
+   {
+    "id": "fmaq-091791",
+    "version": "human",
+    "probe": 0.0005,
+    "sonics": 0.8318
+   },
+   {
+    "id": "fmaq-097286",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9568
+   },
+   {
+    "id": "fmaq-098077",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9196
+   },
+   {
+    "id": "fmaq-098547",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9657
+   },
+   {
+    "id": "fmaq-098548",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9681
+   },
+   {
+    "id": "fmaq-098549",
+    "version": "human",
+    "probe": 0.08,
+    "sonics": 0.9611
+   },
+   {
+    "id": "fmaq-098550",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-098551",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9609
+   },
+   {
+    "id": "fmaq-098552",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9706
+   },
+   {
+    "id": "fmaq-098553",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9633
+   },
+   {
+    "id": "fmaq-098554",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9398
+   },
+   {
+    "id": "fmaq-098555",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9635
+   },
+   {
+    "id": "fmaq-098556",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9556
+   },
+   {
+    "id": "fmaq-098557",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9665
+   },
+   {
+    "id": "fmaq-107425",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9717
+   },
+   {
+    "id": "fmaq-107426",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.942
+   },
+   {
+    "id": "fmaq-107427",
+    "version": "human",
+    "probe": 0.9601,
+    "sonics": 0.9591
+   },
+   {
+    "id": "fmaq-107429",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9646
+   },
+   {
+    "id": "fmaq-107432",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9632
+   },
+   {
+    "id": "fmaq-107433",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-107434",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9641
+   },
+   {
+    "id": "fmaq-107435",
+    "version": "human",
+    "probe": 0.0191,
+    "sonics": 0.9495
+   },
+   {
+    "id": "fmaq-107569",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8254
+   },
+   {
+    "id": "fmaq-107571",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.8899
+   },
+   {
+    "id": "fmaq-107574",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9342
+   },
+   {
+    "id": "fmaq-107577",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8317
+   },
+   {
+    "id": "fmaq-107578",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9435
+   },
+   {
+    "id": "fmaq-107579",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9358
+   },
+   {
+    "id": "fmaq-107583",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7226
+   },
+   {
+    "id": "fmaq-107584",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3336
+   },
+   {
+    "id": "fmaq-107588",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9424
+   },
+   {
+    "id": "fmaq-107589",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3132
+   },
+   {
+    "id": "fmaq-107590",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6994
+   },
+   {
+    "id": "fmaq-107591",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.4098
+   },
+   {
+    "id": "fmaq-107592",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8028
+   },
+   {
+    "id": "fmaq-107593",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9754
+   },
+   {
+    "id": "fmaq-107594",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6717
+   },
+   {
+    "id": "fmaq-107595",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9686
+   },
+   {
+    "id": "fmaq-107596",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3769
+   },
+   {
+    "id": "fmaq-107597",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7833
+   },
+   {
+    "id": "fmaq-107598",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9116
+   },
+   {
+    "id": "fmaq-107613",
+    "version": "human",
+    "probe": 0.0026,
+    "sonics": 0.9221
+   },
+   {
+    "id": "fmaq-107616",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9427
+   },
+   {
+    "id": "fmaq-107617",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9373
+   },
+   {
+    "id": "fmaq-107809",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9502
+   },
+   {
+    "id": "fmaq-108415",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.973
+   },
+   {
+    "id": "fmaq-108416",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9426
+   },
+   {
+    "id": "fmaq-108418",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.969
+   },
+   {
+    "id": "fmaq-108420",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9731
+   },
+   {
+    "id": "fmaq-108421",
+    "version": "human",
+    "probe": 0.001,
+    "sonics": 0.9582
+   },
+   {
+    "id": "fmaq-108422",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9599
+   },
+   {
+    "id": "fmaq-108423",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8253
+   },
+   {
+    "id": "fmaq-110259",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9562
+   },
+   {
+    "id": "fmaq-110260",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9108
+   },
+   {
+    "id": "fmaq-110261",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-110262",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.967
+   },
+   {
+    "id": "fmaq-110263",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9607
+   },
+   {
+    "id": "fmaq-110264",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9666
+   },
+   {
+    "id": "fmaq-110265",
+    "version": "human",
+    "probe": 0.0009,
+    "sonics": 0.9642
+   },
+   {
+    "id": "fmaq-110266",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9565
+   },
+   {
+    "id": "fmaq-110267",
+    "version": "human",
+    "probe": 0.0059,
+    "sonics": 0.9577
+   },
+   {
+    "id": "fmaq-111819",
+    "version": "human",
+    "probe": 0.993,
+    "sonics": 0.9049
+   },
+   {
+    "id": "fmaq-112314",
+    "version": "human",
+    "probe": 0.0009,
+    "sonics": 0.9513
+   },
+   {
+    "id": "fmaq-112315",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9483
+   },
+   {
+    "id": "fmaq-112316",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9382
+   },
+   {
+    "id": "fmaq-112317",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9458
+   },
+   {
+    "id": "fmaq-112318",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9534
+   },
+   {
+    "id": "fmaq-113110",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.1831
+   },
+   {
+    "id": "fmaq-113281",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.8621
+   },
+   {
+    "id": "fmaq-113511",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9585
+   },
+   {
+    "id": "fmaq-113512",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9432
+   },
+   {
+    "id": "fmaq-113513",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9193
+   },
+   {
+    "id": "fmaq-113970",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9437
+   },
+   {
+    "id": "fmaq-113971",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-113972",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9568
+   },
+   {
+    "id": "fmaq-113973",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9431
+   },
+   {
+    "id": "fmaq-114212",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9274
+   },
+   {
+    "id": "fmaq-114222",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8693
+   },
+   {
+    "id": "fmaq-114223",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8677
+   },
+   {
+    "id": "fmaq-114242",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-114245",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9639
+   },
+   {
+    "id": "fmaq-114265",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9661
+   },
+   {
+    "id": "fmaq-114266",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9591
+   },
+   {
+    "id": "fmaq-114268",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.957
+   },
+   {
+    "id": "fmaq-114272",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9312
+   },
+   {
+    "id": "fmaq-114274",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9703
+   },
+   {
+    "id": "fmaq-114275",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9624
+   },
+   {
+    "id": "fmaq-114384",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9725
+   },
+   {
+    "id": "fmaq-114385",
+    "version": "human",
+    "probe": 0.2547,
+    "sonics": 0.9776
+   },
+   {
+    "id": "fmaq-114386",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9596
+   },
+   {
+    "id": "fmaq-114387",
+    "version": "human",
+    "probe": 0.0008,
+    "sonics": 0.9606
+   },
+   {
+    "id": "fmaq-114388",
+    "version": "human",
+    "probe": 0.0012,
+    "sonics": 0.9593
+   },
+   {
+    "id": "fmaq-114389",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9751
+   },
+   {
+    "id": "fmaq-114390",
+    "version": "human",
+    "probe": 0.4697,
+    "sonics": 0.9672
+   },
+   {
+    "id": "fmaq-114391",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9762
+   },
+   {
+    "id": "fmaq-114392",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9562
+   },
+   {
+    "id": "fmaq-114393",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-114544",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.959
+   },
+   {
+    "id": "fmaq-114545",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9607
+   },
+   {
+    "id": "fmaq-114556",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9541
+   },
+   {
+    "id": "fmaq-114558",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9626
+   },
+   {
+    "id": "fmaq-114559",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9338
+   },
+   {
+    "id": "fmaq-115125",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9384
+   },
+   {
+    "id": "fmaq-115321",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9669
+   },
+   {
+    "id": "fmaq-115339",
+    "version": "human",
+    "probe": 0.0097,
+    "sonics": 0.9424
+   },
+   {
+    "id": "fmaq-115591",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8948
+   },
+   {
+    "id": "fmaq-115811",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9233
+   },
+   {
+    "id": "fmaq-115812",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9489
+   },
+   {
+    "id": "fmaq-115813",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9528
+   },
+   {
+    "id": "fmaq-115814",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9617
+   },
+   {
+    "id": "fmaq-115815",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-115816",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9571
+   },
+   {
+    "id": "fmaq-115817",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8891
+   },
+   {
+    "id": "fmaq-116877",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9502
+   },
+   {
+    "id": "fmaq-116878",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9049
+   },
+   {
+    "id": "fmaq-116879",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.968
+   },
+   {
+    "id": "fmaq-116880",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9692
+   },
+   {
+    "id": "fmaq-116881",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9678
+   },
+   {
+    "id": "fmaq-116882",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9313
+   },
+   {
+    "id": "fmaq-118084",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9231
+   },
+   {
+    "id": "fmaq-118085",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8645
+   },
+   {
+    "id": "fmaq-118087",
+    "version": "human",
+    "probe": 0.0031,
+    "sonics": 0.8772
+   },
+   {
+    "id": "fmaq-118195",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9368
+   },
+   {
+    "id": "fmaq-118196",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9282
+   },
+   {
+    "id": "fmaq-118222",
+    "version": "human",
+    "probe": 0.0798,
+    "sonics": 0.9434
+   },
+   {
+    "id": "fmaq-118223",
+    "version": "human",
+    "probe": 0.0015,
+    "sonics": 0.9317
+   },
+   {
+    "id": "fmaq-118276",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9597
+   },
+   {
+    "id": "fmaq-118277",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9492
+   },
+   {
+    "id": "fmaq-118478",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.8676
+   },
+   {
+    "id": "fmaq-118496",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8308
+   },
+   {
+    "id": "fmaq-118499",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5809
+   },
+   {
+    "id": "fmaq-118502",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9489
+   },
+   {
+    "id": "fmaq-118503",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.8148
+   },
+   {
+    "id": "fmaq-118504",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.942
+   },
+   {
+    "id": "fmaq-118505",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7162
+   },
+   {
+    "id": "fmaq-118507",
+    "version": "human",
+    "probe": 0.5966,
+    "sonics": 0.9313
+   },
+   {
+    "id": "fmaq-118920",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7158
+   },
+   {
+    "id": "fmaq-118921",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9403
+   },
+   {
+    "id": "fmaq-118922",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8784
+   },
+   {
+    "id": "fmaq-118923",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.968
+   },
+   {
+    "id": "fmaq-121595",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-122352",
+    "version": "human",
+    "probe": 0.0004,
+    "sonics": 0.9564
+   },
+   {
+    "id": "fmaq-122353",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9267
+   },
+   {
+    "id": "fmaq-122354",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9553
+   },
+   {
+    "id": "fmaq-122355",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9419
+   },
+   {
+    "id": "fmaq-122356",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9517
+   },
+   {
+    "id": "fmaq-122357",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9202
+   },
+   {
+    "id": "fmaq-122358",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9377
+   },
+   {
+    "id": "fmaq-122359",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9464
+   },
+   {
+    "id": "fmaq-122360",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8059
+   },
+   {
+    "id": "fmaq-122362",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8657
+   },
+   {
+    "id": "fmaq-122363",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9475
+   },
+   {
+    "id": "fmaq-122364",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9392
+   },
+   {
+    "id": "fmaq-122365",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8992
+   },
+   {
+    "id": "fmaq-122671",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.8866
+   },
+   {
+    "id": "fmaq-122673",
+    "version": "human",
+    "probe": 0.0075,
+    "sonics": 0.9393
+   },
+   {
+    "id": "fmaq-122675",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8889
+   },
+   {
+    "id": "fmaq-122683",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-122685",
+    "version": "human",
+    "probe": 0.0043,
+    "sonics": 0.9582
+   },
+   {
+    "id": "fmaq-122686",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9113
+   },
+   {
+    "id": "fmaq-123147",
+    "version": "human",
+    "probe": 0.0703,
+    "sonics": 0.9548
+   },
+   {
+    "id": "fmaq-123490",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9307
+   },
+   {
+    "id": "fmaq-123494",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8932
+   },
+   {
+    "id": "fmaq-124154",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9402
+   },
+   {
+    "id": "fmaq-124231",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9475
+   },
+   {
+    "id": "fmaq-124873",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9316
+   },
+   {
+    "id": "fmaq-124891",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9512
+   },
+   {
+    "id": "fmaq-124892",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9601
+   },
+   {
+    "id": "fmaq-126294",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9699
+   },
+   {
+    "id": "fmaq-126295",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-126297",
+    "version": "human",
+    "probe": 0.2671,
+    "sonics": 0.9666
+   },
+   {
+    "id": "fmaq-126300",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9614
+   },
+   {
+    "id": "fmaq-127263",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9604
+   },
+   {
+    "id": "fmaq-127265",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6104
+   },
+   {
+    "id": "fmaq-127266",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8739
+   },
+   {
+    "id": "fmaq-127267",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9514
+   },
+   {
+    "id": "fmaq-127294",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-127295",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.9442
+   },
+   {
+    "id": "fmaq-127296",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9225
+   },
+   {
+    "id": "fmaq-127297",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9598
+   },
+   {
+    "id": "fmaq-127298",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9495
+   },
+   {
+    "id": "fmaq-127299",
+    "version": "human",
+    "probe": 0.0017,
+    "sonics": 0.9363
+   },
+   {
+    "id": "fmaq-127300",
+    "version": "human",
+    "probe": 0.0119,
+    "sonics": 0.969
+   },
+   {
+    "id": "fmaq-127301",
+    "version": "human",
+    "probe": 0.0039,
+    "sonics": 0.9515
+   },
+   {
+    "id": "fmaq-127302",
+    "version": "human",
+    "probe": 0.0093,
+    "sonics": 0.9461
+   },
+   {
+    "id": "fmaq-127303",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9147
+   },
+   {
+    "id": "fmaq-127559",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9594
+   },
+   {
+    "id": "fmaq-127936",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9562
+   },
+   {
+    "id": "fmaq-127996",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8644
+   },
+   {
+    "id": "fmaq-128709",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9399
+   },
+   {
+    "id": "fmaq-128710",
+    "version": "human",
+    "probe": 0.019,
+    "sonics": 0.925
+   },
+   {
+    "id": "fmaq-128711",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9476
+   },
+   {
+    "id": "fmaq-128758",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9321
+   },
+   {
+    "id": "fmaq-128759",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9664
+   },
+   {
+    "id": "fmaq-128760",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.8869
+   },
+   {
+    "id": "fmaq-129399",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9629
+   },
+   {
+    "id": "fmaq-129962",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9548
+   },
+   {
+    "id": "fmaq-129968",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9438
+   },
+   {
+    "id": "fmaq-129969",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9277
+   },
+   {
+    "id": "fmaq-129970",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9334
+   },
+   {
+    "id": "fmaq-129972",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.957
+   },
+   {
+    "id": "fmaq-129973",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-130129",
+    "version": "human",
+    "probe": 0.0051,
+    "sonics": 0.9604
+   },
+   {
+    "id": "fmaq-130130",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9327
+   },
+   {
+    "id": "fmaq-130131",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9599
+   },
+   {
+    "id": "fmaq-130132",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9664
+   },
+   {
+    "id": "fmaq-130133",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9577
+   },
+   {
+    "id": "fmaq-130134",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9522
+   },
+   {
+    "id": "fmaq-130135",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9766
+   },
+   {
+    "id": "fmaq-130136",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8052
+   },
+   {
+    "id": "fmaq-130137",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-130927",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.92
+   },
+   {
+    "id": "fmaq-131166",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9221
+   },
+   {
+    "id": "fmaq-132134",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9637
+   },
+   {
+    "id": "fmaq-132138",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.96
+   },
+   {
+    "id": "fmaq-132310",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7872
+   },
+   {
+    "id": "fmaq-132420",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-133100",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9585
+   },
+   {
+    "id": "fmaq-133431",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9269
+   },
+   {
+    "id": "fmaq-133432",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9381
+   },
+   {
+    "id": "fmaq-133433",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6382
+   },
+   {
+    "id": "fmaq-133434",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9075
+   },
+   {
+    "id": "fmaq-133435",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-133436",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.8456
+   },
+   {
+    "id": "fmaq-133437",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9303
+   },
+   {
+    "id": "fmaq-133438",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5278
+   },
+   {
+    "id": "fmaq-133439",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6443
+   },
+   {
+    "id": "fmaq-133440",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9276
+   },
+   {
+    "id": "fmaq-133441",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9609
+   },
+   {
+    "id": "fmaq-133442",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9675
+   },
+   {
+    "id": "fmaq-133443",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9458
+   },
+   {
+    "id": "fmaq-133444",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9234
+   },
+   {
+    "id": "fmaq-133445",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9242
+   },
+   {
+    "id": "fmaq-133446",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9026
+   },
+   {
+    "id": "fmaq-133447",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9034
+   },
+   {
+    "id": "fmaq-133448",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9779
+   },
+   {
+    "id": "fmaq-133449",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7123
+   },
+   {
+    "id": "fmaq-133450",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9261
+   },
+   {
+    "id": "fmaq-133451",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6713
+   },
+   {
+    "id": "fmaq-133452",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9447
+   },
+   {
+    "id": "fmaq-133453",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.83
+   },
+   {
+    "id": "fmaq-133454",
+    "version": "human",
+    "probe": 0.0229,
+    "sonics": 0.634
+   },
+   {
+    "id": "fmaq-133455",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.961
+   },
+   {
+    "id": "fmaq-133456",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6237
+   },
+   {
+    "id": "fmaq-133457",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9364
+   },
+   {
+    "id": "fmaq-133459",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9498
+   },
+   {
+    "id": "fmaq-133835",
+    "version": "human",
+    "probe": 0.0831,
+    "sonics": 0.7544
+   },
+   {
+    "id": "fmaq-133836",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.7755
+   },
+   {
+    "id": "fmaq-133837",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8332
+   },
+   {
+    "id": "fmaq-133838",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8716
+   },
+   {
+    "id": "fmaq-134359",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9484
+   },
+   {
+    "id": "fmaq-134443",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9397
+   },
+   {
+    "id": "fmaq-134444",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9617
+   },
+   {
+    "id": "fmaq-134445",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9476
+   },
+   {
+    "id": "fmaq-134449",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9299
+   },
+   {
+    "id": "fmaq-134452",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9668
+   },
+   {
+    "id": "fmaq-134453",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8556
+   },
+   {
+    "id": "fmaq-134454",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9544
+   },
+   {
+    "id": "fmaq-134455",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9573
+   },
+   {
+    "id": "fmaq-134586",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.442
+   },
+   {
+    "id": "fmaq-136276",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9229
+   },
+   {
+    "id": "fmaq-136331",
+    "version": "human",
+    "probe": 0.1514,
+    "sonics": 0.9322
+   },
+   {
+    "id": "fmaq-137054",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9148
+   },
+   {
+    "id": "fmaq-138060",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5871
+   },
+   {
+    "id": "fmaq-138061",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9477
+   },
+   {
+    "id": "fmaq-139226",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9688
+   },
+   {
+    "id": "fmaq-140134",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.967
+   },
+   {
+    "id": "fmaq-140135",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9529
+   },
+   {
+    "id": "fmaq-141074",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9385
+   },
+   {
+    "id": "fmaq-141144",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.2851
+   },
+   {
+    "id": "fmaq-141304",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9626
+   },
+   {
+    "id": "fmaq-141561",
+    "version": "human",
+    "probe": 0.7286,
+    "sonics": 0.9354
+   },
+   {
+    "id": "fmaq-141562",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9633
+   },
+   {
+    "id": "fmaq-141564",
+    "version": "human",
+    "probe": 0.9869,
+    "sonics": 0.9648
+   },
+   {
+    "id": "fmaq-141566",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-141567",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9655
+   },
+   {
+    "id": "fmaq-141568",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9351
+   },
+   {
+    "id": "fmaq-141569",
+    "version": "human",
+    "probe": 0.8042,
+    "sonics": 0.9041
+   },
+   {
+    "id": "fmaq-141590",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9505
+   },
+   {
+    "id": "fmaq-141591",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8465
+   },
+   {
+    "id": "fmaq-141592",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9698
+   },
+   {
+    "id": "fmaq-141593",
+    "version": "human",
+    "probe": 0.0021,
+    "sonics": 0.9661
+   },
+   {
+    "id": "fmaq-141594",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-141735",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9558
+   },
+   {
+    "id": "fmaq-141873",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9627
+   },
+   {
+    "id": "fmaq-141874",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9428
+   },
+   {
+    "id": "fmaq-141875",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9339
+   },
+   {
+    "id": "fmaq-141876",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3318
+   },
+   {
+    "id": "fmaq-141894",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9152
+   },
+   {
+    "id": "fmaq-142078",
+    "version": "human",
+    "probe": 0.9512,
+    "sonics": 0.9671
+   },
+   {
+    "id": "fmaq-142079",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9617
+   },
+   {
+    "id": "fmaq-142080",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9505
+   },
+   {
+    "id": "fmaq-142081",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9482
+   },
+   {
+    "id": "fmaq-142082",
+    "version": "human",
+    "probe": 0.0009,
+    "sonics": 0.9548
+   },
+   {
+    "id": "fmaq-142083",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9691
+   },
+   {
+    "id": "fmaq-142084",
+    "version": "human",
+    "probe": 0.0037,
+    "sonics": 0.9722
+   },
+   {
+    "id": "fmaq-142085",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9624
+   },
+   {
+    "id": "fmaq-142086",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.974
+   },
+   {
+    "id": "fmaq-142087",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9659
+   },
+   {
+    "id": "fmaq-142088",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9501
+   },
+   {
+    "id": "fmaq-142089",
+    "version": "human",
+    "probe": 0.0435,
+    "sonics": 0.9669
+   },
+   {
+    "id": "fmaq-142091",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9713
+   },
+   {
+    "id": "fmaq-142092",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9502
+   },
+   {
+    "id": "fmaq-142093",
+    "version": "human",
+    "probe": 0.0013,
+    "sonics": 0.9529
+   },
+   {
+    "id": "fmaq-142094",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-142096",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9405
+   },
+   {
+    "id": "fmaq-142097",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8707
+   },
+   {
+    "id": "fmaq-142098",
+    "version": "human",
+    "probe": 0.0036,
+    "sonics": 0.8743
+   },
+   {
+    "id": "fmaq-142433",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9468
+   },
+   {
+    "id": "fmaq-142641",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9605
+   },
+   {
+    "id": "fmaq-142666",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9678
+   },
+   {
+    "id": "fmaq-142668",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9547
+   },
+   {
+    "id": "fmaq-142669",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.964
+   },
+   {
+    "id": "fmaq-142670",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9576
+   },
+   {
+    "id": "fmaq-142671",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9433
+   },
+   {
+    "id": "fmaq-142672",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9684
+   },
+   {
+    "id": "fmaq-143239",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9588
+   },
+   {
+    "id": "fmaq-143941",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8749
+   },
+   {
+    "id": "fmaq-144454",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.4407
+   },
+   {
+    "id": "fmaq-144487",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9298
+   },
+   {
+    "id": "fmaq-144492",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8009
+   },
+   {
+    "id": "fmaq-144592",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.949
+   },
+   {
+    "id": "fmaq-144600",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-144733",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-144801",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9392
+   },
+   {
+    "id": "fmaq-144809",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9292
+   },
+   {
+    "id": "fmaq-144810",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9036
+   },
+   {
+    "id": "fmaq-145002",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8749
+   },
+   {
+    "id": "fmaq-145003",
+    "version": "human",
+    "probe": 0.4016,
+    "sonics": 0.9603
+   },
+   {
+    "id": "fmaq-145004",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9646
+   },
+   {
+    "id": "fmaq-145005",
+    "version": "human",
+    "probe": 0.0008,
+    "sonics": 0.9536
+   },
+   {
+    "id": "fmaq-145462",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9663
+   },
+   {
+    "id": "fmaq-145464",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9465
+   },
+   {
+    "id": "fmaq-145607",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-145608",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9545
+   },
+   {
+    "id": "fmaq-145609",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-145610",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9623
+   },
+   {
+    "id": "fmaq-145917",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9177
+   },
+   {
+    "id": "fmaq-145918",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.905
+   },
+   {
+    "id": "fmaq-147059",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9681
+   },
+   {
+    "id": "fmaq-147295",
+    "version": "human",
+    "probe": 0.0285,
+    "sonics": 0.9489
+   },
+   {
+    "id": "fmaq-147409",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9499
+   },
+   {
+    "id": "fmaq-147412",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9521
+   },
+   {
+    "id": "fmaq-147413",
+    "version": "human",
+    "probe": 0.0447,
+    "sonics": 0.7942
+   },
+   {
+    "id": "fmaq-147780",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9637
+   },
+   {
+    "id": "fmaq-147956",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9403
+   },
+   {
+    "id": "fmaq-148186",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9416
+   },
+   {
+    "id": "fmaq-148187",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8816
+   },
+   {
+    "id": "fmaq-148190",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9273
+   },
+   {
+    "id": "fmaq-148208",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9576
+   },
+   {
+    "id": "fmaq-148210",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9326
+   },
+   {
+    "id": "fmaq-148211",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9132
+   },
+   {
+    "id": "fmaq-148212",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9121
+   },
+   {
+    "id": "fmaq-148213",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8834
+   },
+   {
+    "id": "fmaq-148214",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9521
+   },
+   {
+    "id": "fmaq-148215",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9467
+   },
+   {
+    "id": "fmaq-148216",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9052
+   },
+   {
+    "id": "fmaq-148217",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9498
+   },
+   {
+    "id": "fmaq-148218",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8708
+   },
+   {
+    "id": "fmaq-148231",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8774
+   },
+   {
+    "id": "fmaq-148233",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9431
+   },
+   {
+    "id": "fmaq-148234",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9536
+   },
+   {
+    "id": "fmaq-148235",
+    "version": "human",
+    "probe": 0.3248,
+    "sonics": 0.96
+   },
+   {
+    "id": "fmaq-149185",
+    "version": "human",
+    "probe": 0.0022,
+    "sonics": 0.8636
+   },
+   {
+    "id": "fmaq-149416",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9241
+   },
+   {
+    "id": "fmaq-149417",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9196
+   },
+   {
+    "id": "fmaq-149452",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.964
+   },
+   {
+    "id": "fmaq-149687",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9642
+   },
+   {
+    "id": "fmaq-149689",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-149690",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9549
+   },
+   {
+    "id": "fmaq-149712",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9157
+   },
+   {
+    "id": "fmaq-149714",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3831
+   },
+   {
+    "id": "fmaq-149727",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.798
+   },
+   {
+    "id": "fmaq-152480",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9323
+   },
+   {
+    "id": "fmaq-154303",
+    "version": "human",
+    "probe": 0.9998,
+    "sonics": 0.9508
+   },
+   {
+    "id": "fmaq-154305",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9085
+   },
+   {
+    "id": "fmaq-154306",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9619
+   },
+   {
+    "id": "fmaq-154307",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8563
+   },
+   {
+    "id": "fmaq-154308",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9782
+   },
+   {
+    "id": "fmaq-154309",
+    "version": "human",
+    "probe": 0.9889,
+    "sonics": 0.9718
+   },
+   {
+    "id": "fmaq-155066",
+    "version": "human",
+    "probe": 0.0031,
+    "sonics": 0.8812
+   },
+   {
+    "id": "suno-e530017e",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.962
+   },
+   {
+    "id": "suno-17973d17",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9655
+   },
+   {
+    "id": "suno-d0737302",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9659
+   },
+   {
+    "id": "suno-c759e9ee",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9274
+   },
+   {
+    "id": "suno-fcaad693",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9675
+   },
+   {
+    "id": "suno-fef89351",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9701
+   },
+   {
+    "id": "suno-97c91e76",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9174
+   },
+   {
+    "id": "suno-a9e7f4e9",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9716
+   },
+   {
+    "id": "suno-7d2fa21e",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.973
+   },
+   {
+    "id": "suno-7fc58e78",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9606
+   },
+   {
+    "id": "suno-fbcfc643",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9175
+   },
+   {
+    "id": "suno-fd9106ac",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.8762
+   },
+   {
+    "id": "suno-a811896c",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.964
+   },
+   {
+    "id": "suno-16470f1a",
+    "version": "v5.5",
+    "probe": 0.9947,
+    "sonics": 0.9203
+   },
+   {
+    "id": "suno-db9ee30c",
+    "version": "v5.5",
+    "probe": 0.9999,
+    "sonics": 0.9781
+   },
+   {
+    "id": "suno-32681354",
+    "version": "v5.5",
+    "probe": 0.9999,
+    "sonics": 0.9696
+   },
+   {
+    "id": "suno-689af8b6",
+    "version": "v5.5",
+    "probe": 0.9991,
+    "sonics": 0.7538
+   },
+   {
+    "id": "suno-23a864b3",
+    "version": "v5.5",
+    "probe": 0.9996,
+    "sonics": 0.9683
+   },
+   {
+    "id": "suno-08f05407",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9788
+   },
+   {
+    "id": "suno-17799387",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9177
+   },
+   {
+    "id": "suno-4748b9f6",
+    "version": "v5.5",
+    "probe": 0.9742,
+    "sonics": 0.9624
+   },
+   {
+    "id": "suno-e55bc0bb",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9685
+   },
+   {
+    "id": "suno-a32f1a63",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9513
+   },
+   {
+    "id": "suno-5fdfb1fb",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9627
+   },
+   {
+    "id": "suno-729a89d1",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9532
+   },
+   {
+    "id": "suno-5b54fba0",
+    "version": "v5.5",
+    "probe": 0.9991,
+    "sonics": 0.9692
+   },
+   {
+    "id": "suno-7d8e5868",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9699
+   },
+   {
+    "id": "suno-57e995dc",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9639
+   },
+   {
+    "id": "suno-49f4f7da",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9415
+   },
+   {
+    "id": "suno-48ccb42c",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9628
+   },
+   {
+    "id": "suno-58ce6190",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9562
+   },
+   {
+    "id": "suno-d93d4c8c",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9664
+   },
+   {
+    "id": "suno-d9141d21",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9489
+   },
+   {
+    "id": "suno-592157c0",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9612
+   },
+   {
+    "id": "suno-7fe6115a",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9805
+   },
+   {
+    "id": "suno-5f90e27a",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.8017
+   },
+   {
+    "id": "suno-f3263bed",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.968
+   },
+   {
+    "id": "suno-cfa9b496",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9632
+   },
+   {
+    "id": "suno-079855ac",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9615
+   },
+   {
+    "id": "suno-68fa2940",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9568
+   },
+   {
+    "id": "suno-2202ce6f",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.5589
+   },
+   {
+    "id": "suno-5da69b20",
+    "version": "v5",
+    "probe": 0.9997,
+    "sonics": 0.9688
+   },
+   {
+    "id": "suno-95ac41e7",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9624
+   },
+   {
+    "id": "suno-745943f5",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.5086
+   },
+   {
+    "id": "suno-ef2f75c5",
+    "version": "v5",
+    "probe": 0.9992,
+    "sonics": 0.9805
+   },
+   {
+    "id": "suno-063dcebc",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.8675
+   },
+   {
+    "id": "suno-a2612c31",
+    "version": "v5",
+    "probe": 0.7368,
+    "sonics": 0.8983
+   },
+   {
+    "id": "suno-546a451d",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.8644
+   },
+   {
+    "id": "suno-70d1f573",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9646
+   },
+   {
+    "id": "suno-424bb871",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.9164
+   },
+   {
+    "id": "suno-e7186e78",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9687
+   },
+   {
+    "id": "suno-a398bb5c",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.952
+   },
+   {
+    "id": "suno-3e6dab96",
+    "version": "v5",
+    "probe": 0.9973,
+    "sonics": 0.9649
+   },
+   {
+    "id": "suno-79080b44",
+    "version": "v5",
+    "probe": 0.9915,
+    "sonics": 0.9456
+   },
+   {
+    "id": "suno-d8a2f295",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.951
+   },
+   {
+    "id": "suno-856a8445",
+    "version": "v5",
+    "probe": 0.9489,
+    "sonics": 0.9769
+   },
+   {
+    "id": "suno-c04f150f",
+    "version": "v5",
+    "probe": 0.9995,
+    "sonics": 0.8336
+   },
+   {
+    "id": "suno-79124efe",
+    "version": "v5",
+    "probe": 0.9981,
+    "sonics": 0.9287
+   },
+   {
+    "id": "suno-7f2374f7",
+    "version": "v5",
+    "probe": 0.9992,
+    "sonics": 0.9468
+   },
+   {
+    "id": "suno-778c34b4",
+    "version": "v5",
+    "probe": 0.999,
+    "sonics": 0.9534
+   },
+   {
+    "id": "suno-f60a70ef",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9404
+   },
+   {
+    "id": "suno-ad3f13f5",
+    "version": "v5",
+    "probe": 0.0,
+    "sonics": 0.9727
+   },
+   {
+    "id": "suno-c8f6165d",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9661
+   },
+   {
+    "id": "suno-d123ea67",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9787
+   },
+   {
+    "id": "suno-a7babb07",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.7736
+   },
+   {
+    "id": "suno-404e9833",
+    "version": "v5",
+    "probe": 0.9184,
+    "sonics": 0.959
+   },
+   {
+    "id": "suno-ee6ca424",
+    "version": "v5",
+    "probe": 0.4079,
+    "sonics": 0.9403
+   },
+   {
+    "id": "suno-c95757e5",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.9607
+   },
+   {
+    "id": "suno-34e38462",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9422
+   },
+   {
+    "id": "suno-cd68a399",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9575
+   },
+   {
+    "id": "suno-bc7f0554",
+    "version": "v5",
+    "probe": 0.9998,
+    "sonics": 0.9378
+   },
+   {
+    "id": "suno-eed1a48f",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9716
+   },
+   {
+    "id": "suno-2c3991da",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.9354
+   },
+   {
+    "id": "suno-bffa5c14",
+    "version": "v5",
+    "probe": 0.9984,
+    "sonics": 0.9655
+   },
+   {
+    "id": "suno-ae1d1c53",
+    "version": "v4.5-all",
+    "probe": 0.7503,
+    "sonics": 0.967
+   },
+   {
+    "id": "suno-16b7140d",
+    "version": "v4.5-all",
+    "probe": 0.9839,
+    "sonics": 0.9549
+   },
+   {
+    "id": "suno-a01f87de",
+    "version": "v4.5-all",
+    "probe": 0.0209,
+    "sonics": 0.9485
+   },
+   {
+    "id": "suno-ab82726c",
+    "version": "v4.5-all",
+    "probe": 0.9566,
+    "sonics": 0.9558
+   },
+   {
+    "id": "suno-43264e67",
+    "version": "v4.5-all",
+    "probe": 0.9924,
+    "sonics": 0.9502
+   },
+   {
+    "id": "suno-f0f90ca4",
+    "version": "v4.5-all",
+    "probe": 0.9856,
+    "sonics": 0.96
+   },
+   {
+    "id": "suno-9d20c92c",
+    "version": "v4.5-all",
+    "probe": 0.8511,
+    "sonics": 0.9435
+   },
+   {
+    "id": "suno-86bd1a6c",
+    "version": "v4",
+    "probe": 0.9999,
+    "sonics": 0.9674
+   },
+   {
+    "id": "suno-bdbedfbc",
+    "version": "v4",
+    "probe": 0.9997,
+    "sonics": 0.9796
+   },
+   {
+    "id": "suno-5a4d1cf9",
+    "version": "v4",
+    "probe": 1.0,
+    "sonics": 0.971
+   },
+   {
+    "id": "suno-ed2e9bed",
+    "version": "v4",
+    "probe": 0.9993,
+    "sonics": 0.9724
+   },
+   {
+    "id": "suno-adc75b4a",
+    "version": "v4",
+    "probe": 1.0,
+    "sonics": 0.9697
+   },
+   {
+    "id": "suno-0d325883",
+    "version": "v4",
+    "probe": 0.9985,
+    "sonics": 0.9776
+   },
+   {
+    "id": "suno-aebf7157",
+    "version": "v4",
+    "probe": 0.9999,
+    "sonics": 0.9666
+   },
+   {
+    "id": "suno-446a430f",
+    "version": "v4",
+    "probe": 1.0,
+    "sonics": 0.9354
+   },
+   {
+    "id": "suno-f8dfe0ae",
+    "version": "v4",
+    "probe": 0.9987,
+    "sonics": 0.9731
+   },
+   {
+    "id": "suno-cdef5b33",
+    "version": "v3.5",
+    "probe": 1.0,
+    "sonics": 0.9843
+   },
+   {
+    "id": "suno-e2538cd1",
+    "version": "v3.5",
+    "probe": 1.0,
+    "sonics": 0.9786
+   },
+   {
+    "id": "suno-430a093d",
+    "version": "v3.5",
+    "probe": 1.0,
+    "sonics": 0.9794
+   },
+   {
+    "id": "suno-93ed1777",
+    "version": "v3.5",
+    "probe": 1.0,
+    "sonics": 0.9787
+   },
+   {
+    "id": "suno-2243360a",
+    "version": "v3.5",
+    "probe": 0.9998,
+    "sonics": 0.9813
+   },
+   {
+    "id": "suno-7ff934c6",
+    "version": "v3.5",
+    "probe": 0.9826,
+    "sonics": 0.9777
+   },
+   {
+    "id": "suno-8cf6fb52",
+    "version": "v3.5",
+    "probe": 0.9976,
+    "sonics": 0.9771
+   }
+  ]
+ },
+ "matched": {
+  "probe": {
+   "auc": 0.996,
+   "threshold": 0.9995084435192326,
+   "human": {
+    "flagged": 1,
+    "n": 667,
+    "rate": 0.0015,
+    "ci95": [
+     0.0,
+     0.0083
+    ],
+    "upper95": 0.0071
+   },
+   "v3.5": {
+    "flagged": 5,
+    "n": 7,
+    "rate": 0.7143,
+    "ci95": [
+     0.2904,
+     0.9633
+    ],
+    "upper95": 0.9466
+   },
+   "v4": {
+    "flagged": 6,
+    "n": 9,
+    "rate": 0.6667,
+    "ci95": [
+     0.2993,
+     0.9251
+    ],
+    "upper95": 0.9023
+   },
+   "v4.5-all": {
+    "flagged": 0,
+    "n": 7,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.4096
+    ],
+    "upper95": 0.3482
+   },
+   "v5": {
+    "flagged": 24,
+    "n": 36,
+    "rate": 0.6667,
+    "ci95": [
+     0.4903,
+     0.8144
+    ],
+    "upper95": 0.7951
+   },
+   "v5.5": {
+    "flagged": 34,
+    "n": 38,
+    "rate": 0.8947,
+    "ci95": [
+     0.752,
+     0.9706
+    ],
+    "upper95": 0.9632
+   }
+  },
+  "probe_bars": {
+   "tpr_v5_v5.5_ok": false,
+   "fpr_ok": true,
+   "met": false
+  },
+  "sonics": {
+   "auc": 0.669,
+   "threshold": 0.78,
+   "human": {
+    "flagged": 621,
+    "n": 667,
+    "rate": 0.931,
+    "ci95": [
+     0.9091,
+     0.9491
+    ],
+    "upper95": 0.9465
+   },
+   "v3.5": {
+    "flagged": 7,
+    "n": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.5904,
+     1.0
+    ],
+    "upper95": 1.0
+   },
+   "v4": {
+    "flagged": 9,
+    "n": 9,
+    "rate": 1.0,
+    "ci95": [
+     0.6637,
+     1.0
+    ],
+    "upper95": 1.0
+   },
+   "v4.5-all": {
+    "flagged": 7,
+    "n": 7,
+    "rate": 1.0,
+    "ci95": [
+     0.5904,
+     1.0
+    ],
+    "upper95": 1.0
+   },
+   "v5": {
+    "flagged": 33,
+    "n": 36,
+    "rate": 0.9167,
+    "ci95": [
+     0.7753,
+     0.9825
+    ],
+    "upper95": 0.9769
+   },
+   "v5.5": {
+    "flagged": 37,
+    "n": 38,
+    "rate": 0.9737,
+    "ci95": [
+     0.8619,
+     0.9993
+    ],
+    "upper95": 0.9987
+   }
+  },
+  "sonics_bars": {
+   "tpr_v5_v5.5_ok": true,
+   "fpr_ok": false,
+   "met": false
+  },
+  "human_by_genre": {
+   "Electronic": "0 of 136",
+   "Experimental": "0 of 90",
+   "Folk": "0 of 112",
+   "Hip-Hop": "1 of 162",
+   "Instrumental": "0 of 69",
+   "International": "0 of 21",
+   "Pop": "0 of 19",
+   "Rock": "0 of 58"
+  },
+  "scores": [
+   {
+    "id": "fmaq-003832",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8968
+   },
+   {
+    "id": "fmaq-003833",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9366
+   },
+   {
+    "id": "fmaq-003840",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.923
+   },
+   {
+    "id": "fmaq-003880",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5136
+   },
+   {
+    "id": "fmaq-004070",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9556
+   },
+   {
+    "id": "fmaq-004071",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.946
+   },
+   {
+    "id": "fmaq-004072",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9396
+   },
+   {
+    "id": "fmaq-004073",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9667
+   },
+   {
+    "id": "fmaq-004074",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9435
+   },
+   {
+    "id": "fmaq-004075",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9411
+   },
+   {
+    "id": "fmaq-004076",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9487
+   },
+   {
+    "id": "fmaq-004077",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9539
+   },
+   {
+    "id": "fmaq-004078",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9607
+   },
+   {
+    "id": "fmaq-004079",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9514
+   },
+   {
+    "id": "fmaq-004080",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.953
+   },
+   {
+    "id": "fmaq-006674",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9512
+   },
+   {
+    "id": "fmaq-006675",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9535
+   },
+   {
+    "id": "fmaq-006677",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9493
+   },
+   {
+    "id": "fmaq-006679",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9459
+   },
+   {
+    "id": "fmaq-006680",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9465
+   },
+   {
+    "id": "fmaq-006684",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9494
+   },
+   {
+    "id": "fmaq-006854",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9185
+   },
+   {
+    "id": "fmaq-006855",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8548
+   },
+   {
+    "id": "fmaq-006856",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8852
+   },
+   {
+    "id": "fmaq-007481",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9523
+   },
+   {
+    "id": "fmaq-007482",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9483
+   },
+   {
+    "id": "fmaq-007483",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9617
+   },
+   {
+    "id": "fmaq-007487",
+    "version": "human",
+    "probe": 0.3966,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-007488",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9581
+   },
+   {
+    "id": "fmaq-007489",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9646
+   },
+   {
+    "id": "fmaq-007490",
+    "version": "human",
+    "probe": 0.2436,
+    "sonics": 0.9641
+   },
+   {
+    "id": "fmaq-007491",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9629
+   },
+   {
+    "id": "fmaq-007492",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9563
+   },
+   {
+    "id": "fmaq-007548",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9569
+   },
+   {
+    "id": "fmaq-007554",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9371
+   },
+   {
+    "id": "fmaq-009846",
+    "version": "human",
+    "probe": 0.9709,
+    "sonics": 0.9735
+   },
+   {
+    "id": "fmaq-010693",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9658
+   },
+   {
+    "id": "fmaq-010694",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9532
+   },
+   {
+    "id": "fmaq-010695",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9562
+   },
+   {
+    "id": "fmaq-010696",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9311
+   },
+   {
+    "id": "fmaq-010697",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9323
+   },
+   {
+    "id": "fmaq-010698",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9588
+   },
+   {
+    "id": "fmaq-010699",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9363
+   },
+   {
+    "id": "fmaq-011204",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.964
+   },
+   {
+    "id": "fmaq-011916",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9654
+   },
+   {
+    "id": "fmaq-011917",
+    "version": "human",
+    "probe": 0.0045,
+    "sonics": 0.9702
+   },
+   {
+    "id": "fmaq-011918",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9611
+   },
+   {
+    "id": "fmaq-011919",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9578
+   },
+   {
+    "id": "fmaq-011920",
+    "version": "human",
+    "probe": 0.8176,
+    "sonics": 0.9748
+   },
+   {
+    "id": "fmaq-011921",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9483
+   },
+   {
+    "id": "fmaq-011922",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.957
+   },
+   {
+    "id": "fmaq-011933",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9279
+   },
+   {
+    "id": "fmaq-012173",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9617
+   },
+   {
+    "id": "fmaq-013197",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8962
+   },
+   {
+    "id": "fmaq-015464",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8551
+   },
+   {
+    "id": "fmaq-015469",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9329
+   },
+   {
+    "id": "fmaq-015471",
+    "version": "human",
+    "probe": 0.7958,
+    "sonics": 0.9638
+   },
+   {
+    "id": "fmaq-015475",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-015476",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9494
+   },
+   {
+    "id": "fmaq-015769",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9587
+   },
+   {
+    "id": "fmaq-015770",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9141
+   },
+   {
+    "id": "fmaq-015771",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9584
+   },
+   {
+    "id": "fmaq-015772",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9543
+   },
+   {
+    "id": "fmaq-015773",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8783
+   },
+   {
+    "id": "fmaq-017782",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9681
+   },
+   {
+    "id": "fmaq-019439",
+    "version": "human",
+    "probe": 0.1422,
+    "sonics": 0.9592
+   },
+   {
+    "id": "fmaq-021995",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9662
+   },
+   {
+    "id": "fmaq-021996",
+    "version": "human",
+    "probe": 0.0162,
+    "sonics": 0.9702
+   },
+   {
+    "id": "fmaq-021997",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9374
+   },
+   {
+    "id": "fmaq-021998",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9731
+   },
+   {
+    "id": "fmaq-021999",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9719
+   },
+   {
+    "id": "fmaq-022000",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9623
+   },
+   {
+    "id": "fmaq-022001",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9475
+   },
+   {
+    "id": "fmaq-022093",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8879
+   },
+   {
+    "id": "fmaq-023371",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9735
+   },
+   {
+    "id": "fmaq-024418",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8372
+   },
+   {
+    "id": "fmaq-024420",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9692
+   },
+   {
+    "id": "fmaq-024421",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9125
+   },
+   {
+    "id": "fmaq-024422",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7422
+   },
+   {
+    "id": "fmaq-024423",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9649
+   },
+   {
+    "id": "fmaq-024424",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9098
+   },
+   {
+    "id": "fmaq-024425",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8692
+   },
+   {
+    "id": "fmaq-024426",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9032
+   },
+   {
+    "id": "fmaq-024427",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9409
+   },
+   {
+    "id": "fmaq-024428",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9181
+   },
+   {
+    "id": "fmaq-024429",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9689
+   },
+   {
+    "id": "fmaq-024430",
+    "version": "human",
+    "probe": 0.0047,
+    "sonics": 0.9561
+   },
+   {
+    "id": "fmaq-024431",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9367
+   },
+   {
+    "id": "fmaq-024432",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9727
+   },
+   {
+    "id": "fmaq-030636",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-032882",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9533
+   },
+   {
+    "id": "fmaq-037147",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9357
+   },
+   {
+    "id": "fmaq-038879",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9433
+   },
+   {
+    "id": "fmaq-038880",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9608
+   },
+   {
+    "id": "fmaq-038881",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9568
+   },
+   {
+    "id": "fmaq-038882",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9489
+   },
+   {
+    "id": "fmaq-038884",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.959
+   },
+   {
+    "id": "fmaq-038886",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9608
+   },
+   {
+    "id": "fmaq-038887",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9607
+   },
+   {
+    "id": "fmaq-038888",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-038890",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9561
+   },
+   {
+    "id": "fmaq-038891",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9432
+   },
+   {
+    "id": "fmaq-038892",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9487
+   },
+   {
+    "id": "fmaq-038893",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9612
+   },
+   {
+    "id": "fmaq-038894",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9671
+   },
+   {
+    "id": "fmaq-038895",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9615
+   },
+   {
+    "id": "fmaq-038896",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-038898",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9437
+   },
+   {
+    "id": "fmaq-038899",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9621
+   },
+   {
+    "id": "fmaq-038900",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9475
+   },
+   {
+    "id": "fmaq-038901",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9619
+   },
+   {
+    "id": "fmaq-038902",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9586
+   },
+   {
+    "id": "fmaq-038904",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9525
+   },
+   {
+    "id": "fmaq-038905",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9547
+   },
+   {
+    "id": "fmaq-038906",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9587
+   },
+   {
+    "id": "fmaq-038907",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9572
+   },
+   {
+    "id": "fmaq-038908",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9507
+   },
+   {
+    "id": "fmaq-038910",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9569
+   },
+   {
+    "id": "fmaq-038911",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9527
+   },
+   {
+    "id": "fmaq-038912",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9725
+   },
+   {
+    "id": "fmaq-038914",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9614
+   },
+   {
+    "id": "fmaq-042044",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9635
+   },
+   {
+    "id": "fmaq-044794",
+    "version": "human",
+    "probe": 0.002,
+    "sonics": 0.9482
+   },
+   {
+    "id": "fmaq-051111",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9306
+   },
+   {
+    "id": "fmaq-051112",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.972
+   },
+   {
+    "id": "fmaq-051113",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7472
+   },
+   {
+    "id": "fmaq-051114",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9651
+   },
+   {
+    "id": "fmaq-051115",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9477
+   },
+   {
+    "id": "fmaq-051117",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5443
+   },
+   {
+    "id": "fmaq-051118",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8883
+   },
+   {
+    "id": "fmaq-052628",
+    "version": "human",
+    "probe": 0.003,
+    "sonics": 0.9645
+   },
+   {
+    "id": "fmaq-052629",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.963
+   },
+   {
+    "id": "fmaq-052630",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9278
+   },
+   {
+    "id": "fmaq-052631",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9602
+   },
+   {
+    "id": "fmaq-052632",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9534
+   },
+   {
+    "id": "fmaq-052633",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9686
+   },
+   {
+    "id": "fmaq-052634",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9531
+   },
+   {
+    "id": "fmaq-052635",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9718
+   },
+   {
+    "id": "fmaq-052636",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9306
+   },
+   {
+    "id": "fmaq-052637",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9551
+   },
+   {
+    "id": "fmaq-052638",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9715
+   },
+   {
+    "id": "fmaq-052639",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9642
+   },
+   {
+    "id": "fmaq-052641",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9707
+   },
+   {
+    "id": "fmaq-052642",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9356
+   },
+   {
+    "id": "fmaq-052644",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9656
+   },
+   {
+    "id": "fmaq-052645",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9572
+   },
+   {
+    "id": "fmaq-052646",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9415
+   },
+   {
+    "id": "fmaq-052647",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9696
+   },
+   {
+    "id": "fmaq-052648",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9456
+   },
+   {
+    "id": "fmaq-052649",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-052650",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7697
+   },
+   {
+    "id": "fmaq-058207",
+    "version": "human",
+    "probe": 0.001,
+    "sonics": 0.9651
+   },
+   {
+    "id": "fmaq-061006",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5067
+   },
+   {
+    "id": "fmaq-061007",
+    "version": "human",
+    "probe": 0.4244,
+    "sonics": 0.2733
+   },
+   {
+    "id": "fmaq-061008",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5827
+   },
+   {
+    "id": "fmaq-061010",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9119
+   },
+   {
+    "id": "fmaq-061011",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7904
+   },
+   {
+    "id": "fmaq-061012",
+    "version": "human",
+    "probe": 0.0124,
+    "sonics": 0.913
+   },
+   {
+    "id": "fmaq-061013",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7155
+   },
+   {
+    "id": "fmaq-064331",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9697
+   },
+   {
+    "id": "fmaq-064332",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-064333",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-064334",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9642
+   },
+   {
+    "id": "fmaq-067163",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8656
+   },
+   {
+    "id": "fmaq-068539",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9233
+   },
+   {
+    "id": "fmaq-068540",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9146
+   },
+   {
+    "id": "fmaq-068541",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9516
+   },
+   {
+    "id": "fmaq-068543",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9264
+   },
+   {
+    "id": "fmaq-068549",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-068573",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8777
+   },
+   {
+    "id": "fmaq-068579",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9386
+   },
+   {
+    "id": "fmaq-068837",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7159
+   },
+   {
+    "id": "fmaq-068838",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6226
+   },
+   {
+    "id": "fmaq-068839",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6911
+   },
+   {
+    "id": "fmaq-068840",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8774
+   },
+   {
+    "id": "fmaq-068841",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8779
+   },
+   {
+    "id": "fmaq-068842",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5409
+   },
+   {
+    "id": "fmaq-068843",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5443
+   },
+   {
+    "id": "fmaq-068844",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5273
+   },
+   {
+    "id": "fmaq-069170",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9457
+   },
+   {
+    "id": "fmaq-071503",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9299
+   },
+   {
+    "id": "fmaq-071507",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9629
+   },
+   {
+    "id": "fmaq-071509",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9647
+   },
+   {
+    "id": "fmaq-071510",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9659
+   },
+   {
+    "id": "fmaq-071511",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9524
+   },
+   {
+    "id": "fmaq-071513",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-071514",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9455
+   },
+   {
+    "id": "fmaq-071515",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9765
+   },
+   {
+    "id": "fmaq-071516",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9519
+   },
+   {
+    "id": "fmaq-073169",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5703
+   },
+   {
+    "id": "fmaq-073170",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8017
+   },
+   {
+    "id": "fmaq-073171",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9217
+   },
+   {
+    "id": "fmaq-073172",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5976
+   },
+   {
+    "id": "fmaq-073174",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9128
+   },
+   {
+    "id": "fmaq-073175",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7148
+   },
+   {
+    "id": "fmaq-074370",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9437
+   },
+   {
+    "id": "fmaq-074371",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9736
+   },
+   {
+    "id": "fmaq-074908",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9558
+   },
+   {
+    "id": "fmaq-075371",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9614
+   },
+   {
+    "id": "fmaq-075372",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9664
+   },
+   {
+    "id": "fmaq-075373",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9634
+   },
+   {
+    "id": "fmaq-075374",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.966
+   },
+   {
+    "id": "fmaq-075375",
+    "version": "human",
+    "probe": 0.0013,
+    "sonics": 0.9638
+   },
+   {
+    "id": "fmaq-075376",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9638
+   },
+   {
+    "id": "fmaq-075377",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9286
+   },
+   {
+    "id": "fmaq-075378",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.967
+   },
+   {
+    "id": "fmaq-075379",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9573
+   },
+   {
+    "id": "fmaq-075380",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9403
+   },
+   {
+    "id": "fmaq-075381",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9553
+   },
+   {
+    "id": "fmaq-075383",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9596
+   },
+   {
+    "id": "fmaq-075386",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9597
+   },
+   {
+    "id": "fmaq-075389",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.952
+   },
+   {
+    "id": "fmaq-075390",
+    "version": "human",
+    "probe": 0.0015,
+    "sonics": 0.9652
+   },
+   {
+    "id": "fmaq-075391",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9541
+   },
+   {
+    "id": "fmaq-075393",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9542
+   },
+   {
+    "id": "fmaq-075395",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9672
+   },
+   {
+    "id": "fmaq-075396",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.968
+   },
+   {
+    "id": "fmaq-075398",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9562
+   },
+   {
+    "id": "fmaq-075399",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9656
+   },
+   {
+    "id": "fmaq-075401",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9659
+   },
+   {
+    "id": "fmaq-075403",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-075412",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9612
+   },
+   {
+    "id": "fmaq-075415",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-075417",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.965
+   },
+   {
+    "id": "fmaq-075418",
+    "version": "human",
+    "probe": 0.0158,
+    "sonics": 0.9597
+   },
+   {
+    "id": "fmaq-075419",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9573
+   },
+   {
+    "id": "fmaq-075420",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9706
+   },
+   {
+    "id": "fmaq-075425",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9505
+   },
+   {
+    "id": "fmaq-075427",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9415
+   },
+   {
+    "id": "fmaq-075428",
+    "version": "human",
+    "probe": 0.5248,
+    "sonics": 0.8919
+   },
+   {
+    "id": "fmaq-075745",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.964
+   },
+   {
+    "id": "fmaq-075746",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9543
+   },
+   {
+    "id": "fmaq-075747",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9658
+   },
+   {
+    "id": "fmaq-075748",
+    "version": "human",
+    "probe": 0.0009,
+    "sonics": 0.9586
+   },
+   {
+    "id": "fmaq-075749",
+    "version": "human",
+    "probe": 0.0033,
+    "sonics": 0.9597
+   },
+   {
+    "id": "fmaq-075750",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9565
+   },
+   {
+    "id": "fmaq-075751",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.923
+   },
+   {
+    "id": "fmaq-075752",
+    "version": "human",
+    "probe": 0.0014,
+    "sonics": 0.9485
+   },
+   {
+    "id": "fmaq-075754",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9533
+   },
+   {
+    "id": "fmaq-075755",
+    "version": "human",
+    "probe": 0.0008,
+    "sonics": 0.9528
+   },
+   {
+    "id": "fmaq-075782",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9686
+   },
+   {
+    "id": "fmaq-075783",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9477
+   },
+   {
+    "id": "fmaq-075784",
+    "version": "human",
+    "probe": 0.0129,
+    "sonics": 0.9522
+   },
+   {
+    "id": "fmaq-075785",
+    "version": "human",
+    "probe": 0.1017,
+    "sonics": 0.9613
+   },
+   {
+    "id": "fmaq-075786",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.9582
+   },
+   {
+    "id": "fmaq-075787",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9502
+   },
+   {
+    "id": "fmaq-075788",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9534
+   },
+   {
+    "id": "fmaq-075925",
+    "version": "human",
+    "probe": 0.0066,
+    "sonics": 0.9599
+   },
+   {
+    "id": "fmaq-075926",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.965
+   },
+   {
+    "id": "fmaq-075927",
+    "version": "human",
+    "probe": 0.48,
+    "sonics": 0.9784
+   },
+   {
+    "id": "fmaq-075928",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9645
+   },
+   {
+    "id": "fmaq-075929",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9712
+   },
+   {
+    "id": "fmaq-075930",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.965
+   },
+   {
+    "id": "fmaq-075931",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9547
+   },
+   {
+    "id": "fmaq-075932",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9661
+   },
+   {
+    "id": "fmaq-075933",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9688
+   },
+   {
+    "id": "fmaq-075935",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9832
+   },
+   {
+    "id": "fmaq-075936",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9687
+   },
+   {
+    "id": "fmaq-075937",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9577
+   },
+   {
+    "id": "fmaq-078213",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9006
+   },
+   {
+    "id": "fmaq-086634",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9627
+   },
+   {
+    "id": "fmaq-088846",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9369
+   },
+   {
+    "id": "fmaq-088848",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8395
+   },
+   {
+    "id": "fmaq-088854",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9464
+   },
+   {
+    "id": "fmaq-088856",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9433
+   },
+   {
+    "id": "fmaq-088858",
+    "version": "human",
+    "probe": 0.0057,
+    "sonics": 0.9493
+   },
+   {
+    "id": "fmaq-088860",
+    "version": "human",
+    "probe": 0.0008,
+    "sonics": 0.8962
+   },
+   {
+    "id": "fmaq-088861",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8931
+   },
+   {
+    "id": "fmaq-088863",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9244
+   },
+   {
+    "id": "fmaq-088864",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9359
+   },
+   {
+    "id": "fmaq-088867",
+    "version": "human",
+    "probe": 0.0018,
+    "sonics": 0.9629
+   },
+   {
+    "id": "fmaq-088868",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8988
+   },
+   {
+    "id": "fmaq-088869",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9141
+   },
+   {
+    "id": "fmaq-088870",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9164
+   },
+   {
+    "id": "fmaq-088871",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9555
+   },
+   {
+    "id": "fmaq-088872",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9466
+   },
+   {
+    "id": "fmaq-088873",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8928
+   },
+   {
+    "id": "fmaq-088874",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8599
+   },
+   {
+    "id": "fmaq-088875",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9424
+   },
+   {
+    "id": "fmaq-088876",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9409
+   },
+   {
+    "id": "fmaq-088877",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9212
+   },
+   {
+    "id": "fmaq-088878",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3832
+   },
+   {
+    "id": "fmaq-088879",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.933
+   },
+   {
+    "id": "fmaq-088892",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9441
+   },
+   {
+    "id": "fmaq-089445",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9594
+   },
+   {
+    "id": "fmaq-091788",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9275
+   },
+   {
+    "id": "fmaq-091791",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.8318
+   },
+   {
+    "id": "fmaq-097286",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9568
+   },
+   {
+    "id": "fmaq-098077",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9196
+   },
+   {
+    "id": "fmaq-098547",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9657
+   },
+   {
+    "id": "fmaq-098548",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9682
+   },
+   {
+    "id": "fmaq-098549",
+    "version": "human",
+    "probe": 0.0805,
+    "sonics": 0.961
+   },
+   {
+    "id": "fmaq-098550",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-098551",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9609
+   },
+   {
+    "id": "fmaq-098552",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9706
+   },
+   {
+    "id": "fmaq-098553",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9633
+   },
+   {
+    "id": "fmaq-098554",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9398
+   },
+   {
+    "id": "fmaq-098555",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9635
+   },
+   {
+    "id": "fmaq-098556",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9556
+   },
+   {
+    "id": "fmaq-098557",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9665
+   },
+   {
+    "id": "fmaq-107425",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9717
+   },
+   {
+    "id": "fmaq-107426",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.942
+   },
+   {
+    "id": "fmaq-107427",
+    "version": "human",
+    "probe": 0.9715,
+    "sonics": 0.9591
+   },
+   {
+    "id": "fmaq-107429",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9645
+   },
+   {
+    "id": "fmaq-107432",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9631
+   },
+   {
+    "id": "fmaq-107433",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-107434",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9641
+   },
+   {
+    "id": "fmaq-107435",
+    "version": "human",
+    "probe": 0.019,
+    "sonics": 0.9494
+   },
+   {
+    "id": "fmaq-107569",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8253
+   },
+   {
+    "id": "fmaq-107571",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.8898
+   },
+   {
+    "id": "fmaq-107574",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.934
+   },
+   {
+    "id": "fmaq-107577",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8315
+   },
+   {
+    "id": "fmaq-107578",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9435
+   },
+   {
+    "id": "fmaq-107579",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9357
+   },
+   {
+    "id": "fmaq-107583",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7226
+   },
+   {
+    "id": "fmaq-107584",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3336
+   },
+   {
+    "id": "fmaq-107588",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9423
+   },
+   {
+    "id": "fmaq-107589",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3129
+   },
+   {
+    "id": "fmaq-107590",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6994
+   },
+   {
+    "id": "fmaq-107591",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.4094
+   },
+   {
+    "id": "fmaq-107592",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8026
+   },
+   {
+    "id": "fmaq-107593",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9754
+   },
+   {
+    "id": "fmaq-107594",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6711
+   },
+   {
+    "id": "fmaq-107595",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9686
+   },
+   {
+    "id": "fmaq-107596",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3769
+   },
+   {
+    "id": "fmaq-107597",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7828
+   },
+   {
+    "id": "fmaq-107598",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9115
+   },
+   {
+    "id": "fmaq-107613",
+    "version": "human",
+    "probe": 0.0027,
+    "sonics": 0.922
+   },
+   {
+    "id": "fmaq-107616",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9427
+   },
+   {
+    "id": "fmaq-107617",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9375
+   },
+   {
+    "id": "fmaq-107809",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9502
+   },
+   {
+    "id": "fmaq-108415",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.973
+   },
+   {
+    "id": "fmaq-108416",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9426
+   },
+   {
+    "id": "fmaq-108418",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.969
+   },
+   {
+    "id": "fmaq-108420",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9731
+   },
+   {
+    "id": "fmaq-108421",
+    "version": "human",
+    "probe": 0.0008,
+    "sonics": 0.9581
+   },
+   {
+    "id": "fmaq-108422",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9599
+   },
+   {
+    "id": "fmaq-108423",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8259
+   },
+   {
+    "id": "fmaq-110259",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9562
+   },
+   {
+    "id": "fmaq-110260",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9107
+   },
+   {
+    "id": "fmaq-110261",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-110262",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.967
+   },
+   {
+    "id": "fmaq-110263",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9607
+   },
+   {
+    "id": "fmaq-110264",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9666
+   },
+   {
+    "id": "fmaq-110265",
+    "version": "human",
+    "probe": 0.0011,
+    "sonics": 0.9642
+   },
+   {
+    "id": "fmaq-110266",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9565
+   },
+   {
+    "id": "fmaq-110267",
+    "version": "human",
+    "probe": 0.0068,
+    "sonics": 0.9577
+   },
+   {
+    "id": "fmaq-111819",
+    "version": "human",
+    "probe": 0.9923,
+    "sonics": 0.9048
+   },
+   {
+    "id": "fmaq-112314",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.9513
+   },
+   {
+    "id": "fmaq-112315",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9483
+   },
+   {
+    "id": "fmaq-112316",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9381
+   },
+   {
+    "id": "fmaq-112317",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9458
+   },
+   {
+    "id": "fmaq-112318",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9534
+   },
+   {
+    "id": "fmaq-113110",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.1832
+   },
+   {
+    "id": "fmaq-113281",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.8618
+   },
+   {
+    "id": "fmaq-113511",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9585
+   },
+   {
+    "id": "fmaq-113512",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9431
+   },
+   {
+    "id": "fmaq-113513",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9192
+   },
+   {
+    "id": "fmaq-113970",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9436
+   },
+   {
+    "id": "fmaq-113971",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-113972",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9568
+   },
+   {
+    "id": "fmaq-113973",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9431
+   },
+   {
+    "id": "fmaq-114212",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9273
+   },
+   {
+    "id": "fmaq-114222",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8693
+   },
+   {
+    "id": "fmaq-114223",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8677
+   },
+   {
+    "id": "fmaq-114242",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9579
+   },
+   {
+    "id": "fmaq-114245",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9639
+   },
+   {
+    "id": "fmaq-114265",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9661
+   },
+   {
+    "id": "fmaq-114266",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.959
+   },
+   {
+    "id": "fmaq-114268",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9569
+   },
+   {
+    "id": "fmaq-114272",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9313
+   },
+   {
+    "id": "fmaq-114274",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9703
+   },
+   {
+    "id": "fmaq-114275",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9624
+   },
+   {
+    "id": "fmaq-114384",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9725
+   },
+   {
+    "id": "fmaq-114385",
+    "version": "human",
+    "probe": 0.2215,
+    "sonics": 0.9776
+   },
+   {
+    "id": "fmaq-114386",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9595
+   },
+   {
+    "id": "fmaq-114387",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.9606
+   },
+   {
+    "id": "fmaq-114388",
+    "version": "human",
+    "probe": 0.0012,
+    "sonics": 0.9593
+   },
+   {
+    "id": "fmaq-114389",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9751
+   },
+   {
+    "id": "fmaq-114390",
+    "version": "human",
+    "probe": 0.4689,
+    "sonics": 0.9672
+   },
+   {
+    "id": "fmaq-114391",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9761
+   },
+   {
+    "id": "fmaq-114392",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9561
+   },
+   {
+    "id": "fmaq-114393",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9578
+   },
+   {
+    "id": "fmaq-114544",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.959
+   },
+   {
+    "id": "fmaq-114545",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9606
+   },
+   {
+    "id": "fmaq-114556",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9541
+   },
+   {
+    "id": "fmaq-114558",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9625
+   },
+   {
+    "id": "fmaq-114559",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9336
+   },
+   {
+    "id": "fmaq-115125",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9384
+   },
+   {
+    "id": "fmaq-115321",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9669
+   },
+   {
+    "id": "fmaq-115339",
+    "version": "human",
+    "probe": 0.0096,
+    "sonics": 0.9424
+   },
+   {
+    "id": "fmaq-115591",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8947
+   },
+   {
+    "id": "fmaq-115811",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9233
+   },
+   {
+    "id": "fmaq-115812",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9489
+   },
+   {
+    "id": "fmaq-115813",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9528
+   },
+   {
+    "id": "fmaq-115814",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9618
+   },
+   {
+    "id": "fmaq-115815",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-115816",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9571
+   },
+   {
+    "id": "fmaq-115817",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8888
+   },
+   {
+    "id": "fmaq-116877",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9502
+   },
+   {
+    "id": "fmaq-116878",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.905
+   },
+   {
+    "id": "fmaq-116879",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.968
+   },
+   {
+    "id": "fmaq-116880",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9692
+   },
+   {
+    "id": "fmaq-116881",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9678
+   },
+   {
+    "id": "fmaq-116882",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9313
+   },
+   {
+    "id": "fmaq-118084",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9231
+   },
+   {
+    "id": "fmaq-118085",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8639
+   },
+   {
+    "id": "fmaq-118087",
+    "version": "human",
+    "probe": 0.003,
+    "sonics": 0.8769
+   },
+   {
+    "id": "fmaq-118195",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9368
+   },
+   {
+    "id": "fmaq-118196",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9281
+   },
+   {
+    "id": "fmaq-118222",
+    "version": "human",
+    "probe": 0.1213,
+    "sonics": 0.9434
+   },
+   {
+    "id": "fmaq-118223",
+    "version": "human",
+    "probe": 0.0014,
+    "sonics": 0.9316
+   },
+   {
+    "id": "fmaq-118276",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9596
+   },
+   {
+    "id": "fmaq-118277",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9492
+   },
+   {
+    "id": "fmaq-118478",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.8676
+   },
+   {
+    "id": "fmaq-118496",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8306
+   },
+   {
+    "id": "fmaq-118499",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.583
+   },
+   {
+    "id": "fmaq-118502",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-118503",
+    "version": "human",
+    "probe": 0.0004,
+    "sonics": 0.8153
+   },
+   {
+    "id": "fmaq-118504",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9422
+   },
+   {
+    "id": "fmaq-118505",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7159
+   },
+   {
+    "id": "fmaq-118507",
+    "version": "human",
+    "probe": 0.5798,
+    "sonics": 0.9311
+   },
+   {
+    "id": "fmaq-118920",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7151
+   },
+   {
+    "id": "fmaq-118921",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9403
+   },
+   {
+    "id": "fmaq-118922",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8782
+   },
+   {
+    "id": "fmaq-118923",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.968
+   },
+   {
+    "id": "fmaq-121595",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-122352",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9564
+   },
+   {
+    "id": "fmaq-122353",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9268
+   },
+   {
+    "id": "fmaq-122354",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9554
+   },
+   {
+    "id": "fmaq-122355",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9421
+   },
+   {
+    "id": "fmaq-122356",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9518
+   },
+   {
+    "id": "fmaq-122357",
+    "version": "human",
+    "probe": 0.0005,
+    "sonics": 0.9202
+   },
+   {
+    "id": "fmaq-122358",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9377
+   },
+   {
+    "id": "fmaq-122359",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9464
+   },
+   {
+    "id": "fmaq-122360",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8061
+   },
+   {
+    "id": "fmaq-122362",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8656
+   },
+   {
+    "id": "fmaq-122363",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9474
+   },
+   {
+    "id": "fmaq-122364",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9392
+   },
+   {
+    "id": "fmaq-122365",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8992
+   },
+   {
+    "id": "fmaq-122671",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.8867
+   },
+   {
+    "id": "fmaq-122673",
+    "version": "human",
+    "probe": 0.0083,
+    "sonics": 0.9392
+   },
+   {
+    "id": "fmaq-122675",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8889
+   },
+   {
+    "id": "fmaq-122683",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-122685",
+    "version": "human",
+    "probe": 0.0047,
+    "sonics": 0.9582
+   },
+   {
+    "id": "fmaq-122686",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9114
+   },
+   {
+    "id": "fmaq-123147",
+    "version": "human",
+    "probe": 0.0873,
+    "sonics": 0.9549
+   },
+   {
+    "id": "fmaq-123490",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9307
+   },
+   {
+    "id": "fmaq-123494",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8933
+   },
+   {
+    "id": "fmaq-124154",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.94
+   },
+   {
+    "id": "fmaq-124231",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9475
+   },
+   {
+    "id": "fmaq-124873",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9317
+   },
+   {
+    "id": "fmaq-124891",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9512
+   },
+   {
+    "id": "fmaq-124892",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.96
+   },
+   {
+    "id": "fmaq-126294",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9699
+   },
+   {
+    "id": "fmaq-126295",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-126297",
+    "version": "human",
+    "probe": 0.3064,
+    "sonics": 0.9666
+   },
+   {
+    "id": "fmaq-126300",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9612
+   },
+   {
+    "id": "fmaq-127263",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9604
+   },
+   {
+    "id": "fmaq-127265",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6101
+   },
+   {
+    "id": "fmaq-127266",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8741
+   },
+   {
+    "id": "fmaq-127267",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9514
+   },
+   {
+    "id": "fmaq-127294",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-127295",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9442
+   },
+   {
+    "id": "fmaq-127296",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9225
+   },
+   {
+    "id": "fmaq-127297",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9598
+   },
+   {
+    "id": "fmaq-127298",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9495
+   },
+   {
+    "id": "fmaq-127299",
+    "version": "human",
+    "probe": 0.0016,
+    "sonics": 0.9362
+   },
+   {
+    "id": "fmaq-127300",
+    "version": "human",
+    "probe": 0.0114,
+    "sonics": 0.969
+   },
+   {
+    "id": "fmaq-127301",
+    "version": "human",
+    "probe": 0.0037,
+    "sonics": 0.9515
+   },
+   {
+    "id": "fmaq-127302",
+    "version": "human",
+    "probe": 0.0088,
+    "sonics": 0.9461
+   },
+   {
+    "id": "fmaq-127303",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9147
+   },
+   {
+    "id": "fmaq-127559",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9594
+   },
+   {
+    "id": "fmaq-127936",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9561
+   },
+   {
+    "id": "fmaq-127996",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8645
+   },
+   {
+    "id": "fmaq-128709",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9399
+   },
+   {
+    "id": "fmaq-128710",
+    "version": "human",
+    "probe": 0.019,
+    "sonics": 0.925
+   },
+   {
+    "id": "fmaq-128711",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9476
+   },
+   {
+    "id": "fmaq-128758",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9319
+   },
+   {
+    "id": "fmaq-128759",
+    "version": "human",
+    "probe": 0.0007,
+    "sonics": 0.9664
+   },
+   {
+    "id": "fmaq-128760",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.8872
+   },
+   {
+    "id": "fmaq-129399",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9629
+   },
+   {
+    "id": "fmaq-129962",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9548
+   },
+   {
+    "id": "fmaq-129968",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9437
+   },
+   {
+    "id": "fmaq-129969",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9277
+   },
+   {
+    "id": "fmaq-129970",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9333
+   },
+   {
+    "id": "fmaq-129972",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.957
+   },
+   {
+    "id": "fmaq-129973",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-130129",
+    "version": "human",
+    "probe": 0.0044,
+    "sonics": 0.9604
+   },
+   {
+    "id": "fmaq-130130",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9326
+   },
+   {
+    "id": "fmaq-130131",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9599
+   },
+   {
+    "id": "fmaq-130132",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9664
+   },
+   {
+    "id": "fmaq-130133",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9577
+   },
+   {
+    "id": "fmaq-130134",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9522
+   },
+   {
+    "id": "fmaq-130135",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9766
+   },
+   {
+    "id": "fmaq-130136",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8052
+   },
+   {
+    "id": "fmaq-130137",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-130927",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9199
+   },
+   {
+    "id": "fmaq-131166",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9221
+   },
+   {
+    "id": "fmaq-132134",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9637
+   },
+   {
+    "id": "fmaq-132138",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.96
+   },
+   {
+    "id": "fmaq-132310",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7869
+   },
+   {
+    "id": "fmaq-132420",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9653
+   },
+   {
+    "id": "fmaq-133100",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9585
+   },
+   {
+    "id": "fmaq-133431",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9269
+   },
+   {
+    "id": "fmaq-133432",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9381
+   },
+   {
+    "id": "fmaq-133433",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6382
+   },
+   {
+    "id": "fmaq-133434",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9073
+   },
+   {
+    "id": "fmaq-133435",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-133436",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.8456
+   },
+   {
+    "id": "fmaq-133437",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9303
+   },
+   {
+    "id": "fmaq-133438",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5278
+   },
+   {
+    "id": "fmaq-133439",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6447
+   },
+   {
+    "id": "fmaq-133440",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9276
+   },
+   {
+    "id": "fmaq-133441",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9609
+   },
+   {
+    "id": "fmaq-133442",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9675
+   },
+   {
+    "id": "fmaq-133443",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9458
+   },
+   {
+    "id": "fmaq-133444",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9234
+   },
+   {
+    "id": "fmaq-133445",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9242
+   },
+   {
+    "id": "fmaq-133446",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9025
+   },
+   {
+    "id": "fmaq-133447",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9033
+   },
+   {
+    "id": "fmaq-133448",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9779
+   },
+   {
+    "id": "fmaq-133449",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7124
+   },
+   {
+    "id": "fmaq-133450",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9261
+   },
+   {
+    "id": "fmaq-133451",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6712
+   },
+   {
+    "id": "fmaq-133452",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9447
+   },
+   {
+    "id": "fmaq-133453",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.83
+   },
+   {
+    "id": "fmaq-133454",
+    "version": "human",
+    "probe": 0.02,
+    "sonics": 0.6338
+   },
+   {
+    "id": "fmaq-133455",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.961
+   },
+   {
+    "id": "fmaq-133456",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.6239
+   },
+   {
+    "id": "fmaq-133457",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9364
+   },
+   {
+    "id": "fmaq-133459",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9498
+   },
+   {
+    "id": "fmaq-133835",
+    "version": "human",
+    "probe": 0.0699,
+    "sonics": 0.7543
+   },
+   {
+    "id": "fmaq-133836",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.7747
+   },
+   {
+    "id": "fmaq-133837",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8326
+   },
+   {
+    "id": "fmaq-133838",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8712
+   },
+   {
+    "id": "fmaq-134359",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9484
+   },
+   {
+    "id": "fmaq-134443",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9397
+   },
+   {
+    "id": "fmaq-134444",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9617
+   },
+   {
+    "id": "fmaq-134445",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9476
+   },
+   {
+    "id": "fmaq-134449",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9299
+   },
+   {
+    "id": "fmaq-134452",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9668
+   },
+   {
+    "id": "fmaq-134453",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8558
+   },
+   {
+    "id": "fmaq-134454",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9544
+   },
+   {
+    "id": "fmaq-134455",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9573
+   },
+   {
+    "id": "fmaq-134586",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.442
+   },
+   {
+    "id": "fmaq-136276",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9229
+   },
+   {
+    "id": "fmaq-136331",
+    "version": "human",
+    "probe": 0.1035,
+    "sonics": 0.9322
+   },
+   {
+    "id": "fmaq-137054",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9146
+   },
+   {
+    "id": "fmaq-138060",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.5868
+   },
+   {
+    "id": "fmaq-138061",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9478
+   },
+   {
+    "id": "fmaq-139226",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9688
+   },
+   {
+    "id": "fmaq-140134",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.967
+   },
+   {
+    "id": "fmaq-140135",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9529
+   },
+   {
+    "id": "fmaq-141074",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9385
+   },
+   {
+    "id": "fmaq-141144",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.2852
+   },
+   {
+    "id": "fmaq-141304",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9626
+   },
+   {
+    "id": "fmaq-141561",
+    "version": "human",
+    "probe": 0.7747,
+    "sonics": 0.9354
+   },
+   {
+    "id": "fmaq-141562",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9632
+   },
+   {
+    "id": "fmaq-141564",
+    "version": "human",
+    "probe": 0.9902,
+    "sonics": 0.9648
+   },
+   {
+    "id": "fmaq-141566",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-141567",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9655
+   },
+   {
+    "id": "fmaq-141568",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9351
+   },
+   {
+    "id": "fmaq-141569",
+    "version": "human",
+    "probe": 0.8483,
+    "sonics": 0.9047
+   },
+   {
+    "id": "fmaq-141590",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9504
+   },
+   {
+    "id": "fmaq-141591",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8464
+   },
+   {
+    "id": "fmaq-141592",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9698
+   },
+   {
+    "id": "fmaq-141593",
+    "version": "human",
+    "probe": 0.0023,
+    "sonics": 0.9661
+   },
+   {
+    "id": "fmaq-141594",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.958
+   },
+   {
+    "id": "fmaq-141735",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9559
+   },
+   {
+    "id": "fmaq-141873",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9627
+   },
+   {
+    "id": "fmaq-141874",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9427
+   },
+   {
+    "id": "fmaq-141875",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9341
+   },
+   {
+    "id": "fmaq-141876",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3317
+   },
+   {
+    "id": "fmaq-141894",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9152
+   },
+   {
+    "id": "fmaq-142078",
+    "version": "human",
+    "probe": 0.9496,
+    "sonics": 0.9671
+   },
+   {
+    "id": "fmaq-142079",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9617
+   },
+   {
+    "id": "fmaq-142080",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9505
+   },
+   {
+    "id": "fmaq-142081",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9482
+   },
+   {
+    "id": "fmaq-142082",
+    "version": "human",
+    "probe": 0.001,
+    "sonics": 0.9548
+   },
+   {
+    "id": "fmaq-142083",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9691
+   },
+   {
+    "id": "fmaq-142084",
+    "version": "human",
+    "probe": 0.0042,
+    "sonics": 0.9722
+   },
+   {
+    "id": "fmaq-142085",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9625
+   },
+   {
+    "id": "fmaq-142086",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.974
+   },
+   {
+    "id": "fmaq-142087",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9658
+   },
+   {
+    "id": "fmaq-142088",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9502
+   },
+   {
+    "id": "fmaq-142089",
+    "version": "human",
+    "probe": 0.0631,
+    "sonics": 0.9668
+   },
+   {
+    "id": "fmaq-142091",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9713
+   },
+   {
+    "id": "fmaq-142092",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9501
+   },
+   {
+    "id": "fmaq-142093",
+    "version": "human",
+    "probe": 0.0013,
+    "sonics": 0.9529
+   },
+   {
+    "id": "fmaq-142094",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-142096",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9405
+   },
+   {
+    "id": "fmaq-142097",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8706
+   },
+   {
+    "id": "fmaq-142098",
+    "version": "human",
+    "probe": 0.0045,
+    "sonics": 0.8743
+   },
+   {
+    "id": "fmaq-142433",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9468
+   },
+   {
+    "id": "fmaq-142641",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9605
+   },
+   {
+    "id": "fmaq-142666",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9678
+   },
+   {
+    "id": "fmaq-142668",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9547
+   },
+   {
+    "id": "fmaq-142669",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.964
+   },
+   {
+    "id": "fmaq-142670",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9575
+   },
+   {
+    "id": "fmaq-142671",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9433
+   },
+   {
+    "id": "fmaq-142672",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9684
+   },
+   {
+    "id": "fmaq-143239",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9588
+   },
+   {
+    "id": "fmaq-143941",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8751
+   },
+   {
+    "id": "fmaq-144454",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.4407
+   },
+   {
+    "id": "fmaq-144487",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9298
+   },
+   {
+    "id": "fmaq-144492",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.801
+   },
+   {
+    "id": "fmaq-144592",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.949
+   },
+   {
+    "id": "fmaq-144600",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9488
+   },
+   {
+    "id": "fmaq-144733",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9506
+   },
+   {
+    "id": "fmaq-144801",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9392
+   },
+   {
+    "id": "fmaq-144809",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9291
+   },
+   {
+    "id": "fmaq-144810",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9034
+   },
+   {
+    "id": "fmaq-145002",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8749
+   },
+   {
+    "id": "fmaq-145003",
+    "version": "human",
+    "probe": 0.4341,
+    "sonics": 0.9603
+   },
+   {
+    "id": "fmaq-145004",
+    "version": "human",
+    "probe": 0.0002,
+    "sonics": 0.9646
+   },
+   {
+    "id": "fmaq-145005",
+    "version": "human",
+    "probe": 0.0009,
+    "sonics": 0.9536
+   },
+   {
+    "id": "fmaq-145462",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9663
+   },
+   {
+    "id": "fmaq-145464",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9466
+   },
+   {
+    "id": "fmaq-145607",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-145608",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9545
+   },
+   {
+    "id": "fmaq-145609",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9552
+   },
+   {
+    "id": "fmaq-145610",
+    "version": "human",
+    "probe": 0.0003,
+    "sonics": 0.9623
+   },
+   {
+    "id": "fmaq-145917",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9176
+   },
+   {
+    "id": "fmaq-145918",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9049
+   },
+   {
+    "id": "fmaq-147059",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9681
+   },
+   {
+    "id": "fmaq-147295",
+    "version": "human",
+    "probe": 0.0271,
+    "sonics": 0.9489
+   },
+   {
+    "id": "fmaq-147409",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9499
+   },
+   {
+    "id": "fmaq-147412",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9521
+   },
+   {
+    "id": "fmaq-147413",
+    "version": "human",
+    "probe": 0.0382,
+    "sonics": 0.7947
+   },
+   {
+    "id": "fmaq-147780",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9637
+   },
+   {
+    "id": "fmaq-147956",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9403
+   },
+   {
+    "id": "fmaq-148186",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9416
+   },
+   {
+    "id": "fmaq-148187",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8813
+   },
+   {
+    "id": "fmaq-148190",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9271
+   },
+   {
+    "id": "fmaq-148208",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9575
+   },
+   {
+    "id": "fmaq-148210",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9325
+   },
+   {
+    "id": "fmaq-148211",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9133
+   },
+   {
+    "id": "fmaq-148212",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9125
+   },
+   {
+    "id": "fmaq-148213",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8832
+   },
+   {
+    "id": "fmaq-148214",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9521
+   },
+   {
+    "id": "fmaq-148215",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9467
+   },
+   {
+    "id": "fmaq-148216",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.905
+   },
+   {
+    "id": "fmaq-148217",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9498
+   },
+   {
+    "id": "fmaq-148218",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8707
+   },
+   {
+    "id": "fmaq-148231",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8769
+   },
+   {
+    "id": "fmaq-148233",
+    "version": "human",
+    "probe": 0.0001,
+    "sonics": 0.9432
+   },
+   {
+    "id": "fmaq-148234",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9535
+   },
+   {
+    "id": "fmaq-148235",
+    "version": "human",
+    "probe": 0.3215,
+    "sonics": 0.96
+   },
+   {
+    "id": "fmaq-149185",
+    "version": "human",
+    "probe": 0.0022,
+    "sonics": 0.8636
+   },
+   {
+    "id": "fmaq-149416",
+    "version": "human",
+    "probe": 0.0006,
+    "sonics": 0.9241
+   },
+   {
+    "id": "fmaq-149417",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9196
+   },
+   {
+    "id": "fmaq-149452",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.964
+   },
+   {
+    "id": "fmaq-149687",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9642
+   },
+   {
+    "id": "fmaq-149689",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9583
+   },
+   {
+    "id": "fmaq-149690",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9549
+   },
+   {
+    "id": "fmaq-149712",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9157
+   },
+   {
+    "id": "fmaq-149714",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.3831
+   },
+   {
+    "id": "fmaq-149727",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.7976
+   },
+   {
+    "id": "fmaq-152480",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9323
+   },
+   {
+    "id": "fmaq-154303",
+    "version": "human",
+    "probe": 0.9998,
+    "sonics": 0.9507
+   },
+   {
+    "id": "fmaq-154305",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9088
+   },
+   {
+    "id": "fmaq-154306",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9619
+   },
+   {
+    "id": "fmaq-154307",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.8561
+   },
+   {
+    "id": "fmaq-154308",
+    "version": "human",
+    "probe": 0.0,
+    "sonics": 0.9782
+   },
+   {
+    "id": "fmaq-154309",
+    "version": "human",
+    "probe": 0.9873,
+    "sonics": 0.9718
+   },
+   {
+    "id": "fmaq-155066",
+    "version": "human",
+    "probe": 0.0037,
+    "sonics": 0.8812
+   },
+   {
+    "id": "suno-e530017e",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9619
+   },
+   {
+    "id": "suno-17973d17",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9655
+   },
+   {
+    "id": "suno-d0737302",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9658
+   },
+   {
+    "id": "suno-c759e9ee",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9274
+   },
+   {
+    "id": "suno-fcaad693",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9675
+   },
+   {
+    "id": "suno-fef89351",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9705
+   },
+   {
+    "id": "suno-97c91e76",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9176
+   },
+   {
+    "id": "suno-a9e7f4e9",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9716
+   },
+   {
+    "id": "suno-7d2fa21e",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.973
+   },
+   {
+    "id": "suno-7fc58e78",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9607
+   },
+   {
+    "id": "suno-fbcfc643",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9175
+   },
+   {
+    "id": "suno-fd9106ac",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.8756
+   },
+   {
+    "id": "suno-a811896c",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.964
+   },
+   {
+    "id": "suno-16470f1a",
+    "version": "v5.5",
+    "probe": 0.9956,
+    "sonics": 0.9201
+   },
+   {
+    "id": "suno-db9ee30c",
+    "version": "v5.5",
+    "probe": 0.9999,
+    "sonics": 0.9781
+   },
+   {
+    "id": "suno-32681354",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9696
+   },
+   {
+    "id": "suno-689af8b6",
+    "version": "v5.5",
+    "probe": 0.9991,
+    "sonics": 0.754
+   },
+   {
+    "id": "suno-23a864b3",
+    "version": "v5.5",
+    "probe": 0.9997,
+    "sonics": 0.9683
+   },
+   {
+    "id": "suno-08f05407",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9788
+   },
+   {
+    "id": "suno-17799387",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9174
+   },
+   {
+    "id": "suno-4748b9f6",
+    "version": "v5.5",
+    "probe": 0.9775,
+    "sonics": 0.9623
+   },
+   {
+    "id": "suno-e55bc0bb",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9685
+   },
+   {
+    "id": "suno-a32f1a63",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9514
+   },
+   {
+    "id": "suno-5fdfb1fb",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9626
+   },
+   {
+    "id": "suno-729a89d1",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9529
+   },
+   {
+    "id": "suno-5b54fba0",
+    "version": "v5.5",
+    "probe": 0.999,
+    "sonics": 0.9692
+   },
+   {
+    "id": "suno-7d8e5868",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9699
+   },
+   {
+    "id": "suno-57e995dc",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9638
+   },
+   {
+    "id": "suno-49f4f7da",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9411
+   },
+   {
+    "id": "suno-48ccb42c",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9628
+   },
+   {
+    "id": "suno-58ce6190",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9561
+   },
+   {
+    "id": "suno-d93d4c8c",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9664
+   },
+   {
+    "id": "suno-d9141d21",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9489
+   },
+   {
+    "id": "suno-592157c0",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9613
+   },
+   {
+    "id": "suno-7fe6115a",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9805
+   },
+   {
+    "id": "suno-5f90e27a",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.8038
+   },
+   {
+    "id": "suno-f3263bed",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9679
+   },
+   {
+    "id": "suno-cfa9b496",
+    "version": "v5.5",
+    "probe": 1.0,
+    "sonics": 0.9632
+   },
+   {
+    "id": "suno-079855ac",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9615
+   },
+   {
+    "id": "suno-68fa2940",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9568
+   },
+   {
+    "id": "suno-2202ce6f",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.5601
+   },
+   {
+    "id": "suno-5da69b20",
+    "version": "v5",
+    "probe": 0.9997,
+    "sonics": 0.9687
+   },
+   {
+    "id": "suno-95ac41e7",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9623
+   },
+   {
+    "id": "suno-745943f5",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.5099
+   },
+   {
+    "id": "suno-ef2f75c5",
+    "version": "v5",
+    "probe": 0.9992,
+    "sonics": 0.9805
+   },
+   {
+    "id": "suno-063dcebc",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.8675
+   },
+   {
+    "id": "suno-a2612c31",
+    "version": "v5",
+    "probe": 0.7308,
+    "sonics": 0.898
+   },
+   {
+    "id": "suno-546a451d",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.864
+   },
+   {
+    "id": "suno-70d1f573",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9644
+   },
+   {
+    "id": "suno-424bb871",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.9164
+   },
+   {
+    "id": "suno-e7186e78",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9688
+   },
+   {
+    "id": "suno-a398bb5c",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9519
+   },
+   {
+    "id": "suno-3e6dab96",
+    "version": "v5",
+    "probe": 0.9972,
+    "sonics": 0.9649
+   },
+   {
+    "id": "suno-79080b44",
+    "version": "v5",
+    "probe": 0.9919,
+    "sonics": 0.9454
+   },
+   {
+    "id": "suno-d8a2f295",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.9507
+   },
+   {
+    "id": "suno-856a8445",
+    "version": "v5",
+    "probe": 0.9374,
+    "sonics": 0.9768
+   },
+   {
+    "id": "suno-c04f150f",
+    "version": "v5",
+    "probe": 0.9995,
+    "sonics": 0.8333
+   },
+   {
+    "id": "suno-79124efe",
+    "version": "v5",
+    "probe": 0.9981,
+    "sonics": 0.9286
+   },
+   {
+    "id": "suno-7f2374f7",
+    "version": "v5",
+    "probe": 0.9992,
+    "sonics": 0.9466
+   },
+   {
+    "id": "suno-778c34b4",
+    "version": "v5",
+    "probe": 0.9989,
+    "sonics": 0.9533
+   },
+   {
+    "id": "suno-f60a70ef",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9403
+   },
+   {
+    "id": "suno-ad3f13f5",
+    "version": "v5",
+    "probe": 0.0001,
+    "sonics": 0.9727
+   },
+   {
+    "id": "suno-c8f6165d",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.966
+   },
+   {
+    "id": "suno-d123ea67",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9787
+   },
+   {
+    "id": "suno-a7babb07",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.773
+   },
+   {
+    "id": "suno-404e9833",
+    "version": "v5",
+    "probe": 0.8979,
+    "sonics": 0.9589
+   },
+   {
+    "id": "suno-ee6ca424",
+    "version": "v5",
+    "probe": 0.44,
+    "sonics": 0.9401
+   },
+   {
+    "id": "suno-c95757e5",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.9606
+   },
+   {
+    "id": "suno-34e38462",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9421
+   },
+   {
+    "id": "suno-cd68a399",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9575
+   },
+   {
+    "id": "suno-bc7f0554",
+    "version": "v5",
+    "probe": 0.9998,
+    "sonics": 0.9377
+   },
+   {
+    "id": "suno-eed1a48f",
+    "version": "v5",
+    "probe": 1.0,
+    "sonics": 0.9715
+   },
+   {
+    "id": "suno-2c3991da",
+    "version": "v5",
+    "probe": 0.9999,
+    "sonics": 0.9352
+   },
+   {
+    "id": "suno-bffa5c14",
+    "version": "v5",
+    "probe": 0.9987,
+    "sonics": 0.9654
+   },
+   {
+    "id": "suno-ae1d1c53",
+    "version": "v4.5-all",
+    "probe": 0.7541,
+    "sonics": 0.9669
+   },
+   {
+    "id": "suno-16b7140d",
+    "version": "v4.5-all",
+    "probe": 0.9812,
+    "sonics": 0.9548
+   },
+   {
+    "id": "suno-a01f87de",
+    "version": "v4.5-all",
+    "probe": 0.0173,
+    "sonics": 0.9484
+   },
+   {
+    "id": "suno-ab82726c",
+    "version": "v4.5-all",
+    "probe": 0.9473,
+    "sonics": 0.9556
+   },
+   {
+    "id": "suno-43264e67",
+    "version": "v4.5-all",
+    "probe": 0.9928,
+    "sonics": 0.9502
+   },
+   {
+    "id": "suno-f0f90ca4",
+    "version": "v4.5-all",
+    "probe": 0.9822,
+    "sonics": 0.9599
+   },
+   {
+    "id": "suno-9d20c92c",
+    "version": "v4.5-all",
+    "probe": 0.8324,
+    "sonics": 0.9433
+   },
+   {
+    "id": "suno-86bd1a6c",
+    "version": "v4",
+    "probe": 0.9999,
+    "sonics": 0.9673
+   },
+   {
+    "id": "suno-bdbedfbc",
+    "version": "v4",
+    "probe": 0.9998,
+    "sonics": 0.9796
+   },
+   {
+    "id": "suno-5a4d1cf9",
+    "version": "v4",
+    "probe": 1.0,
+    "sonics": 0.9709
+   },
+   {
+    "id": "suno-ed2e9bed",
+    "version": "v4",
+    "probe": 0.9993,
+    "sonics": 0.9723
+   },
+   {
+    "id": "suno-adc75b4a",
+    "version": "v4",
+    "probe": 1.0,
+    "sonics": 0.9696
+   },
+   {
+    "id": "suno-0d325883",
+    "version": "v4",
+    "probe": 0.9986,
+    "sonics": 0.9775
+   },
+   {
+    "id": "suno-aebf7157",
+    "version": "v4",
+    "probe": 0.9999,
+    "sonics": 0.9667
+   },
+   {
+    "id": "suno-446a430f",
+    "version": "v4",
+    "probe": 1.0,
+    "sonics": 0.9352
+   },
+   {
+    "id": "suno-f8dfe0ae",
+    "version": "v4",
+    "probe": 0.9988,
+    "sonics": 0.9731
+   },
+   {
+    "id": "suno-cdef5b33",
+    "version": "v3.5",
+    "probe": 1.0,
+    "sonics": 0.9842
+   },
+   {
+    "id": "suno-e2538cd1",
+    "version": "v3.5",
+    "probe": 1.0,
+    "sonics": 0.9786
+   },
+   {
+    "id": "suno-430a093d",
+    "version": "v3.5",
+    "probe": 1.0,
+    "sonics": 0.9794
+   },
+   {
+    "id": "suno-93ed1777",
+    "version": "v3.5",
+    "probe": 1.0,
+    "sonics": 0.9787
+   },
+   {
+    "id": "suno-2243360a",
+    "version": "v3.5",
+    "probe": 0.9999,
+    "sonics": 0.9813
+   },
+   {
+    "id": "suno-7ff934c6",
+    "version": "v3.5",
+    "probe": 0.9862,
+    "sonics": 0.9777
+   },
+   {
+    "id": "suno-8cf6fb52",
+    "version": "v3.5",
+    "probe": 0.9982,
+    "sonics": 0.9771
+   }
+  ]
+ }
+}

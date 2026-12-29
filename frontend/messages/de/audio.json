@@ -70,6 +70,133 @@
       "action": "Audio einlesen",
       "working": "Wird gelesen…",
       "busy": "Audio wird gelesen…"
+    },
+    "check": {
+      "title": "Audio prüfen (optional)",
+      "description": "Optional. Das ändert die Ergebnisse nicht. Es sucht nach bekannten Aufnahmen, übereinstimmenden Passagen und ähnlichem Klang und zeigt jeden Fund als Hinweis zum Anhören. WAV, FLAC oder MP3, bis 20 MB. Das Audio wird im Arbeitsspeicher analysiert und nicht gespeichert; an den Dienst AcoustID wird höchstens ein kurzer Fingerabdruck gesendet, nie das Audio.",
+      "action": "Audio prüfen",
+      "working": "Wird gestartet…",
+      "busy": "Die Audioprüfung wird gestartet…"
+    }
+  },
+  "check": {
+    "title": "Audioprüfung",
+    "description": "Unabhängige Prüfungen der hochgeladenen Datei.",
+    "summary": {
+      "active": "Das Audio wird geprüft … {done} von {total} Prüfungen fertig.",
+      "high": "Starke Übereinstimmung: „{title}“ ({artist}) bei „{check}“. Vor der Veröffentlichung anhören und vergleichen.",
+      "medium": "Mögliche Übereinstimmung: „{title}“ ({artist}) bei „{check}“. Mit dem Ohr prüfen.",
+      "recognized": "Der Erkennungsdienst nennt „{title}“ ({artist}). Hier nicht gemessen: vor der Veröffentlichung anhören und vergleichen.",
+      "weak": "Keine klare Übereinstimmung: {count, plural, one {# schwacher Hinweis} other {# schwache Hinweise}} in {checks, plural, one {# Prüfung} other {# Prüfungen}}, wahrscheinlich Zufall.",
+      "nothing": "Keine Übereinstimmung in {checks, plural, one {# Prüfung} other {# Prüfungen}}.",
+      "flagged": "Der KI-Musik-Detektor markiert diesen Track (nur du siehst das)."
+    },
+    "details": "Einzelheiten jeder Prüfung",
+    "status": {
+      "queued": "Wartet in der Schlange",
+      "running": "Wird geprüft"
+    },
+    "failed": "Die Audioprüfung ist fehlgeschlagen. Bitte versuche es noch einmal mit der Datei.",
+    "stalled": "Der Fortschritt konnte nicht gelesen werden. Lade die Seite neu, um den aktuellen Stand zu sehen.",
+    "state": {
+      "waiting": "Wartet",
+      "running": "Läuft…",
+      "notRun": "Nicht ausgeführt."
+    },
+    "unavailable": "Nicht verfügbar. Meldung des Servers: {reason}",
+    "stageFailed": "Fehlgeschlagen. Meldung des Servers: {reason}",
+    "source": "Quelle: {source}",
+    "note": "Hinweise zum Anhören: kein Beweis für eine Kopie, keine Rechtsberatung, und sie ändern die Ergebnisse nicht. Findet eine Prüfung nichts, heißt das nicht, dass ein Track original ist.",
+    "stages": {
+      "A": {
+        "title": "Bekannte Aufnahmen",
+        "about": "Sucht die ganze Datei in der AcoustID-Datenbank veröffentlichter Aufnahmen."
+      },
+      "A2": {
+        "title": "Erkennungsdienst",
+        "about": "Sendet drei Ausschnitte von 12 Sekunden an den kommerziellen Dienst AudD, der veröffentlichte Aufnahmen kennt. Er gibt keinen Wert an; wie oft er sich irrt, wurde hier nicht gemessen."
+      },
+      "B": {
+        "title": "Übereinstimmende Passagen",
+        "about": "Sucht Passagen, die mit den lizenzierten Referenztiteln übereinstimmen, und sagt, wo."
+      },
+      "C": {
+        "title": "Gesang und Instrumental",
+        "about": "Teilt die ersten zwei Minuten in Gesang und Instrumental und durchsucht jeden Teil, um eine Referenz zu finden, die unter einem anderen Titel versteckt ist."
+      },
+      "D": {
+        "title": "Cover und Harmonie",
+        "about": "Vergleicht die Akkordfolge vom Anfang des Titels in jeder Tonart mit den lizenzierten Referenztiteln. Sucht nach einem möglichen Cover oder einem Song, der auf einer Referenz aufbaut."
+      },
+      "F": {
+        "title": "KI-Musik-Detektor",
+        "about": "Ein trainierter Detektor für typische Suno- und Udio-Artefakte. Nur für dich sichtbar."
+      },
+      "G": {
+        "title": "Ähnlicher Klang",
+        "about": "Vergleicht den Gesamtklang (Stil) mit den lizenzierten Referenztiteln."
+      }
+    },
+    "nothing": {
+      "recording": "Keine bekannte Aufnahme passt.",
+      "recognition": "Der Erkennungsdienst hat keine Aufnahme genannt.",
+      "passage": "Keine Passage passt zu den Referenzen.",
+      "sound": "Keine Referenz klingt ähnlich.",
+      "cover": "Keine Referenz hat dieselben Akkorde."
+    },
+    "recording": {
+      "unnamed": "Aufnahme ohne Namen",
+      "unknownArtist": "Interpret unbekannt"
+    },
+    "match": {
+      "high": "Starke Übereinstimmung – vor der Veröffentlichung anhören und vergleichen.",
+      "medium": "Mögliche Übereinstimmung – nach Gehör prüfen.",
+      "low": "Schwache Übereinstimmung – kann Zufall sein."
+    },
+    "sound": {
+      "high": "Sehr ähnlicher Klang – vor der Veröffentlichung anhören und vergleichen.",
+      "medium": "Eine gewisse Ähnlichkeit – ein gemeinsamer Stil lässt sich allein am Wert nicht von einer Kopie unterscheiden.",
+      "low": "Kaum Ähnlichkeit.",
+      "nearest": "Die klanglich nächsten Referenzen von {count}. Bei so vielen Referenzen erreicht ein gemeinsamer Stil dieselben Werte wie eine Kopie, daher wird keine Stärke angezeigt."
+    },
+    "scoreLabel": {
+      "fingerprint": "{band}, Fingerabdruck-Wert {score}",
+      "passage": "{band}, übereinstimmende Fingerabdrücke {score}",
+      "style": "{band}, Stilähnlichkeit {score}",
+      "cover": "{band}, Harmoniewert {score}"
+    },
+    "range": "Deine Datei {from}–{to} stimmt mit {referenceFrom}–{referenceTo} in der Referenz überein.",
+    "detector": {
+      "flagged": "Der Detektor erkennt in diesem Titel typische Suno- oder Udio-Artefakte.",
+      "notFlagged": "Der Detektor erkennt in diesem Titel keine typischen Suno- oder Udio-Artefakte.",
+      "rates": "In unserem Test hat derselbe Detektor {humanFlagged} von {humanTracks} menschlichen Titeln markiert ({falsePositive}; höchstens {falsePositiveUpper} mit 95 % Sicherheit) und {aiDetected} von {aiTracks} Suno-Titeln im selben Audioformat ({detectionRate}).",
+      "weakNotFlagged": "„Nicht markiert“ ist also kein Zeichen dafür, dass der Titel von einem Menschen gemacht wurde.",
+      "weakFlagged": "Er übersieht die meisten Suno-Titel, und eine Markierung kann ebenfalls falsch sein.",
+      "window": "Wert {score} (markiert ab {threshold}). Er hat nur {from}–{to} angesehen.",
+      "windowOf": "Wert {score} (markiert ab {threshold}). Er hat nur {from}–{to} von {total} angesehen.",
+      "limits": "KI-Anteile, die bearbeitet, eingemischt oder mit anderen Werkzeugen erzeugt wurden, erkennt er nicht.",
+      "evaluation": "Gemessen am zurückgehaltenen Teil unseres eingefrorenen Testsatzes, alle Titel als 16-kHz-Mono-MP3 mit 24 kbit/s. Für bessere Audioqualität haben wir keine menschlichen Titel, daher sind Fehlalarme dort nicht gemessen.",
+      "ownerOnly": "Nur du siehst dieses Ergebnis. Es ändert die Ergebnisse der Prüfungen nicht und wird nicht geteilt."
+    },
+    "stems": {
+      "vocals": "Gesang",
+      "instrumental": "Instrumental",
+      "matching": "Übereinstimmende Passagen",
+      "similar": "Ähnlicher Klang",
+      "firstSplit": "Nur die ersten {length} wurden getrennt.",
+      "note": "Die Trennung ist nicht perfekt, und die angezeigte Stärke ist die für ganze Dateien gemessene: Ein Teil hat weniger Fingerabdrücke. Prüfe nach Gehör."
+    },
+    "cover": {
+      "high": "Dieselben Akkorde wie diese Referenz – es könnte ein Cover davon sein oder darauf aufbauen. Vor der Veröffentlichung anhören und vergleichen.",
+      "medium": "Ähnliche Akkordfolge – es könnte ein Cover sein oder nur eine verbreitete Folge. Nach Gehör prüfen.",
+      "low": "Schwache Ähnlichkeit – viele Songs teilen Akkordfolgen.",
+      "melody": "Auch die Melodielinie passt (Melodiewert {score}).",
+      "limits": "Viele Songs teilen Akkordfolgen, und ein Cover mit anderem Arrangement oder Stil kann übersehen werden. Nur an am Computer erzeugten Covern getestet."
+    },
+    "recognized": {
+      "meaning": "Vom Erkennungsdienst für diesen Ausschnitt genannt; ohne Wert, hier nicht gemessen. Anhören und vergleichen.",
+      "excerpt": "Ausschnitt {start}–{end} deines Tracks",
+      "at": "bei {timecode} in der Aufnahme"
     }
   }
 }

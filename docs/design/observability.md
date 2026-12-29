@@ -12,7 +12,7 @@ locally; the usage numbers in the app work without it.
 | `NodeUsage` in the graph state | Per node: `tokens_in`, `tokens_out`, `cost_usd`, `duration_s` | `graph/usage.py` (callback on the model calls) | nothing |
 | Run screen and report | Cost and duration per step, total cost, `cost_complete` flag | SSE events (`api/events.py`) and `GET /runs/{id}` (`api/run_view.py`) | nothing |
 | `runs` table (SQLite) | `status`, `total_cost_usd` per run; the daily budget sums it | `storage/runs.py`, written whenever a stream ends | nothing |
-| Server log | Stopped or failed checks (warning), unexpected errors with traceback, a run that failed while streaming, an open `ACCESS_CODE` at startup | `logging` in `graph/agent.py`, `api/streaming.py`, `api/security.py` | nothing |
+| Server log | Stopped or failed checks (warning), unexpected errors with traceback, a run that failed while streaming, a login switched off at startup (`AUTH_DISABLED` without `AUTH_SECRET`) | `logging` in `graph/agent.py`, `api/streaming.py`, `api/security.py` | nothing |
 | Eval script `--verbose` | Per check the full finding and every `search_policy` call (the agent's query, the chunks and their relevance) | `evals/run_cases.py` | nothing |
 
 Notes:

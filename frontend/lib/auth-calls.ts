@@ -29,17 +29,13 @@ export async function logIn(email: string, password: string): Promise<AuthResult
   }
 }
 
-// POST /auth/register with the invite code, then the login: a new account is signed in at once.
-export async function signUp(
-  email: string,
-  password: string,
-  inviteCode: string,
-): Promise<AuthResult> {
+// POST /auth/register (email and password; the sign-up is open), then the login: a new account is
+// signed in at once.
+export async function signUp(email: string, password: string): Promise<AuthResult> {
   try {
     const { response, error } = await api.POST("/auth/register", {
-      body: { email, password, invite_code: inviteCode },
+      body: { email, password },
     });
-    if (response.status === 403) return { ok: false, problem: { code: "wrongInviteCode" } };
     if (response.status === 400 && detailOf(error) === "REGISTER_USER_ALREADY_EXISTS") {
       return { ok: false, problem: { code: "emailTaken" } };
     }

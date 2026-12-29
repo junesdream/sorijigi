@@ -102,3 +102,22 @@ def test_a_hit_needs_a_band_and_top_band_must_match_the_best_hit() -> None:
         AudioSimilarity(hits=[], model="m", reference_count=1, top_band="low")
     ok = AudioSimilarity(hits=[hit], model="m", reference_count=1, top_band="medium")
     assert ok.top_band == "medium"
+
+
+def test_stage_g_set_has_no_bands_while_it_misses_its_bar() -> None:
+    from music_rights_agent.audio import constants
+
+    assert constants.STYLE_BAND_LIMITS is None  # dev AUC 0.79 < 0.90 (audio_style.md)
+    assert band_of(0.99, SETTINGS, "audio_style") is None
+    result = banded({**json.loads(stored(0.99, 0.4)), "collection": "audio_style"}, SETTINGS)
+    assert [h["band"] for h in result["hits"]] == [None, None] and result["top_band"] is None
+    assert AudioSimilarity.model_validate(result).top_band is None
+    assert banded(json.loads(stored(0.99)), SETTINGS)["top_band"] == "high"  # full mode keeps them
+
+
+def test_stage_g_set_gets_bands_once_limits_are_measured(monkeypatch) -> None:
+    from music_rights_agent.audio import constants
+
+    monkeypatch.setattr(constants, "STYLE_BAND_LIMITS", (0.95, 0.80))
+    assert [band_of(s, SETTINGS, "audio_style") for s in (0.95, 0.94, 0.79)] == [
+        "high", "medium", "low"]

@@ -5,7 +5,6 @@
     "unreachable": "API에 연결할 수 없습니다",
     "unexpected": "예상하지 못한 오류가 발생했습니다 (HTTP {status}).",
     "badCredentials": "이메일 또는 비밀번호가 올바르지 않습니다.",
-    "wrongInviteCode": "초대 코드가 올바르지 않습니다.",
     "emailTaken": "이 이메일로 만든 계정이 이미 있습니다.",
     "invalidInput": "이메일과 비밀번호 길이를 확인해 주세요."
   }

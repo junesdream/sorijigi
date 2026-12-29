@@ -70,3 +70,11 @@ export async function visitOtherPages(page: Page) {
 export const audioFile = (buffer: Buffer, name = "tone.wav") => ({
   name, mimeType: "audio/wav", buffer,
 });
+
+// Switch the language through the globe menu of the top bar (`name`: the language in its own
+// name). The page reloads in that language; Next may keep hidden copies of the old page, so the
+// visible menu button is the one to open.
+export async function switchLanguage(page: Page, name: "English" | "Deutsch" | "한국어") {
+  await page.locator('[data-testid="language-menu"]:visible').click();
+  await page.getByRole("menuitem", { name, exact: true }).click();
+}

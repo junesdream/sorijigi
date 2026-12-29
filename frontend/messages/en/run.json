@@ -19,6 +19,7 @@
     "errorTitle": "Error",
     "reload": "Reload",
     "interrupted": "The run was stopped. Finished steps are kept; Resume continues.",
+    "reconnecting": "The connection was lost. Reconnecting… Finished steps are kept.",
     "streamingElsewhere": "This run is streaming in another tab.",
     "whatNowTitle": "What now?",
     "whatNowRejected": "You rejected this report. Start a new check when you are ready.",

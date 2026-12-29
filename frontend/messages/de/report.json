@@ -2,7 +2,8 @@
   "view": {
     "finalReport": "Endgültiger Bericht",
     "draftReport": "Berichtsentwurf",
-    "basis": "Basiert auf deiner Beschreibung – das Audio selbst wird nicht analysiert.",
+    "basis": "Die Ergebnisse beruhen auf deiner Beschreibung, nicht auf dem Audio.",
+    "basisWithAudio": "Die Ergebnisse beruhen auf deiner Beschreibung, nicht auf dem Audio. Die Audio-Ergebnisse stehen getrennt daneben und ändern sie nicht.",
     "rejectedByReviewer": "Von der Prüfperson abgelehnt",
     "reviewedByHuman": "Von einem Menschen geprüft",
     "reviewedAt": "Geprüft am {time}",

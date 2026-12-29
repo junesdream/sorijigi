@@ -57,40 +57,71 @@ def find_similar(
     refs: "AudioRefs | None" = None,
     client: "chromadb.ClientAPI | None" = None,
     settings: "Settings | None" = None,
+    style: bool = False,
 ) -> "AudioSimilarity":
     """The k licensed references that sound most similar to an uploaded track, best first.
 
     A style hint only: each hit gets a band (audio/bands.py), never a verdict. The upload is
     validated first (size, format, duration) and handled in memory; nothing is written to disk.
     `embedder` (waveform, rate -> unit vector) defaults to the shared CLAP pipeline; tests pass a
-    fake one.
+    fake one. `style`: search stage G's set (data/audio_style, the landmark index's tracks, with
+    its own band limits) instead of full mode's 28 references.
     """
     import io
 
     from music_rights_agent.audio import embed
+    from music_rights_agent.audio.validation import validate_upload
+    from music_rights_agent.config import get_settings
+
+    settings = settings or get_settings()
+    validate_upload(data, settings)
+    wave, rate = embed.decode_mono(io.BytesIO(data))
+    return find_similar_wave(
+        wave, rate, k, embedder=embedder, refs=refs, client=client, settings=settings, style=style
+    )
+
+
+def find_similar_wave(
+    wave: np.ndarray,
+    rate: int,
+    k: int = 3,
+    *,
+    embedder: Callable[[np.ndarray, int], np.ndarray] | None = None,
+    refs: "AudioRefs | None" = None,
+    client: "chromadb.ClientAPI | None" = None,
+    settings: "Settings | None" = None,
+    style: bool = False,
+) -> "AudioSimilarity":
+    """`find_similar` for a waveform that is already decoded (a stem, for instance)."""
+    from music_rights_agent.audio import embed
     from music_rights_agent.audio.bands import band_of
     from music_rights_agent.audio.constants import MODEL_ID
-    from music_rights_agent.audio.refs import build_collection, find_matches, load_refs, searchable
-    from music_rights_agent.audio.validation import validate_upload
+    from music_rights_agent.audio.refs import (
+        COLLECTION,
+        STYLE_COLLECTION,
+        build_collection,
+        find_matches,
+        load_refs,
+        searchable,
+    )
     from music_rights_agent.config import get_settings
     from music_rights_agent.rag.store import get_client
     from music_rights_agent.schemas.audio import AudioSimilarity, SimilarityHit
 
     settings = settings or get_settings()
-    validate_upload(data, settings)
-    refs = refs or load_refs(settings.audio_refs_dir)
+    name = STYLE_COLLECTION if style else COLLECTION
+    refs = refs or load_refs(settings.audio_style_dir if style else settings.audio_refs_dir)
     client = client or get_client()
-    build_collection(refs, client)  # no-op when the collection is up to date
+    build_collection(refs, client, name=name)  # no-op when the collection is up to date
 
-    wave, rate = embed.decode_mono(io.BytesIO(data))
     vector = (embedder or embed.embed_waveform)(wave, rate)
-    matches = find_matches(client, vector, refs.mean, k)
+    matches = find_matches(client, vector, refs.mean, k, name=name)
     hits = sorted(
         (
             SimilarityHit(
                 title=m.title, artist=m.artist, license=m.license, url=m.url,
                 score=round(m.score, 2),  # the shown score decides the band
-                band=band_of(round(m.score, 2), settings),
+                band=band_of(round(m.score, 2), settings, name),
             )
             for m in matches
         ),
@@ -98,5 +129,5 @@ def find_similar(
     )
     return AudioSimilarity(
         hits=hits, model=MODEL_ID, reference_count=len(searchable(refs.manifest)),
-        top_band=hits[0].band if hits else None,
+        top_band=hits[0].band if hits else None, collection=name,
     )

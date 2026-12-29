@@ -85,6 +85,6 @@ test("\"with conditions\" is the wording everywhere, never \"under conditions\""
 test("the report says what it is based on: the description, not the audio", async ({ page }) => {
   await openReport(page, "allowed");
   await expect(page.getByTestId("report-basis")).toHaveText(
-    "Based on your description – the audio itself is not analysed.",
+    "The verdicts are based on your description, not on the audio.",
   );
 });

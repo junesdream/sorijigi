@@ -8,6 +8,7 @@ init is idempotent and migrates tables of older versions. The checkpointer creat
 
 import aiosqlite
 
+from music_rights_agent.storage.audio_jobs import init_audio_jobs_table
 from music_rights_agent.storage.catalogs import init_catalogs_table
 from music_rights_agent.storage.policy_checks import init_policy_checks_table
 from music_rights_agent.storage.rechecks import init_rechecks_table
@@ -25,3 +26,4 @@ async def init_tables(db: aiosqlite.Connection) -> None:
     await init_upload_packs_table(db)
     await init_policy_checks_table(db)
     await init_rechecks_table(db)
+    await init_audio_jobs_table(db)

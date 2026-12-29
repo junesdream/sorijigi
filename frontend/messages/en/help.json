@@ -69,7 +69,7 @@
       },
       "account": {
         "question": "Why do I need an account?",
-        "answer": "The account keeps your checks and your history private. Signing up needs an invite code, which keeps the service to the people it is meant for."
+        "answer": "The account keeps your checks and your history private. Anyone can sign up with an email and a password; a daily cost limit per account and for the whole service keeps the free demo affordable."
       },
       "whoSees": {
         "question": "Who sees my checks?",

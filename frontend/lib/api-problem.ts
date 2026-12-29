@@ -10,7 +10,6 @@ import { useTranslations } from "next-intl";
 export type ApiProblem =
   | { code: "signedOut" } // 401: the session is missing or has ended
   | { code: "badCredentials" } // POST /auth/login: wrong email or password
-  | { code: "wrongInviteCode" } // POST /auth/register: the invite code is wrong
   | { code: "emailTaken" } // POST /auth/register: an account with this email exists
   | { code: "invalidInput" } // 422 from the sign-up: the email or the password length
   | { code: "rateLimited" }

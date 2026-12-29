@@ -40,6 +40,8 @@
   "audio": {
     "label": "Audio file (optional)",
     "description": "Optional. This does not change the result. We show the file's length, format and tags in the report and let you play it. The file is not saved. WAV, FLAC or MP3, up to 20 MB.",
+    "checkDescription": "Optional. This does not change the result. Once the check has started, the audio is searched for known recordings, matching passages and similar sound; each find is a hint to listen to, next to the run. WAV, FLAC or MP3, up to 20 MB. The audio is analysed in memory and not saved; only a short fingerprint may be sent to the AcoustID service, never the audio.",
+    "checkDescriptionExcerpts": "Optional. This does not change the result. Once the check has started, the audio is searched for known recordings, matching passages and similar sound; each find is a hint to listen to, next to the run. WAV, FLAC or MP3, up to 20 MB. The audio is analysed in memory and not saved here. Three 12-second excerpts are sent to the music recognition service AudD, which fingerprints and then discards them; only a short fingerprint goes to AcoustID.",
     "draftNote": "Your saved draft had “{name}” ({size}). A draft does not keep the file: pick it again to include it."
   },
   "example": {

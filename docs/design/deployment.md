@@ -1,5 +1,9 @@
 # Deployment
 
+> A planned change (not live): the frontend proxies `/api` to the backend so the session cookie is
+> first-party (Safari), and the audio check moves to Modal. Cost, variables and steps:
+> [deploy_plan.md](deploy_plan.md). Until it is deployed, this file describes the live setup.
+
 The backend runs on Railway (Free plan), the frontend on Vercel. The browser calls the Railway
 API directly (`NEXT_PUBLIC_API_URL`), so Vercel only serves the pages. Both are deployed by hand
 from the command line; there is no deploy step in CI (`.github/workflows/ci.yml` runs lint, tests
@@ -40,8 +44,8 @@ after a policy change (it embeds the policies).
 | Variable | Needed | Meaning |
 |---|---|---|
 | `OPENROUTER_API_KEY` | yes | Models and embeddings. The container stops at start if the index has to be built without it. |
-| `ACCESS_CODE` | yes | The invite code of the sign-up (`POST /auth/register`), at least 12 characters. The service does not start without it (or with a shorter one) unless `AUTH_DISABLED=true`, which is for local development only: never set it here. |
-| `AUTH_SECRET` | yes | Signs the session cookies (JWT), at least 32 characters (e.g. `openssl rand -base64 48`). The service does not start without it. Changing it logs everybody out. |
+| `ACCESS_CODE` | no, remove it | Was the invite code of the sign-up; the sign-up is open now (email and password) and the variable is ignored. Remove it from Railway so nobody thinks it still protects anything. |
+| `AUTH_SECRET` | yes | Signs the session cookies (JWT), at least 32 characters (e.g. `openssl rand -base64 48`). Without it (or with a shorter one) the service does not start; `AUTH_DISABLED=true` is for local development only: never set it here. Changing it logs everybody out. |
 | `AUTH_COOKIE_SAMESITE`, `AUTH_COOKIE_SECURE` | yes, here | **`none` and `true` on Railway**: the frontend and the API are on different domains, so the cookie must be sent cross-site, which browsers only allow with `Secure`. The defaults (`lax`, `false`) are for local development. |
 | `CORS_ORIGINS` | yes | The frontend origin, see "CORS". |
 | `DAILY_BUDGET_USD`, `USER_DAILY_BUDGET_USD` | no | Daily cap of all runs (default 2.0) and of one user's runs (default 0.5). |
@@ -77,9 +81,9 @@ The frontend folder is linked to a Vercel project (`frontend/.vercel`, not in gi
    change, deploy again, a restart is not enough. Without it the app throws "NEXT_PUBLIC_API_URL
    is not set" in the browser (`lib/api.ts`).
 2. **Deploy:** from `frontend/`: `npx vercel@latest --prod`.
-3. The invite code is not a Vercel variable. A new visitor types it on the sign-up page, which
-   sends it to the API once; after that the session is a cookie of the API's origin that the
-   page cannot read (`lib/api.ts` sends `credentials: "include"`).
+3. The login needs no Vercel variable: a visitor signs up with an email and a password (open
+   sign-up, the budgets hold the cost: [security.md](security.md)); the session is a cookie of
+   the API's origin that the page cannot read (`lib/api.ts` sends `credentials: "include"`).
 
 Live address: https://sorijigi.vercel.app (the old address, https://music-rights-agent.vercel.app,
 stays as an alias)
@@ -108,8 +112,9 @@ The browser sends the request from the Vercel origin to Railway, so the backend 
 4. Backend first: `cd backend && railway up`, then `/health`. Backend changes should be additive
    (new optional fields), because for a few minutes the old frontend talks to the new backend.
 5. Frontend: `cd frontend && npx vercel@latest --prod`.
-6. Smoke test on the live address: sign up (or log in) with the invite code, start one run with a
-   short case, open the report, then log out and check that the history page asks for the login.
+6. Smoke test on the live address: sign up (or log in) at the top right, start one run with a
+   short case, open the report, then log out from the account menu and check that the history
+   page sends to the login.
    Check in the browser's cookie list that the cookie `session` is `HttpOnly`, `Secure` and
    `SameSite=None`. The first deploy of the login needs `AUTH_SECRET`, `AUTH_COOKIE_SAMESITE=none`
    and `AUTH_COOKIE_SECURE=true` on Railway **before** the backend is deployed; deploy the backend
@@ -149,8 +154,7 @@ release while somebody is running a case.
 | The page throws "NEXT_PUBLIC_API_URL is not set" | Variable missing at build time | Set it, deploy the frontend again |
 | 401 and the page asks for the login again, "Your session has ended" | The cookie expired (`AUTH_SESSION_HOURS`), `AUTH_SECRET` was changed, or the account was switched off | Log in again |
 | Login works, but the next request is 401 (no cookie is sent) | `AUTH_COOKIE_SAMESITE` is not `none` or `AUTH_COOKIE_SECURE` is not `true`, `CORS_ORIGINS` does not contain the exact origin, or the browser blocks third-party cookies (Safari) | Fix the variables; for a browser that blocks third-party cookies there is no fix until the frontend and the API share a domain |
-| Sign-up says the invite code is wrong | `ACCESS_CODE` was changed, or the code was mistyped | Give out the current code |
-| The deployment does not start, the log says "ACCESS_CODE is empty" or "too short", or the same for `AUTH_SECRET` | `ACCESS_CODE` missing or under 12 characters, `AUTH_SECRET` missing or under 32 | Set them and redeploy (with the single volume the service is down until it starts) |
+| The deployment does not start, the log says "AUTH_SECRET is empty" or "too short" | `AUTH_SECRET` missing or under 32 characters | Set it and redeploy (with the single volume the service is down until it starts) |
 | 429 "Rate limit exceeded" on every request of one user, even `GET` | More than `RATE_LIMIT_API` requests per minute from one IP (many users behind one NAT, or a script), or more than `RATE_LIMIT_LOGIN` / `RATE_LIMIT_REGISTER` attempts | Wait a minute, or raise the limit |
 | 429 "Rate limit exceeded" for everybody after a few runs | uvicorn does not see the client IP, so all visitors share one counter | Check that `--proxy-headers` and `FORWARDED_ALLOW_IPS` are in effect (see Limits) |
 | 429 although a user has run little | `DAILY_BUDGET_USD` (all users) or `USER_DAILY_BUDGET_USD` (this user) of the day (UTC) is used up; the message says which | Wait for the next UTC day or raise the cap |

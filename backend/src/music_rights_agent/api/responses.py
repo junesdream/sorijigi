@@ -37,7 +37,9 @@ FORBIDDEN_ORIGIN = {403: _error("The request comes from an origin that is not in
 
 
 # POST /auth/register, /auth/login
-FORBIDDEN_INVITE = {403: _error("Wrong invite code (`INVALID_INVITE_CODE`).")}
+FORBIDDEN_SIGNUP = {
+    403: _error("There is no login (AUTH_DISABLED), so no sign-up (`SIGNUP_DISABLED`).")
+}
 ALREADY_REGISTERED = {
     400: _error("An account with this address exists (`REGISTER_USER_ALREADY_EXISTS`).")
 }
@@ -192,4 +194,19 @@ AUDIO_UNAVAILABLE = {
             }
         },
     }
+}
+
+
+# POST /runs/{run_id}/audio-jobs and GET /runs/{run_id}/audio-jobs/{job_id} (AUDIO_MODE=check);
+# 413, 415 and 422 are the audio upload errors above
+AUDIO_JOB_NOT_FOUND = {
+    404: _error(
+        "Unknown run or job, or AUDIO_MODE is not `check` (detail `audio_disabled`)."
+    )
+}
+AUDIO_JOB_CONFLICT = {
+    409: _error(
+        "The run is finished (done or error), or it already has an audio check that is not "
+        "failed (detail `audio_already_analysed`)."
+    )
 }

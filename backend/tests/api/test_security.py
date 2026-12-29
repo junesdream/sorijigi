@@ -1,13 +1,11 @@
-"""Login required, invite code, startup checks, request limits, budgets, input limits and the
+"""Login required, startup checks, request limits, budgets, input limits and the
 documented errors. The login routes themselves are in test_auth.py, ownership in test_owners.py."""
 
 import logging
 
 import pytest
-from conftest import CODE, EMAIL, OTHER_EMAIL, VALID, sign_in
+from conftest import EMAIL, OTHER_EMAIL, VALID, sign_in
 from fastapi.testclient import TestClient
-
-from music_rights_agent.api.security import invite_code_ok
 
 GUARDED_PREFIXES = ("/runs", "/catalogs", "/policy-checks", "/auth/me")  # all need a session
 PUBLIC_PATHS = {
@@ -35,7 +33,7 @@ def test_no_session_is_401(make_client) -> None:
 
 
 def test_the_access_code_header_no_longer_opens_anything(make_client) -> None:
-    client = make_client(user=None, headers={"X-Access-Code": CODE})
+    client = make_client(user=None, headers={"X-Access-Code": "an-old-access-code"})
 
     assert client.post("/runs", json=VALID).status_code == 401
 
@@ -66,49 +64,29 @@ def test_health_and_docs_are_public(make_client) -> None:
     assert client.get("/openapi.json").status_code == 200
 
 
-def test_auth_is_off_only_with_auth_disabled_and_no_code(make_client, caplog) -> None:
+def test_auth_is_off_only_with_auth_disabled_and_no_secret(make_client, caplog) -> None:
     with caplog.at_level(logging.WARNING):
-        client = make_client(access_code="", auth_disabled=True)  # no login: the demo owner
+        client = make_client(auth_disabled=True, auth_secret="")  # no login: the demo owner
 
         assert client.post("/runs", json=VALID).status_code == 201
-    assert "AUTH_DISABLED=true and no ACCESS_CODE" in caplog.text
-
-
-def test_empty_code_refuses_startup_without_auth_disabled(make_client) -> None:
-    with pytest.raises(RuntimeError, match="ACCESS_CODE is empty"):
-        make_client(access_code="")
-
-
-@pytest.mark.parametrize("code", ["s3cr3t", "s3cr3t-abc"])
-def test_short_code_refuses_startup_and_does_not_print_the_code(make_client, code) -> None:
-    with pytest.raises(RuntimeError, match="too short") as error:
-        make_client(access_code=code)
-
-    assert code not in str(error.value)
+    assert "AUTH_DISABLED=true and no AUTH_SECRET" in caplog.text
 
 
 @pytest.mark.parametrize("secret", ["", "too-short-secret"])
 def test_a_missing_or_short_session_secret_refuses_startup(make_client, secret) -> None:
-    with pytest.raises(RuntimeError, match="AUTH_SECRET"):
+    with pytest.raises(RuntimeError, match="AUTH_SECRET") as error:
         make_client(auth_secret=secret)
 
-
-def test_the_session_secret_is_not_needed_without_a_login(make_client) -> None:
-    client = make_client(access_code="", auth_disabled=True, auth_secret="")
-
-    assert client.get("/runs").status_code == 200
+    assert not secret or secret not in str(error.value)  # the secret is never printed
 
 
-def test_a_code_and_a_secret_of_the_minimum_length_start(make_client) -> None:
-    code = "twelve-chars"
-    assert len(code) == 12
-
-    client = make_client(access_code=code, auth_secret="s" * 32)
+def test_a_secret_of_the_minimum_length_starts(make_client) -> None:
+    client = make_client(auth_secret="s" * 32)
 
     assert client.post("/runs", json=VALID).status_code == 201
 
 
-def test_a_set_code_is_enforced_even_with_auth_disabled(make_client, caplog) -> None:
+def test_a_set_secret_keeps_the_login_even_with_auth_disabled(make_client, caplog) -> None:
     with caplog.at_level(logging.WARNING):
         client = make_client(user=None, auth_disabled=True)
 
@@ -116,12 +94,15 @@ def test_a_set_code_is_enforced_even_with_auth_disabled(make_client, caplog) -> 
     assert "AUTH_DISABLED is ignored" in caplog.text
 
 
-def test_an_empty_setting_never_accepts_an_empty_invite_code() -> None:
-    assert not invite_code_ok("", "")
-    assert not invite_code_ok("anything", "")
-    assert invite_code_ok(CODE, CODE)
-    assert not invite_code_ok(CODE + "x", CODE)
-    assert not invite_code_ok("kod-é", CODE)  # a code with other text is a no, not a crash
+def test_an_old_access_code_setting_is_ignored(make_client, monkeypatch) -> None:
+    monkeypatch.setenv("ACCESS_CODE", "an-old-invite-code")  # left behind on a host
+
+    client = make_client(user=None)
+
+    assert client.get("/runs").status_code == 401  # it opens nothing ...
+    assert client.post("/auth/register", json={  # ... and closes nothing
+        "email": "new@example.com", "password": "a-long-test-password",
+    }).status_code == 201
 
 
 def _operations(client: TestClient) -> set[tuple[str, str]]:

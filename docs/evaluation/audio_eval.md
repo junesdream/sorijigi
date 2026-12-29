@@ -1,5 +1,9 @@
 # Audio similarity evaluation (P7.5a)
 
+> These bands hold for the **28 references of full mode**. Stage G of the audio check searches
+> the 496 tracks of the landmark index, where the same score separates much worse (AUC 0.79) and
+> has no bands: [audio_style.md](audio_style.md).
+
 Question: how well does the **top-1 score** (centered cosine to the most similar reference) separate
 altered copies of a reference song from tracks that are not in the collection, and where can the
 score bands be set? Measured, not guessed: `backend/evals/audio_eval.py`, raw rows in

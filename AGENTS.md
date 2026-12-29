@@ -59,11 +59,13 @@ docs/             # design, evaluation, images
   rewrites `lib/api-types.ts` from `http://localhost:8000/openapi.json`. Commit the result (the
   Vercel build must not need the backend). Re-run it whenever the backend schema changes.
 - Calls to the API go through the typed client in `lib/api.ts` (it sends the session cookie,
-  `credentials: "include"`; a 401 ends the session in the page and the gate asks for the login).
+  `credentials: "include"`; a 401 ends the session in the page and the gate sends to the login).
   Streaming uses `@microsoft/fetch-event-source`, not `EventSource` (it cannot send
-  `credentials: "include"` and headers the same way). Login is email + password; sign-up needs the
-  invite code (`ACCESS_CODE`); every route of user data is owner-scoped (`docs/design/security.md`).
-  Pages of user data sit inside `AuthGate`; `login` and `signup` pages and `help` do not.
+  `credentials: "include"` and headers the same way). Login and sign-up are email + password (the
+  sign-up is open: the per-IP sign-up limit and the daily budgets hold the cost); every route of
+  user data is owner-scoped (`docs/design/security.md`). Pages of user data sit inside
+  `AuthGate` (signed out: redirect to `/login?next=`); `login` and `signup` pages and `help` do
+  not. Language menu and account menu are in the header's top bar (`components/header/`).
 - Keep files under ~300 lines (generated `lib/api-types.ts` and `components/ui/` excepted).
 - What the person typed survives leaving a page: forms keep a draft in sessionStorage
   (`lib/session-draft.ts`) until they are sent. Files cannot be kept: say so and ask again.
@@ -84,9 +86,45 @@ docs/             # design, evaluation, images
   `uv sync --extra audio --extra audio-build && uv run python scripts/build_audio_refs.py`, then load
   them into Chroma: `uv run python -m music_rights_agent.audio.refs`. The dataset shard goes to the
   git-ignored `data/audio_refs/_cache`; do not commit audio. Re-run it when the model revision changes.
+- The landmark index (stage B) is the whole audited FMA pack, 5,825 tracks, `hashbits` 21:
+  `scripts/pack_collection.py`, `scripts/landmark_index.py build --collection
+  data/audio_pack/collection.json --hashbits 21`, `scripts/pack_dedupe.py` against that build, then
+  `pack_collection.py` and the build again (twins of eval tracks out); details and limits in
+  `docs/evaluation/audio_landmark_index.md` section 6. Stage G searches the same tracks in
+  `data/audio_style` (committed; `scripts/style_refs.py build --reuse data/audio_style`, then
+  `python -m music_rights_agent.audio.refs --style`) and has no bands (`audio_style.md`).
+- Stage A2 (a paid recognition service, AudD; off: `AUDIO_RECOGNITION=audd` plus
+  `AUDD_API_TOKEN`) is the only stage that sends audio (three 12 s excerpts) to another service;
+  `GET /health` says so to the form. Tests use a fake transport: never make a real request from a
+  test. Vendors, prices and terms: `docs/evaluation/audio_recognition_apis.md`.
 - Score bands are measured, not guessed: `cd backend && uv run --extra audio --extra audio-build
   --extra audio-eval python evals/audio_eval.py` (needs the cached shard; CPU only, no LLM).
   Results: `docs/evaluation/audio_eval.md`. Re-run it after changing the model or the references.
+
+- Audio check (step 5, local): `AUDIO_MODE=check` runs a job (`POST /runs/{id}/audio-jobs`, poll
+  `GET .../{job_id}`; owner-scoped like the run: somebody else's run answers 404; the card's texts
+  are in `messages/<locale>/audio.json` under `check`) with stages A (AcoustID), B (landmark) and G (CLAP) in a local worker
+  behind the `AudioWorker` Protocol (`audio/worker.py`). One command installs everything:
+  `cd backend && scripts/setup_audio.sh` (`--check` only verifies; it also installs basic-pitch,
+  which `uv sync` removes). Bands are computed by the backend on read (`audio/check_bands.py`).
+  Contract and limits: `docs/design/audio_job_api.md`. Stage F (SONICS detector, owner-only,
+  off by default: `AUDIO_DETECTOR=true` plus `AUDIO_NONCOMMERCIAL`, and `--extra audio-detector`) loads its pickled weights only from the
+  pinned revisions in `audio/constants.py` (hash-checked, `weights_only=True`); its measured
+  error rates are in `docs/evaluation/audio_detector.md`. Stage C (Demucs stems, `noncommercial`,
+  `audio/stems.py`; offered by default only where the split runs on a GPU: `AUDIO_STEMS=auto|on|off`): `demucs` 4.1.0 is installed by `setup_audio.sh` outside the lock (extra
+  `audio-stems` holds the rest); its weights (safetensors) load only from the pinned revision in
+  `audio/constants.py`, hash-checked. What it gained: `docs/evaluation/audio_stems.md`. Stages C and F
+  run on `AUDIO_DEVICE` (`auto`: CUDA, else Apple MPS if the child-process probe passes, else CPU;
+  a failure on the device falls back to the CPU). Timings and the CPU/MPS comparison:
+  `docs/evaluation/audio_device.md` (`cd backend && uv run --no-sync python
+  evals/audio_device_bench.py --device cpu|mps`, then `--report`).
+  Stage D (cover and harmony: Essentia chroma alignment against the pooled chroma of every
+  reference, `audio/cover.py`; `noncommercial`, AGPL, off by default: `AUDIO_COVER=true` plus
+  `AUDIO_NONCOMMERCIAL`, extra `audio-cover`, index from `cd backend && uv run --no-sync python
+  scripts/cover_index.py build` into `data/audio_cover/`). Stage E (the melody line from Basic
+  Pitch, compared as intervals, `audio/melody.py`) only adds to D's scores with
+  `AUDIO_COVER_MELODY=true`. What they found on the synthetic covers: `docs/evaluation/audio_cover.md`
+  (`cd backend && uv run --no-sync python evals/audio_cover_eval.py`; the held-out run is once).
 
 ## Retrieval experiment (optional)
 

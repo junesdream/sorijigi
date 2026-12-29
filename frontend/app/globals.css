@@ -82,4 +82,9 @@
     box-shadow: none;
     padding: 0;
   }
+  /* Folded details (the audio check's stages) are printed unfolded. */
+  details::details-content {
+    content-visibility: visible;
+    display: contents;
+  }
 }

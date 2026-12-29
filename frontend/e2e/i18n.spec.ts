@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { setupFakeApi } from "./fake-api";
-import { signInAs } from "./helpers";
+import { signInAs, switchLanguage } from "./helpers";
 import { LOCALES, msg, url, type Locale } from "./i18n-helpers";
 import { makeReport } from "./report-fixture";
 
@@ -84,9 +84,8 @@ test("the language switch keeps the page and what was typed", async ({ page }) =
   await setupFakeApi(page);
   await signIn(page, "en");
   await page.locator("#title").fill("Switch Song");
-  const switcher = page.getByRole("navigation", { name: msg("en", "shell", "language.label"), exact: true });
 
-  await switcher.getByRole("link", { name: "Deutsch" }).click();
+  await switchLanguage(page, "Deutsch");
   await expect(page).toHaveURL(/\/de$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
   await expect(page.locator("#title")).toHaveCount(1);
@@ -98,8 +97,7 @@ test("the language switch keeps the page and what was typed", async ({ page }) =
   await expect(
     page.getByRole("heading", { name: msg("de", "help", "title"), exact: true }),
   ).toBeVisible();
-  await page.getByRole("navigation", { name: msg("de", "shell", "language.label"), exact: true })
-    .getByRole("link", { name: "한국어" }).click();
+  await switchLanguage(page, "한국어");
   await expect(page).toHaveURL(/\/ko\/help$/);
   await expect(
     page.getByRole("heading", { name: msg("ko", "help", "title"), exact: true }),
@@ -107,8 +105,7 @@ test("the language switch keeps the page and what was typed", async ({ page }) =
   await expect(page.locator("#title")).toHaveCount(0); // the help page has no form
   // Back to English: the unprefixed URL is not sent back to Korean by the old cookie, and a
   // reload keeps the choice. The page the draft was typed on has one form, in one language.
-  await page.getByRole("navigation", { name: msg("ko", "shell", "language.label"), exact: true })
-    .getByRole("link", { name: "English" }).click();
+  await switchLanguage(page, "English");
   await expect(page).toHaveURL(/\/help$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.reload();

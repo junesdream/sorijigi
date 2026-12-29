@@ -4,7 +4,8 @@
     uv run python -m music_rights_agent.storage.retention --days 30 --dry-run
 
 A run is deleted with its checkpoints (the graph state holds the unmasked track input, notes
-included), its upload pack and its recheck marks; a catalog goes once none of its runs is left.
+included), its upload pack, its recheck marks and its audio check results; a catalog goes once
+none of its runs is left.
 Accounts and policy checks stay (a policy check holds no user data). Deleted pages are
 overwritten (`secure_delete`), so the text does not linger in the file. Safe while the server
 runs: it only touches runs older than a day, and SQLite serializes the writes. The container
@@ -72,6 +73,7 @@ async def purge_old_runs(
     for run_id in run_ids:
         await db.execute("DELETE FROM upload_packs WHERE run_id = ?", (run_id,))
         await db.execute("DELETE FROM run_rechecks WHERE run_id = ?", (run_id,))
+        await db.execute("DELETE FROM audio_jobs WHERE run_id = ?", (run_id,))
         await db.execute("DELETE FROM runs WHERE run_id = ?", (run_id,))
         # run_id is the thread_id. The saver shares the connection and commits, so each run goes
         # in one transaction: a stop halfway leaves whole runs, never a run without its state.

@@ -5,7 +5,6 @@
     "unreachable": "API unreachable",
     "unexpected": "Unexpected error (HTTP {status}).",
     "badCredentials": "Wrong email or password.",
-    "wrongInviteCode": "The invite code is wrong.",
     "emailTaken": "An account with this email already exists.",
     "invalidInput": "Please check the email and the password length."
   }

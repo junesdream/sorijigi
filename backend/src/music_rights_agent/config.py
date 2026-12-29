@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 
 from dotenv import dotenv_values
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from music_rights_agent.rag.constants import RERANK_MODEL_ID, RERANKERS
@@ -23,8 +23,10 @@ class Settings(BaseSettings):
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     cors_origins: str = "http://localhost:3000"  # comma-separated list of allowed origins
-    access_code: str = ""  # the invite code of POST /auth/register; at least 12 characters
-    auth_disabled: bool = False  # AUTH_DISABLED=true: no login, everyone is the demo owner
+    # AUTH_DISABLED=true: no login, everyone is the demo owner (local development only; ignored
+    # when AUTH_SECRET is set). Sign-up is open (email + password, no invite code): the cost is
+    # held by the per-IP sign-up limit and the per-user and service daily budgets.
+    auth_disabled: bool = False
     # Signs the session JWT (HS256); at least 32 characters, required unless AUTH_DISABLED.
     auth_secret: str = ""
     auth_session_hours: int = 168  # how long a login (the JWT in the cookie) is valid
@@ -54,8 +56,10 @@ class Settings(BaseSettings):
     policy_fetch_timeout_s: float = 10  # per request of the policy watcher
     # off: no audio. light: optional upload; duration, format and tags are read with mutagen
     # (core install), no similarity. full: CLAP similarity against the licensed references
-    # (needs the `audio` extra, local use only). off and light never load torch.
-    audio_mode: Literal["off", "light", "full"] = "off"
+    # (needs the `audio` extra, local use only). check: the job API (POST /runs/{id}/audio-jobs),
+    # stages A (AcoustID, flagged), B (landmarks) and G (CLAP) in a worker; local for now
+    # (docs/design/audio_job_api.md). off and light never load torch.
+    audio_mode: Literal["off", "light", "full", "check"] = "off"
     audio_max_bytes: int = 20 * 1024 * 1024  # upload size limit (light and full)
     audio_min_seconds: float = 10  # full mode: shorter uploads are rejected
     audio_max_seconds: float = 600  # full mode: longer uploads are rejected
@@ -63,6 +67,44 @@ class Settings(BaseSettings):
     # low < audio_band_low, medium in between. Measured in docs/evaluation/audio_eval.md.
     audio_band_high: float = 0.90
     audio_band_low: float = 0.50
+    # Stages that depend on a non-commercial licence or service (docs/design/audio_licences.md):
+    # off unless this is set. Stage A (AcoustID) also needs the key (the application key of the
+    # AcoustID web service, https://acoustid.org/new-application) and the `fpcalc` binary.
+    audio_noncommercial: bool = False
+    acoustid_api_key: str = ""
+    # Stage A2: a commercial recognition service (off by default; paid per request). audd: AudD's
+    # standard endpoint with AUDD_API_TOKEN. Unlike stage A it sends audio, three 12 s excerpts of
+    # the upload, to that service (docs/evaluation/audio_recognition_apis.md).
+    audio_recognition: Literal["off", "audd"] = "off"
+    audd_api_token: SecretStr = SecretStr("")
+    # Where the SONICS detector (stage F) and Demucs (stage C) run: auto = CUDA, else Apple MPS if
+    # its probe passes, else CPU. An operation the device lacks falls back to the CPU
+    # (audio/detector.py, audio/stems.py).
+    audio_device: Literal["auto", "cpu", "mps", "cuda"] = "auto"
+    # Whether the check offers stage C (Demucs stems; it also needs AUDIO_NONCOMMERCIAL). auto: only
+    # where the split runs on a GPU (CUDA or MPS): 10 to 15 s against about a minute on the CPU
+    # (docs/evaluation/audio_device.md). on: always. off: never.
+    audio_stems: Literal["auto", "on", "off"] = "auto"
+    # Stage F, the SONICS detector, has its own switch (default off) on top of the flag above: it
+    # missed 98 % of Suno tracks in the measured format (docs/evaluation/audio_detector.md).
+    audio_detector: bool = False
+    # Stage D (cover and harmony, Essentia: AGPL) has its own switch too, off: on the frozen
+    # synthetic covers it missed its false-alarm bar (docs/evaluation/audio_cover.md). It also
+    # needs AUDIO_NONCOMMERCIAL and the index of scripts/cover_index.py. AUDIO_COVER_MELODY adds
+    # the melody line (Basic Pitch) to its scores; it found no cover and added false alarms.
+    audio_cover: bool = False
+    audio_cover_melody: bool = False
+    # Where AUDIO_MODE=check runs its stages. local: in this process. modal: on a Modal Server
+    # (audio/modal_worker.py, docs/design/deploy_plan.md): the audio is sent there over https and
+    # not stored. MODAL_AUDIO_URL is `modal.Server.get_url()` of the deployed Server,
+    # MODAL_AUDIO_TOKEN a Modal proxy auth token (`wk-...ws-...`), MODAL_AUDIO_STAGES the stages
+    # the Server is deployed to run (the same list as its own settings), MODAL_COLD_START_S how
+    # long a request waits for a container that is still starting (Servers do not queue).
+    audio_worker: Literal["local", "modal"] = "local"
+    modal_audio_url: str = ""
+    modal_audio_token: SecretStr = SecretStr("")
+    modal_audio_stages: str = "B,G"
+    modal_cold_start_s: float = Field(120, gt=0)
     data_dir: Path = Path("./data")
     embedding_model: str = "openai/text-embedding-3-small"
     agent_model: str = "openai/gpt-5-mini"
@@ -143,9 +185,9 @@ class Settings(BaseSettings):
 
     @property
     def auth_off(self) -> bool:
-        """No login at all: AUTH_DISABLED with an empty ACCESS_CODE (a code that is set always
-        wins, so a flag that was left behind cannot switch the protection off)."""
-        return self.auth_disabled and not self.access_code
+        """No login at all: AUTH_DISABLED with an empty AUTH_SECRET (a secret that is set always
+        wins, so a flag that was left behind cannot switch the login off)."""
+        return self.auth_disabled and not self.auth_secret
 
     @property
     def cors_origin_list(self) -> list[str]:
@@ -158,6 +200,18 @@ class Settings(BaseSettings):
     @property
     def audio_refs_dir(self) -> Path:
         return self.data_dir / "audio_refs"
+
+    @property
+    def audio_style_dir(self) -> Path:
+        return self.data_dir / "audio_style"  # scripts/style_refs.py build (stage G)
+
+    @property
+    def audio_cover_dir(self) -> Path:
+        return self.data_dir / "audio_cover"  # scripts/cover_index.py build
+
+    @property
+    def audio_landmark_dir(self) -> Path:
+        return self.data_dir / "audio_landmark"  # scripts/landmark_index.py build
 
     @property
     def policies_dir(self) -> Path:
@@ -173,7 +227,7 @@ def export_langsmith_env(env_file: str | Path = ENV_FILE) -> None:
 
     Settings reads the file into itself only, but LangChain and LangSmith read os.environ for the
     tracing switch, key and project. A variable that is already set wins (like load_dotenv with
-    override=False). Only this prefix is exported: the rest of the file (ACCESS_CODE, DATA_DIR,
+    override=False). Only this prefix is exported: the rest of the file (AUTH_SECRET, DATA_DIR,
     ...) would otherwise override the defaults of every `Settings(_env_file=None)` in the tests.
     """
     for key, value in dotenv_values(env_file).items():

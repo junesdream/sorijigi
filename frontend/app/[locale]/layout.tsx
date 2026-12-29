@@ -4,6 +4,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { TopBar } from "@/components/header/top-bar";
 import { MatrixRain } from "@/components/matrix-rain";
 import { SiteFooter } from "@/components/site-footer";
 import { routing } from "@/i18n/routing";
@@ -56,6 +57,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MatrixRain />
           <div className="relative z-10 flex min-h-screen flex-col">
+            {/* Language and account, across the window above every page. */}
+            <TopBar />
             {children}
             <SiteFooter />
           </div>

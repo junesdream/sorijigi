@@ -19,26 +19,33 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   session gives 401 `not signed in`. `/health` and the docs (`/docs`, `/openapi.json`) are public.
   `is_active` is read from the database on every request, so switching an account off works at
   once.
-- **Sign-up needs the invite code.** `POST /auth/register` takes email, password and
-  `invite_code`; the invite code is the old `ACCESS_CODE` (compared with
-  `secrets.compare_digest`) and protects the budget: nobody can make an account, and so nobody
-  can start runs, without it. The code is checked **before** the address is looked up, so a
-  wrong code never tells whether an address exists. A wrong code is 403 `INVALID_INVITE_CODE`, a
-  taken address 400 `REGISTER_USER_ALREADY_EXISTS` (so someone who has the invite code can learn
-  that an address is registered; nobody else can reach that answer). Login errors are one answer
-  for an unknown address and a wrong password (400 `LOGIN_BAD_CREDENTIALS`).
-- **Fail closed.** At startup the service refuses to run (`RuntimeError`, the secrets are never
-  logged) if `ACCESS_CODE` is empty or shorter than 12 characters, or if `AUTH_SECRET` is shorter
-  than 32 characters. The only way to run without a login is `AUTH_DISABLED=true` with an empty
-  `ACCESS_CODE` (local development and tests; a warning is logged): every request is then the
-  demo owner. A code that is set is always enforced, even with `AUTH_DISABLED=true` (a warning
-  says the flag is ignored), so a flag left behind cannot switch off the login. `SameSite=None`
+- **Sign-up is open: email and password.** `POST /auth/register` takes an email and a password
+  and nothing else (an `invite_code` an old page still sends is ignored); there is no invite code
+  any more and no `ACCESS_CODE`. What holds the cost instead, every layer enforced by the API:
+  1. the per-IP sign-up limit (`RATE_LIMIT_REGISTER`, default `5/hour`; every attempt counts),
+     so making many accounts is slow;
+  2. the per-user limits and budget (`RATE_LIMIT_RUNS` and the others below,
+     `USER_DAILY_BUDGET_USD` default 0.5), so one account cannot spend much;
+  3. the **service** budget (`DAILY_BUDGET_USD`, default 2.0) over all accounts together, so
+     even many accounts cannot spend more than that in a day (UTC), plus `MAX_COST_USD` per run.
+  The service budget is the hard cap; the per-user share only keeps one person from using up the
+  day for everybody. A taken address is 400 `REGISTER_USER_ALREADY_EXISTS`, so anyone can learn
+  whether an address is registered, at the rate of the sign-up limit (see Known limits). Login
+  errors are one answer for an unknown address and a wrong password (400 `LOGIN_BAD_CREDENTIALS`).
+  With `AUTH_DISABLED` (no login) the sign-up answers 403 `SIGNUP_DISABLED`.
+- **Fail closed.** At startup the service refuses to run (`RuntimeError`, the secret is never
+  logged) if `AUTH_SECRET` is empty or shorter than 32 characters. The only way to run without a
+  login is `AUTH_DISABLED=true` with an empty `AUTH_SECRET` (local development and tests; a
+  warning is logged): every request is then the demo owner. A secret that is set always keeps the
+  login on, even with `AUTH_DISABLED=true` (a warning says the flag is ignored), so a flag left
+  behind cannot switch off the login. An `ACCESS_CODE` left on a host is ignored. `SameSite=None`
   without `Secure` is refused at startup too (browsers would drop the cookie).
 - **Private histories.** `runs` and `catalogs` have an `owner_id`. `GET /runs` lists only the
   runs of the person who asks; a run, its stream, review, audio, upload pack and a catalog of
   somebody else answer **404**, the same as an unknown id, so ids cannot be probed. Audio results
-  are columns of the run (there is no separate audio-jobs table), so they follow the run's owner
-  and the audio routes check it. Policy checks are shared (the policy watcher has one result for
+  of the similarity and light modes are columns of the run, so they follow the run's owner; the
+  audio check jobs (`AUDIO_MODE=check`) are rows of their own (`audio_jobs`, by `run_id`) and both
+  job routes check the run's owner first (a job of somebody else answers 404 `unknown run`). Policy checks are shared (the policy watcher has one result for
   the service): any signed-in user reads and reviews them, but `runs_marked` only lists the
   viewer's own runs. Runs that existed before the login belong to a **demo owner** (a row
   `demo@demo.invalid`, inactive, with a random discarded password, so nobody can log in as it).
@@ -59,7 +66,7 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   checked, so anonymous guessing is slowed too. Over the limit gives 429 with `Retry-After`. The
   limit does not apply to `/health` and the docs. Login and sign-up have their own per-IP limits
   (`RATE_LIMIT_LOGIN`, default `10/minute`; `RATE_LIMIT_REGISTER`, default `5/hour`); wrong
-  passwords and wrong invite codes count, so guessing either is slowed to those rates.
+  passwords and sign-ups with a taken address count, so guessing either is slowed to those rates.
 - **Run and upload limits (per user).** `POST /runs` is limited per signed-in user with slowapi
   (`RATE_LIMIT_RUNS`, default `5/hour`, in-memory counters, reset on restart); the audio upload,
   catalogs and policy checks have their own (`RATE_LIMIT_AUDIO`, `RATE_LIMIT_CATALOGS`,
@@ -100,19 +107,22 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
 - **Documented errors.** Every route lists its 401/403/404/409/422/429 responses in `/docs`;
   error bodies are `{"detail": "..."}`.
 - **Frontend.** The session cookie belongs to the API's origin and the page cannot read it. The
-  page asks `GET /auth/me` who is signed in; a 401 from any call ends the session in the page
-  (the gate asks for the login again and says the session ended). Logging out, or another person
+  page asks `GET /auth/me` who is signed in; a signed-out visitor of a page of user data is sent
+  to the login (`?next=` the page), and a 401 from any call ends the session in the page and sends
+  to the login with `expired=1`, which says the session ended. The header's top bar shows "Log
+  in" and "Sign up", or the signed-in address with a menu that logs out. Logging out, or another person
   logging in on the same tab, clears the form drafts of the tab (`sessionStorage`), so the next
   person does not find them. The `?next=` of the login is only followed if it is a path of the
   app (no `//host`, no `https://…`).
 - **Tests.** `tests/api/test_security.py` walks the app's routes: every route of user data must
   answer 401 without a session, and nothing outside it may be open except `/health`, the docs
   paths and the `/auth` routes, so a new unguarded route fails the test. `test_auth.py` covers
-  sign-up, login, logout, cookie flags, the invite code, the origin check and the limits;
+  the open sign-up (and that its accounts stay inside the per-user and service budgets), login,
+  logout, cookie flags, the origin check and the limits;
   `test_owners.py` has a case for every route that takes a run or catalog id (another user gets
   404); `test_user_budget.py` and `test_legacy_owner.py` cover the per-user budget and the demo
-  owner. In the browser, `frontend/e2e/auth.spec.ts` covers the login pages and the gate in
-  English, German and Korean.
+  owner. In the browser, `frontend/e2e/auth.spec.ts` covers the login and sign-up pages, the
+  redirect of the gate and the account menu in English, German and Korean.
 
 ## Audio similarity (references and model)
 
@@ -124,6 +134,17 @@ quotes) are not touched, so citations stay verbatim. There are no custom word li
   revision and a test fails on a mismatch). Never load weights from user input, another repo or
   `main`. The feature is off by default (`AUDIO_MODE=off`; the weights are only used in `full`) and
   `torch` is only imported when the first embedding is made.
+- **SONICS weights (stage F)** are a pickle too (`pytorch_model.bin`). They come only from the
+  pinned revisions of `audio/constants.py` (`SONICS_VARIANTS`: commit and SHA-256 of each file),
+  the hash is checked **before** loading, and `torch.load(..., weights_only=True)` is used (a
+  checkpoint with anything but tensors fails); the state dict is loaded `strict=True`. The stage
+  runs only with `AUDIO_NONCOMMERCIAL` on.
+- **Demucs weights (stage C)** are a **safetensors** file (no pickle: it holds tensors only). They
+  come only from the pinned revision of `audio/constants.py` (`DEMUCS_REVISION`, `DEMUCS_SHA256`),
+  and the hash is checked **before** the file is read. The file's metadata names the model class
+  that `demucs` imports; that is why no other file is ever opened. The `demucs` package (MIT) is
+  installed by `scripts/setup_audio.sh` without its dependencies, pinned to 4.1.0. The stage runs
+  only with `AUDIO_NONCOMMERCIAL` on; the stems stay in memory like the upload.
 - **No redistribution of reference audio.** The reference songs (FMA commercial-only pack) are used
   to compute embeddings and then discarded: audio files and the dataset shard stay in a git-ignored
   cache and are never committed, served or logged. Only the manifest (title, artist, license, url)
@@ -254,7 +275,7 @@ What is kept how long, and who deletes it:
 
 | Data | Kept | Deleted by |
 |---|---|---|
-| Runs (`runs`), their checkpoints (graph state with the unmasked track input, `notes` included), upload packs and recheck marks | **90 days** after the run was created (`RUN_RETENTION_DAYS`, at least 1) | The retention command, at every server start |
+| Runs (`runs`), their checkpoints (graph state with the unmasked track input, `notes` included), upload packs, recheck marks and audio check results | **90 days** after the run was created (`RUN_RETENTION_DAYS`, at least 1) | The retention command, at every server start |
 | Catalogs | Until none of their runs is left | The retention command |
 | LangSmith traces (live only) | **14 days**, LangSmith's base retention | LangSmith itself |
 | Accounts, policy checks | Not limited | The operator (a policy check holds no user data) |
@@ -265,7 +286,7 @@ What is kept how long, and who deletes it:
 - **The command.** `uv run python -m music_rights_agent.storage.retention` (`--days N` to override,
   `--dry-run` to only count). It deletes each old run in one transaction with its checkpoints and
   pending writes (through the checkpointer's own `adelete_thread`, not a copy of LangGraph's table
-  layout), its upload pack and its recheck marks, then the catalogs that are left without runs.
+  layout), its upload pack, its recheck marks and its audio check results, then the catalogs that are left without runs.
   The connection sets `PRAGMA secure_delete = ON`, so deleted rows are overwritten in the file
   instead of lingering in free pages. The container runs it before uvicorn at every start
   (`docker-entrypoint.sh`; a failure is printed and the server starts anyway); by hand on Railway:
@@ -294,9 +315,13 @@ What is kept how long, and who deletes it:
   login limit only (10 a minute per address).
 - **Hashing blocks the event loop** for about 60 ms per login or sign-up (argon2 runs in the
   request's thread); that is why both have their own per-IP limit.
-- **The invite code is one shared secret.** It lets anyone who has it make an account, and it is
-  not revoked for one person; rotate `ACCESS_CODE` to stop new sign-ups (existing accounts are
-  not affected). The 12-character minimum checks length, not randomness.
+- **Anyone can make accounts.** The sign-up is open, so the per-user budget can be multiplied by
+  making more accounts (at `RATE_LIMIT_REGISTER` per IP, more with many IPs). The service budget
+  (`DAILY_BUDGET_USD`) still caps the day for everybody together; the price is that one abuser can
+  use up that day for the real users. There is no switch to close the sign-up (set
+  `RATE_LIMIT_REGISTER` very low, e.g. `1/day`, to slow it down), no CAPTCHA and no email check.
+- **Registered addresses can be probed.** A taken address answers 400 on the sign-up, so whether
+  an address has an account can be learned, at the sign-up rate per IP.
 - **Third-party cookies.** The cookie is sent cross-site (Vercel to Railway). Browsers that block
   third-party cookies (Safari, some privacy settings) will not keep the login; the fix is to
   serve the frontend and the API from subdomains of one domain and use `SameSite=Lax`. Not done.

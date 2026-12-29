@@ -3,9 +3,11 @@
 from typing import Any
 
 from music_rights_agent.audio.bands import parse_stored
+from music_rights_agent.audio.check_bands import banded_job
 from music_rights_agent.config import Settings
 from music_rights_agent.graph.builder import run_config
 from music_rights_agent.schemas.audio import AudioFileInfo
+from music_rights_agent.schemas.audio_check import AudioJob
 from music_rights_agent.schemas.run import FindingSummary, RecheckReason, RunView
 from music_rights_agent.schemas.track import TrackInput
 
@@ -22,7 +24,11 @@ def check_verdicts(view: RunView) -> list[FindingSummary]:
 
 
 async def build_run_view(
-    graph: Any, run: dict, settings: Settings, rechecks: list[RecheckReason] | None = None
+    graph: Any,
+    run: dict,
+    settings: Settings,
+    rechecks: list[RecheckReason] | None = None,
+    audio_job: AudioJob | None = None,
 ) -> RunView:
     snapshot = await graph.aget_state(run_config(run["run_id"]))
     values = snapshot.values or {}
@@ -48,6 +54,7 @@ async def build_run_view(
         review_error=review_error,
         audio=parse_stored(audio_json, settings) if audio_json else None,  # bands: current limits
         audio_file=AudioFileInfo.model_validate_json(audio_info_json) if audio_info_json else None,
+        audio_check=banded_job(audio_job, settings) if audio_job else None,  # current limits
         needs_recheck=bool(rechecks),
         recheck_reasons=rechecks or [],
     )
